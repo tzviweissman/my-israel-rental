@@ -2854,7 +2854,8 @@ async def place_website_order(gig_id: str, payload: WebsiteOrderIn, request: Req
         if prod.get("options"):
             opt = next((o for o in prod["options"] if o["id"] == ln.option_id), None)
             if not opt or not opt.get("in_stock", True):
-                raise HTTPException(status_code=400, detail=f"Pick a choice for {prod['name']}")
+                he = (payload.lang or "").startswith("he")
+                raise HTTPException(status_code=400, detail=f"בחרו אפשרות עבור {prod['name']}" if he else f"Pick a choice for {prod['name']}")
             if opt.get("price") is not None:
                 price = float(opt["price"])
             name = f"{prod['name']} ({opt['name']})"
