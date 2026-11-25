@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tova's first screens</title>
+<style>
+:root{--bg:#f6f2ee;--ink:#2a2326;--soft:#6b5e62;--line:#e3d9d3;--card:#fff;--acc:#ae4a68}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1617;--ink:#f3ece8;--soft:#b9aca8;--line:#3a3133;--card:#241e1f}}
+:root[data-theme="dark"]{--bg:#1b1617;--ink:#f3ece8;--soft:#b9aca8;--line:#3a3133;--card:#241e1f}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.w{max-width:1200px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}.sub{color:var(--soft);margin:0 0 20px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:24px}
+.opt h2{font-size:20px;margin:0}.opt p{margin:4px 0 12px;color:var(--soft)}
+.row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.lap{flex:1 1 640px;min-width:0}.lap .fr{position:relative;width:100%;aspect-ratio:1366/800;overflow:hidden;border-radius:10px;border:1px solid var(--line)}
+.lap iframe{position:absolute;left:0;top:0;width:1366px;height:800px;border:0;transform-origin:0 0}
+.ph{flex:0 0 200px}.ph .fr{position:relative;width:200px;height:433px;overflow:hidden;border-radius:18px;border:1px solid var(--line)}
+.ph iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform:scale(.5128);transform-origin:0 0}
+.lbl{font-size:13px;color:var(--soft);margin:0 0 6px}
+button{font:600 14px system-ui;padding:8px 14px;border-radius:999px;border:1px solid var(--acc);background:none;color:var(--acc);cursor:pointer}
+@media (max-width:700px){.ph{flex-basis:100%}}
+</style></head><body><div class="w">
+<h1>Three first screens for Cakes by Tova</h1>
+<p class="sub">Same words, same photo; only how the opening arrives is different. Press "Play again" to watch each one arrive. Each shows a laptop and a phone.</p>
+<section class="opt" data-src="a-staged-reveal.html"><h2>A. Staged reveal (her site today)</h2><p>The cake waits in shadow and a soft side light sweeps across it as the words come in.</p></section>
+<section class="opt" data-src="b-split-opening.html"><h2>B. Split opening</h2><p>"Cakes by Tova" fills the screen, splits along a thin pink line and opens onto the cake.</p></section>
+<section class="opt" data-src="c-panel-wipe.html"><h2>C. Panel wipe</h2><p>A cream panel rises over the cake photo, carrying the words, while the cake stays still.</p></section>
+</div>
+<script>
+document.querySelectorAll('.opt').forEach(function(o){
+  var s=o.dataset.src;
+  o.insertAdjacentHTML('beforeend','<div class="row"><div class="lap"><p class="lbl">Laptop</p><div class="fr"><iframe title="'+s+' laptop" src="'+s+'"></iframe></div></div><div class="ph"><p class="lbl">Phone</p><div class="fr"><iframe title="'+s+' phone" src="'+s+'"></iframe></div></div></div><p style="margin:12px 0 0"><button type="button">Play again</button></p>');
+  o.querySelector('button').onclick=function(){o.querySelectorAll('iframe').forEach(function(f){f.src=s+'?r='+Date.now()})};
+});
+function fit(){document.querySelectorAll('.lap .fr').forEach(function(f){f.querySelector('iframe').style.transform='scale('+(f.clientWidth/1366)+')'})}
+addEventListener('resize',fit);fit();
+</script></body></html>

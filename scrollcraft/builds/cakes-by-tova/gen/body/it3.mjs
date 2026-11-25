@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const out='C:/Users/tzviw/AppData/Local/Temp/cbr2/';
+const br=await chromium.launch();
+const ctx=await br.newContext({viewport:{width:1366,height:800}});
+const pg=await ctx.newPage();
+await pg.goto('http://127.0.0.1:8993/cakes-by-tova/index.html');await pg.waitForTimeout(1200);
+await pg.locator('#chanukah').scrollIntoViewIfNeeded();
+await pg.locator('#chanukah').getByText('Cookies N Cream',{exact:true}).click();
+await pg.locator('#chanukah').getByText('Dozen',{exact:true}).click();
+await pg.locator('#chanukah').getByText('Add the box').click();await pg.waitForTimeout(600);
+await pg.goto('http://127.0.0.1:8993/cakes-by-tova/shop.html');await pg.waitForTimeout(1200);
+await pg.screenshot({path:out+'k0.png'});
+await pg.screenshot({path:out+'k1.png',clip:{x:1100,y:0,width:266,height:90}});
+const b=pg.locator('header button, .tv-bar button, a:has-text("Basket")').filter({hasText:'Basket'}).first();
+console.log(await b.count());await b.click();await pg.waitForTimeout(900);
+await pg.screenshot({path:out+'k2.png'});
+await br.close();

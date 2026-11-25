@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+/**
+ * Every picture the judges get, made fresh in one command (Cakes by Tova, 24 Nov 2026: the strips, the compare sheet,
+ * the opening frames, four sections and two scroll sheets were remade by hand three rounds running, and a stale one
+ * could reach a judge).
+ *
+ *   node scripts/judge-pack.mjs <build folder>
+ *
+ * Reads <build>/judge.json: {"sections": ["menu-more", "footer"], "motion": [["film", "occasion"], ["menu", "chanukah"]]}
+ * (both optional). With the site served (CHECK_BASE, default http://127.0.0.1:8993) it empties <build>/judge/ and writes:
+ * a screen strip of every page (index also to <build>/screens.jpg), compare.jpg beside the two pictures named in
+ * REFERENCES.md "## Compared", the opening at eight moments, each section at 1366x800 and 390x844, and a scroll-frames
+ * sheet per motion pair. Then checks itself (every file made, no photo on any page failing to load) and exits 1, "NOT
+ * READY for the judges", on a fault; otherwise prints the list to hand the judges.
+ */
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const dir = process.argv[2];
+if (!dir || !fs.existsSync(dir)) { console.error('usage: node scripts/judge-pack.mjs <build folder>'); process.exit(2); }
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..');
+const base = `${process.env.CHECK_BASE || 'http://127.0.0.1:8993'}/${path.basename(path.resolve(dir))}/`;
+const cfg = fs.existsSync(path.join(dir, 'judge.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'judge.json'), 'utf8')) : {};
+const out = path.join(dir, 'judge');
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out);
+const run = (script, ...a) => execFileSync(process.execPath, [path.join(ROOT, 'scripts', script), ...a], { stdio: ['ignore', 'ignore', 'inherit'] });
+const made = [];
+
+// every page, screen by screen
+for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort()) {
+  const strip = path.join(out, `${f.replace('.html', '')}-screens.jpg`);
+  run('screen-strip.mjs', base + f, strip);
+  made.push(strip);
+  if (f === 'index.html') fs.copyFileSync(strip, path.join(dir, 'screens.jpg'));
+}
+
+// beside the two best of its kind
+const ref = fs.readFileSync(path.join(dir, 'REFERENCES.md'), 'utf8');
+const names = [...((/^## Compared\b[\s\S]*?(?=^## |(?![\s\S]))/m.exec(ref) || [''])[0]).matchAll(/[\w.-]+\.(?:jpe?g|png|webp)/g)].map((m) => m[0]).filter((n) => n !== 'screens.jpg' && n !== 'compare.jpg');
+const find = (name, d = path.join(ROOT, 'docs', 'inspo')) => {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) { const r = find(name, p); if (r) return r; } else if (e.name === name) return p;
+  }
+};
+const pics = [...new Set(names)].map((n) => find(n)).filter(Boolean);
+if (pics.length >= 2) {
+  run('compare-sheet.mjs', dir, pics[0], pics[1]);
+  fs.copyFileSync(path.join(dir, 'compare.jpg'), path.join(out, 'compare.jpg'));
+  made.push(path.join(out, 'compare.jpg'));
+} else console.error('no compare sheet: REFERENCES.md "## Compared" names fewer than two pictures found under docs/inspo');
+
+// the opening as it plays, laptop and phone
+const browser = await chromium.launch();
+for (const [w, h] of [[1366, 800], [390, 844]]) {
+  const p = await browser.newPage({ viewport: { width: w, height: h } });
+  const t0 = Date.now(), shots = [];
+  await p.goto(base, { waitUntil: 'commit' });
+  // from 0.4 s: at 0.1 s every entrance is mid-way, a moment no visitor sees, and both judges marked it a glitch
+  // (Cakes by Tova, 25 Nov 2026)
+  for (const t of [400, 700, 1000, 1400, 1800, 2200, 2700, 3400]) {
+    const d = t - (Date.now() - t0);
+    if (d > 0) await p.waitForTimeout(d);
+    const f = path.join(out, `_open-${w}-${t}.png`);
+    await p.screenshot({ path: f });
+    shots.push(f);
+  }
+  await p.close();
+  // each frame labelled with its time (25 Nov 2026: both judges read eight phone frames side by side as one "repeated
+  // wordmark marquee")
+  const sheet = path.join(out, `opening-${w}x${h}.jpg`), tw = w > 800 ? 480 : 195, th = Math.round((tw * h) / w), cols = w > 800 ? 4 : 8;
+  const sp = await browser.newPage({ viewport: { width: cols * (tw + 8) + 8, height: Math.ceil(8 / cols) * (th + 8) + 8 } });
+  await sp.setContent(`<body style="margin:0;padding:4px;background:#111;display:flex;flex-wrap:wrap">${shots.map((s, i) =>
+    `<div style="position:relative;margin:4px"><img src="data:image/png;base64,${fs.readFileSync(s).toString('base64')}" style="width:${tw}px;height:${th}px;display:block"><b style="position:absolute;left:4px;bottom:4px;font:bold 12px sans-serif;color:#fff;background:#c00;padding:1px 5px">${[400, 700, 1000, 1400, 1800, 2200, 2700, 3400][i] / 1000} s</b></div>`).join('')}</body>`);
+  await sp.screenshot({ path: sheet, type: 'jpeg', quality: 82, fullPage: true });
+  await sp.close();
+  shots.forEach((s) => fs.rmSync(s));
+  made.push(sheet);
+}
+await browser.close();
+
+for (const s of cfg.sections || []) {
+  const o = path.join(out, `section-${s.replace(/[^\w-]/g, '_')}.jpg`);
+  run('section-shot.mjs', base, s, o, '--size', '1366x800', '--size', '390x844');
+  made.push(o.replace('.jpg', '-1366x800.jpg'), o.replace('.jpg', '-390x844.jpg'));
+}
+for (const [a, b] of cfg.motion || []) {
+  const o = path.join(out, `scroll-${a}-to-${b}.jpg`.replace(/[^\w.-]/g, '_'));
+  run('scroll-frames.mjs', base, a, b, o);
+  made.push(o);
+}
+// self-check before any judge sees it (25 Nov 2026: two rounds running, judges were misled by the pack, not the site:
+// photos shot before they were fetched read as "lazy loading visibly failing", unlabelled phone frames as a "repeated
+// wordmark"). Every file is there and not empty, and no photo on any page fails to load once the page is walked.
+const faults = made.filter((f) => !fs.existsSync(f) || fs.statSync(f).size < 8000).map((f) => `missing or empty: ${f}`);
+{
+  const b = await chromium.launch();
+  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort()) {
+    const p = await b.newPage({ viewport: { width: 1366, height: 800 } });
+    await p.goto(base + f, { waitUntil: 'load', timeout: 60000 });
+    for (let y = 0, end = await p.evaluate(() => document.documentElement.scrollHeight); y < end; y += 400) { await p.evaluate((v) => window.scrollTo(0, v), y); await p.waitForTimeout(100); }
+    await p.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 10000)), Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))))]));
+    for (const src of await p.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute('src')).map((i) => i.getAttribute('src')))) faults.push(`${f}: photo does not load: ${src}`);
+    await p.close();
+  }
+  await b.close();
+}
+if (faults.length) { console.error(`NOT READY for the judges:\n  ${faults.join('\n  ')}`); process.exit(1); }
+console.log(`judge pack for ${path.basename(path.resolve(dir))} (opening frames at 0.4 to 3.4 s, left to right):`);
+for (const f of made) console.log(`  ${path.relative(process.cwd(), f)}`);

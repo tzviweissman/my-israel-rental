@@ -1,0 +1,148 @@
+# Stage 2. Photos and media
+R8.1 | the shop cards are her own phone photos of whole trays, all from above at the same 3:4 shape, warm kitchen light; the Chanukah row is square crops of the same trays
+R8.6 | n/a: her own tray photos are the product pictures (8.2: the owner's matching photos first); no product hero shots were generated
+R8.8 | n/a: no generated product set; her own tray photos
+R8.9 | each photo sits only on the product of the listing tier it came with (gen/catalog.py names the photo per product)
+R8.7 | gen/extend-brief.md written before the six paid pictures (the tray photos extended to the screen's shape)
+R8.2 | her own matching photos first: every card is her photo from that product's own tier
+R3p.7 | every card is one tray photo at 3:4 (square in the Chanukah row), every tray in the opening is one full photo
+R3p.8 | n/a: the touch is the ribbon label, not on the buttons
+R3h.12 | one photo per product everywhere: the same file on the menu row, the card, the sheet and the opening tray
+R3h.10 | choosing a tray changes its picture, the line, the tag and the button; one photo per tray from her own set
+R3g.14 | her photos only, all warm indoor light; the extensions are her own backgrounds
+R3o.1 | n/a: no generated food in motion
+R3o.2 | n/a: no generated liquid
+R3o.3 | her photos as they are, no colour change
+R3o.6 | duplicates skipped (p13, p31 to p33, p35 to p38 repeat others), the flyers p02 and p09 are read for facts and not shown, the small collage p08 and p20 shown only as the birthday cake card
+R8.4 | n/a: no moving real material
+R3c.13 | nothing cut off; checked by clipped and check-fits at the six sizes
+R3c.14 | n/a: no cut-outs
+R5b.3 | words over the picture sit on one soft cream panel on a laptop (94%), on a phone on the plain extended band under her photo, never over her bakes; contrast checked by readable
+R3e.8 | every word at least 12 px, price signs 13 px, contrast checked by readable on every page
+R3s.24 | photos under 600 KB (largest 338 KB), every img sized, nothing hidden with motion off
+R3p.6 | every section fits 1280x650; her portrait photos are extended to the screen's shape (gen/extend-brief.md), never zoomed or cropped; on a short phone the 3:4 photo is shown whole
+R3o.5 | ₪ and $ in Varela Round through sitekit.price (.sym)
+R3z.4 | no layer over a whole photo; the shade only behind the words
+R3z.7 | n/a: no generated card pictures
+# Stage 3. Opening
+R3g.13 | the first screen: her tray photo full screen, the 5-word headline "Homemade baked goods for order", one line, the three menu names, one Order button
+R3b.1 | what (homemade baked goods, three menus), where (Jerusalem in the line and facts), trust (her own photos, her prices), next (Order)
+R3b.3 | one solid Order on the first screen; the menu bar's Order is outline; the cards' Add are outline
+R3h.20 | n/a: the opening is not scroll-driven; it plays once by itself and follows taps
+R3h.21 | no section holds the page
+R3aa.1 | n/a: not a scroll-led opening; the whole screen changes as each tray's picture comes in
+R3aa.2 | n/a: no film; one rack in place
+R3aa.5 | the menu names are the big words; the line under the headline changes with them
+R3aa.6 | one large subject per tray, three trays
+R3aa.7 | Pinterest searched (docs/inspo/pinterest-cakes-by-tova-2026-11-16), with Inspo, Mobbin, 21st and docs/inspo; REFERENCES.md
+R3aa.10 | n/a: her bakes have no parts to open
+R3aa.12 | her three grounds (cream, ice blue, blush) and the paper tag that settles on each tray
+R3aa.13 | n/a: no sketches or clips put for approval
+R3aa.18 | an Add says Added in the basket button and the phone bar (starter catalog.js)
+R3aa.19 | the doughnut and box savings are worked out in gen/catalog.py from the option prices, against the smallest size
+R3aa.25 | plain links in ink, underlined; targets clear of the menu bar
+R3aa.30 | check-iphone on every page
+R3bb.1 | touches: the packaging as the frame (tray and paper tag), the owner's own words answering a gap ("just ask"), her card's notched ribbon as the label shape; not the three of Gremier
+R3h.1 | the home page opens on her tray photo full screen, an event built in code: the rack shows its three trays once on arrival
+R3n.1 | her tray photo fills the screen on a laptop and most of it on a phone
+R3n.2 | the baker's rack: her three menus as trays, the visitor picks one
+R3n.3 | a tray choice changes the picture, the line, the price tag, the button's words and its destination
+R3n.4 | beside Pier 88, sweetgreen and the deux Pinterest bakery (CONCEPT.md wow gate 4)
+R3n.5 | "you land and her trays of challah, Chanukah doughnuts and a cookie cake sent from abroad come out one by one, and the one you pick changes the price and the button"
+R3g.15 | her own photos at full quality, extended at the plain side only; nothing presented as her premises
+R3h.11 | n/a: no film; her photos as they are
+R3h.13 | n/a: no generated effect
+R3h.14 | her photo whole on every tray
+R3x.5 | n/a: not a dark-world business
+R3z.2 | the photo at the back, the cream panel with words in the middle, the raspberry Order button in front with the only soft shadow
+R3z.6 | search words in the h1 and line: homemade baked goods, challah, babka, cakes, cookies, Jerusalem
+R3ab.4 | n/a: no real rating exists, nothing in its place
+# Stage 4. Sections
+R3.12 | the opening; each product with price and Add (weekly menu rows, Chanukah cards); how ordering works with the button near the end; the close band
+R3c.1 | REFERENCES.md: Inspo (Good Eggs, Parachute), Mobbin (Koto, Monte, sweetgreen, Savor), Pinterest (deux, Dakingo, Cookiez, Oh my cake); picked in CONCEPT.md
+R3g.17 | each piece from a fresh search, named in CONCEPT.md Effects and REFERENCES.md
+R3g.19 | the main button is raspberry #C2185B from her pink-frosted cupcakes (meta product-colour from assets/p/58584f0beb32.webp), white text 5.9:1
+R3c.2 | not cream + serif + italic: her raspberry and charcoal, Young Serif without italics, no gradients, no three identical cards
+R3g.1 | the style sheet in CONCEPT.md, followed in gen/tova.css
+R3g.3 | raspberry only on the main buttons and the small accent marks; prices bold in ink
+R3g.7 | one close: the charcoal band with Order
+R3g.11 | Varela Round from the approved list (Hebrew); Young Serif for English headings, David Libre named for a Hebrew page (BRAND.md)
+R3p.3 | check-fingerprints passes: no shared heading face, colours her own
+R3p.5 | the notched charcoal ribbon from her business card
+R3q.1 | CONCEPT.md complete, check-concept passes
+R5a.7 | one signature (the rack), one peak; the page ends on Order
+R9.1 | the rack is built only from her own tray photos
+R3f.2 | signature the rack; accents: arrival in order, the tag settling, the flavour sheet; quiet: CBT-B1, CBT-T1, CBT-R1, ribbon count
+R3m.1 | kit.gallery and kit.faq places on the home page; the shop cards in data-mir-catalog with list, group and item templates
+R3m.3 | delivery, payment, FAQ and photos sit in the fixed places she fills (footer ordering, faq, gallery)
+R3k.1 | pages by kind: Home, Shop (both shekel menus, menu and order on one page), Send a gift (dollars, menu and order), Contact
+R3k.2 | one menu bar from sitekit on every page, Order with the ribbon count, Menu on a phone
+R3k.4 | one site.css and site.js; no shared class reused for state
+R8a.1 | nothing copied from 21st or generated components
+R3b.4 | facts carry the page: prices on every row, delivery, gluten-free, ingredients
+R3c.3 | the worries she named answered beside the price: gluten-free under the Order button, delivery fee in the order step, flavour choice in the sheet
+R3c.8 | n/a: she has not said what happens after the order; the page says it opens in WhatsApp
+R3e.10 | cards: name largest, price bold in ink, size lighter, Add
+R3e.14 | Varela Round in two weights, sizes from --t-1 to --t5, spacing on the 4 px scale
+R3c.9 | one radius 18px (12px on small thumbnails inside), one soft raspberry-tinted shadow
+R3s.4 | one left edge per section (check-site)
+R3s.6 | buttons the same height by kind (check-site)
+R3s.7 | sentence-case buttons, pale lines, no "Price:" labels, body 1.6
+R3s.12 | the weekly menu with "Tova bakes every order herself" and her photos comes right after the opening
+R3s.14 | n/a: she gave no numbers beyond prices
+R3s.11 | "Every loaf, cake and pie is made to order, so it reaches you the day you choose." beside the weekly prices
+R5b.6 | no scroll cues or counters; one ribbon label only, on the weekly menu
+R3.13 | no doubled contact or facts; no empty gallery shown (hidden until she adds photos)
+R3a.1 | rendered at the six sizes, reduced motion, phones with touch, by the builder and the reviewer
+R3r.1 | check-build runs every script on all four pages
+R3r.2 | review.md by a Sonnet reviewer who did not build it
+R3g.12 | a test order through every step on shop and gifts by check-site (to the local test API, never her inbox)
+R0b.12 | publish-page re-records the preview clip
+R3x.1 | n/a: no product to turn
+R3x.2 | n/a: no counted number
+R3x.3 | sizes change in place in the sheet: the price on the Add button and the tile
+R3x.4 | n/a: sizes are choices inside one product, each tile with its price
+R3x.11 | n/a: no product to turn
+R3z.1 | the special-order card hangs a third over the Chanukah section; on a phone it sits whole
+R3z.5 | n/a: light ground
+R3ab.1 | every heading says what you get ("Fresh challah, babka and pies for your Shabbat table", "Chanukah treats, all month long", "Far away? Send a treat to Israel", "Your order, in three steps")
+R3ab.2 | n/a: no reviews
+R3ab.3 | n/a: no reviews
+# Stage 5. Site structure
+R3v.2 | the bar lists Home, Shop, Send a gift, Contact on every page, no jumps
+R3v.6 | sections of different heights (check-heights passes)
+R3v.7 | menu list beside a sticky heading, a peek row, fanned photos beside a list, zigzag steps: no layout twice in a row
+R3v.8 | fanned photos (her boxed cookie cake and cupcakes) and the statement close band, chosen for the gifts story
+# Stage 8. Motion
+R3f.1 | the rack plays while it is wholly on screen (first screen); nothing else is tied to the scroll
+R3f.8 | n/a: no scroll-tied effect
+R3f.9 | the menu rows and steps reveal one by one as they reach the screen
+R3f.5 | widths in rem
+R3f.4 | the ribbon never sits on her logo
+R3g.4 | each motion one job: arrive, show a tray, confirm an Add; eased, no bounce
+R3e.16 | eased transitions under 0.5 s, the tray change 0.52 s fade
+R3e.17 | the Chanukah peek row shows a sliver of the next card on a phone; the sheet closes by swipe-down and Close
+R3a.2 | the line under the headline keeps its height while it changes
+R3a.3 | nothing placed on a spot in a photo
+R3a.4 | no held section
+R3a.5 | no scroll speed taking, no parallax on phones, reduced motion shows the weekly tray still
+R3s.2 | photos keep their space (width and height); a choice never moves the layout
+R3s.1 | every control has hover and pressed states
+R3s.8 | the opening's button sits in the cream panel
+R3s.10 | the tray's picture appears as its name is chosen
+R3s.27 | each tray's price tag in the same place; each card the same order
+R3s.29 | no button wraps (check-same-button)
+R3s.30 | n/a: cards of one kind sit on one ground
+R3s.31 | check-text-fits at 320 and 360
+R3s.28 | no blank screen (check-blank)
+R3i.3 | n/a: no live readout
+R3s.21 | no script errors or dead links (check-site)
+R3x.6 | n/a: no word-by-word sentence
+R3x.12 | n/a: the home page is under six screens of progress need
+# Stage 9 and 10
+R3ac.1 | on a phone the opening plays by itself on load (the three trays in about 6 s) and holds on the weekly tray, one swipe from the menu
+R3u.5 | the first screen arrives in order (headline, line, menus, button, facts) in about 1.2 s, all there without JS and with motion off
+R3u.6 | n/a: the opening is one full-screen picture, no separate pieces to move at their own speeds
+R3u.7 | n/a: no rotating word
+R3u.8 | n/a: no tilted label
+R3u.9 | questions are the kit's details cards once she sends them

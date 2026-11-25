@@ -1,0 +1,441 @@
+{
+ "business": {
+  "_id": "2fbc2cf8-f949-44d7-8890-b2d085590e10",
+  "owner_user_id": "fd54c5a9-7c8d-46da-8cde-2b6036c6c012",
+  "name": "Cakes by Tova",
+  "name_he": null,
+  "name_en": null,
+  "source_lang": null,
+  "slug": "cakes-by-tova",
+  "logo_url": "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794121745/myisraelrental/o2nqkoh6ytqstqwmjzhx.jpg",
+  "description": "Cakes by Tova is now selling baked goods in Israel. The weekly menu includes challah, chocolate babka, loaf cakes, cookies, and pies in a variety of flavors. Specialty decorated cakes, cupcakes, and cake pops are available by special order. Delivery is available in Jerusalem for an extra fee, and gluten-free options are available on request. All products use Parve, Mehadrin/OU ingredients.\nIf you don’t see your favorite flavor listed, just ask and we can provide!",
+  "description_he": "",
+  "description_en": null,
+  "categories": [],
+  "areas": [
+   "jerusalem"
+  ],
+  "serves_nationwide": false,
+  "verified": false,
+  "verified_at": null,
+  "hours": null,
+  "languages": [],
+  "founded_year": null,
+  "delivery_note": null,
+  "lead_time": null,
+  "payment_note": null,
+  "kosher_certification": null,
+  "license_number": null,
+  "cover_url": null,
+  "accent": "stone",
+  "payment_links": [],
+  "active": true,
+  "created_at": "2026-11-08T07:16:43.241479+00:00",
+  "updated_at": "2026-11-15T09:37:22.282213+00:00",
+  "by_appointment": false,
+  "shabbat_closing": false,
+  "ad_email_at": "2026-11-11 07:50:39.305000",
+  "socials": {
+   "instagram": "https://www.instagram.com/koolkakesbyme/"
+  }
+ },
+ "listings": [
+  {
+   "_id": "19b2b12c-6ab4-4a1e-abbc-87c82eeb9d7e",
+   "provider_user_id": "fd54c5a9-7c8d-46da-8cde-2b6036c6c012",
+   "provider_id": "32af18a6-5c9b-49b9-a423-776559384cc7",
+   "business_id": "2fbc2cf8-f949-44d7-8890-b2d085590e10",
+   "title": "Homemade baked goods for order in Israel, challah, babka, cakes, cookies, and more!",
+   "title_he": "מאפים ביתיים להזמנה בישראל – חלה, בבקה, עוגות, עוגיות ועוד!",
+   "title_en": null,
+   "source_lang": "en",
+   "category": "events-catering",
+   "subcategory": null,
+   "description": "Cakes by Tova is now selling baked goods in Israel. The weekly menu includes challah, chocolate babka, loaf cakes, cookies, and pies in a variety of flavors. Specialty decorated cakes, cupcakes, and cake pops are available by special order. Delivery is available in Jerusalem for an extra fee, and gluten-free options are available on request. All products use Parve, Mehadrin/OU ingredients.\nIf you don’t see your favorite flavor listed, just ask and we can provide! ",
+   "description_he": "עוגות של טובה עכשיו מוכרת מאפים בישראל. התפריט השבועי כולל חלה, בבקה שוקולד, עוגות לחם, עוגיות ומאפי פאי במגוון טעמים. עוגות מעוצבות, קאפקייקס ו-cake pops זמינים בהזמנה מיוחדת. משלוח זמין בירושלים בתוספת תשלום, ואפשרויות ללא גלוטן זמינות על פי בקשה. כל המוצרים עשויים עם מרכיבים פרווה, מהדרין/OU.\nאם הטעם האהוב עליכם לא מופיע ברשימה, פשוט תשאלו ונשמח לעזור!",
+   "description_en": null,
+   "gig_type": "deliverable",
+   "tiers": [
+    {
+     "name": "Challah",
+     "price": 25.0,
+     "currency": "ILS",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Available in Sesame, Everything, Streusel, or Plain.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794121937/myisraelrental/hiyxpmzr7ov1yuz6tn7v.jpg"
+     ]
+    },
+    {
+     "name": "Chocolate Babka",
+     "price": 55.0,
+     "currency": "ILS",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794121960/myisraelrental/wdzj22o8zkkpuwrcxles.jpg"
+     ]
+    },
+    {
+     "name": "Loaf Cakes",
+     "price": 55.0,
+     "currency": "ILS",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Available in Blueberry, Strawberry, Marble, Apple Crumb, Banana Chocolate Chip, or Mocha.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794121990/myisraelrental/u5vclvepluvp2durr5b0.jpg"
+     ]
+    },
+    {
+     "name": "Cookies",
+     "price": 50.0,
+     "currency": "ILS",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Sold by the dozen. Flavors: Chocolate Chip, Peanutbutter Chocolate Chip, Oatmeal Chocolate Chip, White Chocolate Cranberry Oatmeal, Chocolate Crinkle, Cinnamon Sugar, Funfetti Sugar.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794122057/myisraelrental/ony2xpr3k2diwlozmllz.jpg"
+     ]
+    },
+    {
+     "name": "Pies",
+     "price": 60.0,
+     "currency": "ILS",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Available in Apple, Berry, Chocolate, Peanutbutter, Strawberry Cream, Lemon Cream, or Pecan.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794122104/myisraelrental/d9f4c17180b940cbbba9b682b33d9e09.jpg"
+     ]
+    },
+    {
+     "name": "Specialty Decorated Cakes, Cupcakes, and Cake Pops",
+     "price": 140.0,
+     "currency": "ILS",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Available by special order. PM for more info.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794122144/myisraelrental/hesuvrubo2mmruanlew1.jpg"
+     ]
+    }
+   ],
+   "products": [],
+   "weekly_availability": null,
+   "slot_duration_minutes": null,
+   "team": [],
+   "rebook_after_weeks": null,
+   "enable_date_booking": false,
+   "gallery": [
+    "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794733196/myisraelrental/rs3ybifojujmhc7opowf.jpg"
+   ],
+   "booking_mode": "whatsapp",
+   "whatsapp_confirmed": true,
+   "contact_email": "eidex.tova01@gmail.com",
+   "whatsapp": "+14049039461",
+   "area": "Jerusalem",
+   "faqs": [],
+   "discount": null,
+   "status": "published",
+   "created_at": "2026-11-08T07:16:44.343625+00:00",
+   "updated_at": "2026-11-15T08:59:58.010822+00:00",
+   "geocode_miss": false,
+   "geocoded_at": 1794122204.8115983,
+   "lat": 31.7788472,
+   "lng": 35.2257856
+  },
+  {
+   "_id": "0e116a98-26d0-4ffa-b8a6-a89db85cc11d",
+   "provider_user_id": "fd54c5a9-7c8d-46da-8cde-2b6036c6c012",
+   "provider_id": "32af18a6-5c9b-49b9-a423-776559384cc7",
+   "business_id": "2fbc2cf8-f949-44d7-8890-b2d085590e10",
+   "title": "Seasonal chanukah dessert menu for order and delivery In Jerusalem",
+   "title_he": "תפריט קינוחי חנוכה עונתי להזמנה ומשלוח בירושלים",
+   "title_en": null,
+   "source_lang": "en",
+   "category": "events-catering",
+   "subcategory": null,
+   "description": "Cakes By Tova offers Chanukah treats all month long. Filled doughnuts come in Jelly, Cookies N Cream, Custard, and Lemon Meringue flavors, described as fresh, fluffy, and filled with delicious flavors. Chanukah cookies are available in four varieties: Linzer, Frosted Sugar, Chocolate Dipped, and Sprinkle Sugar, described as beautiful and buttery. Jerusalem delivery available; order via WhatsApp.",
+   "description_he": "קייקס בי טובה מציעה מעדני חנוכה לאורך כל החודש. סופגניות ממולאות זמינות בטעמים: ריבה, עוגיות ושמנת, קרם, ולימון מרנג – טריות, אווריריות ומלאות טעמים מענגים. עוגיות חנוכה זמינות בארבעה סוגים: לינזר, סוכר מצופה, טבולות שוקולד וסוכר עם סוכריות צבעוניות – יפהפיות וחמאתיות. משלוחים לירושלים זמינים; להזמנה דרך WhatsApp.",
+   "description_en": null,
+   "gig_type": "deliverable",
+   "tiers": [
+    {
+     "name": "Filled donuts—same flavor package half dozen or dozen",
+     "price": 50.0,
+     "currency": "ILS",
+     "description": "Fresh, fluffy doughnuts all in the same flavor (Jelly, Cookies N Cream, Custard, or Lemon Meringue).",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794122629/myisraelrental/chbao2o10hlf61jdyeek.jpg"
+     ]
+    },
+    {
+     "name": "Filled Doughnuts – Assorted Flavors Half Dozen or Doze",
+     "price": 55.0,
+     "currency": "ILS",
+     "description": "Fresh, fluffy doughnuts in assorted flavors.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794122787/myisraelrental/fvrqeugukr7ct5mzr7f1.jpg",
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794122953/myisraelrental/fw3d8yhdjs2hvtpgk2zy.jpg",
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794122953/myisraelrental/aibj1iu7pyich32ahvcm.jpg"
+     ]
+    },
+    {
+     "name": "Linzer Cookies (dozen)",
+     "price": 60.0,
+     "currency": "ILS",
+     "description": "Beautiful, buttery Chanukah cookies.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794122918/myisraelrental/rxx7ttz1bhsdzpgxyrau.jpg"
+     ]
+    },
+    {
+     "name": "Frosted Sugar Cookies (dozen)",
+     "price": 50.0,
+     "currency": "ILS",
+     "description": "Beautiful, buttery Chanukah cookies.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794123019/myisraelrental/betxznwuiaysw4cv5yim.jpg",
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794123019/myisraelrental/gbeba4h1vovlzxhvna2a.jpg"
+     ]
+    },
+    {
+     "name": "Chocolate Dipped Cookies (dozen)",
+     "price": 45.0,
+     "currency": "ILS",
+     "description": "Beautiful, buttery Chanukah cookies.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794123059/myisraelrental/z1spetzwdsaidgztmivp.jpg",
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794123059/myisraelrental/z0pg6uy1bkyxhxbarsyv.jpg"
+     ]
+    },
+    {
+     "name": "Sprinkle Sugar Cookies (dozen)",
+     "price": 40.0,
+     "currency": "ILS",
+     "description": "Beautiful, buttery Chanukah cookies.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794123097/myisraelrental/z5qx4lpj3jwwgskzvejj.jpg"
+     ]
+    }
+   ],
+   "products": [],
+   "weekly_availability": null,
+   "slot_duration_minutes": null,
+   "team": [],
+   "rebook_after_weeks": null,
+   "enable_date_booking": false,
+   "gallery": [
+    "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794142675/myisraelrental/gvntvk5bfky4q0cqgczb.jpg"
+   ],
+   "booking_mode": "whatsapp",
+   "whatsapp_confirmed": true,
+   "contact_email": "eidex.tova01@gmail.com",
+   "whatsapp": "+14049039461",
+   "area": "Jerusalem",
+   "faqs": [],
+   "discount": null,
+   "status": "published",
+   "created_at": "2026-11-08T07:32:52.552416+00:00",
+   "updated_at": "2026-11-08T12:57:56.268528+00:00",
+   "geocode_miss": false,
+   "geocoded_at": 1794123172.8770695,
+   "lat": 31.7788472,
+   "lng": 35.2257856
+  },
+  {
+   "_id": "c2e8a09e-6f35-46ea-8d61-0a55f77ae401",
+   "provider_user_id": "fd54c5a9-7c8d-46da-8cde-2b6036c6c012",
+   "provider_id": "32af18a6-5c9b-49b9-a423-776559384cc7",
+   "business_id": "2fbc2cf8-f949-44d7-8890-b2d085590e10",
+   "title": "Custom cakes and Treat boxes",
+   "title_he": "עוגות מותאמות אישית וקופסאות מתוקים",
+   "title_en": null,
+   "source_lang": "en",
+   "category": "events-catering",
+   "subcategory": null,
+   "description": "Want to send a treat from abroad to your loved ones in Israel? Choose between custom cakes and assorted treat boxes and have them thoughtfully wrapped and hand delivered to your friends and family in Israel.",
+   "description_he": "רוצים לשלוח מתנה מחו\"ל ליקיריכם בישראל? בחרו בין עוגות מותאמות אישית ומארזי מתוקים מגוונים, שיגיעו עטופים בקפידה וימסרו ביד לחברים ולמשפחה שלכם בישראל.",
+   "description_en": null,
+   "gig_type": "deliverable",
+   "tiers": [
+    {
+     "name": "Birthday Cakes",
+     "price": 35.0,
+     "currency": "USD",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Choose your flavor, color scheme, design and writing! Prices vary depending on product and design.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794735068/myisraelrental/aes7y1ol6excjsgx3eup.jpg"
+     ]
+    },
+    {
+     "name": "Cupcakes",
+     "price": 35.0,
+     "currency": "USD",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Choose your flavor and color scheme! Prices vary depending on product and design.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794734495/myisraelrental/vswyr0wrixr8vuxcemzo.jpg",
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794734495/myisraelrental/r33gd3qu7imoinaglvq7.jpg"
+     ]
+    },
+    {
+     "name": "Cookie Cakes",
+     "price": 45.0,
+     "currency": "USD",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Choose your flavor, color scheme, design and writing! Prices vary depending on product and design.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794734535/myisraelrental/stjivw74kiazznyfobut.jpg",
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794734969/myisraelrental/b04y1qbso35dqxq4oayk.jpg"
+     ]
+    },
+    {
+     "name": "Cakepops",
+     "price": 35.0,
+     "currency": "USD",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Choose your flavor and color scheme! Prices vary depending on product and design.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794734580/myisraelrental/uotdgim2bjturahs270m.jpg"
+     ]
+    },
+    {
+     "name": "Chocolate Box",
+     "price": 22.0,
+     "currency": "USD",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Chocolate covered Oreos, Chocolate covered pretzels, Cakepops. Choose 6 count, 9 count, or 12 count.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794735157/myisraelrental/gacsnuqazk5mm1f2dlff.jpg",
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794735339/myisraelrental/cpsogkn6chkf0oj4cfrm.jpg",
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794735338/myisraelrental/qu3qfvdko4atl0zz4ddc.jpg"
+     ]
+    },
+    {
+     "name": "Sweet Treat Box",
+     "price": 18.0,
+     "currency": "USD",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Brownies, Chocolate chip cookies, Lemon bars. Select sweets can be replaced with your favorite cookie flavor! Choose 6 count, 9 count, or 12 count.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794735219/myisraelrental/aq3ethdke0mw8ts6t5fd.jpg",
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794735222/myisraelrental/uo5elmqbp7eczt9l6olh.jpg"
+     ]
+    },
+    {
+     "name": "Chocolate Covered Sweets Box",
+     "price": 16.0,
+     "currency": "USD",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "A delicious assortment of chocolate covered treats. Includes: cake pops, chocolate covered Oreos, chocolate covered pretzels.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794734645/myisraelrental/zn5pfdm2f8onfsfcfjql.jpg",
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794734645/myisraelrental/vjz7cqoqxgrapgzgcgnb.jpg",
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794735314/myisraelrental/bf61td4r9oct14sbs6yq.jpg"
+     ]
+    },
+    {
+     "name": "Chanukah Cookie Box",
+     "price": 14.0,
+     "currency": "USD",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "A delicious assortment of Chanukah themed cookies. Includes: frosted, sprinkled, and chocolate dipped sugar cookies.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794734817/myisraelrental/afw6qb9jtcryck705xt3.jpg"
+     ]
+    },
+    {
+     "name": "Chanukah Doughnut Box - Same Flavor",
+     "price": 10.0,
+     "currency": "USD",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Fresh, fluffy, and filled with delicious flavors. Flavors: Jelly, Cookies N Cream, Custard, Lemon Meringue. Box of 3: $10, Box of 6: $18, Box of 12: $32.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794734676/myisraelrental/jmgozxb4wo5zas6uy6hj.jpg",
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794735393/myisraelrental/r5wskycxh3j9fg8qjanw.jpg"
+     ]
+    },
+    {
+     "name": "Chanukah Doughnut Box - Assorted Flavors",
+     "price": 12.0,
+     "currency": "USD",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Fresh, fluffy, and filled with delicious flavors. Flavors: Jelly, Cookies N Cream, Custard, Lemon Meringue. Box of 3: $12, Box of 6: $20, Box of 12: $36.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794734736/myisraelrental/n0kgrf6bzlofxya9lflx.jpg"
+     ]
+    },
+    {
+     "name": "Linzer Cookies Box",
+     "price": 12.0,
+     "currency": "USD",
+     "delivery_days": null,
+     "duration_minutes": null,
+     "description": "Classic Linzer cookies with a sweet jam filling. Box of 3: $12, Box of 6: $20, Box of 9: $28.",
+     "features": [],
+     "images": [
+      "https://res.cloudinary.com/dirvyboe9/image/upload/f_auto,q_auto/v1794734750/myisraelrental/undbco1jdanaoxj89ahc.jpg"
+     ]
+    }
+   ],
+   "products": [],
+   "weekly_availability": null,
+   "slot_duration_minutes": null,
+   "team": [],
+   "rebook_after_weeks": null,
+   "enable_date_booking": true,
+   "gallery": [],
+   "booking_mode": "whatsapp",
+   "whatsapp_confirmed": true,
+   "contact_email": "eidex.tova01@gmail.com",
+   "whatsapp": "+14049039461",
+   "area": "Jerusalem",
+   "faqs": [],
+   "discount": null,
+   "status": "published",
+   "created_at": "2026-11-15T09:37:23.424022+00:00",
+   "updated_at": "2026-11-15T09:37:23.424022+00:00",
+   "geocode_miss": false,
+   "geocoded_at": 1794735443.7371013,
+   "lat": 31.7788472,
+   "lng": 35.2257856
+  }
+ ]
+}

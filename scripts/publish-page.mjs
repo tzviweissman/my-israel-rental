@@ -196,6 +196,8 @@ ${lp.stdout}${lp.stderr}`);
     ['check-look.mjs', 'looks worse than the best sites of its kind (too many grounds or headline sizes, products too small)', 'R3ag.2'],
     // a 5 the first time: one statement opens it, photo-led cards, a shop that opens on its products, words 16 px+ (Tzvi, 20 Nov 2026, rules 3ah)
     ['check-five.mjs', 'falls short of a 5 beside the best of its kind (opening, cards, shop or small words)', 'R3ah.1'],
+    // the small words people still read: card lines, the three facts, the footer (Tzvi, 25 Nov 2026, rules 3ah.9)
+    ['check-small-text.mjs', 'has card lines, facts or footer links under 16 px', 'R3ah.9'],
     // controls move like a designer made them, and the worst content breaks nothing (Tzvi, 20 Nov 2026, Emil Kowalski's rules)
     ['check-motion-feel.mjs', 'has controls that are slow, bounce, pop from nothing or give no press', 'R3e.26'],
     ['check-break-ui.mjs', 'breaks with a long name, a big price or a missing photo', 'R3e.27'],

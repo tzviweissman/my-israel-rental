@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const out='C:/Users/tzviw/AppData/Local/Temp/cbr2/';
+const br=await chromium.launch();
+const m=await br.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const p=await m.newPage();
+await p.goto('http://127.0.0.1:8993/cakes-by-tova/index.html');await p.waitForTimeout(2500);
+await p.screenshot({path:out+'q0.png'});
+await p.tap('#menu-btn');await p.waitForTimeout(700);await p.screenshot({path:out+'q1.png'});
+console.log(await p.evaluate(()=>document.documentElement.scrollWidth));
+await p.tap('#menu-btn').catch(()=>{});await p.waitForTimeout(500);
+await p.evaluate(()=>window.scrollTo(0,document.querySelector('#menu').offsetTop+100));await p.waitForTimeout(600);await p.tap('#menu-btn');await p.waitForTimeout(700);await p.screenshot({path:out+'q2.png'});
+await br.close();

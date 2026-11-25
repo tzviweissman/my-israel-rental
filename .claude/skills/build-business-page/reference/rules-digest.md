@@ -39,16 +39,16 @@ Sections (line each starts on; read with that offset):
 - 1275: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
 - 1286: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
 - 1298: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
-- 1314: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1328: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1365: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1378: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1400: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1422: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1430: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1463: 5a. Design and story (from rules 5a, 5b and 8)
-- 1493: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1516: 3a. (cont.) Look through it, fix it, then show it
+- 1315: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
+- 1329: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1366: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1379: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1401: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1423: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1431: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1464: 5a. Design and story (from rules 5a, 5b and 8)
+- 1494: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1517: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1309,7 +1309,8 @@ shop_page(featured=True), one big photo of the popular item beside the title. (4
 prices 16 px+ at a laptop (check-five TEXT). (5) One showpiece from a top site of the category, `- showpiece:` in
 CONCEPT.md (check-compared). (6) Every priced listing item can be ordered, or is in not-sold.txt
 (check-listing-prices). (7) REFERENCES.md `## Why they are a 5` before any idea (check-compared). The rating is
-3aj.4's two judges; real award winners score 4 to 4.5. New sites only.
+3aj.4's two judges; real award winners score 4 to 4.5. New sites only. (9) Card lines, the three facts and the footer's links and lines are 16 px+ too; only the copyright line
+and one- or two-word labels stay small (check-small-text, 25 Nov 2026; new sites only).
 
 ## 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
 

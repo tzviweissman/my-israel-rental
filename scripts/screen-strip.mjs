@@ -13,38 +13,64 @@ import { chromium } from 'playwright';
 
 const [url, out, maxArg] = process.argv.slice(2);
 if (!url || !out) { console.error('usage: node scripts/screen-strip.mjs <url> <out.jpg> [max screens]'); process.exit(2); }
-const MAX = Number(maxArg) || 16, W = 1280, H = 800;
+const MAX = Number(maxArg) || 16, W = 1280, H = 800, cols = 4, tw = 480, th = 300;
 const browser = await chromium.launch();
 const p = await browser.newPage({ viewport: { width: W, height: H } });
 await p.goto(url, { waitUntil: 'load', timeout: 60000 });
 await p.waitForTimeout(1200);
+// walk down the page once as a visitor would, so every lazy photo is fetched and drawn before the screens are taken
+for (let y = 0, end = await p.evaluate(() => document.documentElement.scrollHeight); y < end; y += 400) { await p.evaluate((y) => window.scrollTo(0, y), y); await p.waitForTimeout(120); }
+await p.evaluate(() => window.scrollTo(0, 0));
+await p.waitForTimeout(600);
 // each screen starts where a section starts, just under the fixed menu bar, as a visitor stops there (20 Nov 2026: cut
 // at even steps, a judge read "headings clipped under the menu bar" that were only the sheet's cuts); a section taller
 // than the screen gets a further stop every screen. Too many stops: an even sample of them.
-const stops = await p.evaluate((H) => {
+const found = await p.evaluate((H) => {
   const bar = [...document.querySelectorAll('header, nav, .top')].find((e) => getComputedStyle(e).position === 'fixed' && e.getBoundingClientRect().top <= 0);
   const barH = bar ? bar.getBoundingClientRect().height : 0, max = document.documentElement.scrollHeight - innerHeight;
-  const root = document.querySelector('main') || document.body, out = [0];
+  const root = document.querySelector('main') || document.body, out = [{ y: 0, start: 0, end: 0 }];
   for (const el of [...root.children, document.querySelector('footer')].filter(Boolean)) {
     if (el.offsetHeight < 60 || getComputedStyle(el).position === 'fixed') continue;
-    const top = el.getBoundingClientRect().top + scrollY - barH;
-    for (let y = top; y < top + el.offsetHeight - 80; y += H - barH) out.push(Math.max(0, Math.min(max, Math.round(y))));
+    const top = el.getBoundingClientRect().top + scrollY - barH, end = top + barH + el.offsetHeight;
+    for (let y = top; y < top + el.offsetHeight - 80; y += H - barH) out.push({ y: Math.max(0, Math.min(max, Math.round(y))), start: Math.round(y), end });
   }
-  return [...new Set(out)].sort((a, b) => a - b).filter((y, i, a) => !i || y - a[i - 1] > 120);
+  // a short section the screen before already showed whole gets no screen of its own: shown twice, judges read it as
+  // the same band repeated (Cakes by Tova, 23 Nov 2026, the closing band)
+  out.sort((a, b) => a.y - b.y);
+  const ys = [];
+  for (const s of out) { const last = ys[ys.length - 1]; if (!ys.length || (s.y - last.y > 120 && s.end > last.y + H)) ys.push(s); }
+  return { barH, ys };
 }, H);
+const { barH, ys: stops } = found;
 const n = Math.min(MAX, stops.length);
 const pick = stops.length <= MAX ? stops : Array.from({ length: n }, (_, i) => stops[Math.round((i * (stops.length - 1)) / (n - 1))]);
+// each screen is cut where the next one starts, so a short section at the bottom of one screen and the top of the
+// next is not shown twice (Cakes by Tova, 23 Nov 2026: both judges marked detail down for a "repeated" closing band
+// that is on the page once); the cut part is left dark
 const shots = [];
-for (const y of pick) {
+for (const [i, { y, start }] of pick.entries()) {
   await p.evaluate((y) => window.scrollTo(0, y), y);
   await p.waitForTimeout(600);
-  shots.push((await p.screenshot({ type: 'jpeg', quality: 70 })).toString('base64'));
+  // every picture on the screen shown before the shot (Cakes by Tova, 23 Nov 2026: two card photos not yet drawn read as
+  // "empty tiles" to both judges); up to 8 s, then the shot is taken as it is
+  await p.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 8000)), Promise.all([...document.images].filter((i) => {
+    const b = i.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight && b.width > 0;
+  }).map((i) => (i.complete ? i.decode() : new Promise((r) => { i.onload = i.onerror = r; }).then(() => i.decode())).catch(() => {})))]));
+  // decoded is not yet drawn: after a jump, headless Chromium can shoot a lazy photo's box empty (Cakes by Tova, 25 Nov
+  // 2026: two gift boxes loaded and decoded still came out as blank pink tiles, and both judges marked detail down)
+  await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await p.waitForTimeout(400);
+  // the last screen cannot scroll as far as its section's top (the page ends): it starts where that section starts, and
+  // the screen before ends there, so no section shows a cut-off half in two tiles (24 Nov 2026: judges read a cut closing
+  // band and a stray "Where Jerusalem" line that were the sheet's cuts)
+  const skip = start > y ? Math.min(H - 120, start + barH - y) : 0, upTo = i + 1 < pick.length ? Math.min(H, pick[i + 1].start + barH - y) : H;
+  const part = skip > 0 || (upTo < H - 40 && upTo > barH + 80);
+  const clip = part ? { x: 0, y: skip, width: W, height: Math.max(80, upTo - skip) } : undefined;
+  shots.push({ b: (await p.screenshot({ type: 'jpeg', quality: 70, clip })).toString('base64'), h: part ? Math.round((clip.height * th) / H) : th });
 }
-// lay them out on a plain page and photograph that: no image library needed
-const cols = 4, tw = 480, th = 300;
 const sheet = await browser.newPage({ viewport: { width: cols * (tw + 8) + 8, height: Math.ceil(n / cols) * (th + 8) + 8 } });
-await sheet.setContent(`<body style="margin:0;padding:4px;background:#111;display:flex;flex-wrap:wrap">${shots.map((b, i) =>
-  `<div style="position:relative;margin:4px"><img src="data:image/jpeg;base64,${b}" style="width:${tw}px;height:${th}px;display:block"><b style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#fff;background:#000a;padding:1px 5px">${i + 1}</b></div>`).join('')}</body>`);
+await sheet.setContent(`<body style="margin:0;padding:4px;background:#111;display:flex;flex-wrap:wrap">${shots.map((s, i) =>
+  `<div style="position:relative;margin:4px;width:${tw}px;height:${th}px;background:#222"><img src="data:image/jpeg;base64,${s.b}" style="width:${tw}px;height:${s.h}px;display:block">${s.h < th - 30 ? `<i style="display:block;padding:8px 10px;font:italic 12px sans-serif;color:#888">not the page: this screen was cut where the next one starts</i>` : ''}<b style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#fff;background:#000a;padding:1px 5px">${i + 1}</b></div>`).join('')}</body>`);
 await sheet.screenshot({ path: out, type: 'jpeg', quality: 80, fullPage: true });
 await browser.close();
 console.log(`${out}: ${n} screens of ${url}`);

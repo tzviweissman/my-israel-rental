@@ -3429,6 +3429,17 @@
    "status": "planned"
   },
   {
+   "id": "R3ah.9",
+   "rule": "Card lines, the three facts and the footer's links and lines 16 px+ at a laptop, full strength; only the copyright line small",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "The starter's scale: --t0 for card lines, facts and the footer (.foot.full), opacity 1; --t-1 only for .fbase",
+   "confirmed_by": "check-small-text -> confirm only",
+   "gremier_retry": false,
+   "status": "planned"
+  },
+  {
    "id": "R3ah.5",
    "rule": "One showpiece the visitor uses, adapted from a top site of the category",
    "how": [

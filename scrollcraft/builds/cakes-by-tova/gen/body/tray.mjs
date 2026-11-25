@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: 'gen/body/vid', size: { width: 640, height: 360 } } });
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:8993/cakes-by-tova/index.html', { waitUntil: 'load' }); await p.waitForTimeout(1500);
+await p.evaluate(() => document.querySelector('#d-add').scrollIntoView()); await p.waitForTimeout(800);
+await p.evaluate(() => { document.documentElement.style.scrollBehavior='auto'; [...document.querySelectorAll('.edge')].find((e) => /Gifts/.test(e.textContent)).scrollIntoView({ block: 'nearest', behavior: 'instant' }); }); await p.waitForTimeout(1200);
+const t0 = Date.now();
+await p.evaluate(() => [...document.querySelectorAll('.edge')].find((e) => /Gifts/.test(e.textContent)).click());
+await p.waitForTimeout(1500);
+await ctx.close(); await b.close();
+console.log('clicked at', t0);

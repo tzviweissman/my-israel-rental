@@ -1,0 +1,591 @@
+{
+ "reason": "Her three listings hold their prices only as tiers, so the order form has no products and every order from the site would be refused. These add each tier as a product (with her flavours and sizes as options, sizes priced from her own flyers) and make the listings stores. Tiers are left as they are.",
+ "listings": [
+  {
+   "label": "Cakes by Tova, weekly menu (cakes-by-tova)",
+   "gig_id": "19b2b12c-6ab4-4a1e-abbc-87c82eeb9d7e",
+   "business_id": "2fbc2cf8-f949-44d7-8890-b2d085590e10",
+   "convert_to_store": true,
+   "products": [
+    {
+     "name": "Challah",
+     "price": 25,
+     "currency": "ILS",
+     "description": "Available in Sesame, Everything, Streusel, or Plain.",
+     "price_kind": "fixed",
+     "options": [
+      {
+       "id": "sesame",
+       "name": "Sesame",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "everything",
+       "name": "Everything",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "streusel",
+       "name": "Streusel",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "plain",
+       "name": "Plain",
+       "price": null,
+       "in_stock": true
+      }
+     ]
+    },
+    {
+     "name": "Chocolate Babka",
+     "price": 55,
+     "currency": "ILS",
+     "description": "A chocolate babka.",
+     "price_kind": "fixed",
+     "options": []
+    },
+    {
+     "name": "Loaf Cake",
+     "price": 55,
+     "currency": "ILS",
+     "description": "Blueberry, Strawberry, Marble, Apple Crumb, Banana Chocolate Chip or Mocha.",
+     "price_kind": "fixed",
+     "options": [
+      {
+       "id": "blueberry",
+       "name": "Blueberry",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "strawberry",
+       "name": "Strawberry",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "marble",
+       "name": "Marble",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "apple-crumb",
+       "name": "Apple Crumb",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "banana-choc-chip",
+       "name": "Banana Choc Chip",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "mocha",
+       "name": "Mocha",
+       "price": null,
+       "in_stock": true
+      }
+     ]
+    },
+    {
+     "name": "Cookies, a dozen",
+     "price": 50,
+     "currency": "ILS",
+     "description": "Sold by the dozen, one flavour.",
+     "price_kind": "fixed",
+     "options": [
+      {
+       "id": "chocolate-chip",
+       "name": "Chocolate Chip",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "pb-chocolate-chip",
+       "name": "PB Chocolate Chip",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "oatmeal-choc-chip",
+       "name": "Oatmeal Choc Chip",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "white-choc-cranberry",
+       "name": "White Choc Cranberry",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "chocolate-crinkle",
+       "name": "Chocolate Crinkle",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "cinnamon-sugar",
+       "name": "Cinnamon Sugar",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "funfetti-sugar",
+       "name": "Funfetti Sugar",
+       "price": null,
+       "in_stock": true
+      }
+     ]
+    },
+    {
+     "name": "Pie",
+     "price": 60,
+     "currency": "ILS",
+     "description": "Apple, Berry, Chocolate, Peanutbutter, Strawberry Cream, Lemon Cream or Pecan.",
+     "price_kind": "fixed",
+     "options": [
+      {
+       "id": "apple",
+       "name": "Apple",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "berry",
+       "name": "Berry",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "chocolate",
+       "name": "Chocolate",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "peanutbutter",
+       "name": "Peanutbutter",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "strawberry-cream",
+       "name": "Strawberry Cream",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "lemon-cream",
+       "name": "Lemon Cream",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "pecan",
+       "name": "Pecan",
+       "price": null,
+       "in_stock": true
+      }
+     ]
+    },
+    {
+     "name": "Decorated Cake, Cupcakes or Cake Pops",
+     "price": 140,
+     "currency": "ILS",
+     "description": "By special order. Tell us the day, the flavour and the design: we confirm the price with you on WhatsApp.",
+     "price_kind": "from",
+     "options": [
+      {
+       "id": "decorated-cake",
+       "name": "Decorated cake",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "cupcakes",
+       "name": "Cupcakes",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "cake-pops",
+       "name": "Cake pops",
+       "price": null,
+       "in_stock": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Cakes by Tova, Chanukah menu (cakes-by-tova)",
+   "gig_id": "0e116a98-26d0-4ffa-b8a6-a89db85cc11d",
+   "business_id": "2fbc2cf8-f949-44d7-8890-b2d085590e10",
+   "convert_to_store": true,
+   "products": [
+    {
+     "name": "Filled Doughnuts, one flavour",
+     "price": 50,
+     "currency": "ILS",
+     "description": "Fresh, fluffy doughnuts, all in the same flavour. Dozen is ₪90, 10% less than 2 × half dozen (₪100).",
+     "price_kind": "fixed",
+     "options": [
+      {
+       "id": "jel6",
+       "name": "Jelly, half dozen",
+       "price": 50,
+       "in_stock": true
+      },
+      {
+       "id": "jel12",
+       "name": "Jelly, dozen",
+       "price": 90,
+       "in_stock": true
+      },
+      {
+       "id": "coo6",
+       "name": "Cookies N Cream, half dozen",
+       "price": 50,
+       "in_stock": true
+      },
+      {
+       "id": "coo12",
+       "name": "Cookies N Cream, dozen",
+       "price": 90,
+       "in_stock": true
+      },
+      {
+       "id": "cus6",
+       "name": "Custard, half dozen",
+       "price": 50,
+       "in_stock": true
+      },
+      {
+       "id": "cus12",
+       "name": "Custard, dozen",
+       "price": 90,
+       "in_stock": true
+      },
+      {
+       "id": "lem6",
+       "name": "Lemon Meringue, half dozen",
+       "price": 50,
+       "in_stock": true
+      },
+      {
+       "id": "lem12",
+       "name": "Lemon Meringue, dozen",
+       "price": 90,
+       "in_stock": true
+      }
+     ]
+    },
+    {
+     "name": "Filled Doughnuts, assorted",
+     "price": 55,
+     "currency": "ILS",
+     "description": "Fresh, fluffy doughnuts in assorted flavours. Dozen is ₪95, 13% less than 2 × half dozen (₪110).",
+     "price_kind": "fixed",
+     "options": [
+      {
+       "id": "n6",
+       "name": "Half dozen",
+       "price": 55,
+       "in_stock": true
+      },
+      {
+       "id": "n12",
+       "name": "Dozen",
+       "price": 95,
+       "in_stock": true
+      }
+     ]
+    },
+    {
+     "name": "Linzer Cookies, a dozen",
+     "price": 60,
+     "currency": "ILS",
+     "description": "Beautiful, buttery Chanukah cookies with a jam filling.",
+     "price_kind": "fixed",
+     "options": []
+    },
+    {
+     "name": "Frosted Sugar Cookies, a dozen",
+     "price": 50,
+     "currency": "ILS",
+     "description": "Beautiful, buttery Chanukah cookies.",
+     "price_kind": "fixed",
+     "options": []
+    },
+    {
+     "name": "Chocolate Dipped Cookies, a dozen",
+     "price": 45,
+     "currency": "ILS",
+     "description": "Beautiful, buttery Chanukah cookies.",
+     "price_kind": "fixed",
+     "options": []
+    },
+    {
+     "name": "Sprinkle Sugar Cookies, a dozen",
+     "price": 40,
+     "currency": "ILS",
+     "description": "Beautiful, buttery Chanukah cookies.",
+     "price_kind": "fixed",
+     "options": []
+    }
+   ]
+  },
+  {
+   "label": "Cakes by Tova, cakes and treat boxes from abroad (cakes-by-tova)",
+   "gig_id": "c2e8a09e-6f35-46ea-8d61-0a55f77ae401",
+   "business_id": "2fbc2cf8-f949-44d7-8890-b2d085590e10",
+   "convert_to_store": true,
+   "products": [
+    {
+     "name": "Birthday Cake",
+     "price": 35,
+     "currency": "USD",
+     "description": "Choose your flavour, colours, design and writing. The price depends on the design: we confirm it with you.",
+     "price_kind": "from",
+     "options": []
+    },
+    {
+     "name": "Cupcakes",
+     "price": 35,
+     "currency": "USD",
+     "description": "Choose your flavour and colours. The price depends on the design: we confirm it with you.",
+     "price_kind": "from",
+     "options": []
+    },
+    {
+     "name": "Cookie Cake",
+     "price": 45,
+     "currency": "USD",
+     "description": "Choose your flavour, colours, design and writing. The price depends on the design: we confirm it with you.",
+     "price_kind": "from",
+     "options": []
+    },
+    {
+     "name": "Cake Pops",
+     "price": 35,
+     "currency": "USD",
+     "description": "Choose your flavour and colours. The price depends on the design: we confirm it with you.",
+     "price_kind": "from",
+     "options": []
+    },
+    {
+     "name": "Chocolate Box",
+     "price": 22,
+     "currency": "USD",
+     "description": "Chocolate covered Oreos, chocolate covered pretzels and cake pops. Choose 6, 9 or 12: we confirm the price for your box.",
+     "price_kind": "from",
+     "options": [
+      {
+       "id": "n6",
+       "name": "6 pieces",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "n9",
+       "name": "9 pieces",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "n12",
+       "name": "12 pieces",
+       "price": null,
+       "in_stock": true
+      }
+     ]
+    },
+    {
+     "name": "Sweet Treat Box",
+     "price": 18,
+     "currency": "USD",
+     "description": "Brownies, chocolate chip cookies and lemon bars; some can be your favourite cookie instead. Choose 6, 9 or 12: we confirm the price for your box.",
+     "price_kind": "from",
+     "options": [
+      {
+       "id": "n6",
+       "name": "6 pieces",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "n9",
+       "name": "9 pieces",
+       "price": null,
+       "in_stock": true
+      },
+      {
+       "id": "n12",
+       "name": "12 pieces",
+       "price": null,
+       "in_stock": true
+      }
+     ]
+    },
+    {
+     "name": "Chocolate Covered Sweets Box",
+     "price": 16,
+     "currency": "USD",
+     "description": "Cake pops, chocolate covered Oreos and chocolate covered pretzels.",
+     "price_kind": "fixed",
+     "options": []
+    },
+    {
+     "name": "Chanukah Cookie Box",
+     "price": 14,
+     "currency": "USD",
+     "description": "Frosted, sprinkled and chocolate dipped sugar cookies.",
+     "price_kind": "fixed",
+     "options": []
+    },
+    {
+     "name": "Chanukah Doughnut Box, one flavour",
+     "price": 10,
+     "currency": "USD",
+     "description": "Fresh, fluffy and filled, all in the same flavour. Box of 6 is $18, 10% less than 2 × box of 3 ($20). Box of 12 is $32, 20% less than 4 × box of 3 ($40).",
+     "price_kind": "fixed",
+     "options": [
+      {
+       "id": "jel3",
+       "name": "Jelly, box of 3",
+       "price": 10,
+       "in_stock": true
+      },
+      {
+       "id": "jel6",
+       "name": "Jelly, box of 6",
+       "price": 18,
+       "in_stock": true
+      },
+      {
+       "id": "jel12",
+       "name": "Jelly, box of 12",
+       "price": 32,
+       "in_stock": true
+      },
+      {
+       "id": "coo3",
+       "name": "Cookies N Cream, box of 3",
+       "price": 10,
+       "in_stock": true
+      },
+      {
+       "id": "coo6",
+       "name": "Cookies N Cream, box of 6",
+       "price": 18,
+       "in_stock": true
+      },
+      {
+       "id": "coo12",
+       "name": "Cookies N Cream, box of 12",
+       "price": 32,
+       "in_stock": true
+      },
+      {
+       "id": "cus3",
+       "name": "Custard, box of 3",
+       "price": 10,
+       "in_stock": true
+      },
+      {
+       "id": "cus6",
+       "name": "Custard, box of 6",
+       "price": 18,
+       "in_stock": true
+      },
+      {
+       "id": "cus12",
+       "name": "Custard, box of 12",
+       "price": 32,
+       "in_stock": true
+      },
+      {
+       "id": "lem3",
+       "name": "Lemon Meringue, box of 3",
+       "price": 10,
+       "in_stock": true
+      },
+      {
+       "id": "lem6",
+       "name": "Lemon Meringue, box of 6",
+       "price": 18,
+       "in_stock": true
+      },
+      {
+       "id": "lem12",
+       "name": "Lemon Meringue, box of 12",
+       "price": 32,
+       "in_stock": true
+      }
+     ]
+    },
+    {
+     "name": "Chanukah Doughnut Box, assorted",
+     "price": 12,
+     "currency": "USD",
+     "description": "Fresh, fluffy and filled, in assorted flavours. Box of 6 is $20, 16% less than 2 × box of 3 ($24). Box of 12 is $36, 25% less than 4 × box of 3 ($48).",
+     "price_kind": "fixed",
+     "options": [
+      {
+       "id": "n3",
+       "name": "Box of 3",
+       "price": 12,
+       "in_stock": true
+      },
+      {
+       "id": "n6",
+       "name": "Box of 6",
+       "price": 20,
+       "in_stock": true
+      },
+      {
+       "id": "n12",
+       "name": "Box of 12",
+       "price": 36,
+       "in_stock": true
+      }
+     ]
+    },
+    {
+     "name": "Linzer Cookies Box",
+     "price": 12,
+     "currency": "USD",
+     "description": "Classic Linzer cookies with a sweet jam filling. Box of 6 is $20, 16% less than 2 × box of 3 ($24). Box of 9 is $28, 22% less than 3 × box of 3 ($36).",
+     "price_kind": "fixed",
+     "options": [
+      {
+       "id": "n3",
+       "name": "Box of 3",
+       "price": 12,
+       "in_stock": true
+      },
+      {
+       "id": "n6",
+       "name": "Box of 6",
+       "price": 20,
+       "in_stock": true
+      },
+      {
+       "id": "n9",
+       "name": "Box of 9",
+       "price": 28,
+       "in_stock": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -51,6 +51,8 @@ for (const p of pages) {
 // the site-wide checks of rules 3v take every page at once (the same footer and menu on each)
 const all = pages.map((p) => `${base}/${folder}/${p}`);
 for (const s of ['check-footer', 'check-menu', 'check-facts', 'check-heights', 'check-film-video', 'check-film-clear', 'check-web-basics', 'check-says-offer', 'check-look', 'check-five', 'check-motion-feel', 'check-break-ui', 'check-keyboard']) runs.push([s, [path.join(ROOT, 'scripts', `${s}.mjs`), ...all]]);
+// a new rule's check spares a site made before it (rules 3ah.9, 25 Nov 2026; scripts/rule-dates.mjs)
+if (!newerRules(ROOT, path.join(ROOT, dir)).has('R3ah.9')) runs.push(['check-small-text', [path.join(ROOT, 'scripts', 'check-small-text.mjs'), ...all]]);
 // a site built from a blueprint has RULES.md written from it first (scripts/blueprint.mjs)
 if (fs.existsSync(path.join(dir, 'BLUEPRINT.md'))) spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'blueprint.mjs'), '--rules', dir], { encoding: 'utf8' });
 for (const s of ['check-concept', 'check-fingerprints', 'check-compared', 'check-listing-prices', 'check-rules']) runs.push([s, [path.join(ROOT, 'scripts', `${s}.mjs`), dir]]);

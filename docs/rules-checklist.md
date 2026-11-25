@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 191: 3. Sections and worlds
-- 300: 4. Photos and media
-- 331: 5. Prices and savings
-- 354: 6. Order and booking flow
-- 380: 7. Motion
-- 412: 8. Phone
-- 427: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 434: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 445: 9. Finish
-- 450: Retired
+- 301: 4. Photos and media
+- 332: 5. Prices and savings
+- 355: 6. Order and booking flow
+- 381: 7. Motion
+- 413: 8. Phone
+- 428: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 435: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 446: 9. Finish
+- 451: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -260,6 +260,7 @@ R3ah.8 | The opening is dramatic and premium, as Tova's, and opens on an event (
 R3ah.2 | Every product card is led by its photo edge to edge, then name, price and one short line (16 words at most besides them); choices in the item's sheet; a 3af.4 colour card's cut-out spans the card | 3ah.2, 3af.4, 3l.3 | script: `node scripts/check-five.mjs <page urls>` (CARDS)
 R3ah.3 | A page selling four or more products opens on pictures (a third of the laptop's first screen or more), every product photo 240 px wide or more | 3ah.3 | script: `node scripts/check-five.mjs <page urls>` (SHOPTOP)
 R3ah.4 | Paragraphs, product names and prices are 16 px or more at a laptop | 3ah.4 | script: `node scripts/check-five.mjs <page urls>` (TEXT)
+R3ah.9 | Card lines, the three facts and the footer's links and lines are 16 px or more at a laptop, at full strength; only the copyright line and one- or two-word labels stay small | 3ah.9, 3ah.4 | script: `node scripts/check-small-text.mjs <page urls>`
 R3ah.5 | One showpiece section the visitor uses, adapted from a top site of the category, in CONCEPT.md as - showpiece: ... (from: ...), working by tap on a phone | 3ah.5 | script: `node scripts/check-compared.mjs <build>` (SHOWPIECE) + LOOK
 R3ah.6 | Every tier and product priced in the listings can be ordered on the site at that price, or is in not-sold.txt with why | 3ah.6 | script: `node scripts/check-listing-prices.mjs <build>`
 R3ah.7 | REFERENCES.md has ## Why they are a 5 (five lines or more, each with how this site does it) before any idea; the rating itself is R3aj.4's | 3ah.7 | script: `node scripts/check-compared.mjs <build>` (NOFIVE)
