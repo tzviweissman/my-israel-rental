@@ -961,13 +961,6 @@ section.how { background: var(--ink); color: var(--ground); padding-block: var(-
   .tv-act .btn { width: 100%; justify-content: center; }
 }
 
-/* one of her doughnuts rolls down the page beside the menu and drops into the Chanukah box (3ae.2): in the margin
-   outside the words, laptops only, still under reduced motion */
-.roll { position: fixed; right: 22px; top: 46%; z-index: 4; width: 72px; height: 72px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 320ms var(--out);
-  box-shadow: 0 10px 18px -8px rgba(42, 35, 38, .5); }
-.roll.on { opacity: 1; }
-@media (max-width: 1359px) { .roll { display: none; } }   /* only where the margin holds it clear of the cards */
-@media (prefers-reduced-motion: reduce) { .roll { transition: none; } }
 
 /* #abroad: her photos laid loose like prints, her own words on each by hand; a tap turns one over (3af.3) */
 .prints .print { position: relative; padding: 8px 8px 34px; border: 0; background: #fff; border-radius: 4px; cursor: pointer; min-height: 0;
@@ -1366,3 +1359,79 @@ section.chanukah .ck-row .ck button.btn-sm, section.chanukah .ck-row .ck button.
 .sent-qr svg { width: 220px; height: 220px; background: #fff; padding: 8px; border-radius: 8px; }
 .sent-qr { display: block; margin-top: var(--s4); } .sent-qr span { display: block; font-weight: 400; margin-bottom: var(--s2); }   /* rules 3am.6: laptop only, from shop.js */
 .sent-qr svg { width: 220px; height: 220px; background: #fff; padding: 8px; border-radius: 8px; }
+/* 25 Nov 2026 (both judges: the gifts and contact pages opened on a title and empty cream; the business card scan read
+   amateur): an inner page opens on one of her photos beside its title; on a phone the photo sits under the words */
+.page-head.has-ph .ph-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s7); align-items: center; }
+.page-head.has-ph .ph-side { margin: 0; }
+.page-head.has-ph .ph-side img { display: block; width: 100%; height: min(52svh, 460px); object-fit: cover; border-radius: var(--r); box-shadow: 0 24px 50px -30px rgba(42, 35, 38, .55); }
+@media (max-width: 860px) { .page-head.has-ph .ph-grid { grid-template-columns: 1fr; gap: var(--s5); } .page-head.has-ph .ph-side img { height: min(38svh, 300px); } }
+/* the contact list, without the card beside it, reads in two columns on a laptop */
+.c-grid:not(:has(.c-ph)) { grid-template-columns: 1fr; }
+@media (min-width: 861px) { .c-grid:not(:has(.c-ph)) .reach { columns: 2; column-gap: var(--s8); } .c-grid .reach li { break-inside: avoid; } }
+
+/* ── #special, by special order (Tzvi, 26 Nov 2026: "Her photos, code only"; it replaces the rolling doughnut): her
+   words and price hold still on the left while her four decorated bakes come forward one at a time as you scroll, each
+   growing into focus as it reaches the middle of the screen (the browser's view timeline; still where unsupported and
+   under reduced motion). A phone swipes them sideways, one at a time. ── */
+section.special { background: var(--ink); color: var(--ground); padding-block: var(--s8); }
+.special h2, .special .sp-price b { color: var(--ground); }
+.special .lede { color: #E9DFDA; }
+.special .ribbon { background: none; color: #CFC2BD; }
+.sp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s8); align-items: start; }
+.sp-words { position: sticky; top: calc(var(--top-h) + 18svh); }
+.sp-price { margin: var(--s4) 0 var(--s5); font: 400 var(--t1)/1.2 var(--font-body); color: #E9DFDA; } .sp-price b { font: 700 var(--t2)/1 var(--font-body); }   /* one of the scale's sizes already used (check-web-basics SCALE) */
+.special .btn { background: var(--accent); color: var(--ground); }
+.special .btn:hover, .special .btn:focus-visible { background: #fff; color: var(--ink); }
+.sp-reel { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s8); justify-items: center; }
+.sp-reel figure { margin: 0; text-align: center; }
+.sp-reel img { display: block; height: min(62svh, 540px); width: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+.sp-reel figcaption { margin-top: var(--s3); font: 400 var(--t1)/1.2 var(--font-head); color: var(--ground); }
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sp-reel figure { animation: sp-come linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    @keyframes sp-come { 0% { scale: .84; opacity: .35; } 42%, 58% { scale: 1; opacity: 1; } 100% { scale: .9; opacity: .45; } }
+  }
+}
+@media (max-width: 860px) {
+  .sp-grid { grid-template-columns: 1fr; gap: var(--s6); }
+  .sp-words { position: static; }
+  .sp-reel { display: flex; gap: var(--s4); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--s2); justify-items: start; }
+  .sp-reel li { flex: 0 0 78%; scroll-snap-align: center; }
+  .sp-reel img { width: 100%; height: auto; }
+}
+/* check-fits, 26 Nov 2026: on a phone an inner page's photo keeps its own upright shape, centred, so the whole bake shows */
+@media (max-width: 860px) { .page-head.has-ph .ph-side img { width: auto; max-width: 100%; height: min(44svh, 380px); aspect-ratio: 3 / 4; margin-inline: auto; } }
+/* check-five SHOPTOP, 26 Nov 2026: the gifts page opens on pictures, a third of the first screen: her cookie cake larger and
+   the title band shorter, so the first row of gifts starts on the first screen */
+@media (min-width: 861px) {
+  body[data-page="gifts"] .page-head.has-ph { padding-top: calc(var(--top-h) + var(--s5)); }
+  body[data-page="gifts"] .page-head.has-ph .ph-side img { height: min(66svh, 600px); width: auto; aspect-ratio: 3 / 4; margin-left: auto; }
+}
+/* check-text-fits, 26 Nov 2026: at 320 wide the footer's big name ran 14 px past the screen */
+@media (max-width: 400px) { .foot .tv-sign { font-size: 11.6vw; letter-spacing: -.03em; } }
+/* two of her photos side by side on the gifts page, so pictures fill a third of the first screen (check-five SHOPTOP) */
+.page-head.has-ph .ph-side.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+@media (min-width: 861px) { body[data-page="gifts"] .page-head.has-ph .ph-side.two img { height: min(60svh, 520px); width: 100%; margin: 0; }
+  body[data-page="gifts"] .page-head.has-ph .ph-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } }
+@media (max-width: 860px) { .page-head.has-ph .ph-side.two img { width: 100%; height: auto; } }
+/* check-text-fits, 26 Nov 2026: the opening's big name on a 320 phone fits the screen */
+@media (max-width: 400px) { .rack .split span { font-size: 11.5vw; } }
+/* check-text-fits, 26 Nov 2026: at 320 wide the menu bar's name was squeezed to 54 px and ran past its edge; on the
+   smallest phones the mark is smaller, the name a size down and the bar's gaps tighter, so it reads on two lines inside */
+@media (max-width: 360px) {
+  .tv-shelf { gap: var(--s2); }
+  .tv-name { gap: 6px; font-size: var(--t-1); line-height: 1.1; min-width: 0; }
+  .tv-name img { width: 30px; height: 30px; }
+  .tv-order { padding-inline: 10px; }
+}
+@media (min-width: 861px) { body[data-page="gifts"] .page-head.has-ph .ph-side.two img { height: min(68svh, 580px); }
+  body[data-page="gifts"] .page-head.has-ph .ph-grid { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: var(--s6); } }
+/* review, 26 Nov 2026 (eleventh look): at 320 wide the phone order bar's two lines needed 79 px of its 64; under 340 px
+   its words are a size down, so both lines sit inside it */
+@media (max-width: 339px) { #bar .p { font-size: var(--t-1); line-height: 1.25; } #bar .btn { padding-inline: 12px; } }
+/* the judges' real-size close-ups, 26 Nov 2026: at 70% the shekel sign read as "a tiny boxed glyph" beside every price;
+   it is 86% of the price (each price size lands on one the scale already uses), nearly level with the digits, so it reads as money */
+.sym { font-size: .86em; vertical-align: .04em; font-weight: 600; margin-right: .06em; }
+/* review, 26 Nov 2026 (thirteenth look): at 320 wide the shop's featured "Add Chocolate Babka, ₪55" wrapped inside a pill
+   too short for two lines; under 340 px it grows to hold both, its words centred */
+@media (max-width: 339px) { #st-add { display: block; height: auto; min-height: 54px; padding: 10px 1.2rem; line-height: 1.25; text-align: center; } }   /* plain text flow, so a line never breaks between the sign and its number (fourteenth look) */

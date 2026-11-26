@@ -138,12 +138,25 @@ GIFTS = (GIFTS.replace('<label class="chip"><input type="radio" name="ful" value
          .replace('aria-label="Delivery or pickup"', 'aria-label="Delivery"')
         .replace('Next: delivery or pickup, and the day.', 'Next: delivery and the day.').replace('Next: delivery or pickup', 'Next: delivery and the day'))
 GIFTS = re.sub(r'  <div class="wrap"><p class="st-top">.*?</p></div>\n', '', GIFTS, flags=re.S)
+def head_photo(html, src, alt, more=()):
+    """an inner page opens on one of her photos beside its title, as the reference bakeries' inner pages do (25 Nov 2026,
+    both judges: the gifts and contact pages opened on a title and empty cream)"""
+    imgs = ''.join(f'<img src="{s}" alt="{a}" width="900" height="1200" fetchpriority="high" decoding="async">' for s, a in ((src, alt),) + tuple(more))
+    fig = f'<figure class="ph-side{" two" if more else ""}">{imgs}</figure>'
+    out, n = re.subn(r'(<header class="page-head)(">\s*<div class="wrap)(">.*?)(</div></header>)',
+                     lambda m: f'{m.group(1)} has-ph{m.group(2)} ph-grid"><div class="ph-words{m.group(3)}</div>{fig}{m.group(4)}', html, count=1, flags=re.S)
+    assert n == 1, 'no page head to put the photo in'
+    return out
+
+
+GIFTS = head_photo(GIFTS, 'assets/p/20cbb3a920e2.webp', "Tova's birthday cookie cake, its greeting piped by hand",
+                   (('assets/p/38f63bd03c05.webp', 'Her turquoise cake pops with gold sprinkles'),))
 SITE.write('gifts', 'Send a gift to Israel · Cakes by Tova',
            'Custom birthday cakes, cupcakes, cake pops and treat boxes, wrapped and hand delivered to your family and friends in Israel. Priced in dollars.',
            'og.webp', GIFTS, TAIL.format('gifts'))
 
 # ── contact ──────────────────────────────────────────────────────────────────
-CONTACT = SITE.page_head('Ask Tova', f'A decorated cake, an order, or a flavour you do not see. {ASK}') + f'''  <section class="sec c-sec" aria-label="How to reach us">
+CONTACT = head_photo(SITE.page_head('Ask Tova', f'A decorated cake, an order, or a flavour you do not see. {ASK}'), 'assets/p/830b8adb4622.webp', "Tova's braided challah, fresh from her oven") + f'''  <section class="sec c-sec" aria-label="How to reach us">
     <div class="wrap c-grid">
       <ul class="reach">
         <li><b>WhatsApp</b><a class="lnk" href="https://wa.me/{WA_D}" target="_blank" rel="noopener">{WA}</a><p>Orders and questions.</p></li>
@@ -152,7 +165,6 @@ CONTACT = SITE.page_head('Ask Tova', f'A decorated cake, an order, or a flavour 
         <li><b>Delivery</b><p>{DELIV}. Gluten-free options on request.</p></li>
         <li><b>Ingredients</b><p>{INGR}</p></li>
       </ul>
-      <figure class="c-ph"><img src="assets/card.webp" alt="Our business card: Cakes by Tova, Tova L. Eidex, with a cupcake" width="1200" height="677" fetchpriority="high"></figure>
     </div>
   </section>
 ''' + kit.faq('Your questions')

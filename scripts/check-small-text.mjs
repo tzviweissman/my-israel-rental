@@ -22,7 +22,7 @@ for (const url of urls) {
     const seen = (el) => { const q = el.getBoundingClientRect(); if (!q.width || !q.height) return false;
       for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden') return false; } return true; };
     const where = (el) => (el.closest('footer') ? (el.closest('.fbase, small') ? '' : 'footer')
-      : el.closest('.facts') ? 'facts'
+      : el.closest('.facts, .btn-facts') ? 'facts'
       : el.closest('[data-id], .pc, .card, .fb, .ck, figcaption') && !el.closest('button') ? 'card' : '');
     const out = [];
     for (const el of document.querySelectorAll('p, li, span, a, small, address, dd')) {

@@ -2,7 +2,7 @@
 // index.html, which gen/build.py writes from gen/own.css and gen/board.js, were one rebuild away from being lost.)
 //   node scripts/check-built.mjs scrollcraft/builds/<folder>
 // A site with no gen/build.py passes. Otherwise the script is run in place, every text file it changed is compared
-// with what was there, and the folder is put back exactly as it was. Fails on any file that differs: make the change
+// with what was there, and the folder is put back exactly as it was, file dates included. Fails on any file that differs: make the change
 // in the build's source (gen/build.py, gen/own.css, gen/*.js), then run python gen/build.py.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,6 +21,9 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
 });
 const before = new Map(walk(dir).filter((f) => TEXT.test(f)).map((f) => [f, fs.readFileSync(f)]));
 const had = new Set(walk(dir));
+// and each file's date: a rebuild that writes the same bytes must not make the site look newer than its review
+// (Cakes by Tova, 26 Nov 2026: check-build then failed "the site changed after the review" on every run)
+const times = new Map([...before.keys()].map((f) => { const st = fs.statSync(f); return [f, [st.atime, st.mtime]]; }));
 
 const venv = ['backend/.venv/Scripts/python.exe', 'backend/.venv/bin/python'].map((p) => path.join(ROOT, p)).find((p) => fs.existsSync(p));
 const run = spawnSync(venv || 'python', [script], { cwd: dir, encoding: 'utf8' });
@@ -39,6 +42,7 @@ try {
   // put the folder back as it was, whatever happened
   for (const [f, old] of before) if (!fs.existsSync(f) || !fs.readFileSync(f).equals(old)) fs.writeFileSync(f, old);
   for (const f of walk(dir)) if (!had.has(f)) fs.rmSync(f);
+  for (const [f, [a, m]] of times) if (fs.existsSync(f)) fs.utimesSync(f, a, m);
 }
 if (differ.length) {
   console.log(`NOT BUILT: ${differ.join(', ')} differ from what gen/build.py writes. A change made straight in them is lost at the next rebuild: make it in gen/build.py, gen/own.css or gen/*.js, then run python gen/build.py.`);

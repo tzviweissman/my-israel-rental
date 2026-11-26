@@ -10,7 +10,7 @@
  * (both optional). With the site served (CHECK_BASE, default http://127.0.0.1:8993) it empties <build>/judge/ and writes:
  * a screen strip of every page (index also to <build>/screens.jpg), compare.jpg beside the two pictures named in
  * REFERENCES.md "## Compared", the opening at eight moments, each section at 1366x800 and 390x844, and a scroll-frames
- * sheet per motion pair. Then checks itself (every file made, no photo on any page failing to load) and exits 1, "NOT
+ * sheet per motion pair, and close-ups of reading text at real size (judge.json "closeups"). Then checks itself (every file made, no photo on any page failing to load) and exits 1, "NOT
  * READY for the judges", on a fault; otherwise prints the list to hand the judges.
  */
 import { execFileSync } from 'node:child_process';
@@ -82,6 +82,27 @@ for (const [w, h] of [[1366, 800], [390, 844]]) {
 }
 await browser.close();
 
+// close-ups at real size (Cakes by Tova, 25 Nov 2026: the strips show a 1280 screen at 480 px, so 16 px text reads as
+// 6 px and four judges in a row called it "tiny"): each piece of reading text cropped 1:1 from a 1366x800 laptop, so
+// type and detail are judged as a visitor sees them. judge.json "closeups": css selectors on the home page.
+{
+  const sels = cfg.closeups || ['.btn-facts', '.fb', 'footer .fgrid'];
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1366, height: 800 } });
+  await p.goto(base, { waitUntil: 'load', timeout: 60000 });
+  await p.waitForTimeout(3500);
+  for (const [i, sel] of sels.entries()) {
+    const el = p.locator(sel).first();
+    if (!(await el.count())) { console.error(`no close-up: nothing matches ${sel}`); continue; }
+    await el.scrollIntoViewIfNeeded();
+    await p.waitForTimeout(700);
+    const o = path.join(out, `closeup-${i + 1}-real-size.jpg`);
+    const box = await el.boundingBox();
+    // the element and a little around it, never wider than the laptop screen
+    await p.screenshot({ path: o, type: 'jpeg', quality: 85, clip: { x: Math.max(0, box.x - 24), y: Math.max(0, box.y - 24), width: Math.min(1366, box.width + 48), height: Math.min(800, box.height + 48) } });
+    made.push(o);
+  }
+  await b.close();
+}
 for (const s of cfg.sections || []) {
   const o = path.join(out, `section-${s.replace(/[^\w-]/g, '_')}.jpg`);
   run('section-shot.mjs', base, s, o, '--size', '1366x800', '--size', '390x844');

@@ -41,7 +41,7 @@ OPENING = f'''  <section class="rack" id="film" data-ground="dark" aria-labelled
 
 
 from home_body import build  # noqa: E402
-OCCASION, WEEK, CHANUKAH, ABROAD, HOW = build(CAT, BY, WA_D, ASK)
+OCCASION, WEEK, SPECIAL, CHANUKAH, ABROAD, HOW = build(CAT, BY, WA_D, ASK)
 
-HOME = OPENING + OCCASION + WEEK + CHANUKAH + ABROAD + HOW + kit.gallery("Out of Tova's oven this month") + kit.faq('What should I know before I order?')
+HOME = OPENING + OCCASION + WEEK + SPECIAL + CHANUKAH + ABROAD + HOW + kit.gallery("Out of Tova's oven this month") + kit.faq('What should I know before I order?')
 HOME_TAIL = '<script src="assets/catalog-shop.js"></script>\n<script src="catalog.js"></script>\n<script src="home.js"></script>\n'

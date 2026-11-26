@@ -54,24 +54,6 @@
 // Her photos from abroad are loose prints: a tap turns one over to what it is and its price (3af.3)
 [].forEach.call(document.querySelectorAll('.print'), function (b) { b.addEventListener('click', function () { b.classList.toggle('flip'); }); });
 
-// One of her doughnuts rolls down the margin beside the menu and drops into the Chanukah box (3ae.2): it turns as
-// you scroll, and as the box comes up it fades and the box's doughnuts drop in. Still under reduced motion.
-(function () {
-  var roll = document.querySelector('.roll'), menu = document.getElementById('menu'), box = document.querySelector('.box'); if (!roll || !menu || !box) return;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, was = false, ask = false;
-  function step() {
-    ask = false;
-    var h = innerHeight, m = menu.getBoundingClientRect(), b = box.getBoundingClientRect(), on = m.top < h * 0.5 && b.top > h * 0.6;
-    if (on && roll.loading === 'lazy') roll.loading = 'eager';
-    roll.classList.toggle('on', on);
-    if (!reduce) roll.style.transform = 'rotate(' + (scrollY * 0.3).toFixed(1) + 'deg)';
-    if (was && !on && b.top <= h * 0.6 && b.bottom > 0) { var sl = box.querySelector('.slots'); sl.classList.remove('go'); void sl.offsetWidth; sl.classList.add('go'); }
-    was = on;
-  }
-  addEventListener('scroll', function () { if (!ask) { ask = true; requestAnimationFrame(step); } }, { passive: true });
-  step();
-})();
-
 // The split opening (Tzvi's pick, 23 Nov 2026): once the page has loaded, her name splits and opens onto the cake.
 // With no script the page shows the cake and words at once (.no-js in gen/tova.css).
 (function () {

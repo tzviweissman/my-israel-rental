@@ -2,6 +2,7 @@
 Two signature sections: her weekly flyer as a working menu sheet (#menu) and a doughnut box you fill (#chanukah)."""
 from html import escape
 import json
+from urllib.parse import quote
 import re
 
 import sitekit as kit
@@ -65,7 +66,6 @@ def build(CAT, BY, WA_D, ASK):
         {card('Decorated Cake, Cupcakes or Cake Pops', 'Decorated cakes', '', 'assets/special.webp', (600, 800), ' bn-eq')}
       </div>
     </div>
-    <img class="roll" data-travel src="assets/dn0.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
   </section>
 '''
 
@@ -213,4 +213,29 @@ def build(CAT, BY, WA_D, ASK):
     </div>
   </section>
 '''
-    return occasion, week, chanukah, abroad, how
+    # By special order (Tzvi, 26 Nov 2026, of three options: "Her photos, code only"; it replaces the rolling doughnut six
+    # judges called a stray dot): her words and price hold still on the left while her four decorated bakes come forward
+    # one at a time as you scroll (a sticky column, the browser's view timeline). Only her words: "Specialty decorated
+    # cakes, cupcakes, and cake pops are available by special order" and "PM for more info", from ₪140 (her listing).
+    sp_it = BY['Decorated Cake, Cupcakes or Cake Pops']
+    reel = [('assets/p/9bd6aced1490.webp', 'Her letter cake with cream rosettes, strawberries and pink sprinkles', 'Decorated cake'),
+            ('assets/cupcakes-pink.webp', 'Pink cupcakes topped with doughnuts and sprinkles', 'Cupcakes'),
+            ('assets/p/58584f0beb32.webp', 'Six frosted cupcakes with chocolate curls', 'Cupcakes'),
+            ('assets/p/38f63bd03c05.webp', 'Turquoise cake pops with gold sprinkles', 'Cake pops')]
+    sp_msg = quote('Hi Tova, I would like to ask about a decorated cake')
+    special = f'''  <section class="sec special" id="special" aria-labelledby="h-sp">
+    <div class="wrap sp-grid">
+      <div class="sp-words">
+        <p class="ribbon">By special order</p>
+        <h2 id="h-sp">Decorated for your celebration</h2>
+        <p class="lede">Specialty decorated cakes, cupcakes and cake pops are available by special order. Message Tova for more.</p>
+        <p class="sp-price">from <b>{P(sp_it["price"])}</b></p>
+        <a class="btn" href="https://wa.me/{WA_D}?text={sp_msg}" target="_blank" rel="noopener">Ask Tova about a cake</a>
+      </div>
+      <ul class="sp-reel" aria-label="Her decorated bakes">
+        {''.join(f'<li><figure><img src="{src}" alt="{escape(alt, True)}" width="900" height="1200" loading="lazy" decoding="async"><figcaption>{escape(cap)}</figcaption></figure></li>' for src, alt, cap in reel)}
+      </ul>
+    </div>
+  </section>
+'''
+    return occasion, week, special, chanukah, abroad, how

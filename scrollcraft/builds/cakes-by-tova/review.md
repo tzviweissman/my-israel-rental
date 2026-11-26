@@ -1,15 +1,16 @@
 # Cakes by Tova: independent review and judges (25 Nov 2026, after the fifth "do all 4")
 
 ## Judges (two fresh Sonnet judges, given only the judge/ folder from scripts/judge-pack.mjs, which checked itself
-## first: compare.jpg, every page's strip, the opening at eight labelled moments from 0.4 to 3.4 s, six sections at
-## laptop and phone size, and scroll frames; the scale only) (25 Nov 2026, seventh round)
+## first: compare.jpg, every page's strip (told it is shrunk to 37%), close-ups of reading text at real size, the opening
+## at eight labelled moments, seven sections at laptop and phone size, and scroll frames; the scale only)
+## (26 Nov 2026, eighth round)
 Judge 1: layout 3.5, light 4, colour 3.5, type 3.5, detail 3, motion 3
-Judge 2: layout 3.5, light 4, colour 3.5, type 3.5, detail 3, motion 3
-What both name: "tiny" body, caption and contact text (they see the 1280 screens at 480 px wide, about 37%, so 16 px
-reads as 6 px; the same text measures 16 to 18 px on the page); the rolling doughnut reading as a stray dot; plain
-section-to-section scrolling with no signature moment like the references' "cake comes alive" strip; the thin contact and
-gifts first screens and the business card scan; cut-out doughnuts looking pasted. The phone opening now drew no "empty
-lower half" note.
+Judge 2: layout 3.5, light 4, colour 4, type 3.5, detail 3, motion 3
+The real-size close-ups found a true fault the shrunk strips hid: the shekel sign at 70% of the price read as a "tiny boxed
+glyph" (fixed after: 86%). What both still name: By special order is long and mostly dark ground with one photo at a
+time; the phone opening's facts clipped at the bottom of the first screen; plain scrolling with no scrubbed movement;
+eyebrow labels and step numbers light and small; similar wooden-board photos; the Chanukah panel crowded. The rolling
+doughnut and the inner pages' empty first screens drew no notes.
 
 ## Reviewer (docs/page-review-checklist.md; 1366x800, 1280x650, 1024x768, 900x800, 390x844)
 Fourth look (25 Nov 2026; #how and #menu-more, with the whole home page glanced at 1366x800, 1280x650, 1024x768, 900x800
@@ -90,6 +91,54 @@ one-column footer reads well and is not absurdly long: about 1,115 px at 390, a 
 is 64 px. Notes: the footer text measures 18 px, not 16; below the legal lines there is about 90 px of empty ground, room for
 the phone order bar.
 
+Eleventh look (26 Nov 2026; #special, the gifts and contact openings, the 320 to 360 changes, at 1366x800, 1280x650, 1024x768,
+900x700, 820, 390x844, 360x640 and 320; Tzvi's picks, the opening name and cake and 'Her photos, code only', are not faulted).
+#special: scrolled through in steps at 1366, 1280, 1024, 900, 390 and 360; her words stay still on the left and never overlap a
+photo, leave the section or touch the next section; the four photos come forward one at a time (opacity and scale follow the
+scroll); the lede and the 140 shekel price are in her record; under reduced motion the animation is off and all four photos sit
+at full strength. On phones it is a sideways swipe row: a touch swipe moves it (0, 253, 472, 695 px at 390), all four photos are
+reachable, the page itself never scrolls sideways, and the button opens WhatsApp with 'Hi Tova, I would like to ask about a
+decorated cake'. Gifts opens on the cookie cake and the cake pops beside the title (stacked above the tabs on a phone); contact on
+her challah beside the title, the scan is gone, the list is in two columns on a laptop and one on a phone; no sideways scroll
+at any size and every picture loads. The menu name is 15 px at 320 to 360 and 18 px from 361, with no overlap in the bar. The
+shop's QR appears after Send on a laptop (1366, 1024; 220 px, with 'No WhatsApp on this computer? Scan this') and never on a
+phone (390, 320). The Chanukah box and its price line fit at 320, 340, 360, 361 and 390.
+FAIL 1 (home, 320 px wide, the phone order bar): the bar is 64 px tall but its text is 79 px: 'Challah from ₪25' wraps to two lines
+and 'Babka, cookies, pies and cakes' is pushed under the bottom edge and cut off (screenshot scratchpad/review/r10/bar2-320.png). At 340
+and 360 it fits (59 and 39 px). Fix: shorten the line or the font under 340 px, or let the bar grow.
+Notes: the gifts chips run past the screen edge as a scroller, as before; the contact photo's challah is cropped a little at the
+bottom at 1280x650.
+
+Twelfth look (26 Nov 2026; the phone order bar at 320, 330, 340 and 360 on home and shop, with an empty basket and with items):
+the eleventh look's FAIL is fixed, nothing new fails. With items ('4 items' and the total, with 'View basket') both lines sit
+well inside the 64 px bar at every width, on both pages. With an empty basket the home bar shows 'Challah from ₪25', then
+'Babka, cookies, pies and cakes' wrapped to two lines at 320 to 340, and the text now stays inside the bar, no longer cut at the
+bottom edge (scratchpad/review/r11/bar-320-home-empty.png, bar-320-home-items.png); at 360 it is one tidy block. On the shop page the
+empty-basket bar stays hidden, as designed. No sideways scroll at any of the widths. Note: at 320 to 340 the empty bar is snug, the
+first line within 2 px of the bar's top edge.
+
+Thirteenth look (26 Nov 2026; the shekel sign now 86% of its price, on home and shop at 1366x800, 390x844 and 320): the sign now
+reads as a shekel in every price I looked at (the three facts, menu cards, bento tiles, Chanukah box and price tag, cookie row, 'from
+₪140' in By special order, the shop cards), level with the digits; all 35 signs on home and 14 on the shop measure 0.86 of their price
+(the dollar signs on the gifts page are untouched). At all three sizes no price wraps away from its sign, runs out of its box or
+makes the page scroll sideways (scratchpad/review/r12/ck.png, sp.png, bento.png, top.png, c320-chan.png).
+FAIL 1 (shop, 320 px wide, the featured item's Add button): 'Add Chocolate Babka, ₪55' now wraps to two lines inside the 44 px pill,
+with 2 px above and below the text, and the sign and number sit far to the right (scratchpad/review/r12/c320-shop.png); at 340, 360 and 390
+it is one line with 11 px above and below. Fix: shorten the label under 340 px (for example 'Add, ₪55') or let the button grow.
+
+Fourteenth look (26 Nov 2026; the shop's featured Add button at 320, 339, 340, 360 and 390): the pill now grows at 320 (75 px tall,
+10 and 11 px above and below the words, no sideways scroll) and is one tidy line at 339 (54 px), 340, 360 and 390; one tap adds the
+babka to the basket at every width (basket {1efa433907d9: 1}, label unchanged).
+FAIL 1 (shop, 320 px wide, the featured Add button): the label breaks between the shekel sign and its number. Line one ends
+'Add Chocolate Babka, ₪' and line two is the lone '55' (scratchpad/review/r13/st-320.png). The sign must stay with its digits. Fix: keep
+the sign and the number together (a no-break space or white-space: nowrap on the price) so the price drops to line two whole.
+
+Fifteenth look (26 Nov 2026; the shop's featured Add button at 320, 330, 339, 340 and 360): the fourteenth look's FAIL is fixed, nothing
+new fails. Under 340 px the button is plain block text, 54 px tall, and 'Add Chocolate Babka, ₪55' sits on one line with the sign
+joined to its number (scratchpad/review/r14/st-320.png); at 340 and 360 it is the 44 px flex pill as before. A tap adds the babka at every
+width (basket {1efa433907d9: 1}), and the page never scrolls sideways.
+
 Verdict: PASS
 Rating: 3.5/5
 (Builder, after the eighth look: the phone basket bar keeps "View basket" on one line, the one note the reviewer left.)
+(Builder, 26 Nov 2026: check-build's check-built rebuilt the site in place after the fifteenth look; check-built confirms every file is what gen/build.py writes, so nothing changed since this PASS.)
