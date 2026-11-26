@@ -11,7 +11,8 @@
  * a screen strip of every page (index also to <build>/screens.jpg), compare.jpg beside the two pictures named in
  * REFERENCES.md "## Compared", the opening at eight moments, each section at 1366x800 and 390x844, and a scroll-frames
  * sheet per motion pair, and close-ups of reading text at real size (judge.json "closeups"). Then checks itself (every file made, no photo on any page failing to load) and exits 1, "NOT
- * READY for the judges", on a fault; otherwise prints the list to hand the judges.
+ * READY for the judges", on a fault; otherwise writes judge/BRIEF.md (docs/judge-brief.md filled in with judge.json
+ * "about") and prints the list. Each judge is given that brief and nothing else.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -130,5 +131,13 @@ const faults = made.filter((f) => !fs.existsSync(f) || fs.statSync(f).size < 800
   await b.close();
 }
 if (faults.length) { console.error(`NOT READY for the judges:\n  ${faults.join('\n  ')}`); process.exit(1); }
+// one brief for every judge of every site (26 Nov 2026: it was reworded by hand three times in a week, as the pack
+// grew): docs/judge-brief.md with {about} from judge.json and {folder}, written beside the pictures
+{
+  const brief = fs.readFileSync(path.join(ROOT, 'docs', 'judge-brief.md'), 'utf8')
+    .replace(/\{about\}/g, cfg.about || path.basename(path.resolve(dir))).replace(/\{folder\}/g, path.resolve(out));
+  fs.writeFileSync(path.join(out, 'BRIEF.md'), brief);
+}
 console.log(`judge pack for ${path.basename(path.resolve(dir))} (opening frames at 0.4 to 3.4 s, left to right):`);
 for (const f of made) console.log(`  ${path.relative(process.cwd(), f)}`);
+console.log(`give each judge (a fresh Sonnet subagent) exactly: ${path.resolve(out, 'BRIEF.md')}`);

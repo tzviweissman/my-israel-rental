@@ -1,16 +1,16 @@
 # Cakes by Tova: independent review and judges (25 Nov 2026, after the fifth "do all 4")
 
-## Judges (two fresh Sonnet judges, given only the judge/ folder from scripts/judge-pack.mjs, which checked itself
-## first: compare.jpg, every page's strip (told it is shrunk to 37%), close-ups of reading text at real size, the opening
-## at eight labelled moments, seven sections at laptop and phone size, and scroll frames; the scale only)
-## (26 Nov 2026, eighth round)
+## Judges (two fresh Sonnet judges, each given only judge/BRIEF.md, written by scripts/judge-pack.mjs from
+## docs/judge-brief.md: the strips (told they are shrunk, a pinned section's further screens labelled), real-size
+## close-ups, compare.jpg, the opening's eight labelled moments, seven sections and the scroll frames) (26 Nov 2026, ninth round)
 Judge 1: layout 3.5, light 4, colour 3.5, type 3.5, detail 3, motion 3
-Judge 2: layout 3.5, light 4, colour 4, type 3.5, detail 3, motion 3
-The real-size close-ups found a true fault the shrunk strips hid: the shekel sign at 70% of the price read as a "tiny boxed
-glyph" (fixed after: 86%). What both still name: By special order is long and mostly dark ground with one photo at a
-time; the phone opening's facts clipped at the bottom of the first screen; plain scrolling with no scrubbed movement;
-eyebrow labels and step numbers light and small; similar wooden-board photos; the Chanukah panel crowded. The rolling
-doughnut and the inner pages' empty first screens drew no notes.
+Judge 2: layout 3.5, light 4, colour 3.5, type 3.5, detail 3, motion 3
+An earlier pair this round was given a Chanukah section shot before three cookie photos were drawn (section-shot now
+waits for the paint, as screen-strip does) and read a pinned section's two screens as "the same section twice" (now
+labelled); these two judged the corrected pictures. What both name: the contact band and footer thin, with small
+underlined links and a heavy name band; By special order still leaving dark space around the photos; the raspberry
+Chanukah block heavy, its cut-out doughnuts flat; the same few photos repeated across the home page; a plain fade
+opening and plain scrolling.
 
 ## Reviewer (docs/page-review-checklist.md; 1366x800, 1280x650, 1024x768, 900x800, 390x844)
 Fourth look (25 Nov 2026; #how and #menu-more, with the whole home page glanced at 1366x800, 1280x650, 1024x768, 900x800
@@ -137,6 +137,15 @@ Fifteenth look (26 Nov 2026; the shop's featured Add button at 320, 330, 339, 34
 new fails. Under 340 px the button is plain block text, 54 px tall, and 'Add Chocolate Babka, ₪55' sits on one line with the sign
 joined to its number (scratchpad/review/r14/st-320.png); at 340 and 360 it is the 44 px flex pill as before. A tap adds the babka at every
 width (basket {1efa433907d9: 1}), and the page never scrolls sideways.
+
+Sixteenth look (26 Nov 2026; #special in two staggered columns, at 1920x1080, 1366x800, 1280x650, 1024x768, 900x700, with the
+phone row at 390 and 360): nothing fails. Scrolled in quarter-screen steps: her words stay still on the left and never overlap a
+photo, leave the section or touch the Chanukah section (words end at 512 px and the photos begin at 568 px at 1366; 789 and 842 at
+1920). The four photos keep their 3:4 shape at every width (no cut or squeeze); the even ones start lower; each comes to full
+strength, scale 1, when its centre is mid-screen (measured at 1280 and 1366), and the section is 1,481 px at 1366 and 1,200 at 900,
+about half as long as before. On phones it is the same swipe row: touch swipes move it (0, 253, 545, 798 px at 390; 0, 233, 434,
+735 at 360) and the page never scrolls sideways. Note: in a headless run after jump-scrolling, one lower photo painted as a dark
+panel until it was decoded; it paints once loaded (every image complete at 900 px) and is the same lazy-image quirk noted before.
 
 Verdict: PASS
 Rating: 3.5/5

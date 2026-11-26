@@ -24,7 +24,8 @@ await p.evaluate(() => window.scrollTo(0, 0));
 await p.waitForTimeout(600);
 // each screen starts where a section starts, just under the fixed menu bar, as a visitor stops there (20 Nov 2026: cut
 // at even steps, a judge read "headings clipped under the menu bar" that were only the sheet's cuts); a section taller
-// than the screen gets a further stop every screen. Too many stops: an even sample of them.
+// than the screen gets a further stop every screen, labelled as the same section scrolled further (26 Nov 2026: a judge
+// read a pinned section's two screens as "the same section shown twice"). Too many stops: an even sample of them.
 const found = await p.evaluate((H) => {
   const bar = [...document.querySelectorAll('header, nav, .top')].find((e) => getComputedStyle(e).position === 'fixed' && e.getBoundingClientRect().top <= 0);
   const barH = bar ? bar.getBoundingClientRect().height : 0, max = document.documentElement.scrollHeight - innerHeight;
@@ -32,7 +33,7 @@ const found = await p.evaluate((H) => {
   for (const el of [...root.children, document.querySelector('footer')].filter(Boolean)) {
     if (el.offsetHeight < 60 || getComputedStyle(el).position === 'fixed') continue;
     const top = el.getBoundingClientRect().top + scrollY - barH, end = top + barH + el.offsetHeight;
-    for (let y = top; y < top + el.offsetHeight - 80; y += H - barH) out.push({ y: Math.max(0, Math.min(max, Math.round(y))), start: Math.round(y), end });
+    for (let y = top; y < top + el.offsetHeight - 80; y += H - barH) out.push({ y: Math.max(0, Math.min(max, Math.round(y))), start: Math.round(y), end, more: y > top });
   }
   // a short section the screen before already showed whole gets no screen of its own: shown twice, judges read it as
   // the same band repeated (Cakes by Tova, 23 Nov 2026, the closing band)
@@ -48,7 +49,7 @@ const pick = stops.length <= MAX ? stops : Array.from({ length: n }, (_, i) => s
 // next is not shown twice (Cakes by Tova, 23 Nov 2026: both judges marked detail down for a "repeated" closing band
 // that is on the page once); the cut part is left dark
 const shots = [];
-for (const [i, { y, start }] of pick.entries()) {
+for (const [i, { y, start, more }] of pick.entries()) {
   await p.evaluate((y) => window.scrollTo(0, y), y);
   await p.waitForTimeout(600);
   // every picture on the screen shown before the shot (Cakes by Tova, 23 Nov 2026: two card photos not yet drawn read as
@@ -66,11 +67,11 @@ for (const [i, { y, start }] of pick.entries()) {
   const skip = start > y ? Math.min(H - 120, start + barH - y) : 0, upTo = i + 1 < pick.length ? Math.min(H, pick[i + 1].start + barH - y) : H;
   const part = skip > 0 || (upTo < H - 40 && upTo > barH + 80);
   const clip = part ? { x: 0, y: skip, width: W, height: Math.max(80, upTo - skip) } : undefined;
-  shots.push({ b: (await p.screenshot({ type: 'jpeg', quality: 70, clip })).toString('base64'), h: part ? Math.round((clip.height * th) / H) : th });
+  shots.push({ b: (await p.screenshot({ type: 'jpeg', quality: 70, clip })).toString('base64'), h: part ? Math.round((clip.height * th) / H) : th, more });
 }
 const sheet = await browser.newPage({ viewport: { width: cols * (tw + 8) + 8, height: Math.ceil(n / cols) * (th + 8) + 8 } });
 await sheet.setContent(`<body style="margin:0;padding:4px;background:#111;display:flex;flex-wrap:wrap">${shots.map((s, i) =>
-  `<div style="position:relative;margin:4px;width:${tw}px;height:${th}px;background:#222"><img src="data:image/jpeg;base64,${s.b}" style="width:${tw}px;height:${s.h}px;display:block">${s.h < th - 30 ? `<i style="display:block;padding:8px 10px;font:italic 12px sans-serif;color:#888">not the page: this screen was cut where the next one starts</i>` : ''}<b style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#fff;background:#000a;padding:1px 5px">${i + 1}</b></div>`).join('')}</body>`);
+  `<div style="position:relative;margin:4px;width:${tw}px;height:${th}px;background:#222"><img src="data:image/jpeg;base64,${s.b}" style="width:${tw}px;height:${s.h}px;display:block">${s.h < th - 30 ? `<i style="display:block;padding:8px 10px;font:italic 12px sans-serif;color:#888">not the page: this screen was cut where the next one starts</i>` : ''}<b style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#fff;background:#000a;padding:1px 5px">${i + 1}${s.more ? ' · same section as before, scrolled further (anything pinned stays put)' : ''}</b></div>`).join('')}</body>`);
 await sheet.screenshot({ path: out, type: 'jpeg', quality: 80, fullPage: true });
 await browser.close();
 console.log(`${out}: ${n} screens of ${url}`);

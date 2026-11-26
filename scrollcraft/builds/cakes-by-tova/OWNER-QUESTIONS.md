@@ -25,3 +25,17 @@ Hi Tova, we're joining your three pages (weekly menu, Chanukah menu, and cakes a
 14. **A note from you.** Would you write two or three sentences, in your own words, about why you bake and what customers love? And could you send one photo of you, in your kitchen or with your bakes? We put them on your home page, signed with your name.
 
 Changes this site would make on your live listing: none. It only shows what is already there.
+
+## Follow-up message, 26 Nov 2026 (draft, not sent)
+
+Why: four judges in a row scored the site's light 4 and colour 3.5 to 4 because every photo is a bake seen from above on
+the same wooden board. The best bakery sites mix those with wider, warmer scenes. Real photos of her at work add that
+with nothing generated (rule 3o.1). It builds on question 14, which asked for one photo of her.
+
+> Hi Tova, your site is nearly ready. One thing would make it warmer: two or three phone photos of you baking. For
+> example, your hands braiding challah, a tray going into the oven, or a cake being decorated, in your kitchen's
+> daylight. They don't need to be perfect, and your face doesn't need to be in them. We'll use them beside your menu.
+> Thank you!
+
+Where they would go: the Shabbat menu (hands braiding challah), By special order (a cake being decorated), and the
+contact page (in place of the challah photo there now).

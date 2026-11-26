@@ -1435,3 +1435,14 @@ section.special { background: var(--ink); color: var(--ground); padding-block: v
 /* review, 26 Nov 2026 (thirteenth look): at 320 wide the shop's featured "Add Chocolate Babka, ₪55" wrapped inside a pill
    too short for two lines; under 340 px it grows to hold both, its words centred */
 @media (max-width: 339px) { #st-add { display: block; height: auto; min-height: 54px; padding: 10px 1.2rem; line-height: 1.25; text-align: center; } }   /* plain text flow, so a line never breaks between the sign and its number (fourteenth look) */
+/* 26 Nov 2026 (Tzvi: "do all 3"; both judges: By special order was "mostly empty dark ground, one small photo at a time"):
+   her bakes fill the screen as CAKÉ's feature screens do, in two staggered columns across most of the width, two to a
+   screen, so the section is half as long; her words still hold beside them */
+@media (min-width: 861px) {
+  .sp-grid { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: var(--s7); }
+  .sp-reel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s5); align-items: start; }
+  .sp-reel li:nth-child(even) { margin-top: 26svh; }
+  .sp-reel img { width: 100%; height: auto; max-height: 72svh; aspect-ratio: 3 / 4; }
+  .sp-words { top: calc(var(--top-h) + 14svh); }
+  section.special { padding-block: var(--s7); }
+}
