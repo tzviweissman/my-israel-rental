@@ -14,14 +14,24 @@ import { chromium } from 'playwright';
 const [url, out, maxArg] = process.argv.slice(2);
 if (!url || !out) { console.error('usage: node scripts/screen-strip.mjs <url> <out.jpg> [max screens]'); process.exit(2); }
 const MAX = Number(maxArg) || 16, W = 1280, H = 800, cols = 4, tw = 480, th = 300;
+// the preview server must answer before any browser starts (26 Nov 2026: a stopped server crashed three runs in ways
+// that looked like faults in the tools)
+if (/^https?:/i.test(url)) { try { await fetch(url, { signal: AbortSignal.timeout(8000) }); } catch { console.error(`${url} does not answer: start the preview server first (node scripts/serve-builds.mjs 8991)`); process.exit(2); } }
 const browser = await chromium.launch();
 const p = await browser.newPage({ viewport: { width: W, height: H } });
 await p.goto(url, { waitUntil: 'load', timeout: 60000 });
 await p.waitForTimeout(1200);
+// the first screen is taken once its arrival has finished, not part way through it (25 Nov 2026: judges scored a
+// half-arrived opening as dim); endless animations are skipped, and the wait never runs past 8 s
+const settle = (ms) => p.evaluate((ms) => Promise.race([
+  Promise.all(document.getAnimations().filter((a) => { const t = a.effect?.getComputedTiming?.(); return t && Number.isFinite(t.endTime); }).map((a) => a.finished.catch(() => {}))),
+  new Promise((r) => setTimeout(r, ms)),
+]), ms).catch(() => {});
+await settle(8000);
 // walk down the page once as a visitor would, so every lazy photo is fetched and drawn before the screens are taken
 for (let y = 0, end = await p.evaluate(() => document.documentElement.scrollHeight); y < end; y += 400) { await p.evaluate((y) => window.scrollTo(0, y), y); await p.waitForTimeout(120); }
 await p.evaluate(() => window.scrollTo(0, 0));
-await p.waitForTimeout(600);
+await p.waitForTimeout(600); await settle(3000);
 // each screen starts where a section starts, just under the fixed menu bar, as a visitor stops there (20 Nov 2026: cut
 // at even steps, a judge read "headings clipped under the menu bar" that were only the sheet's cuts); a section taller
 // than the screen gets a further stop every screen, labelled as the same section scrolled further (26 Nov 2026: a judge
@@ -51,7 +61,9 @@ const pick = stops.length <= MAX ? stops : Array.from({ length: n }, (_, i) => s
 const shots = [];
 for (const [i, { y, start, more }] of pick.entries()) {
   await p.evaluate((y) => window.scrollTo(0, y), y);
-  await p.waitForTimeout(600);
+  // and every later screen once what its scroll started has finished (26 Nov 2026, main: Clean Plus's map was taken
+  // before its route had drawn); 600 ms first so scroll-started animations exist
+  await p.waitForTimeout(600); await settle(7000);
   // every picture on the screen shown before the shot (Cakes by Tova, 23 Nov 2026: two card photos not yet drawn read as
   // "empty tiles" to both judges); up to 8 s, then the shot is taken as it is
   await p.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 8000)), Promise.all([...document.images].filter((i) => {

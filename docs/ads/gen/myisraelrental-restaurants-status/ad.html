@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- MyIsraelRental restaurants ad, "fork through 5,000+" (docs/ads/blueprints/myisraelrental-restaurants-status.md;
+     Tzvi, 25 Nov 2026: idea "Fork through 5,000+", headline "kosher acoss israel in 1 place"). 5,325 restaurants were
+     listed on the live site that day, each with a hechsher named on its own website.
+     Take 4 (Tzvi, beside Pinterest "PASTA"/"TWIST": "something about ours just looks bland", "fix it"): the photo was
+     made around our own typed number (?plate=1 below, A3.13): tagliatelle from a fork at the top left wraps the digits
+     on warm cream, shading them. #num types our crisp digits over the photo again; front.png (strands.py) puts the
+     pasta back over the characters it passes in front of, so it goes behind the comma and the second zero.
+     Every word, the logo and the QR are drawn here (A3.7, A9.8).
+     Still: node scripts/record-moving-ad.mjs docs/ads/gen/myisraelrental-restaurants-status myisraelrental-restaurants-status '' 7.9 -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,700;1,500;1,600&family=Manrope:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;background:#111}
+#ad{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F3EBDD url(ground.jpg) 0 0/1080px 1910px no-repeat;font-family:Manrope,sans-serif;color:#1B2430}
+#num{position:absolute;left:-18px;right:-18px;top:520px;text-align:center;font:400 452px/1 Anton,sans-serif;letter-spacing:-6px;white-space:nowrap;color:#0F5E8F;text-shadow:3px 0px 0 #0F5E8F,-3px 0px 0 #0F5E8F,0px 3px 0 #0F5E8F,0px -3px 0 #0F5E8F,2px 2px 0 #0F5E8F,-2px 2px 0 #0F5E8F,2px -2px 0 #0F5E8F,-2px -2px 0 #0F5E8F}
+/* everything that must be read sits between y 250 and 1670, the part a WhatsApp chat shows (A8.10) */
+/* a 3px shadow ring (not a stroke, which seams inside the letters) covers the photo's own digits, a hair larger than ours */
+#front{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.caps{font:700 25px/1.5 Manrope,sans-serif;letter-spacing:6px;text-transform:uppercase}
+#note{position:absolute;right:52px;top:282px;width:460px;text-align:right}
+#note .i{font:italic 500 40px/1.2 'Playfair Display',serif;margin-top:14px}
+#note .rule{width:56px;height:3px;background:#0F5E8F;margin:20px 0 0 auto}
+#kind{position:absolute;left:52px;top:1014px;color:#0F5E8F}
+#h1{position:absolute;left:52px;top:1084px;width:800px;font:700 78px/1.04 'Playfair Display',serif;letter-spacing:-1px}
+#h1 b{color:#0F5E8F;font-weight:700;font-style:italic}
+#logo{position:absolute;left:52px;top:1496px;width:84px;height:84px;border-radius:20px;background:#0F2A4A;object-fit:contain;padding:12px;box-sizing:border-box}
+#foot{position:absolute;left:156px;top:1492px;width:640px;color:#1B2430}
+#foot .n{font-weight:800;font-size:40px}
+#foot .s{font-weight:500;font-size:28px;margin-top:8px;color:#4B5563}
+#foot .u{font-weight:700;font-size:28px;margin-top:8px;color:#0F5E8F}
+#qr{position:absolute;left:868px;top:1474px;width:164px;height:164px;background:#fff;border-radius:12px;padding:7px;box-sizing:border-box}
+#qr img{width:100%;height:100%}
+#line{position:absolute;left:52px;right:52px;top:1452px;height:2px;background:#1B243022}
+</style></head><body>
+<div id="ad">
+  <div id="num">5,000+</div>
+  <img id="front" src="front.png" alt="">
+  <div id="note"><div class="caps">Meat · Dairy · Pareve</div><div class="i">Search by city<br>and by hechsher.</div><div class="rule"></div></div>
+  <div id="kind" class="caps">Restaurants, each with a hechsher</div>
+  <div id="h1">Kosher across Israel, in <b>one place.</b></div>
+  <div id="line"></div>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+window.AD = {"name":"MyIsraelRental","lines":["Free to search. No sign-up."],"link":"myisraelrental.com/restaurants","logo":"logo-mark.png"};
+K.foot();
+// ?plate: the number alone in its ink on cream, the guide the picture is made around (A3.13)
+if (location.search.includes('plate')) { document.getElementById('ad').style.background = '#F3EBDD'; for (const id of ['front', 'note', 'kind', 'h1', 'line', 'foot', 'qr', 'logo']) { const e = document.getElementById(id); if (e) e.style.display = 'none'; } }
+// ?bare: the number alone, for strands.py to measure each character's columns
+if (location.search.includes('bare')) for (const id of ['front', 'note', 'kind', 'h1', 'line']) document.getElementById(id).style.display = 'none';
+window.render = async () => {};
+</script>
+</body></html>

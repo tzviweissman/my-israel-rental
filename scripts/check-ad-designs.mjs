@@ -131,6 +131,11 @@ await p.route('**/api/marketplace/businesses', async (r) => {
 });
 
 const fails = [];
+// A WhatsApp chat shows a 1080x1920 picture as rows 250 to 1670 only, until someone taps it (rule A8.10, measured on
+// Tzvi's phone 25 Nov 2026). Designs made before that rule keep A8.4, so a word outside the band is REPORTED here, not
+// failed: the list shows which designs get cut in a chat (Tzvi, 26 Nov 2026: "Add all three").
+const CHAT_TOP = 250, CHAT_BOTTOM = 1670;
+const chatCut = [];
 function measure(where, all0, H, wanted) {
   // a redraw of the shape before can land late: only what was drawn at this shape's height counts
   const drawn = all0.filter((d) => d.H === H);
@@ -142,6 +147,7 @@ function measure(where, all0, H, wanted) {
     if (d.size < MIN_TEXT - 0.5) out.push(`text-size: "${d.t.slice(0, 28)}" is ${Math.round(d.size)}px`);
     if (d.x0 < -1 || d.x1 > d.W + 1 || d.y < 0 || d.y > d.H) out.push(`text-inside: "${d.t.slice(0, 28)}" runs off the picture`);
     if (story && (d.top < SAFE_TOP - 1 || d.y > d.H - SAFE_BOTTOM + 1)) out.push(`story-safe: "${d.t.slice(0, 28)}" at y ${Math.round(d.y)}`);
+    if (story && (d.top < CHAT_TOP - 1 || d.y > CHAT_BOTTOM + 1)) chatCut.push(`${where}: "${d.t.slice(0, 28)}" at y ${Math.round(d.top)} to ${Math.round(d.y)}`);
     if (/[–—]/.test(d.t)) out.push(`words: long dash in "${d.t.slice(0, 28)}"`);
   }
   const all = words.map((d) => d.t).join(' ');
@@ -156,6 +162,7 @@ function measure(where, all0, H, wanted) {
       if (lg[3] - lg[1] < 54) out.push(`logo: ${Math.round(lg[3] - lg[1])}px high, too small to read`);
       if (lg[0] < -1 || lg[2] > drawn[0].W + 1 || lg[1] < 0 || lg[3] > H) out.push('logo: runs off the picture');
       if (story && (lg[1] < SAFE_TOP - 1 || lg[3] > H - SAFE_BOTTOM + 1)) out.push(`story-safe: the logo at y ${Math.round(lg[1])}`);
+      if (story && (lg[1] < CHAT_TOP - 1 || lg[3] > CHAT_BOTTOM + 1)) chatCut.push(`${where}: the logo at y ${Math.round(lg[1])} to ${Math.round(lg[3])}`);
       for (const d of words) if (d.x0 < lg[2] && d.x1 > lg[0] && d.top < lg[3] && d.y > lg[1]) out.push(`logo: covers "${d.t.slice(0, 28)}"`);
     }
   }
@@ -611,6 +618,11 @@ await p.unrouteAll({ behavior: 'ignoreErrors' });
 await b.close();
 if (errors.length) fails.push(`page errors: ${[...new Set(errors)].join(' | ')}`);
 console.log(`drew ${count} ads`);
+// reported, never failed (A8.10 spares designs made before 25 Nov 2026); also saved for reading after a long run
+const chatList = [...new Set(chatCut)];
+fs.writeFileSync(path.join(os.tmpdir(), 'ad-designs-chat-cut.txt'), chatList.join('\n'));
+if (chatList.length) console.log(`cut in a WhatsApp chat (rows ${CHAT_TOP} to ${CHAT_BOTTOM} show), ${chatList.length} line(s), not a failure:\n  ${chatList.slice(0, 40).join('\n  ')}${chatList.length > 40 ? `\n  ... all in ${path.join(os.tmpdir(), 'ad-designs-chat-cut.txt')}` : ''}`);
+else console.log('every story design shows whole in a WhatsApp chat');
 if (fails.length) {
   console.error(`${fails.length} problem(s):\n${fails.join('\n')}`);
   process.exit(1);

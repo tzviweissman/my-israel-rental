@@ -105,7 +105,7 @@ Prices are read with `get_cost` at the time, never from memory.
    message, only about their business: missing facts, more photos, guarantee (§3j.1), FAQ with 5 to 8 example
    questions (§3 (cont.) 4), per-item choices for similar products (§3l.1), which number takes WhatsApp (§3o.4),
    prices against their menu (§0b.3), the worry questions (§3c), reviews and the name each may show (3ab.3), servings
-   per size (3u.3), lead time, closed days and the usual choice (3k.8), which size each photo shows (rules 8), the
+   per size (3u.3), every length, size or package a service sells and its price, beyond the one the listing shows (Clean Plus, 26 Nov 2026: the site showed only the listing's 4-hour visit and the owner wrote back that they sell 2-hour visits too), lead time, closed days and the usual choice (3k.8), which size each photo shows (rules 8), the
    originals of any screenshot (§3o.7) and a photo of themselves (3e.22); only what the record does not already
    answer. List every live-site write the build needs (loading products, delivery settings) and ask Tzvi for all of
    them in one go before the first one (§0b.3). Then build what never changes
@@ -150,7 +150,10 @@ Prices are read with `get_cost` at the time, never from memory.
    sits whole, with grey where it will be extended. Show each as a laptop frame beside a phone frame (§3aa).
    Plan each picture that words will sit on around where they sit (a quiet area or their own panel, never a shade
    over the light), on CONCEPT.md's `- words on pictures:` line (§3aj.11).
-   Run `check-says-offer.mjs`, `check-five.mjs` and `readable.mjs` on each; fix or drop one that fails. Then two
+   Run `check-says-offer.mjs`, `check-five.mjs`, `readable.mjs` and `scripts/check-opening-photo.mjs` on each; fix or drop one that fails.
+   The last measures how much of the settled first screen is photo (3h.1 asks 70%): a screen under it is changed
+   before the board, or shown on the board with its share written beside it, so Tzvi picks knowing (Bawk Bawk, 26 Nov
+   2026: all three were 27 to 42% and it was found only after the build). Measure each screen's photo with `python scripts/check-light-pool.py <photo> [--soft]` beside the two top sites' first screens (`gen/compare/`); one more than 8 under them is re-lit or replaced, or shown on the board with both numbers, and CONCEPT.md's `- light:` line keeps them (3aj.14). Then two
    fresh Sonnet judges score each screen with `judges.mjs --brief` beside the two top sites; fix any under 4 and
    judge again before Tzvi sees them, the lines in `gen/board/judged.md` (§3aj.10). They are part B of the board. On the next new site (Tzvi, 22 Nov 2026), one of the three tries the split
    opening and one the panel wipe (§3al.7), both free code, set beside Ruben Stom's frames
@@ -179,7 +182,7 @@ Prices are read with `get_cost` at the time, never from memory.
    where in the scroll it starts and ends, what moves, and when its words come and go (§3ak); and the
    question of how phones get the film (3aa.26). The grey-box page and the sketch sheet are part C of the board.
    Two fresh judges score the grey-box page (told which part is the showpiece) before Tzvi sees it; under 4 is
-   fixed and judged again (§3aj.10, `gen/board/judged.md`, its newest judging 4 or more).
+   fixed and judged again (§3aj.10, `gen/board/judged.md`, its newest judging 4 or more). Every structure note (two things fighting for the eye, small or alike cards, an empty area, a hard cut, a showpiece too small) is fixed here, in grey boxes, and listed as `- fixed: <note>: <change>`; only finish notes wait for the pictures (3aj.16). Write CONCEPT.md's `- thread:` line: the signature idea and at least two places it comes back small, a divider, the steps line, a footer rule (3aj.15). A site whose order goes out on WhatsApp uses the kit's WhatsApp phone (`.waphone`, `waPhone(el).set(lines)`), never a lone bubble.
    **Gate, yes 2:** CONCEPT.md has `- page plan: Tzvi: "<his words>"` (§3aj.8). With a film, the brief quotes
    his picked row and its "Phones asked:" line. `node scripts/check-concept.mjs <build>` and
    `node scripts/blueprint.mjs --check <build> 6` pass, `check-compared.mjs` prints no SHOWPIECE, TREATMENTS or MOTION
@@ -245,7 +248,7 @@ Prices are read with `get_cost` at the time, never from memory.
    Pinterest pictures and
    that did not build it score layout, light, colour, type, detail and motion from compare.jpg and the preview's
    contact sheet, one `Judge N:` line each in review.md; the median plus Tzvi's calibration is the `Rating:`, 4 or
-   more with no area under 3.5 (§3aj.4). Then a Sonnet subagent that did not build the site uses it against
+   more with no area under 3.5 (§3aj.4). A third Sonnet judge is given only the contact sheet record.mjs writes beside the video (`<name>-sheet.jpg`; wait for the recording to finish, never make one by hand) and the motion notes, never the stills, and adds its own `Judge 3:` line (26 Nov 2026: two judges on the same stills gave identical scores and notes). Before the next round, list every judge note from every round in review.md and plan one round that answers each note given twice; a returning note changes that section's structure, not its styling (Clean Plus sat at 3.5 for five rounds, 24 to 26 Nov 2026), and a note on something Tzvi chose is asked of him first. After each section change run check-fits.mjs, check-speed.mjs and readable.mjs before judging again. Then a Sonnet subagent that did not build the site uses it against
    `docs/page-review-checklist.md`; fix every FAIL, it looks again (§3r.2). Its brief lists CONCEPT.md's quoted
    yeses, FEEDBACK.md's done items and the every-site parts (three facts, full footer, menu): an item that only
    repeats one of those is "PASS (Tzvi chose: ...)", never FAIL (§3aj.13). Finish the wow-gate answers (§3n). Do not also run
