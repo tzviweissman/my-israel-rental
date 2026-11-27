@@ -3629,7 +3629,7 @@
     "GEN"
    ],
    "built_by": "Phase 4: check-light-pool.py on each first screen's photo and the two top sites', CONCEPT.md - light:",
-   "confirmed_by": "node scripts/check-concept.mjs <build> (Light)",
+   "confirmed_by": "node scripts/check-concept.mjs <build> (Light) + node scripts/check-screen-light.mjs <url> <ref> <ref>",
    "status": "built"
   },
   {
@@ -3651,6 +3651,26 @@
    ],
    "built_by": "Phase 5: gen/board/judged.md - fixed: lines",
    "confirmed_by": "LOOK",
+   "status": "built"
+  },
+  {
+   "id": "R3aj.17",
+   "rule": "Each first screen's photo on a plain ground is checked for a direction of light (ground spread); an EVEN one is re-lit or kept even with the reason",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "Phase 4: python scripts/check-light-pool.py <photo> prints the ground spread; CONCEPT.md - light: line",
+   "confirmed_by": "node scripts/check-concept.mjs <build> (Light)",
+   "status": "built"
+  },
+  {
+   "id": "R3aj.18",
+   "rule": "A fix to one screen is chosen from versions judged side by side",
+   "how": [
+    "EYE"
+   ],
+   "built_by": "scripts/variants-sheet.mjs, then two judges with judges.mjs --brief-variants",
+   "confirmed_by": "LOOK: gen/board/judged.md ## Versions with Best:",
    "status": "built"
   },
   {

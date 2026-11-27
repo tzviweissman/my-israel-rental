@@ -43,20 +43,20 @@ Sections (line each starts on; read with that offset):
 - 2941: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 3031: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 3077: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3254: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3294: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3389: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3464: 4. What is reported to the owner instead (content gaps)
-- 3473: 5. How to write
-- 3522: 5a. Lessons from the practice pages
-- 3553: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3602: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3619: 6. Playbooks for the most common businesses
-- 3746: 7. Choosing the three options (automatic page builder only)
-- 3770: 8. Photos, video and the tools
-- 4001: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4071: 9. The scroll sections: what the practice pages become
-- 4107: 10. Open decisions (need Tzvi)
+- 3287: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3327: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3425: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3500: 4. What is reported to the owner instead (content gaps)
+- 3509: 5. How to write
+- 3558: 5a. Lessons from the practice pages
+- 3589: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3638: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3655: 6. Playbooks for the most common businesses
+- 3782: 7. Choosing the three options (automatic page builder only)
+- 3806: 8. Photos, video and the tools
+- 4037: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4107: 9. The scroll sections: what the practice pages become
+- 4143: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3228,6 +3228,11 @@ is asked of a site published before 22 Nov 2026.
      re-lit or replaced before the board, or shown on the board with both numbers, so Tzvi picks knowing.
    - Why: Clean Plus's chosen room was a golden-hour photo in browns; nine rounds of code (shades, panels, filters)
      never lifted "light" above 3, and all three judges finally named the photo itself as dim and muddy.
+   - And again on the finished screen (Tzvi, 27 Nov 2026: "Do 1 and 2"): once the words, their shade or panel and the board sit on the photo,
+     `node scripts/check-screen-light.mjs <url> <reference 1> <reference 2>` measures the settled first screen's
+     brightness and depth (the spread of light and shadow) beside the references'. DIM or FLAT is fixed before judging:
+     Clean Plus's daylight room passed alone, then a white wash under the headline made the screen "washed out and flat"
+     (depth 15 against the references' 29 and 31) and light stayed at 3. The `- light:` line gives both measurements.
    - Checked by `scripts/check-concept.mjs` (Light): CONCEPT.md's `- light:` line gives each first screen's measured
      product mean beside the references'.
 
@@ -3250,6 +3255,34 @@ is asked of a site published before 22 Nov 2026.
    - Why: Clean Plus's two boxes in the opening, small option cards and hard navy-to-white cut came back in five built
      rounds; each was a structure change that costs minutes in grey boxes and hours in the finished site.
    - Checked by eye at the page-plan judging; the `- fixed:` lines in gen/board/judged.md.
+
+17. **The first screen's photo is checked for a direction of light before the board** (Tzvi, 27 Nov 2026: "Do all 4", on Boxed Israel's lessons).
+   - When: phase 4, each first screen whose photo is a product on a plain ground (check-light-pool prints a ground
+     spread only where a quarter or more of the picture is that ground; a scene has none). It sits beside 3aj.14:
+     3aj.14 asks whether the photo is as bright as the references', this asks whether its light comes from
+     somewhere. Universal for new sites; a site made before it is spared (rules 3a "How a rule is added").
+   - `python scripts/check-light-pool.py <the screen's photo> [--soft]` prints the ground's spread (the brightness
+     range across the ground's own colour) and EVEN under 6: an evenly lit studio ground, no direction of light.
+     For an EVEN photo the build decides before the board, and CONCEPT.md's `- light:` line says it: "re-lit" (before
+     the board, or planned for phase 6 when the pick decides which photo) or "kept even: <why>" (a flat colour-block
+     studio look chosen on purpose, as Milk Bar's pie on red, which measures 1.0). Never a failure: a deliberate flat
+     look the owner or Tzvi chose is not a defect.
+   - Why: Boxed Israel's overhead box on its blue measured 63, level with Levain (68) and Milk Bar (62), so 3aj.14
+     passed; both judges still called it flat in two rounds, and two rounds of code could not answer it. Its ground
+     measures 4.3; the same box with a warm light falling across it, 12.
+   - Checked by `scripts/check-concept.mjs` (Light): on a new site the `- light:` line carries the spreads, and an
+     EVEN screen's "re-lit" or "kept even:".
+
+18. **A fix to one screen is chosen from versions judged side by side** (Tzvi, 27 Nov 2026: "Do 1 and 2").
+   - When: any change to the first screen, or to a section the judges marked under 3.5, once the site is built (and
+     the three first screens of 3aj.2 before it is).
+   - Build two or three versions of that screen (its own pages gen/board/v-a.html..., or `?v=b` read by the page),
+     each with everything that sits on it, and `node scripts/variants-sheet.mjs <out.jpg> <url A> <url B> [url C]`.
+     Two fresh judges rank them with `node scripts/judges.mjs --brief-variants`; the best goes in, taking what the
+     others did better. One change at a time, judged after each, is not used.
+   - Why: Clean Plus changed one thing a round for nine rounds; the daylight photo was undone by a white wash chosen
+     without being judged beside a darker panel or a quiet part of the photo.
+   - Checked by `gen/board/judged.md`: a "## Versions <screen>, <date>" heading with each version's line and "Best:".
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
 
@@ -3346,6 +3379,9 @@ as his credit prices or model verdicts. Frames below are in that folder. None is
    three, is chosen by the category fit of 3t, and is never required.
    - **The split opening:** the business name splits along a hairline and opens into the hero photo (videos 2 and
      1; `Op5kncXOL-A-split-intro-halves-opening.png`). Code only.
+     When it applies: every split opening, on every size. On a phone the halves stack top and bottom, so the product
+     is placed on the line itself and stands on both grounds there too, never wholly on one (Tzvi, 27 Nov 2026, Bawk
+     Bawk); `check-opening-photo.mjs` fails it as SPLIT.
    - **The branching hero,** for a business with two offers: two clips from one start picture, one per half of the
      screen (video 5; `V16Yhbu2eKg-branching-hero-two-halves.png`).
    - **Layered parallax from one photo,** with the business name behind the subject; the layers are cut as
