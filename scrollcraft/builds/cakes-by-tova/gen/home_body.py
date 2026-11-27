@@ -123,7 +123,6 @@ def build(CAT, BY, WA_D, ASK):
                 f'<button class="btn-line btn-sm" type="button" data-add="{it["id"]}" aria-label="Add {escape(name, True)}, {it["price"]:g}">Add</button></figcaption></figure>')
 
     picks = ''.join(f'<button type="button" role="radio" data-f="{k}" aria-checked="{"true" if k == "jel" else "false"}">{escape(t)}</button>' for k, t in fill)
-    slots = ''.join(f'<img class="dn" src="assets/dn{i % 4}.webp" alt="" width="240" height="240" decoding="async">' for i in range(12))
     chanukah = f'''  <section class="sec chanukah" id="chanukah" aria-labelledby="h-ch">
     <div class="wrap">
       <div class="dbox ch-main" data-n="6" data-f="jel" data-dn="{dn}" data-mix="{mix}">
@@ -133,7 +132,7 @@ def build(CAT, BY, WA_D, ASK):
         </div>
         <div class="box">
           <p class="lid" aria-live="polite">6 Jelly doughnuts</p>
-          <div class="slots go" aria-hidden="true">{slots}</div>
+          <img class="box-ph" src="assets/p/{dn}.webp" alt="Her filled doughnuts dusted with powdered sugar" width="900" height="1200" loading="lazy" decoding="async">
           <p class="pic-note" hidden>Pictured: her jelly doughnuts</p>
           <span class="ptag">{P(50)}<small>about ₪8 each</small></span>
         </div>

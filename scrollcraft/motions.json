@@ -137,5 +137,11 @@
     "used_by": [
       "clean-plus"
     ]
+  },
+  "rack": {
+    "what": "the menus are trays on a baker's rack; the chosen tray slides out toward the visitor full of the real bakes while the others wait as labelled edges",
+    "used_by": [
+      "cakes-by-tova"
+    ]
   }
 }

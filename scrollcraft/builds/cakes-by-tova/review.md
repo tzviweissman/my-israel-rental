@@ -1,16 +1,14 @@
 # Cakes by Tova: independent review and judges (25 Nov 2026, after the fifth "do all 4")
 
-## Judges (two fresh Sonnet judges, each given only judge/BRIEF.md, written by scripts/judge-pack.mjs from
-## docs/judge-brief.md: the strips (told they are shrunk, a pinned section's further screens labelled), real-size
-## close-ups, compare.jpg, the opening's eight labelled moments, seven sections and the scroll frames) (26 Nov 2026, ninth round)
+## Judges (two fresh Sonnet judges, each given only judge/BRIEF.md from scripts/judge-pack.mjs, which checked itself
+## first) (26 Nov 2026, tenth round)
 Judge 1: layout 3.5, light 4, colour 3.5, type 3.5, detail 3, motion 3
 Judge 2: layout 3.5, light 4, colour 3.5, type 3.5, detail 3, motion 3
-An earlier pair this round was given a Chanukah section shot before three cookie photos were drawn (section-shot now
-waits for the paint, as screen-strip does) and read a pinned section's two screens as "the same section twice" (now
-labelled); these two judged the corrected pictures. What both name: the contact band and footer thin, with small
-underlined links and a heavy name band; By special order still leaving dark space around the photos; the raspberry
-Chanukah block heavy, its cut-out doughnuts flat; the same few photos repeated across the home page; a plain fade
-opening and plain scrolling.
+Neither named the doughnut box's cut-outs or the thin closing band again. What both name: the laptop opening reads as a
+wait (a cream frame, then her name, then a fade) and not an event, and the phone's last fact sits at the fold; By special
+order's photos drift half in and out while scrolling, with dark space around them; hard jumps between near-black, cream
+and raspberry; small, low-contrast step numbers and footer text; thin contact page; no depth or story beside the
+reference sites.
 
 ## Reviewer (docs/page-review-checklist.md; 1366x800, 1280x650, 1024x768, 900x800, 390x844)
 Fourth look (25 Nov 2026; #how and #menu-more, with the whole home page glanced at 1366x800, 1280x650, 1024x768, 900x800
@@ -147,7 +145,44 @@ about half as long as before. On phones it is the same swipe row: touch swipes m
 735 at 360) and the page never scrolls sideways. Note: in a headless run after jump-scrolling, one lower photo painted as a dark
 panel until it was decoded; it paints once loaded (every image complete at 900 px) and is the same lazy-image quirk noted before.
 
+Seventeenth look (26 Nov 2026; the photo in the Chanukah box and the closing block #card, at 1366x800, 1280x650, 1024x768, 900x700, 390x844,
+360x640 and, for the card, 320 on all four pages): nothing fails. Box: the half dozen and the dozen with all five fillings (ten
+combinations at every width) show her jelly photo (dd7d9ca93aac), swapping to her assorted photo (5efa44c5b8e4) for Assorted; the
+'Pictured: her jelly doughnuts' note shows for Cookies N Cream, Custard and Lemon Meringue only; the photo is whole at its 3:4 shape
+(240x320 at 1366, 300x400 at 390), inside the box, never under the title or the price tag; the title, tag and note do not overlap; on
+a phone the photo sits under the title. Add the box puts the chosen box in the basket (assorted dozen: 5efa44c5b8e4::n12) and the page
+never scrolls sideways. Card: on home, shop, gifts and contact at 1366, 1024, 390, 360 and 320 the loaf cakes photo sits beside the
+words on a laptop and above them on a phone, the heading, WhatsApp, e-mail and where read at full size, 'Message Tova on WhatsApp'
+(wa.me link, 380 px wide on a laptop, 284 at 320) and 'or see the menu' (to the shop) fit, nothing overlaps or runs out; the contact page
+drops the list from its card, so it does not repeat the page above it. Notes: the picture shows about fifteen doughnuts whichever box
+size is chosen (6 or 12), and at 1366 the card photo is cropped about 7% at the sides (0.81 against its 0.75).
+
+Eighteenth look (26 Nov 2026; the Chanukah box led by its photo, at 1366x800, 1440x900, 1920x1080, 1536x753, 1280x650, 1024x768, 900x700,
+390x844 and 360x640): one FAIL, at about 900 px wide on a short screen; everywhere else it passes. Passing: on screens taller than
+760 px (1366, 1440, 1920, 1024) the box is as wide as its photo, the photo square across the top (324 to 346 px, cropped top and
+bottom from the upright picture), then the title and tag side by side and the note under them; at 1536x753 and 1280x650 the photo
+stands upright at the left with the title, note and price beside it; phones are unchanged. All ten filling and size combinations at
+each of those sizes: the photo swaps to the assorted one for Assorted, the note reads 'Pictured: her jelly/assorted doughnuts. Your
+box holds 6/12.' and follows the size, the tag never covers the title, nothing is cut or overlaps, no sideways scroll, and Add the
+box adds the chosen box (assorted dozen: 5efa44c5b8e4::n12). The closing block is fine on the shop at 1366, 900 and 360 (wa.me
+button, no overflow).
+FAIL 1 (home #chanukah, 900x700 and 861x700, the short-laptop layout): the title column is only about 82 px wide inside the 355 px
+box, so the title runs off the box and is cut: '6 Lemon Meringue doughnuts' shows as '6 / Lemon Meringue / doughnut' (the last letters of
+'Meringue' and 'doughnuts' are clipped by the box edge), the note wraps to five short lines and the tag's 'about ₪8 each' to four
+(scratchpad/review/r17/box900-HLM.png). It happens for every title that does not fit, in both box sizes, below about 980 px wide at 700 px
+high (at 1000x700 the title fits). Fix: from 861 to about 1000 px wide use the stacked layout (photo on top) whatever the height, or
+make the photo narrower there.
+
+Nineteenth look (26 Nov 2026; the Chanukah box at 861x700, 900x700, 960x700, 999x700, 900x900, with 1000x700 and 1024x768 either side):
+the eighteenth look's FAIL is fixed, nothing new fails. From 861 to 999 px wide the box is one column, 252 px at 700 high and 280 at 900:
+her photo square across the top, then the title, the price tag under it, then the note. All ten filling and size combinations at each size:
+the longest titles ('12 Lemon Meringue doughnuts', '12 doughnuts, assorted flavours') sit whole inside the box, the tag never covers the
+title, the note reads 'Pictured: her jelly/assorted doughnuts. Your box holds 6/12.', nothing is clipped or overlaps, no sideways scroll,
+and the photo swaps for Assorted. Add the box works (assorted dozen: 5efa44c5b8e4::n12). At 1000x700 the upright layout is whole
+as before and 1024x768 the wide one (scratchpad/review/r17/box-861-H-Assorted.png, box-900-D-Custard.png).
+
 Verdict: PASS
 Rating: 3.5/5
 (Builder, after the eighth look: the phone basket bar keeps "View basket" on one line, the one note the reviewer left.)
 (Builder, 26 Nov 2026: check-build's check-built rebuilt the site in place after the fifteenth look; check-built confirms every file is what gen/build.py writes, so nothing changed since this PASS.)
+(Builder, 27 Nov 2026: after merging main, the pages differ from the nineteenth look only by one hidden, empty size picker (#sh-sizes) the new starter adds to the shop and gifts item sheets; nothing a visitor sees changed.)

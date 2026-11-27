@@ -40,15 +40,22 @@ class Tova(kit.Site):
 '''
 
     def footer(self):
-        card = f'''  <section class="tv-card" id="card" aria-labelledby="h-card">
-    <div class="tv-band"><div class="wrap"><img class="tv-cup" src="assets/mark.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><h2 id="h-card">{self.close_title}</h2></div></div>
-    <div class="wrap tv-under">
-      <ul class="tv-lines">
-        <li><b>WhatsApp</b> <a href="https://wa.me/{WA_D}" target="_blank" rel="noopener">{WA}</a></li>
-        <li><b>E-mail</b> <a href="mailto:{MAIL}">{MAIL}</a></li>
-        <li><b>Where</b> Jerusalem</li>
-      </ul>
-      <div class="tv-act"><a class="btn" href="shop.html">Order</a><a class="lnk" href="https://wa.me/{WA_D}" target="_blank" rel="noopener">Ask Tova on WhatsApp</a></div>
+        # the closing block (26 Nov 2026, Tzvi: "do all 3"; judges: the thin band with small contact rows "looked
+        # unfinished"): one of her photos beside her line, her contact lines at full size and one big WhatsApp button,
+        # as Bernice Bakery ends on one confident order block
+        card = f'''  <section class="tv-card tv-close" id="card" aria-labelledby="h-card">
+    <div class="wrap tv-cl">
+      <figure class="tv-cl-ph"><img src="assets/p/a2cac588fe74.webp" alt="Tova's loaf cakes, sliced on a board" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <div class="tv-cl-w">
+        <img class="tv-cup" src="assets/mark.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
+        <h2 id="h-card">{self.close_title}</h2>
+        <ul class="tv-lines">
+          <li><b>WhatsApp</b> <a href="https://wa.me/{WA_D}" target="_blank" rel="noopener">{WA}</a></li>
+          <li><b>E-mail</b> <a href="mailto:{MAIL}">{MAIL}</a></li>
+          <li><b>Where</b> Jerusalem, delivery for an extra fee</li>
+        </ul>
+        <div class="tv-act"><a class="btn btn-big" href="https://wa.me/{WA_D}" target="_blank" rel="noopener">Message Tova on WhatsApp</a><a class="lnk" href="shop.html">or see the menu</a></div>
+      </div>
     </div>
   </section>
 '''

@@ -14,10 +14,10 @@ not here.
 
 | Family | Pictures | What it looks like | Suits most |
 |---|---|---|---|
-| [Warm editorial](#warm-editorial) | 76 | Cream or paper ground, serif or elegant type, magazine layout, photo-led and calm. | place, food-shop, rental |
+| [Warm editorial](#warm-editorial) | 81 | Cream or paper ground, serif or elegant type, magazine layout, photo-led and calm. | place, food-shop, rental |
 | [Dark studio](#dark-studio) | 117 | Black or near-black ground, a lit product or subject, cinematic and premium. | service, fashion-shop, food-shop |
-| [Quiet minimal](#quiet-minimal) | 88 | White or pale ground, lots of empty space, small calm type, few colours. | service, fashion-shop, events |
-| [Bold colour](#bold-colour) | 69 | Whole screens of saturated flat colour, loud and poster-like, colour per product or section. | food-shop, events, service |
+| [Quiet minimal](#quiet-minimal) | 89 | White or pale ground, lots of empty space, small calm type, few colours. | service, fashion-shop, events |
+| [Bold colour](#bold-colour) | 73 | Whole screens of saturated flat colour, loud and poster-like, colour per product or section. | food-shop, events, service |
 | [Playful hand-drawn](#playful-hand-drawn) | 30 | Illustration, doodles, stickers, hand lettering, paper-cut; friendly and fun. | events, food-shop, place |
 | [Giant type](#giant-type) | 53 | The type is the picture: huge or cropped wordmarks, letters filling the screen, raw type-first grids. | events, service, fashion-shop |
 | [Full-bleed film](#full-bleed-film) | 76 | A full-screen photo, video or 3D scene carries the page, type on top; immersive. | rental, place, events |
@@ -26,7 +26,7 @@ not here.
 | [App interface](#app-interface) | 19 | Product screens, card grids, directories, forms and dashboards from software. | service, fashion-shop, trainer |
 
 <a id="warm-editorial"></a>
-## Warm editorial (76)
+## Warm editorial (81)
 
 Cream or paper ground, serif or elegant type, magazine layout, photo-led and calm.
 
@@ -78,9 +78,14 @@ Cream or paper ground, serif or elegant type, magazine layout, photo-led and cal
 | [awwwards-food-2026-10-18/monarque-evenements-2-photo-inside-heading.webp](awwwards-food-2026-10-18/monarque-evenements-2-photo-inside-heading.webp) | Monarque Evenements | warm grey ground, maroon caps serif heading, small inline photo, row of small photos | events, place, service |
 | [awwwards-food-2026-10-18/sunbeam-bagels-1-cutout-headline.webp](awwwards-food-2026-10-18/sunbeam-bagels-1-cutout-headline.webp) | Sunbeam Bagels | peach cream ground, chunky retro serif headline, food cutouts over the words, gradient nav pill | food-shop, place |
 | [compare-2026-11-19/awwwards-bakery-list.jpg](compare-2026-11-19/awwwards-bakery-list.jpg) | Colorado Marketplace and others | gallery of site thumbnails, bread photo with italic serif, green illustrated card, light grey ground | food-shop, place |
+| [compare-2026-11-19/blind/site-A.jpg](compare-2026-11-19/blind/site-A.jpg) | Sonoma Bakery | panettone cut open on a pale table, words on a cream panel beside, then a plain grid of breads with names and prices | food-shop |
+| [compare-2026-11-19/blind/site-B.jpg](compare-2026-11-19/blind/site-B.jpg) | Butter & Bloom | cream page, breads and a pink cake on a board beside a serif headline, three category photos, a popular-this-week row with prices | food-shop |
+| [compare-2026-11-19/blind/site-E.jpg](compare-2026-11-19/blind/site-E.jpg) | CAKE | chocolate cake on a stand beside a big serif headline, arched mood tiles on dark, a cake built in four stages, a layer diagram | food-shop |
 | [compare-2026-11-19/pinterest-baked-fresh.jpg](compare-2026-11-19/pinterest-baked-fresh.jpg) | Butter and Bloom bakery design | cream paper ground, serif headline, bread and cake photo cards, brown frame | food-shop, place |
 | [compare-2026-11-19/pinterest-cake-truffle.jpg](compare-2026-11-19/pinterest-cake-truffle.jpg) | Cake bakery design | cream and chocolate ground turns, serif caps headline, big cake photo, rounded mood tiles | food-shop, place, events |
+| [compare-2026-11-19/real-sonomabakery.jpg](compare-2026-11-19/real-sonomabakery.jpg) | Sonoma Bakery | cream ground, one bake shown large at a time, even photo grid, plain serif words under each photo | food-shop |
 | [compare-2026-11-19/tova-before.jpg](compare-2026-11-19/tova-before.jpg) | Cakes by Tova beside two bakery designs | cream ground bakery pages, studio cake photo, serif headline, chocolate dark band | food-shop, place |
+| [pinterest-cakes-by-tova-2026-11-16/deux-1-scalloped-hero-three-categories.jpg](pinterest-cakes-by-tova-2026-11-16/deux-1-scalloped-hero-three-categories.jpg) | Deux | scalloped hero frame on chocolate, a big pastry photo, three category tiles, bold condensed headline | food-shop |
 | [pinterest-clean-plus-2026-11-15/pick-rooms-tiles-generator.jpg](pinterest-clean-plus-2026-11-15/pick-rooms-tiles-generator.jpg) | Deep Cleaning Schedule Generator | cream paper ground, serif headline, tinted room tiles with icons, green bar | service |
 | [pinterest-coffee-2026-11-11/grind-pour-sip-journey.png](pinterest-coffee-2026-11-11/grind-pour-sip-journey.png) | Pour Play coffee | tan paper ground, chunky retro serif words, coffee beans and pour photos, scroll journey | food-shop, place |
 | [pinterest-touches-2026-11-12/halden-furniture-word-behind-materials.jpg](pinterest-touches-2026-11-12/halden-furniture-word-behind-materials.jpg) | Halden | warm beige ground, huge name behind sofa, black collection band, material close-ups | fashion-shop, rental |
@@ -235,7 +240,7 @@ Black or near-black ground, a lit product or subject, cinematic and premium.
 | [videos-ruben-stom-2026-11-22/WficN4HcfKw-northmill-hero-frosted-card.png](videos-ruben-stom-2026-11-22/WficN4HcfKw-northmill-hero-frosted-card.png) | Northmill | dim gym photo, wide light caps wordmark, frosted dark card lower right, vertical nav | trainer, service |
 
 <a id="quiet-minimal"></a>
-## Quiet minimal (88)
+## Quiet minimal (89)
 
 White or pale ground, lots of empty space, small calm type, few colours.
 
@@ -302,6 +307,7 @@ White or pale ground, lots of empty space, small calm type, few colours.
 | [moto-card-2026-10-21/l13.webp](moto-card-2026-10-21/l13.webp) | Moto Card | dark interior photo strip, white ground, numbered rows, hairline dividers, caps headline | service, rental |
 | [moto-card-2026-10-21/l14.webp](moto-card-2026-10-21/l14.webp) | Moto Card | white ground numbered list, grey rows, full-bleed curtain photo below | service, rental |
 | [moto-card-2026-10-21/l16.webp](moto-card-2026-10-21/l16.webp) | Moto Card | white FAQ page, caps headline, left category labels, accordion questions | service |
+| [pinterest-cakes-by-tova-2026-11-16/ohmycake-1-box-in-hand-delivery.jpg](pinterest-cakes-by-tova-2026-11-16/ohmycake-1-box-in-hand-delivery.jpg) | Oh My Cake | white page, berries and pastry cut-outs, small category icons, a hand holding a cake box for delivery | food-shop |
 | [pinterest-touches-2026-11-12/ornavillas-porthole-coordinates.jpg](pinterest-touches-2026-11-12/ornavillas-porthole-coordinates.jpg) | OrnaVillas | white ground, round porthole photo, thin sans type, coordinates, black opening | rental, place |
 | [product-pages-2026-10-20/food-1-dish-rolls-in-with-rating-and-chef.webp](product-pages-2026-10-20/food-1-dish-rolls-in-with-rating-and-chef.webp) | Martabak dish site | pale grey ground, big round dish photo, thin and bold caps name, glass rating card | food-shop, place |
 | [product-pages-2026-10-20/food-2-dish-carousel-under-hero.webp](product-pages-2026-10-20/food-2-dish-carousel-under-hero.webp) | Dish menu site | pale grey ground, round dish photo, small dish carousel under, glass rating card | food-shop, place |
@@ -331,7 +337,7 @@ White or pale ground, lots of empty space, small calm type, few colours.
 | [videos-ruben-stom-2026-11-22/vQm2DcpFjaM-linden-line-drawing-start-frame.png](videos-ruben-stom-2026-11-22/vQm2DcpFjaM-linden-line-drawing-start-frame.png) | Linden | black and white line drawing of villa on white, mountains, calm | rental, place |
 
 <a id="bold-colour"></a>
-## Bold colour (69)
+## Bold colour (73)
 
 Whole screens of saturated flat colour, loud and poster-like, colour per product or section.
 
@@ -394,6 +400,10 @@ Whole screens of saturated flat colour, loud and poster-like, colour per product
 | [awwwards-food-2026-10-18/terry-ho-2-speech-bubble-quotes.webp](awwwards-food-2026-10-18/terry-ho-2-speech-bubble-quotes.webp) | Terry Ho | flat red ground, white chunky serif headline, yellow speech bubbles with quotes, small face photos | food-shop, place |
 | [awwwards-food-2026-10-18/theobroma-1-colour-swap-slider.webp](awwwards-food-2026-10-18/theobroma-1-colour-swap-slider.webp) | Theobroma | flat blue ground, chunky cream caps, tilted product bars, dripping sticker note, dark nav pill | food-shop |
 | [awwwards-food-2026-10-18/theobroma-2-drip-banner.webp](awwwards-food-2026-10-18/theobroma-2-drip-banner.webp) | Theobroma | dark brown panel, chunky cream caps with lime word, tilted photo cards, lime scrolling band | food-shop |
+| [compare-2026-11-19/blind/site-D.jpg](compare-2026-11-19/blind/site-D.jpg) | Bernice Bakery | baked goods full bleed under a huge white headline, pink and blue type bands, cookie cards with Add, a round sticker | food-shop |
+| [compare-2026-11-19/real-bernicebakery.jpg](compare-2026-11-19/real-bernicebakery.jpg) | Bernice Bakery | pink and cream bands, giant script and serif headline, rows of bake photos, a big order block, her name huge in the footer | food-shop |
+| [pinterest-cakes-by-tova-2026-11-16/cookiez-1-cookies-and-box-hero.jpg](pinterest-cakes-by-tova-2026-11-16/cookiez-1-cookies-and-box-hero.jpg) | Cookiez | pink ground, stacked cookies and a branded box as the hero, script headline, round social proof | food-shop |
+| [pinterest-cakes-by-tova-2026-11-16/dakingo-1-menu-wish-category-row.jpg](pinterest-cakes-by-tova-2026-11-16/dakingo-1-menu-wish-category-row.jpg) | Dakingo | red and white bands, a row of category tiles, bestseller cards with prices, a promise row | food-shop |
 | [pinterest-clean-plus-2026-11-15/services-steps-pricing-column.jpg](pinterest-clean-plus-2026-11-15/services-steps-pricing-column.jpg) | Vestegnens Rengoring | teal gradient band, cleaner photos in circles, soap bubble edges, blue footer | service |
 | [pinterest-touches-2026-11-12/ashclair-ring-is-the-o-stone-wheel.jpg](pinterest-touches-2026-11-12/ashclair-ring-is-the-o-stone-wheel.jpg) | Ashclair | deep green ground, white half ring wheel, ring is a letter, thin serif logo | fashion-shop |
 | [pinterest-touches-2026-11-12/drinks-torn-edge-plinths.jpg](pinterest-touches-2026-11-12/drinks-torn-edge-plinths.jpg) | Hangover free drinks | navy and pink grounds, torn paper edges, huge heavy caps, cans on plinths | food-shop, events |
@@ -680,12 +690,16 @@ Product screens, card grids, directories, forms and dashboards from software.
 | [videos-ruben-stom-2026-11-22/5EABQy-8uwo-grid-drag-a.png](videos-ruben-stom-2026-11-22/5EABQy-8uwo-grid-drag-a.png) | Lumiere Studio | dark ground, wall of small page thumbnails, draggable tile grid | service, fashion-shop |
 | [videos-ruben-stom-2026-11-22/5EABQy-8uwo-grid-drag-b-after-inertia.png](videos-ruben-stom-2026-11-22/5EABQy-8uwo-grid-drag-b-after-inertia.png) | Lumiere Studio | dark ground, wall of small page thumbnails, draggable tile grid | service, fashion-shop |
 
-## Looked at and left out (37)
+## Looked at and left out (41)
 
 Pictures in site folders that are not someone else's website. Whole folders of ads and film stills
-are left out too: `ad-videos-2026-11-04`, `ad-videos-2026-11-07`, `pinterest-ads-2026-11-02`, `pinterest-business-ad-2026-11-24`, `pro-references`, `bar-breaking-2026-11-02`, `pinterest-burnt-2026-11-18`, `pinterest-burnt-reveal-2026-11-23`, `product-films-2026-10-21`, `product-shots-2026-10-22`, `videos-2026-11-01`, `sameness-2026-11-17`.
+are left out too: `ad-videos-2026-11-04`, `ad-videos-2026-11-07`, `pinterest-ads-2026-11-02`, `pinterest-business-ad-2026-11-24`, `pro-references`, `pinterest-restaurants-ad-2026-11-25`, `pinterest-pasta-posters-2026-11-25`, `bar-breaking-2026-11-02`, `pinterest-burnt-2026-11-18`, `pinterest-burnt-reveal-2026-11-23`, `product-films-2026-10-21`, `product-shots-2026-10-22`, `videos-2026-11-01`, `sameness-2026-11-17`.
 
 - `awwwards-categories-2026-10-18/rialto-1-blue-logo-loader.webp`: loader screen only
+- `compare-2026-11-19/blind/site-C.jpg`: ours: Cakes by Tova in the blind comparison
+- `compare-2026-11-19/calm-before-after.jpg`: ours: Cakes by Tova before and after calming
+- `compare-2026-11-19/ours-vs-impeccable.jpg`: ours: Cakes by Tova beside a reference
+- `compare-2026-11-19/tova-inspiration.jpg`: ours: the sheet of sources Cakes by Tova was built from
 - `directory-2026-11-20/ours-before.jpg`: our own MyIsraelRental page
 - `directory-2026-11-20/preview-l-all2.jpg`: our own preview build
 - `directory-2026-11-20/preview-l-food-cards.jpg`: our own preview build

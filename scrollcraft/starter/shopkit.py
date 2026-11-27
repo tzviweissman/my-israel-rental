@@ -15,6 +15,7 @@ from html import escape
 
 
 SYMS = {'ILS': '₪', 'USD': '$', 'EUR': '€', 'GBP': '£'}
+PAGE = 'shop'  # the page the shop is on (shop_page(page=...): Cakes by Tova's second shop, gifts.html)
 CUR = 'ILS'   # the business's one currency, set by catalog_js from its items (prices only in the currency it chose)
 
 
@@ -98,13 +99,13 @@ def price_row(it: dict) -> str:
 def card(it: dict, lazy: bool = True) -> str:
     load = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
     stripe = f' style="--stripe:{it["colour"]}"' if it.get('colour') else ''
-    return (f'<li class="pc"{stripe}><a class="pc-a" data-f="link" data-id="{it["id"]}" href="shop.html?p={it["id"]}">'
+    return (f'<li class="pc"{stripe}><a class="pc-a" data-f="link" data-id="{it["id"]}" href="{PAGE}.html?p={it["id"]}">'
             f'<span class="pc-ph"><img data-f="img" src="assets/p/{it["id"]}.webp" alt="{escape(it["name"], True)}" width="{it["w"]}" height="{it["h"]}"{load}></span>'
             f'<span class="pc-t"><b data-f="name">{escape(it["name"])}</b>{price_row(it)}</span></a>'
             f'<button class="btn btn-sm" type="button" data-add="{it["id"]}" aria-label="{'Choose flavours for ' if it.get('picks') else 'Choose a size of ' if it.get('sizes') else 'Add '}{escape(it["name"], True)}, {low(it):g}">{'Choose flavours' if it.get('picks') else 'Choose size' if it.get('sizes') else 'Add'}</button></li>')
 
 
-def shop_page(site, items: list[dict], cats: list[str], *, popular: str, wa: str, gig: str, lede: str, title_html: str,
+def _shop_page(site, items: list[dict], cats: list[str], *, popular: str, wa: str, gig: str, lede: str, title_html: str,
               delivery_hint: str, lead_days: int = 1, addon: str = '', addon_line: str = '', note_label: str = 'Anything else',
               featured: bool = False, popular_said: bool = False) -> str:
     """The shop page body: head, the most popular item's Add (the order test's #st-add), chips, groups, the product sheet,
@@ -130,7 +131,7 @@ def shop_page(site, items: list[dict], cats: list[str], *, popular: str, wa: str
     # featured: the page opens as one big photo of the popular item beside the page title, its line, and the item's name,
     # price and Add, so pictures fill a third of the first screen or more (check-five SHOPTOP)
     feat_html = (f'<header class="page-head feat-head"><div class="wrap"><div class="feat">'
-                 f'<a class="feat-ph" href="shop.html?p={pop["id"]}"><img src="assets/p/{pop["id"]}.webp" alt="{escape(pop["name"], True)}" width="{pop["w"]}" height="{pop["h"]}" fetchpriority="high"></a>'
+                 f'<a class="feat-ph" href="{PAGE}.html?p={pop["id"]}"><img src="assets/p/{pop["id"]}.webp" alt="{escape(pop["name"], True)}" width="{pop["w"]}" height="{pop["h"]}" fetchpriority="high"></a>'
                  f'<div class="feat-t"><h1>{title_html}</h1><p class="lede">{lede}</p>'
                  f'<div class="feat-i">{f"<p class=\"feat-k\">{kicker}</p>" if kicker else ""}<h2 id="feat-h">{escape(pop["name"])}</h2>{price_row(pop)}'
                  f'{"<p class=\"feat-d\">" + escape(pop["desc"]) + "</p>" if pop.get("desc") else ""}'
@@ -148,7 +149,7 @@ def shop_page(site, items: list[dict], cats: list[str], *, popular: str, wa: str
   {'' if featured else f'<div class="wrap"><p class="st-top">Our most popular: <button class="btn-line" id="st-add" type="button" data-add="{pop["id"]}">Add {escape(pop["name"])}, {money_html(pop["price"])}</button></p></div>'}
   <div class="wrap">
     <div class="filters" id="filters" role="group" aria-label="Go to a kind"><div class="chips">{chips}</div></div>
-    <div id="cat" class="{size}" data-mir-popular data-mir-catalog data-href="shop.html?add={{name}}" data-other="More from {escape(site.short, True)}" data-out="Out of stock">
+    <div id="cat" class="{size}" data-mir-popular data-mir-catalog data-href="{PAGE}.html?add={{name}}" data-other="More from {escape(site.short, True)}" data-out="Out of stock">
       <div data-mir-list>{groups}</div>
       <template data-mir-group><div class="grp"><h2 data-f="group"></h2><ul class="cards four" data-f="items"></ul></div></template>
       <template data-mir-item><li class="pc"><a class="pc-a" data-f="link"><span class="pc-ph"><img data-f="img" alt=""></span><span class="pc-t"><b data-f="name"></b><span data-f="price"></span></span></a></li></template>
@@ -217,3 +218,17 @@ def shop_page(site, items: list[dict], cats: list[str], *, popular: str, wa: str
   </section>
   </form>
 '''
+
+
+def shop_page(*args, page: str = 'shop', sym: str | None = None, **kw) -> str:
+    """shop_page for a shop on another page or in another currency (Cakes by Tova's gifts, in dollars, on gifts.html):
+    the cards, the featured photo and the catalog link to page.html, and the prices show in sym; both are put back after,
+    so the business's own shop and every other site are as before."""
+    global PAGE, CUR
+    was = PAGE, CUR
+    PAGE = page
+    if sym: CUR = {v: k for k, v in SYMS.items()}.get(sym, CUR)
+    try:
+        return _shop_page(*args, **kw)
+    finally:
+        PAGE, CUR = was

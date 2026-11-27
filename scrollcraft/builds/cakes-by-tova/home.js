@@ -34,9 +34,13 @@
     tag.classList.remove('swing'); void tag.offsetWidth; tag.classList.add('swing');
     // her own photos only: assorted shows her chocolate star and menorah doughnuts between the dusted ones (her assorted
     // photo); a flavour she has no photo of says the picture is her jelly doughnuts (24 Nov 2026, reviewer)
-    [].forEach.call(box.querySelectorAll('.dn'), function (d, i) { d.src = 'assets/dn' + (f === 'mix' && i % 2 === 0 ? 4 + (i >> 1) % 2 : i % 4) + '.webp'; });
-    box.querySelector('.pic-note').hidden = f === 'mix' || f === 'jel';
-    var sl = box.querySelector('.slots'); sl.classList.remove('go'); void sl.offsetWidth; sl.classList.add('go');   // every doughnut drops in again: none vanishes in one frame
+    // her own photo, large (26 Nov 2026, judges: the six cut-out circles "looked pasted on"): her assorted doughnuts for
+    // assorted, her filled doughnuts for one flavour; it fades across when the photo changes
+    var ph = box.querySelector('.box-ph'), src = 'assets/p/' + (f === 'mix' ? box.dataset.mix : box.dataset.dn) + '.webp';
+    if (ph.getAttribute('src') !== src) { ph.classList.remove('in'); void ph.offsetWidth; ph.src = src; ph.alt = f === 'mix' ? 'Her assorted filled doughnuts' : 'Her filled doughnuts dusted with powdered sugar'; ph.classList.add('in'); }
+    // the photo shows more doughnuts than a box holds: the note says what is pictured and how many come (26 Nov 2026, reviewer)
+    var note = box.querySelector('.pic-note'); note.hidden = false;
+    note.textContent = 'Pictured: her ' + (f === 'mix' ? 'assorted' : 'jelly') + ' doughnuts. Your box holds ' + n + '.';
     // the saving for the filling chosen, from her prices: one flavour 90 against 2 x 50, assorted 95 against 2 x 55 (rounded down)
     var six = CAT.unit(f === 'mix' ? box.dataset.mix + '::n6' : box.dataset.dn + '::' + f + '6'), doz = CAT.unit(f === 'mix' ? box.dataset.mix + '::n12' : box.dataset.dn + '::' + f + '12');
     document.getElementById('d-save').textContent = 'A dozen is ' + CAT.money(doz) + ', ' + Math.floor(Math.round((1 - doz / (2 * six)) * 10000) / 100) + '% less than two half dozens.';
