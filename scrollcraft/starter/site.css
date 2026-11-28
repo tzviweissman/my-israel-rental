@@ -448,3 +448,52 @@ body:not(.no-js) #order.is-empty .osteps, body:not(.no-js) #order.is-empty .form
   .feat-ph img { height: 44svh; }
 }
 @media (prefers-reduced-motion: reduce) { .feat-ph img { transition: none; } }
+
+/* rules 3an.5 to 3an.7 (Tzvi, 27 Nov 2026, from the Awwwards motion study). A film opening arrives in steps within 2 s:
+   the name on the plain ground, the first picture fading in and settling, then the words line by line. */
+@media (prefers-reduced-motion: no-preference) {
+  .film .stage canvas { animation: film-in 1.6s var(--out) .2s both; }
+  .film .stage .over > * { animation: words-in .8s var(--out) both; }
+  .film .stage .over > :nth-child(1) { animation-delay: .8s; } .film .stage .over > :nth-child(2) { animation-delay: 1s; }
+  .film .stage .over > :nth-child(3) { animation-delay: 1.15s; } .film .stage .over > :nth-child(n+4) { animation-delay: 1.3s; }
+}
+@keyframes film-in { from { opacity: 0; transform: scale(1.07); } }
+@keyframes words-in { from { opacity: 0; transform: translateY(.5em); clip-path: inset(0 0 100% 0); } }
+/* the section after the film slides up over its last picture (data-over; film.js ends the film a screen early for it,
+   so give the film one more screen of height). A plain stack on a phone, where the film plays in one screen. */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .film + [data-over] { position: relative; z-index: 3; margin-top: -100svh; background: var(--ground, Canvas); border-radius: 28px 28px 0 0; box-shadow: 0 -24px 60px rgb(0 0 0 / .18); }
+  /* what follows rises with it, never under the stuck film; :where keeps a fixed bar fixed */
+  :where(.film + [data-over] ~ :is(section, div, main, footer)) { position: relative; z-index: 3; }
+}
+/* a choice: the page lifts off its footer (.foot data-lift right after main), which holds the closing name */
+@media (min-width: 861px) and (min-height: 600px) {
+  main:has(+ .foot[data-lift]) { position: relative; z-index: 1; background: var(--ground, Canvas); }
+  .foot[data-lift] { position: sticky; bottom: 0; z-index: 0; }
+}
+/* rules 3an.8 to 3an.11, choices from the 3ai.2 menu: only a build whose CONCEPT.md picks one keeps its block.
+   3an.8 and 3an.11 need choices.js; without it (a phone, reduced motion) they fall back to the plain look. */
+/* 3an.8: the opening photo shrinks into a frame. Plain: the photo, then the words */
+.shrink { background: var(--ground, Canvas); }
+.shrink-pic { display: block; width: 100%; height: auto; }
+.shrink-words { padding: var(--s6, 2rem) var(--gutter); }
+.has-shrink .shrink { height: 200svh; }
+.has-shrink .shrink-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.has-shrink .shrink-pic { position: absolute; inset: 0; height: 100%; object-fit: cover;
+  clip-path: inset(calc(var(--p, 0) * 16svh) calc(var(--p, 0) * 58%) calc(var(--p, 0) * 16svh) calc(var(--p, 0) * 7%) round calc(var(--p, 0) * 24px)); }
+.has-shrink .shrink-words { position: absolute; left: 47%; right: var(--gutter); top: 50%; padding: 0;
+  opacity: clamp(0, var(--p, 0) * 2.5 - 1.5, 1); transform: translateY(calc(-50% + (1 - var(--p, 0)) * 2rem)); }
+/* 3an.9: one colour panel per product line; each wipes up over the last on a laptop, a plain stack on a phone */
+.panel { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--s6, 2rem); padding: var(--s8, 4rem) var(--gutter);
+  background: var(--panel); color: var(--panel-ink, var(--ink)); }
+.panel img { display: block; width: 100%; max-height: 64svh; object-fit: contain; }
+.panel h2 { margin: 0; font: 700 clamp(3rem, 8vw, 7.5rem)/.95 var(--font-head); }
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  .panel { position: sticky; top: 0; min-height: 100svh; border-radius: 40px 40px 0 0; box-shadow: 0 -20px 50px rgb(0 0 0 / .14); }
+  .panel:first-child { border-radius: 0; box-shadow: none; }
+}
+@media (max-width: 860px) { .panel { grid-template-columns: 1fr; } }
+/* 3an.11: the trail; marks sit in the margins in page coordinates (choices.js) */
+.trail { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 4; pointer-events: none; }
+.trail-mark { position: absolute; width: 34px; height: 34px; max-width: none; opacity: 0; transform: rotate(var(--turn)) scale(.5); transition: opacity 500ms var(--out), transform 500ms var(--out); }
+.trail-mark.in { opacity: .85; transform: rotate(var(--turn)); }

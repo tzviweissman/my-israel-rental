@@ -181,6 +181,8 @@ ${lp.stdout}${lp.stderr}`);
     ['check-blank.mjs', 'shows a blank screen', 'R3s.28'], ['check-prefill.mjs', 'has an order form that is not filled in', 'R3k.10'],
     // the rest of the seven videos (29 Oct 2026, rules 3u.5): a home page with no film arrives in order
     ['check-arrival.mjs', 'has a first screen that does not arrive', 'R3u.5'],
+    // a film opening arrives in steps too, and the section after the film slides over it (Tzvi, 27 Nov 2026, rules 3an.5, 3an.6)
+    ['check-film-arrival.mjs', 'has a film opening that stands still or cuts to the next section', 'R3an.5'],
     // the ten videos and five real sites (Tzvi, 1 Nov 2026, rules 3v): a full footer, a menu of pages, three facts, varied heights
     ['check-footer.mjs', 'has no full footer', 'R3v.1'], ['check-menu.mjs', 'has a menu bar that does not list its pages', 'R3v.2'],
     ['check-facts.mjs', 'has no three facts under the main button', 'R3v.14'], ['check-heights.mjs', 'has sections all of one height', 'R3v.6'],
@@ -216,6 +218,8 @@ ${lp.stdout}${lp.stderr}`);
     ['check-keyboard.mjs', 'hides focused controls under a bar, draws fake toggles or misaligns prices', 'R3aj.7'],
     // one part leads into the next: something crosses a section line, one object travels down with you (Tzvi, 18 Nov 2026, rules 3ae)
     ['check-seams.mjs', 'has a home page where nothing crosses a section line or travels with the visitor', 'R3ae.1'],
+    // what 37 Awwwards Sites of the Day share: an eased wheel, no rows of equal boxes, one moving strip at most (Tzvi, 27 Nov 2026, rules 3an)
+    ['check-award-body.mjs', 'has rows of equal boxes, an uneased wheel or more than one moving strip', 'R3an.2'],
     // the page as an iPhone shows it: Safari's engine, where a film led only by seeking stands still (Tzvi, 14 Nov 2026, rules 3aa.30)
     ['check-iphone.mjs', 'breaks or stands still on an iPhone', 'R3aa.30'],
     // Correctness, so no rule date: they run on every site, however old (Tzvi, 12 Nov 2026: "these issues shouldnt

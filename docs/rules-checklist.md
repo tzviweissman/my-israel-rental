@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 191: 3. Sections and worlds
-- 310: 4. Photos and media
-- 341: 5. Prices and savings
-- 364: 6. Order and booking flow
-- 390: 7. Motion
-- 422: 8. Phone
-- 437: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 444: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 455: 9. Finish
-- 460: Retired
+- 329: 4. Photos and media
+- 360: 5. Prices and savings
+- 383: 6. Order and booking flow
+- 409: 7. Motion
+- 441: 8. Phone
+- 456: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 463: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 474: 9. Finish
+- 479: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -268,7 +268,7 @@ R3ai.1 | Three decorations at most beyond photos, grounds and type, the one smal
 R3aj.1 | Each REFERENCES.md picture an idea cites says Take: and Skip: | 3aj.1 | script: `node scripts/check-ideas.mjs <build>`
 R3aj.2 | Three first screens as plain HTML, the same words, fonts and photos, each a different opening type that fits the business (3ah.8), shown side by side; Tzvi's pick quoted on CONCEPT.md's - first screens: line | 3aj.2, 3ah.8 | script: `node scripts/check-concept.mjs <build>` (First screens)
 R3aj.3 | docs/category-mistakes.md read for the business's kind before any idea; CONCEPT.md's - avoids: line says how | 3aj.3 | script: `node scripts/check-concept.mjs <build>` (Avoids)
-R3aj.4 | Two fresh judges, given judges.mjs --brief (the look, never reviews), score seven areas with wow beside compare.jpg and the inspo; median per area plus Tzvi's calibration is 4 or more, no area under 3.5 | 3aj.4 | script: `node scripts/judges.mjs <build>` (in check-build and publish-page)
+R3aj.4 | Two fresh judges, given judges.mjs --brief (the look, never reviews), score seven areas with wow beside compare.jpg and the inspo; median per area plus Tzvi's calibration is 4 or more, no area under 3.5, and most judges' Remember: line names something on the first screen (from 28 Nov 2026) | 3aj.4 | script: `node scripts/judges.mjs <build>` (in check-build and publish-page)
 R3aj.5 | Each opening still's colour measured against its inspo (inspo-beside.py) and quoted in shot_seen | 3aj.5 | RUN: scripts/inspo-beside.py; LOOK: the shot_seen line; n/a with no product picture in the opening
 R3aj.6 | FEEDBACK.md holds Tzvi's exact corrections; none open, each done one with a proof file | 3aj.6 | script: `node scripts/judges.mjs <build>` (in check-build and publish-page)
 R3aj.7 | Focus never under a sticky bar, toggles are real checkboxes or switches, prices in tabular digits | 3aj.7 | script: `node scripts/check-keyboard.mjs <page urls>`
@@ -287,6 +287,12 @@ R3aj.19 | The owner's flat main photo, in every first screen, was upgraded once 
 R3aj.20 | The three first screens each declare layout, ground, photo, type and event, and every pair differs on at least three | 3aj.20 | script: `node scripts/check-three-apart.mjs <build>`
 R3aj.21 | No judged first screen holds a stand-in: a clip's key frame is a still, a code event is built as it runs | 3aj.21 | script: `node scripts/check-three-apart.mjs <build>` (PLACEHOLDER)
 R3aj.22 | The strongest ideas were scored on paper by a fresh judge before they were built | 3aj.22 | script: `node scripts/check-concept.mjs <build>` (Paper)
+R3aj.23 | CONCEPT.md names the product's weakest-looking item and how the ideas keep it from leading | 3aj.23 | script: `node scripts/check-concept.mjs <build>` (Weakest)
+R3aj.24 | Judging stopped on a split only with every screen 3.5 or more, a - split: line and the split shown to Tzvi | 3aj.24 | script: `node scripts/check-concept.mjs <build>` (Judged)
+R3aj.25 | The owner was asked for a short phone video of their hand giving the product over or using it | 3aj.25 | look: message-to-owner.md
+R3aj.26 | The two top sites and our three first screens were scored blind before fixing toward 4 | 3aj.26 | script: `node scripts/check-concept.mjs <build>` (Calibration)
+R3aj.27 | A mix of first screens was scored on paper beside its parents before it was built | 3aj.27 | look: gen/board/judged.md ## Ideas on paper
+R3aj.28 | A film site asked how phones get the film with the first board, the answer quoted | 3aj.28 | script: `node scripts/check-concept.mjs <build>` (Phones)
 R3ak.1 | A choice (3ai.2): when picked, live art drawn in code behind the words is seeded from the business's name, uses only the site's colours, bends round the pointer on mouse devices only, has fewer lines on a phone, holds still under reduced motion, is aria-hidden and is never on the product photo, prices or order form; n/a when not picked | 3ak.1, 3ai | LOOK: laptop and phone, reduced motion on, plus script: readable for the words over it
 R3al.1 | Each clip's end still (made first: R3aa.27) names in its prompt the room for the words; a clip where only light, smoke or steam moves says "static locked-off camera, nothing moves except the light" | 3al.1 | LOOK: each clip's end still and its prompt in the brief; n/a with no film when:film
 R3al.2 | The scroll film lands softly: the playback rate eases down onto a sharp resting frame with no motion blur, never a hard stop or a pause that reads as a freeze | 3al.2 | LOOK: the opening scrolled to its end, laptop and phone, the frame it holds; n/a with no film when:film
@@ -303,6 +309,19 @@ R3am.3 | The picked first screen and the part C home page loaded the tweaks pane
 R3am.4 | A labelled exploded view, a card that grows into the next film, a paper-cut scene in code or a two-axis chooser is used only when picked (treatments line, or a signature line for the chooser), with every label and map place from the owner's own words, never on prices, order controls or the shop and menu pages; n/a when none is used | 3am.4, 3ai, 3ak.4, 3al.8 | LOOK: CONCEPT.md treatments and signature lines against the site + script: `node scripts/check-compared.mjs <build>` (TREATMENTS)
 R3am.5 | When the site shows our own reviews (an option), reviews.js fills #our-reviews from the API; a review after a real site order shows "Ordered:" with item names only and "Order this" fills the basket; nothing guessed for other reviews; the section stays hidden with no review | 3am.5, 3 (cont.) 5 | LOOK: the section with the API on and off, laptop and phone; n/a when the site shows no reviews of ours
 R3am.6 | A shop or order page that ends in WhatsApp loads qr.js before shop.js; after Send, a laptop sees a scannable QR of the same message, a phone never does, none over 1,500 characters | 3am.6 | LOOK: a test order sent on a laptop, the code scanned with a phone; n/a with no WhatsApp order page
+R3an.1 | The wheel scrolls with weight on a laptop: the starter's site.js block is kept (html data-smooth="on"), off on touch and reduced motion, and the scroll film still passes | 3an.1 | script: `node scripts/check-award-body.mjs <urls>` (SMOOTH)
+R3an.2 | No row of three or more equal boxes for facts or steps, and no grid of six or more equal photo tiles; facts and steps are ruled rows, a band or one per screen, past work a collage; product cards with a price or Add stay equal | 3an.2 | script: `node scripts/check-award-body.mjs <urls>` (BOXES)
+R3an.3 | When picked (treatments line), the next section slides over the last (data-over): a sheet with a rounded top or stacked full-screen product panels; a plain stack on a phone | 3an.3, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone; n/a: not picked (treatments)
+R3an.4 | At most one strip moves by itself, marked data-strip, of real facts only, slow, paused on hover or focus, still with reduced motion, named on the treatments line | 3an.4, 8a.4 | script: `node scripts/check-award-body.mjs <urls>` (STRIP)
+R3an.5 | A home page opening on a film arrives in steps within 2 s before any scroll: the film's first picture fades in and settles, then on a laptop the headline and line rise in (on a phone the words wait for the film, 3h.25), once, still with reduced motion; no loader or counter | 3an.5 | script: `node scripts/check-film-arrival.mjs <urls>` (STILL, LATE); n/a if the home page opens without a film (check-arrival)
+R3an.6 | The section after the scroll film (data-over) slides up over the film's last picture on a laptop, never a plain cut; a plain stack on a phone and with reduced motion | 3an.6 | script: `node scripts/check-film-arrival.mjs <urls>` (CUT); n/a if the home page has no scroll film
+R3an.7 | When picked (treatments line), the page lifts off its footer (.foot data-lift after main) holding the closing name, laptop only | 3an.7, 3ai.2 | LOOK: scrolled to the end on a laptop and a phone; n/a: not picked (treatments)
+R3an.8 | When picked (treatments line), the opening photo shrinks into a framed picture on the next ground as the story writes in beside it; laptop only | 3an.8, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone; n/a: not picked (treatments)
+R3an.9 | When picked (treatments line), each product line (3 to 6) is a full-screen panel in its own product colour, same photo, name big, price and Add, wiping up over the last; stacked on a phone | 3an.9, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone; n/a: not picked (treatments)
+R3an.10 | When picked (treatments line), the same giant name opens and closes the page, same size, face and colour; the offer headline stays on the first screen | 3an.10, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone; n/a: not picked (treatments)
+R3an.11 | When picked (treatments line), a small mark of the business appears one by one down the margin as the visitor scrolls, never over words or photos, laptop only, gone with reduced motion | 3an.11, 3ai.2, 3ae | scripts/check-award-body.mjs (TRAIL); LOOK: scrolled slowly on a laptop; n/a: not picked (treatments)
+R3ao.1 | When picked (treatments line), one device of the business's own advances a step a section, every step real, and its last step is the call to action; after the film when there is one, the same on a phone | 3ao.1, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone, each step read against the listing; n/a: not picked (treatments)
+R3ao.2 | The film's key moment is three stills A, B and C on part D of the board, Tzvi's pick tagged IN FILM, the others kept; part D gives each clip its words on screen and its sound | 3ao.2 | LOOK: gen/board part D, the pick quoted; n/a for a site with no generated film when:film
 R3u.8 | A tilted label over headings, if used, is this site's own shape from its world and in fingerprints.json, never another site's | 3u.8 | LOOK: its "label" in fingerprints.json differs from every other site's; n/a if none
 R3u.9 | Questions are rounded cards on `<details>`, "+" in an accent circle turning into "x", the answer opening smoothly inside the card | 3u.9 | LOOK: open two on a phone; n/a if no questions section
 R3u.10 | A business with two or more places has its list beside a map in the site's colours with numbered pins, the map held on a laptop and above the list on a phone | 3u.10 | LOOK; n/a with one place or none

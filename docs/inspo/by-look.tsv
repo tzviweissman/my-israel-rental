@@ -624,3 +624,213 @@ docs/inspo/compare-2026-11-19/blind/site-B.jpg	Butter & Bloom	warm-editorial	cre
 docs/inspo/compare-2026-11-19/blind/site-C.jpg	EXCLUDE	ours: Cakes by Tova in the blind comparison
 docs/inspo/compare-2026-11-19/blind/site-D.jpg	Bernice Bakery	bold-colour	baked goods full bleed under a huge white headline, pink and blue type bands, cookie cards with Add, a round sticker	food-shop
 docs/inspo/compare-2026-11-19/blind/site-E.jpg	CAKE	warm-editorial	chocolate cake on a stand beside a big serif headline, arched mood tiles on dark, a cake built in four stages, a layer diagram	food-shop
+docs/inspo/awwwards-2026-11-27/sheets/a24-desktop.webp	A24 concept	app-interface	film library as discs, off-white ground, pill nav, rolling counter	events
+docs/inspo/awwwards-2026-11-27/sheets/a24-phone.webp	EXCLUDE	phone view of A24 concept; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/auge-experience-desktop.webp	Auge	giant-type	percent loader, huge condensed wordmark, drifting filmstrip	service
+docs/inspo/awwwards-2026-11-27/sheets/auge-experience-phone.webp	EXCLUDE	phone view of Auge; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/bulletproof-desktop.webp	Bulletproof	giant-type	huge mixed-type headlines, pink accent, ruled work rows, giant name footer	service
+docs/inspo/awwwards-2026-11-27/sheets/bulletproof-phone.webp	EXCLUDE	phone view of Bulletproof; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/cartier-le-choeur-des-pierres-desktop.webp	EXCLUDE	not seen (bot check, access denied or never drew)
+docs/inspo/awwwards-2026-11-27/sheets/cartier-le-choeur-des-pierres-phone.webp	EXCLUDE	not seen (bot check, access denied or never drew)
+docs/inspo/awwwards-2026-11-27/sheets/colonia-zacamil-desktop.webp	EXCLUDE	not seen (bot check, access denied or never drew)
+docs/inspo/awwwards-2026-11-27/sheets/colonia-zacamil-phone.webp	EXCLUDE	not seen (bot check, access denied or never drew)
+docs/inspo/awwwards-2026-11-27/sheets/cominvi-desktop.webp	EXCLUDE	not seen (bot check, access denied or never drew)
+docs/inspo/awwwards-2026-11-27/sheets/cominvi-phone.webp	EXCLUDE	not seen (bot check, access denied or never drew)
+docs/inspo/awwwards-2026-11-27/sheets/cyera-ai-guardian-desktop.webp	Cyera	tech-data	purple game-like campaign, 3D canvas, demo pill	service
+docs/inspo/awwwards-2026-11-27/sheets/cyera-ai-guardian-phone.webp	EXCLUDE	phone view of Cyera; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/edolus-desktop.webp	Edolus	tech-data	headphones gate, dark dithered clouds, initiate button	service
+docs/inspo/awwwards-2026-11-27/sheets/edolus-phone.webp	EXCLUDE	phone view of Edolus; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/emotion-agency-1-desktop.webp	Emotion	soft-gradient	sound gate, lilac ground, 3D scene, rounded type	service
+docs/inspo/awwwards-2026-11-27/sheets/emotion-agency-1-phone.webp	EXCLUDE	phone view of Emotion; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/esr-bespoke-desktop.webp	ESR Bespoke	full-bleed-film	car film opening, dark and white sections, active list item, giant name footer	service
+docs/inspo/awwwards-2026-11-27/sheets/esr-bespoke-phone.webp	EXCLUDE	phone view of ESR Bespoke; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/extrafazant-desktop.webp	Extrafazant	playful-hand-drawn	illustrated hero, coloured picture frames, client logo strip, script logo footer	service
+docs/inspo/awwwards-2026-11-27/sheets/extrafazant-phone.webp	EXCLUDE	phone view of Extrafazant; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/forge-automotive-desktop.webp	Forge Automotive	dark-studio	black enter gate, condensed caps, car photography	service
+docs/inspo/awwwards-2026-11-27/sheets/forge-automotive-phone.webp	EXCLUDE	phone view of Forge Automotive; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/format-desktop.webp	Format	giant-type	poster layouts morphing on scroll, black and white, desktop only	service
+docs/inspo/awwwards-2026-11-27/sheets/format-phone.webp	EXCLUDE	phone view of Format; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/grail-desktop.webp	Grail	dark-studio	black ground, 3D quest scenes, numbered chapters, giant email field	events
+docs/inspo/awwwards-2026-11-27/sheets/grail-phone.webp	EXCLUDE	phone view of Grail; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/heron-ai-desktop.webp	EXCLUDE	not seen (bot check, access denied or never drew)
+docs/inspo/awwwards-2026-11-27/sheets/heron-ai-phone.webp	EXCLUDE	not seen (bot check, access denied or never drew)
+docs/inspo/awwwards-2026-11-27/sheets/house-of-giants-desktop.webp	House of Giants	playful-hand-drawn	mascot illustration, colour bands, ghost blackletter wordmark, pricing	service
+docs/inspo/awwwards-2026-11-27/sheets/house-of-giants-phone.webp	EXCLUDE	phone view of House of Giants; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/huxley-saga-desktop.webp	Huxley	dark-studio	black ground, 3D figure, tiny numbered labels, giant wordmark close	fashion-shop
+docs/inspo/awwwards-2026-11-27/sheets/huxley-saga-phone.webp	EXCLUDE	phone view of Huxley; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/justin-jefferson-desktop.webp	Justin Jefferson	full-bleed-film	light-streak intro, navy and purple sections, logo ribbon, huge condensed type	events
+docs/inspo/awwwards-2026-11-27/sheets/justin-jefferson-phone.webp	EXCLUDE	phone view of Justin Jefferson; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/la-boite-a-slide-desktop.webp	La Boite a Slides	bold-colour	huge type, colour per section, sliding shapes, quote pill button	service
+docs/inspo/awwwards-2026-11-27/sheets/la-boite-a-slide-phone.webp	EXCLUDE	phone view of La Boite a Slides; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/lpas-desktop.webp	LPAS	quiet-minimal	white ground, five coloured service panels, menu pill, page transitions	service
+docs/inspo/awwwards-2026-11-27/sheets/lpas-phone.webp	EXCLUDE	phone view of LPAS; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/mecha-desktop.webp	Mecha	tech-data	huge MECHA wordmark, index list tracking the scroll, raspberry accent, robotics renders	service
+docs/inspo/awwwards-2026-11-27/sheets/mecha-phone.webp	EXCLUDE	phone view of Mecha; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/milledollars-desktop.webp	MilleDollars	full-bleed-film	logo splash, full-screen video reel, tiny labels	events
+docs/inspo/awwwards-2026-11-27/sheets/milledollars-phone.webp	EXCLUDE	phone view of MilleDollars; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/myfrida-the-sweet-world-desktop.webp	MyFrida	bold-colour	whole-screen colour panel per product line, stacked panels, torn edges, flavour word strip	food-shop
+docs/inspo/awwwards-2026-11-27/sheets/myfrida-the-sweet-world-phone.webp	EXCLUDE	phone view of MyFrida; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/neutomni-desktop.webp	Neutomni	bold-colour	red accent, wheel rolling over steps, ticket-shaped prices, mixed-type headline	service
+docs/inspo/awwwards-2026-11-27/sheets/neutomni-phone.webp	EXCLUDE	phone view of Neutomni; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/odyssee-desktop.webp	Odyssee clinic	quiet-minimal	portrait film opening, off-white ground, collage of different-sized photos, pearl wordmark close	beauty
+docs/inspo/awwwards-2026-11-27/sheets/odyssee-phone.webp	EXCLUDE	phone view of Odyssee clinic; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/ours-american-crust-desktop.webp	EXCLUDE	our own site, captured for comparison
+docs/inspo/awwwards-2026-11-27/sheets/ours-american-crust-phone.webp	EXCLUDE	our own site, captured for comparison
+docs/inspo/awwwards-2026-11-27/sheets/ours-the-brown-box-desktop.webp	EXCLUDE	our own site, captured for comparison
+docs/inspo/awwwards-2026-11-27/sheets/ours-the-brown-box-phone.webp	EXCLUDE	our own site, captured for comparison
+docs/inspo/awwwards-2026-11-27/sheets/ours-the-gift-boutique-desktop.webp	EXCLUDE	our own site, captured for comparison
+docs/inspo/awwwards-2026-11-27/sheets/ours-the-gift-boutique-phone.webp	EXCLUDE	our own site, captured for comparison
+docs/inspo/awwwards-2026-11-27/sheets/overworld-audio-desktop.webp	Overworld Audio	dark-studio	enter with sound gate, dark 3D scene, tiny labels	events
+docs/inspo/awwwards-2026-11-27/sheets/overworld-audio-phone.webp	EXCLUDE	phone view of Overworld Audio; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/polpharma-biologics-desktop.webp	Polpharma	soft-gradient	3D molecule, coloured sections, shapes sliding over sections, pinned pillars	service
+docs/inspo/awwwards-2026-11-27/sheets/polpharma-biologics-phone.webp	EXCLUDE	phone view of Polpharma; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/pragen-hatlen-desktop.webp	Pragen Hatlen	dark-studio	wireframe watch intro, dark product shots, bracketed numbered menu, bottom interest bar	fashion-shop
+docs/inspo/awwwards-2026-11-27/sheets/pragen-hatlen-phone.webp	EXCLUDE	phone view of Pragen Hatlen; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/preymaker-desktop.webp	Preymaker	full-bleed-film	showreel opening, big two-across work videos, partner list	events
+docs/inspo/awwwards-2026-11-27/sheets/preymaker-phone.webp	EXCLUDE	phone view of Preymaker; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/psp-production-desktop.webp	PSP Production	bold-colour	pink then dark film then white, condensed type with italic serif, tap to roll	events
+docs/inspo/awwwards-2026-11-27/sheets/psp-production-phone.webp	EXCLUDE	phone view of PSP Production; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/realevate-desktop.webp	Realevate	full-bleed-film	single-screen counter loader, swapping property photos, huge word marquee	rental
+docs/inspo/awwwards-2026-11-27/sheets/realevate-phone.webp	EXCLUDE	phone view of Realevate; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/santal-desktop.webp	Santal	quiet-minimal	architecture photos, text tunnel, black and white, counter loader	place
+docs/inspo/awwwards-2026-11-27/sheets/santal-phone.webp	EXCLUDE	phone view of Santal; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/signal-a-studio-desktop.webp	Signal-A	quiet-minimal	white ground, ruled project rows with hover pictures, footer word strip	service
+docs/inspo/awwwards-2026-11-27/sheets/signal-a-studio-phone.webp	EXCLUDE	phone view of Signal-A; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/spyker-cars-desktop.webp	Spyker	warm-editorial	white ground, car collage, small labels, big text menu	service
+docs/inspo/awwwards-2026-11-27/sheets/spyker-cars-phone.webp	EXCLUDE	phone view of Spyker; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/sweet-tape-desktop.webp	Sweet Tape	bold-colour	lime and green brand colour, 3D tape rolls, giant slogan words	fashion-shop
+docs/inspo/awwwards-2026-11-27/sheets/sweet-tape-phone.webp	EXCLUDE	phone view of Sweet Tape; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/the-vineyard-hotel-desktop.webp	Vineyard Hotel	warm-editorial	full-bleed hotel film, cream and sage bands, booking bar, Sleep Eat Meet Play slider	place,rental
+docs/inspo/awwwards-2026-11-27/sheets/the-vineyard-hotel-phone.webp	EXCLUDE	phone view of Vineyard Hotel; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/the-way-meditation-desktop.webp	The Way	soft-gradient	calm 3D scene, chapter dots, line-by-line text, store badges	trainer
+docs/inspo/awwwards-2026-11-27/sheets/the-way-meditation-phone.webp	EXCLUDE	phone view of The Way; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/twks-1-desktop.webp	twks	dark-studio	black ground, full-bleed campaign photos, tiny caps menu	service
+docs/inspo/awwwards-2026-11-27/sheets/twks-1-phone.webp	EXCLUDE	phone view of twks; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/two26-studio-desktop.webp	Two26	playful-hand-drawn	illustrated hero, orange and cream, drawn path through services, paper testimonial cards	service
+docs/inspo/awwwards-2026-11-27/sheets/two26-studio-phone.webp	EXCLUDE	phone view of Two26; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/unbelievably-crap-desktop.webp	Unbelievably Crap	giant-type	black white red, ink splashes, giant type, desktop only	events
+docs/inspo/awwwards-2026-11-27/sheets/unbelievably-crap-phone.webp	EXCLUDE	phone view of Unbelievably Crap; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/sheets/viv-desktop.webp	ViV	giant-type	photo reshuffle, huge logo, white ground, artist grid	events
+docs/inspo/awwwards-2026-11-27/sheets/viv-phone.webp	EXCLUDE	phone view of ViV; tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/a24-mouse.webp	EXCLUDE	mouse frames (video) of a24 from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/a24-opening.webp	EXCLUDE	opening frames (video) of a24 from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/a24-scroll.webp	EXCLUDE	scroll frames (video) of a24 from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/auge-experience-mouse.webp	EXCLUDE	mouse frames (video) of auge-experience from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/auge-experience-opening.webp	EXCLUDE	opening frames (video) of auge-experience from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/auge-experience-scroll.webp	EXCLUDE	scroll frames (video) of auge-experience from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/bulletproof-mouse.webp	EXCLUDE	mouse frames (video) of bulletproof from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/bulletproof-opening.webp	EXCLUDE	opening frames (video) of bulletproof from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/bulletproof-scroll.webp	EXCLUDE	scroll frames (video) of bulletproof from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/cyera-ai-guardian-mouse.webp	EXCLUDE	mouse frames (video) of cyera-ai-guardian from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/cyera-ai-guardian-opening.webp	EXCLUDE	opening frames (video) of cyera-ai-guardian from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/cyera-ai-guardian-scroll.webp	EXCLUDE	scroll frames (video) of cyera-ai-guardian from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/edolus-mouse.webp	EXCLUDE	mouse frames (video) of edolus from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/edolus-opening.webp	EXCLUDE	opening frames (video) of edolus from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/edolus-scroll.webp	EXCLUDE	scroll frames (video) of edolus from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/emotion-agency-1-mouse.webp	EXCLUDE	mouse frames (video) of emotion-agency-1 from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/emotion-agency-1-opening.webp	EXCLUDE	opening frames (video) of emotion-agency-1 from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/emotion-agency-1-scroll.webp	EXCLUDE	scroll frames (video) of emotion-agency-1 from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/esr-bespoke-mouse.webp	EXCLUDE	mouse frames (video) of esr-bespoke from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/esr-bespoke-opening.webp	EXCLUDE	opening frames (video) of esr-bespoke from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/esr-bespoke-scroll.webp	EXCLUDE	scroll frames (video) of esr-bespoke from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/extrafazant-mouse.webp	EXCLUDE	mouse frames (video) of extrafazant from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/extrafazant-opening.webp	EXCLUDE	opening frames (video) of extrafazant from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/extrafazant-scroll.webp	EXCLUDE	scroll frames (video) of extrafazant from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/forge-automotive-mouse.webp	EXCLUDE	mouse frames (video) of forge-automotive from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/forge-automotive-opening.webp	EXCLUDE	opening frames (video) of forge-automotive from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/forge-automotive-scroll.webp	EXCLUDE	scroll frames (video) of forge-automotive from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/format-mouse.webp	EXCLUDE	mouse frames (video) of format from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/format-opening.webp	EXCLUDE	opening frames (video) of format from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/format-scroll.webp	EXCLUDE	scroll frames (video) of format from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/grail-mouse.webp	EXCLUDE	mouse frames (video) of grail from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/grail-opening.webp	EXCLUDE	opening frames (video) of grail from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/grail-scroll.webp	EXCLUDE	scroll frames (video) of grail from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/house-of-giants-mouse.webp	EXCLUDE	mouse frames (video) of house-of-giants from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/house-of-giants-opening.webp	EXCLUDE	opening frames (video) of house-of-giants from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/house-of-giants-scroll.webp	EXCLUDE	scroll frames (video) of house-of-giants from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/huxley-saga-mouse.webp	EXCLUDE	mouse frames (video) of huxley-saga from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/huxley-saga-opening.webp	EXCLUDE	opening frames (video) of huxley-saga from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/huxley-saga-scroll.webp	EXCLUDE	scroll frames (video) of huxley-saga from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/justin-jefferson-mouse.webp	EXCLUDE	mouse frames (video) of justin-jefferson from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/justin-jefferson-opening.webp	EXCLUDE	opening frames (video) of justin-jefferson from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/justin-jefferson-scroll.webp	EXCLUDE	scroll frames (video) of justin-jefferson from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/la-boite-a-slide-mouse.webp	EXCLUDE	mouse frames (video) of la-boite-a-slide from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/la-boite-a-slide-opening.webp	EXCLUDE	opening frames (video) of la-boite-a-slide from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/la-boite-a-slide-scroll.webp	EXCLUDE	scroll frames (video) of la-boite-a-slide from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/lpas-mouse.webp	EXCLUDE	mouse frames (video) of lpas from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/lpas-opening.webp	EXCLUDE	opening frames (video) of lpas from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/lpas-scroll.webp	EXCLUDE	scroll frames (video) of lpas from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/mecha-mouse.webp	EXCLUDE	mouse frames (video) of mecha from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/mecha-opening.webp	EXCLUDE	opening frames (video) of mecha from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/mecha-scroll.webp	EXCLUDE	scroll frames (video) of mecha from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/milledollars-mouse.webp	EXCLUDE	mouse frames (video) of milledollars from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/milledollars-opening.webp	EXCLUDE	opening frames (video) of milledollars from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/milledollars-scroll.webp	EXCLUDE	scroll frames (video) of milledollars from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/myfrida-the-sweet-world-mouse.webp	EXCLUDE	mouse frames (video) of myfrida-the-sweet-world from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/myfrida-the-sweet-world-opening.webp	EXCLUDE	opening frames (video) of myfrida-the-sweet-world from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/myfrida-the-sweet-world-scroll.webp	EXCLUDE	scroll frames (video) of myfrida-the-sweet-world from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/neutomni-mouse.webp	EXCLUDE	mouse frames (video) of neutomni from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/neutomni-opening.webp	EXCLUDE	opening frames (video) of neutomni from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/neutomni-scroll.webp	EXCLUDE	scroll frames (video) of neutomni from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/odyssee-mouse.webp	EXCLUDE	mouse frames (video) of odyssee from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/odyssee-opening.webp	EXCLUDE	opening frames (video) of odyssee from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/odyssee-scroll.webp	EXCLUDE	scroll frames (video) of odyssee from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/ours-american-crust-mouse.webp	EXCLUDE	mouse frames (video) of ours-american-crust from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/ours-american-crust-opening.webp	EXCLUDE	opening frames (video) of ours-american-crust from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/ours-american-crust-scroll.webp	EXCLUDE	scroll frames (video) of ours-american-crust from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/ours-the-brown-box-mouse.webp	EXCLUDE	mouse frames (video) of ours-the-brown-box from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/ours-the-brown-box-opening.webp	EXCLUDE	opening frames (video) of ours-the-brown-box from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/ours-the-brown-box-scroll.webp	EXCLUDE	scroll frames (video) of ours-the-brown-box from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/ours-the-gift-boutique-mouse.webp	EXCLUDE	mouse frames (video) of ours-the-gift-boutique from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/ours-the-gift-boutique-opening.webp	EXCLUDE	opening frames (video) of ours-the-gift-boutique from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/ours-the-gift-boutique-scroll.webp	EXCLUDE	scroll frames (video) of ours-the-gift-boutique from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/overworld-audio-mouse.webp	EXCLUDE	mouse frames (video) of overworld-audio from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/overworld-audio-opening.webp	EXCLUDE	opening frames (video) of overworld-audio from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/overworld-audio-scroll.webp	EXCLUDE	scroll frames (video) of overworld-audio from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/polpharma-biologics-mouse.webp	EXCLUDE	mouse frames (video) of polpharma-biologics from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/polpharma-biologics-opening.webp	EXCLUDE	opening frames (video) of polpharma-biologics from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/polpharma-biologics-scroll.webp	EXCLUDE	scroll frames (video) of polpharma-biologics from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/pragen-hatlen-mouse.webp	EXCLUDE	mouse frames (video) of pragen-hatlen from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/pragen-hatlen-opening.webp	EXCLUDE	opening frames (video) of pragen-hatlen from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/pragen-hatlen-scroll.webp	EXCLUDE	scroll frames (video) of pragen-hatlen from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/preymaker-mouse.webp	EXCLUDE	mouse frames (video) of preymaker from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/preymaker-opening.webp	EXCLUDE	opening frames (video) of preymaker from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/preymaker-scroll.webp	EXCLUDE	scroll frames (video) of preymaker from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/psp-production-mouse.webp	EXCLUDE	mouse frames (video) of psp-production from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/psp-production-opening.webp	EXCLUDE	opening frames (video) of psp-production from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/psp-production-scroll.webp	EXCLUDE	scroll frames (video) of psp-production from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/realevate-mouse.webp	EXCLUDE	mouse frames (video) of realevate from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/realevate-opening.webp	EXCLUDE	opening frames (video) of realevate from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/realevate-scroll.webp	EXCLUDE	scroll frames (video) of realevate from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/santal-mouse.webp	EXCLUDE	mouse frames (video) of santal from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/santal-opening.webp	EXCLUDE	opening frames (video) of santal from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/santal-scroll.webp	EXCLUDE	scroll frames (video) of santal from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/signal-a-studio-mouse.webp	EXCLUDE	mouse frames (video) of signal-a-studio from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/signal-a-studio-opening.webp	EXCLUDE	opening frames (video) of signal-a-studio from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/signal-a-studio-scroll.webp	EXCLUDE	scroll frames (video) of signal-a-studio from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/spyker-cars-mouse.webp	EXCLUDE	mouse frames (video) of spyker-cars from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/spyker-cars-opening.webp	EXCLUDE	opening frames (video) of spyker-cars from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/spyker-cars-scroll.webp	EXCLUDE	scroll frames (video) of spyker-cars from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/sweet-tape-mouse.webp	EXCLUDE	mouse frames (video) of sweet-tape from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/sweet-tape-opening.webp	EXCLUDE	opening frames (video) of sweet-tape from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/sweet-tape-scroll.webp	EXCLUDE	scroll frames (video) of sweet-tape from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/the-vineyard-hotel-mouse.webp	EXCLUDE	mouse frames (video) of the-vineyard-hotel from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/the-vineyard-hotel-opening.webp	EXCLUDE	opening frames (video) of the-vineyard-hotel from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/the-vineyard-hotel-scroll.webp	EXCLUDE	scroll frames (video) of the-vineyard-hotel from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/the-way-meditation-mouse.webp	EXCLUDE	mouse frames (video) of the-way-meditation from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/the-way-meditation-opening.webp	EXCLUDE	opening frames (video) of the-way-meditation from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/the-way-meditation-scroll.webp	EXCLUDE	scroll frames (video) of the-way-meditation from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/twks-1-mouse.webp	EXCLUDE	mouse frames (video) of twks-1 from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/twks-1-opening.webp	EXCLUDE	opening frames (video) of twks-1 from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/twks-1-scroll.webp	EXCLUDE	scroll frames (video) of twks-1 from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/two26-studio-mouse.webp	EXCLUDE	mouse frames (video) of two26-studio from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/two26-studio-opening.webp	EXCLUDE	opening frames (video) of two26-studio from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/two26-studio-scroll.webp	EXCLUDE	scroll frames (video) of two26-studio from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/unbelievably-crap-mouse.webp	EXCLUDE	mouse frames (video) of unbelievably-crap from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/unbelievably-crap-opening.webp	EXCLUDE	opening frames (video) of unbelievably-crap from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/unbelievably-crap-scroll.webp	EXCLUDE	scroll frames (video) of unbelievably-crap from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/viv-mouse.webp	EXCLUDE	mouse frames (video) of viv from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/viv-opening.webp	EXCLUDE	opening frames (video) of viv from the motion study; its look is tagged on its desktop sheet
+docs/inspo/awwwards-2026-11-27/motion/viv-scroll.webp	EXCLUDE	scroll frames (video) of viv from the motion study; its look is tagged on its desktop sheet
+docs/inspo/videos-2026-11-28/ai-labs-three-mockups.jpg	EXCLUDE	frame from a design video (three AI mockups), not a real site
+docs/inspo/videos-2026-11-28/ben-ai-picker-storyboard-scroll-story.jpg	EXCLUDE	frames from a design video (picker, storyboard, his own page)

@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { adJudged, adPicked } from './judges.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const DIR = path.join(ROOT, 'docs', 'ads', 'blueprints');
@@ -94,10 +95,28 @@ function problems(name, upTo, finished) {
         if (!sc) out.push(`stage ${s.n}, ${it.id}: write "Score: N" on the library's 1 to 5 scale`);
         // Tzvi can send a lower score himself; the answer then says so, and --note puts it in the commit (16 Nov 2026).
         else if (Number(sc[1]) < 5 && !SENT_ANYWAY.test(g.plan)) out.push(`stage ${s.n}, ${it.id}: scored ${sc[1]}; under 5 goes back to stage 1, not to anyone's phone`);
+        // A29.4 (28 Nov 2026): a blueprint that has the A29.4 line takes its score from judges who did not make the ad.
+        if (sc && got.has('A29.4') && !/^n\/a:/i.test(got.get('A29.4').plan || '')) {
+          const jf = path.join(ROOT, 'docs', 'ads', 'gen', name, 'judges.md');
+          const j = fs.existsSync(jf) ? adJudged(fs.readFileSync(jf, 'utf8'), it.id) : { why: `no docs/ads/gen/${name}/judges.md (two fresh judges, node scripts/judges.mjs --ad-brief)` };
+          if (j.why) out.push(`stage ${s.n}, ${it.id}: ${j.why}`);
+          else if (Number(sc[1]) > j.median) out.push(`stage ${s.n}, ${it.id}: "Score: ${sc[1]}" is above the judges' median ${j.median}; write their score`);
+        }
       }
       if (HEADLINE_RULES.has(it.id) && !/^n\/a:/i.test(g.plan)) {
         const n = new Set([...g.plan.matchAll(/(?:^|\s)([1-9])\)/g)].map((x) => x[1])).size;
         if (n < 5 || !/chosen:\s*\d/i.test(g.plan)) out.push(`stage ${s.n}, ${it.id}: write five numbered headlines 1) to 5), strike each failing one with its reason, and "Chosen: N" (found ${n} numbered)`);
+        // A29.4 (28 Nov 2026): fresh judges pick from the survivors, unless Tzvi picked it himself ("Tzvi: N").
+        const ch = /chosen:\s*(\d+)/i.exec(g.plan);
+        // His own pick counts only when it names the same headline as "Chosen" ("Tzvi: 3", "Tzvi picked headline 3").
+        const tz = /tzvi(?:\s+(?:picked|chose))?\s*:?\s*(?:headline\s*)?(\d+)/i.exec(g.plan);
+        if (ch && tz && tz[1] !== ch[1]) out.push(`stage ${s.n}, ${it.id}: "Tzvi: ${tz[1]}" and "Chosen: ${ch[1]}" name different headlines`);
+        if (ch && got.has('A29.4') && !/^n\/a:/i.test(got.get('A29.4').plan || '') && !(tz && tz[1] === ch[1])) {
+          const jf = path.join(ROOT, 'docs', 'ads', 'gen', name, 'judges.md');
+          const j = fs.existsSync(jf) ? adPicked(fs.readFileSync(jf, 'utf8')) : { why: `no docs/ads/gen/${name}/judges.md (two fresh judges pick the headline, node scripts/judges.mjs --headline-brief)` };
+          if (j.why) out.push(`stage ${s.n}, ${it.id}: ${j.why}`);
+          else if (!j.best.includes(Number(ch[1]))) out.push(`stage ${s.n}, ${it.id}: "Chosen: ${ch[1]}" but the judges picked ${j.picks.join(', ')}; build their pick (or Tzvi's)`);
+        }
       }
       if (STRANGER_RULES.has(it.id) && !/^n\/a:/i.test(g.plan) && !/a stranger reads:/i.test(g.plan)) out.push(`stage ${s.n}, ${it.id}: write "A stranger reads:" and what someone who never heard of the business takes from the headline alone`);
       // The layout picture exists before the picture is paid for, and the gen script uses it (A3.11, 10 Nov 2026).

@@ -2,53 +2,55 @@
 
 <!-- contents: made by scripts/contents.mjs, do not edit by hand -->
 Sections (line each starts on; read with that offset):
-- 69: 0. Use the same tools (this is what gives the full capability)
-- 162: 0b. Build order (learned from the last builds, Tzvi 15 Oct 2026)
-- 240: 2. Facts: only theirs
-- 309: 5. How to write
-- 354: 3b. The category checklist (what the best real sites share)
-- 381: 3. (cont.) The sections every page has (Tzvi, 6 Oct 2026)
-- 404: 3c. From the design and persuasion study (Tzvi, 7 Oct 2026)
-- 447: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
-- 486: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
-- 516: 3g. From the six design videos (Tzvi, 14 Oct 2026)
-- 577: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after the PULP video)
-- 647: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
-- 669: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
-- 764: 3k. A website, not a page (Tzvi, 19 Oct 2026)
-- 827: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
-- 859: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
-- 886: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
-- 929: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
-- 962: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
-- 1020: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
-- 1044: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
-- 1072: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
-- 1151: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
-- 1155: 3v. Real-website structure, and effects to choose from (Tzvi, 1 Nov 2026)
-- 1167: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
-- 1177: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 1192: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 1204: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 1211: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 1223: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 1234: 3bb. Small touches (Tzvi, 12 Nov 2026)
-- 1246: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
-- 1253: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
-- 1266: 3ae. One part leads into the next (Tzvi, 18 Nov 2026)
-- 1275: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
-- 1286: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
-- 1298: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
-- 1315: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1329: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1389: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1402: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1424: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1446: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1454: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1487: 5a. Design and story (from rules 5a, 5b and 8)
-- 1517: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1540: 3a. (cont.) Look through it, fix it, then show it
+- 71: 0. Use the same tools (this is what gives the full capability)
+- 164: 0b. Build order (learned from the last builds, Tzvi 15 Oct 2026)
+- 242: 2. Facts: only theirs
+- 311: 5. How to write
+- 356: 3b. The category checklist (what the best real sites share)
+- 383: 3. (cont.) The sections every page has (Tzvi, 6 Oct 2026)
+- 406: 3c. From the design and persuasion study (Tzvi, 7 Oct 2026)
+- 449: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
+- 488: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
+- 518: 3g. From the six design videos (Tzvi, 14 Oct 2026)
+- 579: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after the PULP video)
+- 649: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
+- 671: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
+- 766: 3k. A website, not a page (Tzvi, 19 Oct 2026)
+- 829: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
+- 861: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
+- 888: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
+- 931: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
+- 964: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
+- 1022: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
+- 1046: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
+- 1074: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
+- 1153: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
+- 1157: 3v. Real-website structure, and effects to choose from (Tzvi, 1 Nov 2026)
+- 1169: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
+- 1179: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
+- 1194: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 1206: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 1213: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 1225: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 1236: 3bb. Small touches (Tzvi, 12 Nov 2026)
+- 1248: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
+- 1255: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
+- 1268: 3ae. One part leads into the next (Tzvi, 18 Nov 2026)
+- 1277: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
+- 1288: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
+- 1300: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
+- 1317: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
+- 1331: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1405: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1418: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1440: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1462: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1485: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1494: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1502: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1535: 5a. Design and story (from rules 5a, 5b and 8)
+- 1565: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1588: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1341,6 +1343,8 @@ Full text: reference/full-rules.md section 3aj. Not asked of a site published be
    motion and wow (unique, memorable, eye-catching) from 1 to 5 from compare.jpg, the kept inspo and Pinterest pictures and, for motion, the preview video's contact sheet, one
    `Judge N:` line each; a third judge when two differ by more than 1. The median per area plus Tzvi's calibration
    (docs/judge-calibration.json, his verdicts) gives `Rating:`: 4 or more, no area under 3.5 (scripts/judges.mjs).
+   Each judge ends `Remember: <what a visitor would retell of the first screen>` or `nothing`; most saying nothing
+   fails whatever the rating (judgings from 28 Nov 2026).
 5. inspo-beside.py measures colour against the inspo on a 4x4 grid; shot_seen quotes it (greyer than -0.08 or more
    saturated than +0.15 is fixed or explained).
 6. FEEDBACK.md from the first message: Tzvi's exact words, `- open:` until `- done: ... proof: <file>`. Nothing is
@@ -1383,8 +1387,20 @@ Full text: reference/full-rules.md section 3aj. Not asked of a site published be
 21. A judged first screen shows its event: a still of a clip's key frame, a code event built as it runs, never grey
     with a caption (check-three-apart: PLACEHOLDER).
 22. The strongest ideas are scored on paper (a coded layout sketch and the motion steps) by one fresh judge before they
-    are built; under 4 is changed first (gen/board/judged.md `## Ideas on paper`, check-concept, Paper).
+    are built; under 4 is changed first (gen/board/judged.md `## Ideas on paper`, check-concept, Paper). When the
+    round's best idea is under 4, the changed ideas are scored again on paper before building.
     (19 to 22: Tzvi, 27 Nov 2026, Boxed Israel's first screens at 3.5.)
+23. CONCEPT.md `- weakest:` names the product's dullest-looking item in the owner's photos and how the ideas keep it
+    from leading (a crop, a styled hero shot, another box as hero), given to the ideas writer (check-concept, Weakest).
+24. When every screen is 3.5 or more, the two judges pick different winners and the last round moved each by half a
+    point or less, stop: `- split:` and `Rating:` lines in judged.md, the split on the board, Tzvi decides (Judged).
+25. The owner message asks for a 10 to 20 second phone video of their hand giving the product over or using it.
+    (23 to 25: Tzvi, 27 Nov 2026, from Boxed Israel's four rounds.)
+26. Before fixing toward 4, two fresh judges score the two top sites and our three screens blind as stills; the
+    references' median wow is the target (judged.md `## Calibration`, check-concept, Calibration).
+27. A mix of first screens is scored on paper beside its built parents and built only when it beats the best parent.
+28. Film sites ask how phones get the film with the first board; `- phones:` quotes Tzvi (check-concept, Phones).
+    (26 to 28: Tzvi, 28 Nov 2026, from Boxed Israel's calibration.)
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
 
@@ -1442,6 +1458,38 @@ proposed rule (3aj.6).
    site order shows "Ordered:" (names only, from the API) and "Order this" fills the basket; hidden with no review.
 6. Every new WhatsApp order page loads `scrollcraft/starter/qr.js` before `shop.js`: after Send, laptops only, a QR of
    the same message for the phone (none over 1,500 characters).
+
+## 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+
+Full text: reference/full-rules.md section 3an; study and sheets in docs/inspo/awwwards-2026-11-27. New sites only.
+Checked by `scripts/check-award-body.mjs` (run by publish-page).
+1. Keep the starter `site.js` smooth-scroll block: the wheel eases on a laptop, off on touch and reduced motion (SMOOTH).
+2. No row of three or more equal boxes for facts or steps, no grid of six or more equal photo tiles: facts and steps as
+   ruled rows, a band or one per screen; past work as a collage. Product cards with a price or Add stay equal (BOXES).
+3. On the menu of 3ai: the next section slides over the last (`data-over`), a rounded sheet or stacked full-screen
+   product panels; a plain stack on a phone.
+4. At most one strip that moves by itself (`data-strip`): real facts only, slow, paused on hover, still with reduced
+   motion, one of the three treatments (STRIP). Loaders, percent counters and "enter" gates are not copied.
+5. A film opening arrives in steps within 2 s before any scroll: the picture fades in and settles, the headline rises in
+   (starter site.css; check-film-arrival STILL, LATE).
+6. The section after the scroll film is `data-over`: on a laptop it slides up over the film's last picture, never a
+   plain cut; a plain stack on a phone (starter site.css and film.js; check-film-arrival CUT).
+7. On the menu of 3ai: the page lifts off its footer (`.foot data-lift` after `main`) holding the closing name, laptop only.
+8 to 11. Also on the menu of 3ai, each one of the three: the opening photo shrinks into a frame as the story writes in
+   (Vineyard); one full-screen colour panel per product line wiping up over the last (MyFrida); the same giant name
+   opens and closes the page (ESR); a small mark of the business trails down the margin (House of Giants). Laptop
+   first, plain on a phone. Starter code: `choices.js` (`data-shrink`, `body data-trail`) and site.css (`.panel`
+   with `--panel`, `.giant` in both places); test page `scrollcraft/starter/choices-test.html`. Each panel's line
+   gets its own photo through scripts/hf.py when the owner has one for all. The trail is checked (TRAIL).
+
+## 3ao. From two design videos (Tzvi, 28 Nov 2026)
+
+Full text: reference/full-rules.md section 3ao; notes and frames in docs/inspo/videos-2026-11-28. New sites only.
+1. On the menu of 3ai: the story ends at the button. One device of the business's own (a checklist, a box filling, a
+   route) advances a step a section, every step real, and its last step is the call to action (Ben AI's to-do list:
+   "One task left." over the Join button). Starts after the film when there is one; same on a phone.
+2. With a film: the key moment (3h.21.2) is three stills A, B and C on part D of the board, Tzvi's pick tagged
+   `IN FILM`, the others kept. Part D gives each clip its words on screen and `sound: silent`.
 
 ## 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
 

@@ -22,6 +22,8 @@
  *
  *   node scripts/judges.mjs --brief             prints the brief every judge is given, word for word
  *   node scripts/judges.mjs --brief-variants    the brief for ranking versions of one screen (scripts/variants-sheet.mjs, 3aj.18)
+ *   node scripts/judges.mjs --ad-brief          the brief for an ad's judges (ad rule A29.4; ad-blueprint.mjs reads their file)
+ *   node scripts/judges.mjs --headline-brief    the brief for the judges who pick an ad's headline (A2.11 with A29.4)
  *   node scripts/judges.mjs <build-folder>      prints the rating and the feedback state; exit 1 on a problem.
  *   node scripts/judges.mjs <file.md>           rates one judging file, such as gen/board/judged.md (rules 3aj.10).
  */
@@ -53,7 +55,9 @@ Scale: 5 one of the most striking sites of its kind anywhere; 4 clearly professi
 references; 3 a decent but forgettable small-business site. Be strict; compare directly with the references.
 Answer with one line first, exactly:
 Judge: layout N, light N, colour N, type N, detail N, motion N, wow N
-then up to 5 short bullets: what would most make the site more striking, naming the screen.`;
+then up to 5 short bullets: what would most make the site more striking, naming the screen.
+Last, one line exactly: Remember: <what a visitor would tell a friend about the FIRST screen, in under ten words>,
+or "Remember: nothing" if nothing on it would be retold.`;
 // Versions of one screen side by side (rules 3aj.18, 27 Nov 2026): the judges rank them before one is chosen, so a
 // fix is chosen with everything that sits on it, never judged alone after the build
 export const VARIANTS_BRIEF = `You are a design judge. You did not build this site and have no stake in it.
@@ -65,6 +69,28 @@ A: layout N, light N, colour N, type N, wow N
 B: layout N, light N, colour N, type N, wow N
 then one line "Best: <letter>" and up to 3 short bullets: what the best one still needs, and what the others do
 better that it should take.`;
+// Ads are judged by someone who did not make them too (Tzvi, 28 Nov 2026: "Yes for ads"; ad rule A29.4). The maker
+// used to write its own "Score: N" for A9.7, A10.7 and A10.8, and the maker is the judge most easily convinced.
+export const AD_JUDGE_BRIEF = `You are an ad judge. You did not make this ad and have no stake in it.
+You are shown one sheet: our ad (or the sketch of its planned last frame) beside ads that scored 5 of 5 in our library
+of the best real ads (or, for a moving ad, six of its frames above three 5/5 moving ads). Judge only what is on the sheet; you are not told why it was made.
+Score it on the library's scale, 1 to 5, half points allowed: 5 stops the scroll as well as those references, one idea
+you get in a second, the product the hero; 4 professional but you would scroll past; 3 a good photo with a headline;
+2 or 1 cluttered, unclear or bland. A moving ad: a 5 acts one idea out (it builds, falls in, gets eaten, splits);
+words appearing over a still photo is a 3. Be strict; compare directly with the references.
+Answer with one line first, exactly:
+Judge: N
+then up to 3 short bullets: what would most lift it to a 5.`;
+// The headline picked by someone who did not write it (A2.11 with A29.4, 28 Nov 2026). The judge gets the business's
+// facts and the numbered headlines that survived A2.11's cut, never the writer's reasons or favourite.
+export const AD_HEADLINE_BRIEF = `You are a headline judge. You did not write these headlines and have no stake in them.
+You are given what the business is and sells (facts only) and a few numbered headlines for its ad.
+Pick the one that works best on a phone feed: a stranger who never heard of the business knows from it alone what is
+offered and why they would want it; short (2 to 6 words is best); intriguing, so it stops the scroll; in plain words
+a person would say. A pun only counts if the offer is still clear without knowing the business.
+Answer with one line first, exactly:
+Judge: pick N
+then up to 3 short bullets: why it beats the others, and what would make it stronger.`;
 const median = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 export function calibration() {
@@ -95,7 +121,73 @@ export function judgeReview(text) {
   const why = rating < 4 ? `rated ${rating} of 5 after calibration ${off.toFixed(2)} (areas ${areas.map((a) => `${a} ${med[a]}`).join(', ')}): fix the lowest and judge again until 4 (3aj.4)`
     : low.length ? `${low.join(', ')} under 3.5 after calibration: one weak area cannot hide behind the rest (3aj.4)`
     : !(Math.abs(said - rating) < 0.06) ? `review.md's "Rating:" line must say ${rating}/5 (median per area, calibration ${off.toFixed(2)})` : '';
-  return { why, rating, med, off };
+  // what a visitor would retell about the first screen (Tzvi, 28 Nov 2026, from Cakes by Tova: ten rounds of polish
+  // left a forgettable opening at 3.4). Judgings from before this line was asked have none and are not held to it.
+  const tell = (text.slice(Math.max(0, last)).match(/^Remembers*:.*$/gim) || []).map((l) => l.replace(/^Remembers*:s*/i, '').trim());
+  const blank = tell.filter((t) => /^(?:nothing|none|-|).?$/i.test(t)).length;
+  const forget = tell.length >= 2 && blank * 2 > tell.length
+    ? `${blank} of ${tell.length} judges would remember nothing of the first screen: give the opening one idea of the business's own before polishing the rest (3aj.4)` : '';
+  return { why: why || forget, rating, med, off, tell };
+}
+
+// An ad's judging file (docs/ads/gen/<name>/judges.md, A29.4). Per rule, the sheet the judges saw, then each judge's
+// own answer kept whole, its first line and the bullets under it, so a number nobody said cannot pass as a judge:
+//   A9.7 sheet: docs/ads/gen/<name>/vs-library.jpg
+//   A9.7 Judge 1: 4.5
+//     - the cup is a third of the width; make it the hero
+//   A9.7 Judge 2: 5
+//     - ...
+// A headline pick (A2.11) is the same with "A2.11 headlines: 1) ... 2) ..." and "A2.11 Judge 1: pick 3".
+const LEAD = '^\\s*(?:[-*]\\s*)?';   // a line may be written as a bullet itself
+function judgeBlocks(text, id, value, needSheet = true) {
+  const esc = id.replace(/\./g, '\\.'), lines = text.split(/\r?\n/), by = new Map();
+  const head = new RegExp(`${LEAD}${esc}\\s+Judge\\s*(\\d+)\\s*:\\s*${value}`, 'i');
+  const other = /^\s*(?:[-*]\s*)?A\d+[\w.]*\s+(?:Judge\s*\d+|sheet|headlines)\s*:/i;   // the next judge's line or another rule's
+  for (let i = 0; i < lines.length; i++) {
+    const m = head.exec(lines[i]); if (!m) continue;
+    const words = [];
+    for (let k = i + 1; k < lines.length; k++) {
+      if (other.test(lines[k])) break;
+      if (!lines[k].trim()) { if (words.length) break; continue; }   // a blank line before the bullets is allowed
+      if (/^\s*[-*]\s+\S/.test(lines[k])) words.push(lines[k].trim()); else break;
+    }
+    by.set(m[1], { v: Number(m[2]), words });   // one answer per judge number: a pasted line twice is still one judge
+  }
+  const sheet = (new RegExp(`${LEAD}${esc}\\s+sheet\\s*:\\s*\`?([^\\s\`]+)`, 'im').exec(text) || [])[1];
+  const problems = [];
+  if (!sheet && needSheet) problems.push(`no "${id} sheet: <file>" line naming the sheet the judges saw`);
+  else if (sheet && !/\.(?:jpe?g|png|webp|gif|mp4)$/i.test(sheet)) problems.push(`${id} sheet ${sheet} is not a picture or video`);
+  else if (sheet && !fs.existsSync(path.resolve(ROOT, sheet))) problems.push(`${id} sheet ${sheet} does not exist`);
+  const mute = [...by].filter(([, j]) => !j.words.length).map(([k]) => k);
+  if (mute.length) problems.push(`${id} judge ${mute.join(', ')} has no words of its own under its line (keep each judge's bullets)`);
+  return { by, problems };
+}
+export function adJudged(text, id) {
+  const { by, problems } = judgeBlocks(text, id, '(\\d+(?:\\.\\d+)?)');
+  if (problems.length) return { why: `${problems.join('; ')} (A29.4)` };
+  const bad = [...by].filter(([, j]) => !(j.v >= 1 && j.v <= 5));
+  if (bad.length) return { why: `${id} judge ${bad.map(([k, j]) => `${k} gave ${j.v}`).join(', ')}: scores run from 1 to 5 (A29.4)` };
+  const v = [...by.values()].map((j) => j.v);
+  if (v.length < 2) return { why: `${v.length} "${id} Judge N: score" line(s); two fresh judges that did not make the ad (A29.4)` };
+  if (Math.max(...v) - Math.min(...v) > 1 && v.length < 3) return { why: `${id} judges differ by more than 1 (${v.join(', ')}): ask a third (A29.4)` };
+  return { median: median(v), why: '' };
+}
+// The headline picked by fresh judges (A2.11 with A29.4): each answers "pick N" from the numbered headlines that
+// survived the cut; the chosen one must be the most picked. Two judges who disagree call a third, as scores do.
+export function adPicked(text, id = 'A2.11') {
+  const { by, problems } = judgeBlocks(text, id, 'pick\\s*(\\d+)', false);   // headlines are words: no sheet needed
+  const shown = new RegExp(`${LEAD}${id.replace(/\./g, '\\.')}\\s+headlines\\s*:(.*)$`, 'im').exec(text);
+  if (!shown) problems.push(`no "${id} headlines: 1) ... 2) ..." line with what the judges were shown`);
+  if (problems.length) return { why: `${problems.join('; ')} (A29.4)`, picks: [] };
+  const offered = new Set([...shown[1].matchAll(/(?:^|\s)(\d+)\)/g)].map((m) => Number(m[1])));
+  const picks = [...by.values()].map((j) => j.v);
+  const stray = picks.filter((p) => !offered.has(p));
+  if (stray.length) return { why: `${id} pick ${stray.join(', ')} is not one of the headlines shown (${[...offered].join(', ')}) (A29.4)`, picks };
+  if (picks.length < 2) return { why: `${picks.length} "${id} Judge N: pick K" line(s); two fresh judges pick the headline (A29.4)`, picks };
+  const count = {}; for (const p of picks) count[p] = (count[p] || 0) + 1;
+  const top = Math.max(...Object.values(count));
+  if (top === 1 && picks.length < 3) return { why: `${id} the two judges picked different headlines (${picks.join(', ')}): ask a third (A29.4)`, picks };
+  return { why: '', picks, best: Object.keys(count).filter((k) => count[k] === top).map(Number) };
 }
 
 export function feedbackProblems(dir) {
@@ -113,6 +205,8 @@ export function feedbackProblems(dir) {
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
   if (process.argv[2] === '--brief') { console.log(JUDGE_BRIEF); process.exit(0); }
   if (process.argv[2] === '--brief-variants') { console.log(VARIANTS_BRIEF); process.exit(0); }
+  if (process.argv[2] === '--ad-brief') { console.log(AD_JUDGE_BRIEF); process.exit(0); }
+  if (process.argv[2] === '--headline-brief') { console.log(AD_HEADLINE_BRIEF); process.exit(0); }
   const dir = process.argv[2] && (fs.existsSync(process.argv[2]) ? process.argv[2] : path.join(ROOT, 'scrollcraft', 'builds', process.argv[2]));
   if (!dir) { console.error('usage: node scripts/judges.mjs <build-folder>'); process.exit(2); }
   // a judging file on its own, such as a build's gen/board/judged.md (rules 3aj.10): only the rating, no feedback check
