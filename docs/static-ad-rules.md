@@ -961,4 +961,12 @@ sheet lays out every beat as Ben's storyboard does: its number, its time (0:00 t
 spoken line; ours are the words on screen), what moves and what causes it (A10.12), and a `Sound:` line ("silent"
 is an answer: an ad needs no sound to be followed, A10.4). Each shot (A10.16 lists them; one for a single-shot ad)
 gets three options, A, B and C, each a still with one line, as Ben's film gives its Opening and its Hero three
-each; Tzvi's pick is tagged `IN AD` and the others stay on the sheet for reference. The A10.17 sentence ("and then") is the sheet's caption.
+each; Tzvi's pick is tagged `IN AD` and the others stay on the sheet for reference.
+
+**Judges who did not make it (A29.4, Tzvi 28 Nov 2026: "Yes for ads").** Sites have been judged by fresh subagents
+since 22 Nov (page rules 3aj.4), and today's study said it again: "the agent that built a design is the worst judge
+of it" (AI Labs, from Leon Lin), and Cook's critics see "only the side-by-side images and the rubric". Our ads still
+wrote their own "Score: N" for A9.7, A10.7 and A10.8. Now two fresh Sonnet subagents each get the comparison sheet
+and the brief from `node scripts/judges.mjs --ad-brief`, nothing else, and answer `Judge: N`. Their lines go in
+`docs/ads/gen/<name>/judges.md` (`A9.7 Judge 1: 4.5`, `A9.7 Judge 2: 5`); when two differ by more than 1, a third is
+asked. The score written in the blueprint is their median or lower, and `ad-blueprint.mjs` refuses a higher one. The A10.17 sentence ("and then") is the sheet's caption.

@@ -751,6 +751,15 @@
    "status": "planned"
   },
   {
+   "id": "A29.4",
+   "rule": "Every ad score (A9.7, A10.7, A10.8) comes from two fresh judges that did not make the ad, a third when they differ by more than 1; the score written is their median or lower",
+   "how": ["ASK"],
+   "built_by": "scripts/judges.mjs --ad-brief and adJudged(); docs/ads/gen/<name>/judges.md",
+   "confirmed_by": "scripts/ad-blueprint.mjs --done refuses a missing judges.md, fewer than two judges, a spread over 1 with two, or a score above the median",
+   "retried": false,
+   "status": "built"
+  },
+  {
    "id": "A9.6",
    "rule": "Added copies of the product match the real photo",
    "how": [

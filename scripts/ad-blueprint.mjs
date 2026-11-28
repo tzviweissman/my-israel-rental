@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { adJudged } from './judges.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const DIR = path.join(ROOT, 'docs', 'ads', 'blueprints');
@@ -94,6 +95,13 @@ function problems(name, upTo, finished) {
         if (!sc) out.push(`stage ${s.n}, ${it.id}: write "Score: N" on the library's 1 to 5 scale`);
         // Tzvi can send a lower score himself; the answer then says so, and --note puts it in the commit (16 Nov 2026).
         else if (Number(sc[1]) < 5 && !SENT_ANYWAY.test(g.plan)) out.push(`stage ${s.n}, ${it.id}: scored ${sc[1]}; under 5 goes back to stage 1, not to anyone's phone`);
+        // A29.4 (28 Nov 2026): a blueprint that has the A29.4 line takes its score from judges who did not make the ad.
+        if (sc && got.has('A29.4') && !/^n\/a:/i.test(got.get('A29.4').plan || '')) {
+          const jf = path.join(ROOT, 'docs', 'ads', 'gen', name, 'judges.md');
+          const j = fs.existsSync(jf) ? adJudged(fs.readFileSync(jf, 'utf8'), it.id) : { why: `no docs/ads/gen/${name}/judges.md (two fresh judges, node scripts/judges.mjs --ad-brief)` };
+          if (j.why) out.push(`stage ${s.n}, ${it.id}: ${j.why}`);
+          else if (Number(sc[1]) > j.median) out.push(`stage ${s.n}, ${it.id}: "Score: ${sc[1]}" is above the judges' median ${j.median}; write their score`);
+        }
       }
       if (HEADLINE_RULES.has(it.id) && !/^n\/a:/i.test(g.plan)) {
         const n = new Set([...g.plan.matchAll(/(?:^|\s)([1-9])\)/g)].map((x) => x[1])).size;

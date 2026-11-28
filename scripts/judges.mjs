@@ -22,6 +22,7 @@
  *
  *   node scripts/judges.mjs --brief             prints the brief every judge is given, word for word
  *   node scripts/judges.mjs --brief-variants    the brief for ranking versions of one screen (scripts/variants-sheet.mjs, 3aj.18)
+ *   node scripts/judges.mjs --ad-brief          the brief for an ad's judges (ad rule A29.4; ad-blueprint.mjs reads their file)
  *   node scripts/judges.mjs <build-folder>      prints the rating and the feedback state; exit 1 on a problem.
  *   node scripts/judges.mjs <file.md>           rates one judging file, such as gen/board/judged.md (rules 3aj.10).
  */
@@ -65,6 +66,18 @@ A: layout N, light N, colour N, type N, wow N
 B: layout N, light N, colour N, type N, wow N
 then one line "Best: <letter>" and up to 3 short bullets: what the best one still needs, and what the others do
 better that it should take.`;
+// Ads are judged by someone who did not make them too (Tzvi, 28 Nov 2026: "Yes for ads"; ad rule A29.4). The maker
+// used to write its own "Score: N" for A9.7, A10.7 and A10.8, and the maker is the judge most easily convinced.
+export const AD_JUDGE_BRIEF = `You are an ad judge. You did not make this ad and have no stake in it.
+You are shown one sheet: our ad (or the sketch of its planned last frame) beside ads that scored 5 of 5 in our library
+of the best real ads (or, for a moving ad, six of its frames above three 5/5 moving ads). Judge only what is on the sheet; you are not told why it was made.
+Score it on the library's scale, 1 to 5, half points allowed: 5 stops the scroll as well as those references, one idea
+you get in a second, the product the hero; 4 professional but you would scroll past; 3 a good photo with a headline;
+2 or 1 cluttered, unclear or bland. A moving ad: a 5 acts one idea out (it builds, falls in, gets eaten, splits);
+words appearing over a still photo is a 3. Be strict; compare directly with the references.
+Answer with one line first, exactly:
+Judge: N
+then up to 3 short bullets: what would most lift it to a 5.`;
 const median = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 export function calibration() {
@@ -98,6 +111,21 @@ export function judgeReview(text) {
   return { why, rating, med, off };
 }
 
+// An ad's judging file (docs/ads/gen/<name>/judges.md, A29.4): lines "A9.7 Judge 1: 4.5", one per fresh judge per
+// rule. Two judges at least, a third when two differ by more than 1; the score is their median.
+export function adJudged(text, id) {
+  const esc = id.replace('.', '\\.');
+  // one score per judge number (a pasted line twice is still one judge), each from 1 to 5
+  const by = new Map();
+  for (const m of text.matchAll(new RegExp(`^\\s*(?:[-*]\\s*)?${esc}\\s+Judge\\s*(\\d+)\\s*:\\s*(\\d+(?:\\.\\d+)?)`, 'gim'))) by.set(m[1], Number(m[2]));
+  const bad = [...by].filter(([, x]) => !(x >= 1 && x <= 5));
+  if (bad.length) return { why: `${id} judge ${bad.map(([k, x]) => `${k} gave ${x}`).join(', ')}: scores run from 1 to 5 (A29.4)` };
+  const v = [...by.values()];
+  if (v.length < 2) return { why: `${v.length} "${id} Judge N: score" line(s); two fresh judges that did not make the ad (A29.4)` };
+  if (Math.max(...v) - Math.min(...v) > 1 && v.length < 3) return { why: `${id} judges differ by more than 1 (${v.join(', ')}): ask a third (A29.4)` };
+  return { median: median(v), why: '' };
+}
+
 export function feedbackProblems(dir) {
   const f = path.join(dir, 'FEEDBACK.md');
   if (!fs.existsSync(f)) return ['no FEEDBACK.md: Tzvi\'s corrections about this build, his exact words, one "- open:" or "- done: ... proof: <file>" line each, or "- none yet" (3aj.6)'];
@@ -113,6 +141,7 @@ export function feedbackProblems(dir) {
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
   if (process.argv[2] === '--brief') { console.log(JUDGE_BRIEF); process.exit(0); }
   if (process.argv[2] === '--brief-variants') { console.log(VARIANTS_BRIEF); process.exit(0); }
+  if (process.argv[2] === '--ad-brief') { console.log(AD_JUDGE_BRIEF); process.exit(0); }
   const dir = process.argv[2] && (fs.existsSync(process.argv[2]) ? process.argv[2] : path.join(ROOT, 'scrollcraft', 'builds', process.argv[2]));
   if (!dir) { console.error('usage: node scripts/judges.mjs <build-folder>'); process.exit(2); }
   // a judging file on its own, such as a build's gen/board/judged.md (rules 3aj.10): only the rating, no feedback check
