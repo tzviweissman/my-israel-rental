@@ -46,6 +46,15 @@ generate what looks significantly better than code, spend in the report (§0,
   This is the one exception to "subagents run on Sonnet".
 - **Building on this session's model** (Opus, medium effort). Searches, and
   phase 9's reviewer and judges, stay on Sonnet.
+- **Every brief to a subagent ends with three lines** (from Anthropic's "Rethinking Claude Code Best Practices"
+  talk, 27 Nov 2026): *Done when:* the finish in plain words (a script's last line, a file that exists, a count);
+  *Check:* one check per piece of the job, named; *Show:* the real output of each check pasted back, never
+  "passed". You then read the output yourself before ticking the step.
+- **The one who did the work is not the one who judges it.** Phase 9 already does this for a page (the judges and
+  the checklist reviewer did not build it). Do the same for any other change that goes to Tzvi or main (a script,
+  a rule, backend or app code): a fresh Sonnet subagent gets the request and the diff, not your reasoning, and
+  lists what does not match; fix, then it looks again. A typo or a one-line text change skips this; anything
+  that touches customers' pages, money, contracts or the live database does not.
 - **Never switch the model mid-chat.** It pays for the whole chat again and a
   smaller model loses the bigger one's thinking. A new kind of job gets a
   handoff and a fresh chat.
@@ -211,7 +220,9 @@ Prices are read with `get_cost` at the time, never from memory.
    then read the picture's `Skip:` line again against the still. A generated place or material is put beside its
    real photograph (`## Looks real`, rules 3w.15). Then write the brief's `## Clip plan` from the finished stills
    (rules 3w.10). Then one sheet of the whole film as stills:
-   each clip's start and end, laptop beside phone, what moves (3aa.35). It is part D of the board.
+   each clip's start and end, laptop beside phone, what moves (3aa.35), the words on screen and `sound: silent`,
+   and the key moment as three stills A, B and C, his pick tagged `IN FILM` and the others kept (§3ao.2). It is
+   part D of the board.
    **Gate, yes 3:** `beats_seen` quotes his yes to every setup; `clipchain.py make` refuses a clip without it.
    A site with no film has no part D and no yes here: its gate is the product-match sheets.
 7. **Build the real site, with the stills where the film goes (free).** Plan the last stages first

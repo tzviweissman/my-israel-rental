@@ -2,43 +2,44 @@
 
 <!-- contents: made by scripts/contents.mjs, do not edit by hand -->
 Sections (line each starts on; read with that offset):
-- 78: 0. The one idea
-- 96: 1. Anatomy: three layers, in this order
-- 118: 2. The headline carries the ad
-- 141: 3. The picture
-- 168: 4. The body: points, price, proof
-- 197: 5. Honesty: what an ad may never do
-- 223: 6. Words are kept apart from the picture
-- 238: 7. Variations: test different ideas, not different commas
-- 251: 8. Making it work on a phone
-- 279: 9. What this means for the ad maker
-- 313: 9b. Standing out (12 more videos, 1 Nov 2026)
-- 383: 9c. How ads are worded (12 more videos, 1 Nov 2026)
-- 412: 9d. Ideas, not layouts (1,194 Pinterest ads, 2 Nov 2026)
-- 436: 9e. What the best ads share (second look, 2 Nov 2026)
-- 499: 9f. Three more videos (4 Nov 2026)
-- 560: 9h. What makes it look designed (Tzvi, 6 Nov 2026: "can we make the ads better")
-- 566: 9g. Three more videos: why an ad catches the eye (4 Nov 2026)
-- 618: 10. What to discount from the videos
-- 637: Sources
-- 672: 11. Moving ads (Tzvi, 6 Nov 2026)
-- 686: 12. Never bland (Tzvi, 8 Nov 2026)
-- 704: 13. The pro look, for every ad (Tzvi, 8 Nov 2026)
-- 717: 14. Every copy of the product matches the real one (Tzvi, 9 Nov 2026)
-- 733: 15. Edge to edge, and styled like a shoot (Tzvi, 10 Nov 2026)
-- 745: 16. The headline says the offer (Tzvi, 10 Nov 2026)
-- 755: 17. Layout first, and real screens (Tzvi, 10 Nov 2026)
-- 771: 18. Five headlines, then cut (Tzvi, 10 Nov 2026)
-- 783: 19. A 5 every time (Tzvi, 10 Nov 2026)
-- 794: 20. Their logo on every ad (Tzvi, 11 Nov 2026)
-- 818: 21. The drawing is kept (Tzvi, 16 Nov 2026)
-- 825: 22. Committed when sent, with its score (Tzvi, 16 Nov 2026)
-- 833: 23. Better moving ads (Tzvi, 16 Nov 2026: "how can we make moving ads better")
-- 850: 24. The moving-ad rulebook (Tzvi, 16 Nov 2026)
-- 860: 25. Every listing photo in an ad is clean (Tzvi, 17 Nov 2026)
-- 869: 26. Memorable, not one template (Tzvi, 18 Nov 2026: "All ten")
-- 890: 27. The site's brand in its ads (Tzvi, 22 Nov 2026)
-- 901: 28. The look is chosen first, and a rebuilt product keeps its own label (Tzvi, 22 Nov 2026)
+- 79: 0. The one idea
+- 97: 1. Anatomy: three layers, in this order
+- 119: 2. The headline carries the ad
+- 142: 3. The picture
+- 169: 4. The body: points, price, proof
+- 198: 5. Honesty: what an ad may never do
+- 224: 6. Words are kept apart from the picture
+- 239: 7. Variations: test different ideas, not different commas
+- 252: 8. Making it work on a phone
+- 280: 9. What this means for the ad maker
+- 314: 9b. Standing out (12 more videos, 1 Nov 2026)
+- 384: 9c. How ads are worded (12 more videos, 1 Nov 2026)
+- 413: 9d. Ideas, not layouts (1,194 Pinterest ads, 2 Nov 2026)
+- 437: 9e. What the best ads share (second look, 2 Nov 2026)
+- 500: 9f. Three more videos (4 Nov 2026)
+- 561: 9h. What makes it look designed (Tzvi, 6 Nov 2026: "can we make the ads better")
+- 567: 9g. Three more videos: why an ad catches the eye (4 Nov 2026)
+- 619: 10. What to discount from the videos
+- 638: Sources
+- 673: 11. Moving ads (Tzvi, 6 Nov 2026)
+- 687: 12. Never bland (Tzvi, 8 Nov 2026)
+- 705: 13. The pro look, for every ad (Tzvi, 8 Nov 2026)
+- 718: 14. Every copy of the product matches the real one (Tzvi, 9 Nov 2026)
+- 734: 15. Edge to edge, and styled like a shoot (Tzvi, 10 Nov 2026)
+- 746: 16. The headline says the offer (Tzvi, 10 Nov 2026)
+- 756: 17. Layout first, and real screens (Tzvi, 10 Nov 2026)
+- 772: 18. Five headlines, then cut (Tzvi, 10 Nov 2026)
+- 784: 19. A 5 every time (Tzvi, 10 Nov 2026)
+- 795: 20. Their logo on every ad (Tzvi, 11 Nov 2026)
+- 819: 21. The drawing is kept (Tzvi, 16 Nov 2026)
+- 826: 22. Committed when sent, with its score (Tzvi, 16 Nov 2026)
+- 834: 23. Better moving ads (Tzvi, 16 Nov 2026: "how can we make moving ads better")
+- 851: 24. The moving-ad rulebook (Tzvi, 16 Nov 2026)
+- 861: 25. Every listing photo in an ad is clean (Tzvi, 17 Nov 2026)
+- 870: 26. Memorable, not one template (Tzvi, 18 Nov 2026: "All ten")
+- 891: 27. The site's brand in its ads (Tzvi, 22 Nov 2026)
+- 902: 28. The look is chosen first, and a rebuilt product keeps its own label (Tzvi, 22 Nov 2026)
+- 937: 29. Many options, picked by number (Tzvi, 28 Nov 2026: "All four")
 <!-- /contents -->
 
 The rules for every still advert MyIsraelRental makes: the ad maker on the
@@ -932,3 +933,32 @@ got a flat lid: two paid pictures thrown away. Spelled out as "a small spinning 
 square sides, a short pyramid point under it and a round stem on top", it came right first time. The same goes for a
 menorah (nine branches, eight in a row and one raised in the middle; generated ones still come wrong, so its lights
 are drawn in code), a sufganiya, a challah or anything local. Look at the first picture before making more.
+
+## 29. Many options, picked by number (Tzvi, 28 Nov 2026: "All four")
+
+From two design videos (notes and frames in `docs/inspo/videos-2026-11-28/`): Ben AI makes 50 thumbnail ideas for
+one video, each with a number and a one-line caption, on one page with "Save my picks". His whole reply is "I picked
+12 and 31. Give me 5 variations of each." AI Labs and the Cook skill show three mockups side by side before building.
+Our ads came to Tzvi one or three at a time, often after the paid picture, so a wrong idea was found late.
+
+**A picker before the paid picture (A29.1).** After the look is chosen (A28.1) and before any paid ad picture, the ideas go to Tzvi as one numbered
+page: at least twelve, each a cheap still or a layout sketch with the headline typed on it (`scripts/ad-layout-sketch.py`,
+or a free code drawing), its number and one line saying the idea. Published as an artifact that keeps his picks, so
+he answers with numbers ("4 and 9, five more of each"), and the next round is variations of those only. The
+expensive picture is made only for the one he keeps. This is where A2.11's five headlines and A9.7's best three
+ideas are shown when Tzvi is in the conversation: on the picker, not in chat. When he is not, the blueprint keeps
+the picker's link and the ad is built from the option that scores best on A9.7, and he is shown the picker with it.
+
+**Three levels of risk on every picker (A29.2).** The options come in three labelled rows: *House style* (the
+business's own look, low risk, no reference); *Medium* (one named reference from our library or Pinterest);
+*Bold* (a named reference of a stronger idea: a pun, surprising scale, words and picture locked together, A9.7's
+top kinds). Ben labels his rows the same way ("V1 House style. Low creativity. No reference." / "V2 Swiss paper
+poster. Medium. Ref: Higgsfield Paper Carousel."). The bold row is never left out, so a set can never come back
+all safe; this is how "ads never bland" (A9.5) is planned for, before it is checked.
+
+**A storyboard sheet for every moving ad (A29.3).** Before any clip is paid for or any full recording is made, one
+sheet lays out every beat as Ben's storyboard does: its number, its time (0:00 to 0:02), the words (his are the
+spoken line; ours are the words on screen), what moves and what causes it (A10.12), and a `Sound:` line ("silent"
+is an answer: an ad needs no sound to be followed, A10.4). Each shot (A10.16 lists them; one for a single-shot ad)
+gets three options, A, B and C, each a still with one line, as Ben's film gives its Opening and its Hero three
+each; Tzvi's pick is tagged `IN AD` and the others stay on the sheet for reference. The A10.17 sentence ("and then") is the sheet's caption.

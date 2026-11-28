@@ -1132,11 +1132,38 @@
    "status": "planned"
   },
   {
+   "id": "A29.1",
+   "rule": "A numbered picker of twelve or more cheap ideas before the paid picture; Tzvi picks by number, and only his pick is paid for",
+   "how": ["ASK", "EYE"],
+   "built_by": "docs/static-ad-rules.md section 29; an artifact that keeps picks; scripts/ad-layout-sketch.py for the cheap options",
+   "confirmed_by": "LOOK: the blueprint names the picker link and his picked numbers",
+   "retried": false,
+   "status": "planned"
+  },
+  {
+   "id": "A29.2",
+   "rule": "Every picker has three labelled rows of risk, House style, Medium and Bold, and the bold row is never left out",
+   "how": ["ASK", "EYE"],
+   "built_by": "docs/static-ad-rules.md section 29",
+   "confirmed_by": "LOOK: the picker shows three labelled rows and names two references",
+   "retried": false,
+   "status": "planned"
+  },
+  {
    "id": "A10.17",
    "rule": "A moving ad's story flows: one place, one hero, each cut caused, the payoff set up first, a choice asked in words for 2.5s+, and the whole film watched as a contact sheet before it is shown",
    "how": ["ASK"],
    "built_by": "docs/moving-ad-rules.md M15; the story written as one 'and then' sentence per shot before any picture",
    "confirmed_by": "LOOK: the test frames read side by side as that sentence; the finished film's contact sheet and product close-ups",
+   "retried": false,
+   "status": "planned"
+  },
+  {
+   "id": "A29.3",
+   "rule": "A moving ad gets a storyboard sheet before any paid clip: time, words, what moves and why, sound, and A/B/C stills for the key shot with the pick tagged",
+   "how": ["ASK", "EYE"],
+   "built_by": "docs/static-ad-rules.md section 29; test frames from record-moving-ad.mjs or cheap generated stills",
+   "confirmed_by": "LOOK: the sheet exists and the pick is tagged IN AD",
    "retried": false,
    "status": "planned"
   }

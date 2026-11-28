@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 191: 3. Sections and worlds
-- 326: 4. Photos and media
-- 357: 5. Prices and savings
-- 380: 6. Order and booking flow
-- 406: 7. Motion
-- 438: 8. Phone
-- 453: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 460: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 471: 9. Finish
-- 476: Retired
+- 328: 4. Photos and media
+- 359: 5. Prices and savings
+- 382: 6. Order and booking flow
+- 408: 7. Motion
+- 440: 8. Phone
+- 455: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 462: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 473: 9. Finish
+- 478: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -319,6 +319,8 @@ R3an.8 | When picked (treatments line), the opening photo shrinks into a framed 
 R3an.9 | When picked (treatments line), each product line (3 to 6) is a full-screen panel in its own product colour, same photo, name big, price and Add, wiping up over the last; stacked on a phone | 3an.9, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone; n/a: not picked (treatments)
 R3an.10 | When picked (treatments line), the same giant name opens and closes the page, same size, face and colour; the offer headline stays on the first screen | 3an.10, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone; n/a: not picked (treatments)
 R3an.11 | When picked (treatments line), a small mark of the business appears one by one down the margin as the visitor scrolls, never over words or photos, laptop only, gone with reduced motion | 3an.11, 3ai.2, 3ae | scripts/check-award-body.mjs (TRAIL); LOOK: scrolled slowly on a laptop; n/a: not picked (treatments)
+R3ao.1 | When picked (treatments line), one device of the business's own advances a step a section, every step real, and its last step is the call to action; after the film when there is one, the same on a phone | 3ao.1, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone, each step read against the listing; n/a: not picked (treatments)
+R3ao.2 | The film's key moment is three stills A, B and C on part D of the board, Tzvi's pick tagged IN FILM, the others kept; part D gives each clip its words on screen and its sound | 3ao.2 | LOOK: gen/board part D, the pick quoted; n/a for a site with no generated film when:film
 R3u.8 | A tilted label over headings, if used, is this site's own shape from its world and in fingerprints.json, never another site's | 3u.8 | LOOK: its "label" in fingerprints.json differs from every other site's; n/a if none
 R3u.9 | Questions are rounded cards on `<details>`, "+" in an accent circle turning into "x", the answer opening smoothly inside the card | 3u.9 | LOOK: open two on a phone; n/a if no questions section
 R3u.10 | A business with two or more places has its list beside a map in the site's colours with numbered pins, the map held on a laptop and above the list on a phone | 3u.10 | LOOK; n/a with one place or none
