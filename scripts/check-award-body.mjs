@@ -8,6 +8,8 @@
  *           Gift Boutique's three step cards and 3x3 photo grid did. Product cards are exempt: a box holding an Add
  *           button or a price, or anything inside [data-products]
  *   STRIP   at most one strip that moves by itself (a marquee), marked data-strip, still under reduced motion
+ *   TRAIL   a trail (3an.11, the starter's choices.js .trail-mark) never sits on words, a photo or a control, and is
+ *           gone on a phone (390x844) and with reduced motion. Pages with no trail are not checked for it
  *
  *   node scripts/check-award-body.mjs <url> [more urls]      exit 1 when a page fails
  */
@@ -82,6 +84,26 @@ for (const url of urls) {
     await p.emulateMedia({ reducedMotion: 'reduce' }); await p.waitForTimeout(300);
     const still = await p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('[data-strip]') && a.effect.getTiming().iterations === Infinity).length);
     if (still) why.push('STRIP: the strip still moves with reduced motion on (3an.4)');
+  }
+  // 3an.11: every revealed trail mark clear of words, photos and controls, measured where it is on screen
+  const marks = await p.evaluate(async () => {
+    const out = [], ms = [...document.querySelectorAll('.trail-mark')];
+    const sel = 'h1,h2,h3,h4,p,li,a,button,input,select,textarea,label,img:not(.trail-mark),picture,video,canvas,figure,iframe,.giant';
+    for (const m of ms) {
+      m.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 30));
+      const b = m.getBoundingClientRect();
+      const on = [...document.querySelectorAll(sel)].find((e) => { if (e.closest('.trail')) return false; const c = e.getBoundingClientRect();
+        return c.width > 0 && getComputedStyle(e).visibility !== 'hidden' && b.right - 2 > c.left && b.left + 2 < c.right && b.bottom - 2 > c.top && b.top + 2 < c.bottom; });
+      if (on) out.push(`mark at ${Math.round(b.left)},${Math.round(b.top + scrollY)} sits on ${on.tagName.toLowerCase()}${on.className && typeof on.className === 'string' ? '.' + on.className.trim().split(/s+/)[0] : ''}`);
+    }
+    return { n: ms.length, on: out };
+  });
+  for (const o of marks.on.slice(0, 5)) why.push(`TRAIL: ${o}; marks stay in the margin (3an.11)`);
+  if (marks.n) for (const [label, opts] of [['a phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }], ['reduced motion', { viewport: { width: 1366, height: 800 }, reducedMotion: 'reduce' }]]) {
+    const c2 = await browser.newContext(opts); const p2 = await c2.newPage();
+    try { await p2.goto(url, { waitUntil: 'load', timeout: 45000 }); await p2.waitForTimeout(600);
+      if (await p2.locator('.trail-mark').count()) why.push(`TRAIL: the trail shows on ${label}; laptop only, gone with reduced motion (3an.11)`); } catch (e) {}
+    await c2.close();
   }
   if (why.length) { bad++; console.log(`AWARD  ${url}\n  ${why.join('\n  ')}`); }
   console.log(`${url}: checked`);

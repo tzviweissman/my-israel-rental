@@ -4012,41 +4012,41 @@
    "id": "R3an.8",
    "rule": "When picked, the opening photo shrinks into a frame as the story writes in, laptop only",
    "how": [
-    "GEN"
+    "KIT"
    ],
-   "built_by": "Picked on the treatments line; built per site",
+   "built_by": "scrollcraft/starter/choices.js and site.css [data-shrink]",
    "confirmed_by": "LOOK",
-   "status": "planned"
+   "status": "built"
   },
   {
    "id": "R3an.9",
    "rule": "When picked, one full-screen colour panel per product line, wiping up over the last",
    "how": [
-    "GEN"
+    "KIT"
    ],
-   "built_by": "Picked on the treatments line; built per site",
+   "built_by": "scrollcraft/starter/site.css .panels .panel (--panel); line photos by scripts/hf.py",
    "confirmed_by": "LOOK",
-   "status": "planned"
+   "status": "built"
   },
   {
    "id": "R3an.10",
    "rule": "When picked, the same giant name opens and closes the page",
    "how": [
-    "GEN"
+    "KIT"
    ],
-   "built_by": "Picked on the treatments line; built per site",
+   "built_by": "scrollcraft/starter/site.css .giant, in the opening and the footer",
    "confirmed_by": "LOOK",
-   "status": "planned"
+   "status": "built"
   },
   {
    "id": "R3an.11",
    "rule": "When picked, a small mark of the business trails down the margin as the visitor scrolls",
    "how": [
-    "GEN"
+    "KIT"
    ],
-   "built_by": "Picked on the treatments line; built per site",
-   "confirmed_by": "LOOK",
-   "status": "planned"
+   "built_by": "scrollcraft/starter/choices.js and site.css (body data-trail)",
+   "confirmed_by": "scripts/check-award-body.mjs (TRAIL)",
+   "status": "built"
   },
   {
    "id": "R3e.26",

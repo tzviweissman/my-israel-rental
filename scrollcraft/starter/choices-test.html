@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choices test (rules 3an.8 to 3an.11)</title>
+<!-- Test page for choices.js and the 3an.8 to 3an.11 block of site.css, with Gremier Coffee's own photos.
+     Open from a local server at the repo root: /scrollcraft/starter/choices-test.html. Never published. -->
+<link rel="stylesheet" href="site.css">
+<style>
+  :root { --ground: #F6F1EA; --ink: #2A1A12; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); }
+  .open { min-height: 100svh; display: grid; align-content: end; padding: var(--gutter); }
+  .open h1 { font: 600 clamp(1.6rem, 3vw, 2.6rem)/1.1 var(--font-head); max-width: 22ch; margin: 0 0 1rem; }
+  .text { max-width: 40rem; margin: 0 auto; padding: 5rem var(--gutter); line-height: 1.7; }
+  footer { padding: 3rem var(--gutter); }
+</style>
+</head>
+<body data-trail="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 28'%3E%3Cellipse cx='10' cy='14' rx='9' ry='13' fill='%236B3E26'/%3E%3Cpath d='M10 2c-4 6 4 18 0 24' stroke='%23F6F1EA' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<main>
+  <section class="open">
+    <p class="giant" aria-hidden="true">Gremier</p>
+    <h1>Iced coffee for events, delivered ready to pour</h1>
+  </section>
+  <section class="shrink" data-shrink>
+    <div class="shrink-stage"><img class="shrink-pic" src="../builds/gremier-coffee/assets/01-sunlit-closeup-v3.webp" alt="A glass of iced coffee in the sun">
+      <div class="shrink-words"><h2>Brewed the night before</h2><p>Every order is cold brewed overnight and bottled the morning it goes out.</p></div></div>
+  </section>
+  <div class="text"><p>Some words between the sections, so the trail has text to keep clear of. The marks must sit in the margin and never on this paragraph, a photo or a button.</p></div>
+  <section class="panels" data-products>
+    <article class="panel" style="--panel:#E9D3B4"><img src="../builds/gremier-coffee/assets/06-syrups.webp" alt=""><div><h2>Syrups</h2><p class="price">₪25</p><a class="btn" data-add="syrups" href="#">Add</a></div></article>
+    <article class="panel" style="--panel:#C9A27E"><img src="../builds/gremier-coffee/assets/07-minis.webp" alt=""><div><h2>Minis</h2><p class="price">₪60</p><a class="btn" data-add="minis" href="#">Add</a></div></article>
+    <article class="panel" style="--panel:#8A5A3B; --panel-ink:#FFF6EC"><img src="../builds/gremier-coffee/assets/08-five-liter.webp" alt=""><div><h2>Five litre</h2><p class="price">₪180</p><a class="btn" data-add="five" href="#">Add</a></div></article>
+  </section>
+  <div class="text"><p>More words before the end.</p><div class="trail-end rev"><img src="../builds/gremier-coffee/assets/09-coffee-bar.webp" alt="The coffee bar" style="width:100%"></div></div>
+</main>
+<footer><p class="giant" aria-hidden="true">Gremier</p></footer>
+<script src="choices.js"></script>
+</body>
+</html>

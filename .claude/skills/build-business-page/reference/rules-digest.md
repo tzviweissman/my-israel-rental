@@ -45,11 +45,11 @@ Sections (line each starts on; read with that offset):
 - 1409: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
 - 1431: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
 - 1453: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1474: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1482: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1515: 5a. Design and story (from rules 5a, 5b and 8)
-- 1545: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1568: 3a. (cont.) Look through it, fix it, then show it
+- 1476: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1484: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1517: 5a. Design and story (from rules 5a, 5b and 8)
+- 1547: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1570: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1469,7 +1469,9 @@ Checked by `scripts/check-award-body.mjs` (run by publish-page).
 8 to 11. Also on the menu of 3ai, each one of the three: the opening photo shrinks into a frame as the story writes in
    (Vineyard); one full-screen colour panel per product line wiping up over the last (MyFrida); the same giant name
    opens and closes the page (ESR); a small mark of the business trails down the margin (House of Giants). Laptop
-   first, plain on a phone.
+   first, plain on a phone. Starter code: `choices.js` (`data-shrink`, `body data-trail`) and site.css (`.panel`
+   with `--panel`, `.giant` in both places); test page `scrollcraft/starter/choices-test.html`. Each panel's line
+   gets its own photo through scripts/hf.py when the owner has one for all. The trail is checked (TRAIL).
 
 ## 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
 
