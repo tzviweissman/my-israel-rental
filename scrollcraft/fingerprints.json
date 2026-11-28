@@ -769,7 +769,12 @@
     },
     "CBT-X1": {
       "kind": "other",
-      "name": "split opening: the name splits along a hairline onto the hero",
+      "name": "the E is the cake: her letter cake stands as the E of her name, the other letters part and it grows into its place in the photo",
+      "loud": false
+    },
+    "CBT-P1": {
+      "kind": "heading",
+      "name": "a stroke of piped pink icing draws under the name, the headline and each heading as it is reached, and loops round the WhatsApp button",
       "loud": false
     }
   },
@@ -1399,7 +1404,7 @@
   },
   "cakes-by-tova": {
     "slug": "cakes-by-tova",
-    "hero": "her name fades on a dark chocolate ground and dissolves onto her letter cake, styled and side-lit; on a phone her name sits over the cake from the first frame; the headline Baked for your table in cream on the dark side",
+    "hero": "CAKES by Tova on a dark chocolate ground with her own letter cake as the E, a line of pink icing piped under it; the other letters part and the cake-E grows into its place in her styled, side-lit photo; the headline Baked for your table in cream, its last words underlined in icing; on a phone the same over the photo, the words under it at once",
     "signature": "What's the occasion?: tap Shabbat, Chanukah, a birthday or a gift from abroad and the photo, three of her bakes with prices and the button change; and the Chanukah doughnut box you fill",
     "nav": "white bar with her cupcake mark and Cakes by Tova in Young Serif, a hairline under it, raspberry outline Order button",
     "close": "her card's cupcake beside 'Homemade, baked to order for you.' on a charcoal band",
@@ -1416,7 +1421,7 @@
       "reveal": "CBT-R1",
       "steps": "none",
       "price": "none",
-      "heading": "none",
+      "heading": "CBT-P1",
       "other": [
         "CBT-X1"
       ]

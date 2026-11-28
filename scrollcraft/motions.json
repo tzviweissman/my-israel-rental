@@ -143,5 +143,17 @@
     "used_by": [
       "cakes-by-tova"
     ]
+  },
+  "letter": {
+    "what": "the product itself is a letter of the business name; the name parts and that letter grows into the full photo of the product",
+    "used_by": [
+      "cakes-by-tova"
+    ]
+  },
+  "pipe": {
+    "what": "one stroke of the product's own material (icing, a pen line) underlines the name, then the headline and each heading, and ends circling the order button",
+    "used_by": [
+      "cakes-by-tova"
+    ]
   }
 }

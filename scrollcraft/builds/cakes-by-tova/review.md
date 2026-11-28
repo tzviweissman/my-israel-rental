@@ -1,14 +1,15 @@
 # Cakes by Tova: independent review and judges (25 Nov 2026, after the fifth "do all 4")
 
-## Judges (two fresh Sonnet judges, each given only judge/BRIEF.md from scripts/judge-pack.mjs, which checked itself
-## first) (26 Nov 2026, tenth round)
-Judge 1: layout 3.5, light 4, colour 3.5, type 3.5, detail 3, motion 3
-Judge 2: layout 3.5, light 4, colour 3.5, type 3.5, detail 3, motion 3
-Neither named the doughnut box's cut-outs or the thin closing band again. What both name: the laptop opening reads as a
-wait (a cream frame, then her name, then a fade) and not an event, and the phone's last fact sits at the fold; By special
-order's photos drift half in and out while scrolling, with dark space around them; hard jumps between near-black, cream
-and raspberry; small, low-contrast step numbers and footer text; thin contact page; no depth or story beside the
-reference sites.
+## Judges, 28 Nov 2026 (the E is the cake and the icing line): two fresh Sonnet judges, each given only judge/BRIEF.md
+## (scripts/judge-pack.mjs, with main's judges.mjs --brief: seven areas with wow, and the Remember line)
+Judge 1: layout 3.5, light 3.5, colour 4, type 3.5, detail 3.5, motion 3.5, wow 3
+Remember: Cream letter-cake E spells CAKES, then bakes into view.
+Judge 2: layout 3.5, light 3.5, colour 4, type 3.5, detail 3.5, motion 3, wow 3
+Remember: a letter E made of cake spells out CAKES.
+Both remember the opening (the round before, the opening was "a wait, not an event"). What both still name: the hero after
+the intro is small and static (a larger headline, the cake bigger or bleeding off the frame, keep it moving on scroll);
+the occasion picker's thumbnails are small beside its big photo; the shop and gift pages are even grids of equal cards;
+By special order's dark ground feels thin; the raspberry Chanukah band is the strongest screen and could lead more.
 
 ## Reviewer (docs/page-review-checklist.md; 1366x800, 1280x650, 1024x768, 900x800, 390x844)
 Fourth look (25 Nov 2026; #how and #menu-more, with the whole home page glanced at 1366x800, 1280x650, 1024x768, 900x800
@@ -181,8 +182,36 @@ title, the note reads 'Pictured: her jelly/assorted doughnuts. Your box holds 6/
 and the photo swaps for Assorted. Add the box works (assorted dozen: 5efa44c5b8e4::n12). At 1000x700 the upright layout is whole
 as before and 1024x768 the wide one (scratchpad/review/r17/box-861-H-Assorted.png, box-900-D-Custard.png).
 
+Twentieth look (28 Nov 2026; the new opening with the cake-E and the icing strokes, in this copy only, at 1366x800, 1280x650, 390x844, 360x640
+and with reduced motion): one FAIL on laptops; the rest passes.
+Opening, in real time (screencast frames): 0.9 s name 'CAKES by Tova' fades in on the chocolate ground with the cake as its E; 1.1 to 1.5 s the pink
+icing line draws under it; the name holds until about 1.75 s; CAK and S part and fade from 1.8 s while the E grows into the photo, landing by about 2.2 s; the
+words arrive from 2.2 s and are all there by 3.0 s, the icing under 'your table' draws by 3.6 s. At rest the E sits exactly on the photo's E at all four sizes
+(position and size equal the target to the pixel; only about 1% of the pixels differ, at its edges), no jump and no double image at rest. At 390 and 360 the E
+reads as an E, taller than the capitals; at 360 and 320 the name stays inside the screen (35 to 325 and 32 to 288). Reduced motion skips the opening: photo, words
+and the drawn strokes at once. The strokes: one short pink stroke under each of the ten home headings, drawn as each is reached, the same size; visible on the
+cream, the dark and the raspberry Chanukah grounds (faint on cream); no sideways scroll or clipping from them; the loop round 'Message Tova on WhatsApp' draws in and
+sits inside the screen at 1366 and 390.
+FAIL 1 (home, laptops from 861 px, no reduced motion; double image on scroll): after landing the cake-E is never taken away (its opacity stays 1 at z-index 5: '.rack.ready
+.eo-e.placed {opacity: 1}' outranks '.rack.open .eo-e {opacity: 0}') and it does not move with the photo, which drifts and scales as you scroll (rk-drift). By 150 px
+of scroll 7% of the pixels around the E differ and it shows as a second, offset, slightly larger cake over the photo's cake (scratchpad/review/n1/side-1366-150.png, edge150.png);
+at 300 px it is 4 px lower and 10 by 14 px smaller than the photo's E. Phones do not drift, so they are unaffected. Fix: fade the E out once it has landed (a rule that beats the ready
+rule), or keep the E under the photo's drift.
+Notes: (a) for about 0.5 s before the name there is a cream frame, then an empty chocolate panel, because the name waits for the page load and the font; on a slow connection that
+void is longer. (b) At 390 the E touches the K and S of the name. (c) The icing line under 'your table' sits tight above the line of words with reduced motion. (d) On a phone the
+WhatsApp loop leaves the button's lower right corner just outside it. (e) The cream-ground strokes are low contrast.
+
+Twenty-first look (28 Nov 2026; the fixes to the twentieth look, at 1366x800, 1280x650, 390x844, 360x640, with 320 to 860 for the name): FAIL 1 is fixed, nothing
+new fails. The cake-E now fades out after it lands: its computed opacity is 0 at rest, and at 150 and 300 px of scroll at 1366, 1280, 390 and 360 it is still 0, so no second cake sits over the photo's cake as
+the photo drifts. In real time the E lands at about 2.1 s (1366) and 2.0 s (390), the dark ground is gone at the same moment, the E fades out over the next 0.3 s while the words arrive (full by about 2.5 s), and no frame
+shows a double image, a jump or a void. The opening now starts earlier: on a laptop the name is up at 0.7 s (before 0.9 s) and the blank-brown moment before it is shorter, on a phone at 0.4 s; the cream frame at the very start is
+still there. 'See the menu' is the topmost control and opens the shop at 0.4, 1.2 and 3 s at 1366 and 390 (at 360x640 the button is below the first screen and the tap works), and the page logs no errors. Phones: up to 560 px the E has
+5 to 8 px either side (it touched the K and the S before), no sideways scroll from 320 to 860; at 561 to 860 the gaps are only 2 to 4 px. The heading strokes in #E09AB0 now read on cream (contrast 2.0, up from 1.6), stay clear on dark (6.9)
+and on the brown, and on the raspberry Chanukah ground they are lower than before (2.4 against 3.1) but still visible (scratchpad/review/n4/st-1366-*.png); no clipping or sideways scroll from them. Notes: the E's gaps at 561 to 860 px are narrow;
+the cream strokes are still pale.
+
 Verdict: PASS
-Rating: 3.5/5
+Rating: 3.04/5
 (Builder, after the eighth look: the phone basket bar keeps "View basket" on one line, the one note the reviewer left.)
 (Builder, 26 Nov 2026: check-build's check-built rebuilt the site in place after the fifteenth look; check-built confirms every file is what gen/build.py writes, so nothing changed since this PASS.)
 (Builder, 27 Nov 2026: after merging main, the pages differ from the nineteenth look only by one hidden, empty size picker (#sh-sizes) the new starter adds to the shop and gifts item sheets; nothing a visitor sees changed.)

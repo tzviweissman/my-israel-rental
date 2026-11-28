@@ -800,3 +800,75 @@ section.chanukah .box .box-ph { display: block; width: 100%; height: min(34svh, 
   section.chanukah .box .lid, section.chanukah .box .lid[class] { padding: var(--s3) var(--s4) 0; }
   section.chanukah .box .ptag, section.chanukah .box .ptag[class] { margin: var(--s2) var(--s4) 0; justify-self: start; }
 }
+
+/* ── the E is the cake (Tzvi, 28 Nov 2026: "build 1 and 4"; CONCEPT.md): her name, CAKES by Tova, on chocolate brown,
+   its E her own letter cake (gen/cut_e.py). It holds 0.7 s while a line of piped icing draws under it, then the other
+   letters part, the dark falls away and the cake-E grows into its exact place in the photo (home.js), where it hands
+   over to the photo. Replaces the split's panels. No script or reduced motion: the photo and words at once. ── */
+.rack .split { display: none; }
+.rack .pic.on img { animation: none; }   /* the photo holds still while the E lands on it (the scroll drift stays, below) */
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) { .rack .pic.on img { animation: rk-drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh; } }
+}
+.eo { position: absolute; inset: var(--top-h) 0 0; z-index: 4; background: #2A1B17; display: grid; place-items: center; pointer-events: none;
+  transition: opacity 500ms ease-out 450ms, visibility 0s linear 950ms; }
+.eo-name { position: relative; display: grid; justify-items: center; color: #FBF4EC; opacity: 0; transition: opacity 250ms ease-out; }
+.eo-w { font: 400 clamp(4.5rem, 14vw, 12rem)/1 var(--font-head); letter-spacing: .02em; white-space: nowrap; }
+.eo-w > span { display: inline-block; transition: transform 600ms cubic-bezier(.6, 0, .2, 1), opacity 350ms ease-out 150ms; }
+.eo-slot { width: calc(.94em * .721); height: .94em; vertical-align: -.1em; margin-inline: .02em; }   /* the cake-E's place: its shape, a little taller than a capital */
+.eo-by { font: 400 clamp(1.2rem, 2.6vw, 2.2rem)/1 var(--font-head); letter-spacing: .14em; color: #EADBD3; margin-top: .4em; transition: opacity 300ms ease-out; }
+.eo-pipe { display: block; width: 100%; height: 14px; margin-top: .25em; overflow: visible; }
+.eo-e { position: absolute; z-index: 5; max-width: none; transform-origin: 0 0; opacity: 0; pointer-events: none; filter: drop-shadow(0 10px 22px rgba(10, 6, 4, .45));
+  transition: transform 950ms cubic-bezier(.65, 0, .25, 1), filter 950ms ease-out, opacity 200ms ease-out; }
+.rack.ready .eo-name, .rack.ready .eo-e.placed { opacity: 1; }
+.rack.open .eo { opacity: 0; visibility: hidden; }
+.rack.open .eo-l { transform: translateX(-60%); opacity: 0; }
+.rack.open .eo-r { transform: translateX(60%); opacity: 0; }
+.rack.open .eo-by, .rack.open .eo-pipe { opacity: 0; transition: opacity 250ms ease-out; }
+.rack.open .eo-e, .rack.open .eo-e.placed { filter: none; opacity: 0; transition: transform 950ms cubic-bezier(.65, 0, .25, 1), filter 950ms ease-out, opacity 250ms ease-out 1000ms; }
+.rack .rk-words > :nth-child(1), .rack.open .rk-words > :nth-child(1) { transition-delay: 950ms; }
+.rack .rk-words > :nth-child(2), .rack.open .rk-words > :nth-child(2) { transition-delay: 1020ms; }
+.rack .rk-words > :nth-child(3), .rack.open .rk-words > :nth-child(3) { transition-delay: 1090ms; }
+.rack .rk-words > :nth-child(4), .rack.open .rk-words > :nth-child(4) { transition-delay: 1160ms; }   /* set before the open too, so the order holds from the first frame */
+@media (max-width: 860px) {
+  .eo { inset: var(--top-h) 0 auto; height: calc(100vw * .942); }   /* over the photo only; the words under it show at once */
+  .eo-w { font-size: 21vw; }
+  .eo-by { font-size: 6vw; }
+}
+@media (prefers-reduced-motion: reduce) { .eo, .eo-e { display: none; } }
+.no-js .eo, .no-js .eo-e { display: none; }
+
+/* ── the piped line (Tzvi, 28 Nov 2026: "build 1 and 4"): one stroke of her pink icing. It pipes under her name in the
+   opening, then under "your table", then under each heading down the page, and ends looping round "Message Tova on
+   WhatsApp". Drawn once as it comes into view (home.js); shown drawn without script or under reduced motion. ── */
+.pipe path { fill: none; stroke: #E9B9C6; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.rack .eo-pipe path { stroke-dashoffset: 1; transition: stroke-dashoffset 450ms ease-out 150ms; }
+.rack.ready .eo-pipe path { stroke-dashoffset: 0; }
+.pipe-u { position: relative; white-space: nowrap; }
+.pipe-u .pipe { position: absolute; left: 0; bottom: -.14em; width: 100%; height: .14em; overflow: visible; }
+.rack .rk-words h1 + .rk-line { margin-top: calc(var(--s4) + 14px); }   /* room for the icing under "your table" */
+.rack .pipe-u path { stroke-dashoffset: 1; transition: stroke-dashoffset 600ms ease-out 1400ms; }
+.rack.open .pipe-u path, .no-js .rack .pipe-u path { stroke-dashoffset: 0; }
+/* under each heading of the home page: a short stroke, the same size in the same place (3ad), drawn as it is reached */
+#film ~ section h2[id^="h-"]::after { content: ""; display: block; width: 7.5rem; height: 12px; margin-top: .3em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M3 6 C 13 1, 21 1, 31 6 S 49 11, 59 6 S 77 1, 87 6 S 105 11, 117 6' fill='none' stroke='%23E09AB0' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / 100% 100%;
+  clip-path: inset(0 0 0 0); transition: clip-path 700ms cubic-bezier(.4, 0, .2, 1); }
+#film ~ section h2[id^="h-"].pipe-pre::after { clip-path: inset(0 100% 0 0); }
+/* the last one: a loop of icing round her WhatsApp button */
+.tv-close .btn-big { position: relative; overflow: visible; }
+.tv-close .btn-big::before { content: ""; position: absolute; inset: -14px -18px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M18 8 C 70 2, 150 2, 188 12 C 202 22, 196 50, 160 55 C 110 60, 40 59, 14 50 C -2 42, 2 16, 30 8 L 46 6' fill='none' stroke='%23E9B9C6' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  clip-path: inset(0 0 0 0); transition: clip-path 900ms cubic-bezier(.4, 0, .2, 1) 200ms; }
+.tv-close .btn-big.pipe-pre::before { clip-path: inset(0 100% 0 0); }
+@media (prefers-reduced-motion: reduce) {
+  .rack .eo-pipe path, .rack .pipe-u path { stroke-dashoffset: 0; transition: none; }
+  #film ~ section h2[id^="h-"]::after, .tv-close .btn-big::before { transition: none; }
+}
+@media (max-width: 560px) { .tv-close .btn-big::before { inset: -10px -6px; } }   /* the loop stays inside the phone's gutter */
+/* the icing under each heading made three sections in a row alike in height (check-heights RUN at 1366x800): "From
+   abroad" sits a little tighter on laptops; on short laptops the stroke itself is slimmer, so "How do I order?" still
+   fits one screen (check-fits 1280x650) */
+@media (min-width: 861px) and (min-height: 701px) { section.abroad { padding-block: calc(var(--s7) - 16px); } }
+@media (min-width: 861px) and (max-height: 760px) { #film ~ section h2[id^="h-"] { position: relative; } #film ~ section h2[id^="h-"]::after { position: absolute; left: 0; top: 100%; margin-top: 2px; height: 9px; } }
+/* review, 28 Nov 2026: on a phone the cake-E touched the K and the S */
+@media (max-width: 560px) { .eo-slot { margin-inline: .07em; } }

@@ -62,10 +62,39 @@
 // With no script the page shows the cake and words at once (.no-js in gen/tova.css).
 (function () {
   var r = document.getElementById('film'); if (!r) return;
-  function go() { requestAnimationFrame(function () { r.classList.add('open'); }); }
+  // 28 Nov 2026 (Tzvi: "build 1 and 4"): the E of her name is her letter cake. It is placed exactly where the cake sits
+  // in the photo, then drawn back into the name's E slot; opening lets it grow home. Laptop and phone photos differ,
+  // so each says where its E is (data-wide, data-tall: left, top, width, height as fractions of the picture).
+  var e = r.querySelector('.eo-e'), slot = r.querySelector('.eo-slot'), img = r.querySelector('.pic img');
+  function place() {
+    if (!e || !slot || !img) return;
+    var rr = r.getBoundingClientRect(), ib = img.getBoundingClientRect(), tall = matchMedia('(max-aspect-ratio: 1/1)').matches;
+    var f = e.getAttribute(tall ? 'data-tall' : 'data-wide').split(',').map(Number);
+    var iw = img.naturalWidth || (tall ? 1000 : 2400), ih = img.naturalHeight || (tall ? 942 : 1357);
+    // the picture as drawn: covered on a laptop (held to the right), contained on a phone
+    var cover = getComputedStyle(img).objectFit === 'cover', s = cover ? Math.max(ib.width / iw, ib.height / ih) : Math.min(ib.width / iw, ib.height / ih);
+    var dw = iw * s, dh = ih * s, ox = cover ? ib.width - dw : (ib.width - dw) / 2, oy = (ib.height - dh) / 2;
+    var x = ib.left - rr.left + ox + f[0] * dw, y = ib.top - rr.top + oy + f[1] * dh, w = f[2] * dw, h = f[3] * dh;
+    e.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px';
+    if (!r.classList.contains('open')) {
+      var sb = slot.getBoundingClientRect(), k = sb.height / h;
+      e.style.transition = 'none';   // straight into the slot, never seen shrinking there
+      e.style.transform = 'translate(' + (sb.left - rr.left - x) + 'px,' + (sb.top - rr.top - y) + 'px) scale(' + k + ')';
+      void e.offsetWidth; e.style.transition = '';
+    }
+    e.classList.add('placed');
+  }
+  addEventListener('resize', place);
+  // her name with the cake as its E shows for a beat (0.7 s, the icing line piping under it), then opens
+  function go() {
+    place(); r.classList.add('ready');
+    setTimeout(function () { r.classList.add('open'); if (e) e.style.transform = ''; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 750);
+  }
   // opens once the page has loaded and her font is in (review, 23 Nov 2026), never later than 1.5 s for the font
-  function ready() { if (document.body.classList.contains('fonts')) go(); else setTimeout(ready, 50); }
-  if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
+  // starts as soon as her font and the cake-E are in, not after every photo on the page (review, 28 Nov 2026: an empty
+  // brown panel waited for the whole page to load)
+  function ready() { if (document.body.classList.contains('fonts') && (!e || e.complete)) go(); else setTimeout(ready, 50); }
+  ready();
 })();
 // Motion pass: the weekly flyer's cards come in as a short wave when scrolled to. Hidden only once this script has run,
 // so without it (or under no IntersectionObserver) the cards simply show.
@@ -88,4 +117,12 @@
   }
   var set0 = window.siteBasket.set; window.siteBasket.set = function (b) { set0(b); draw(b); };
   draw(window.siteBasket.get());
+})();
+// the piped line (28 Nov 2026): each heading's stroke and the loop round the WhatsApp button are drawn once as they come
+// into view. Hidden only once this script runs, so without it they show drawn.
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = [].slice.call(document.querySelectorAll('#film ~ section h2[id^="h-"], .tv-close .btn-big'));
+  var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove('pipe-pre'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -15% 0px' });
+  els.forEach(function (el) { el.classList.add('pipe-pre'); io.observe(el); });
 })();

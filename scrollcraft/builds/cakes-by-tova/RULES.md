@@ -407,3 +407,5 @@ R3am.6 pass: shop.html and gifts.html load qr.js before shop.js; after Send a la
 
 27 Nov 2026 (Tzvi: "Spare it as of 23 Nov"): the site keeps the rules as they were on 23 Nov 2026, the day he picked its first screen (scrollcraft/rules-as-of.json); rules added later are answered only where the site already meets them (3aj.9, 3ah.9, 3am.6). His verdict on the site, "3: decent, basic", is in docs/judge-calibration.json; every rule looked at again.
 27 Nov 2026, after merging main: the site is built with main's starter (the gifts shop keeps its own page and dollars through shop_page(page=, sym=)); the only change to the pages is one hidden, empty size picker in the shop and gifts item sheets; its fingerprint entry and effects are in scrollcraft/fingerprints.json; every rule looked at again.
+
+Re-checked 2026-11-28: re-checked every rule after the cake-E opening and the icing line (28 Nov 2026): motion rules 3e.16b/c and reduced motion, 3n wow, 3h opening shows the offer (words at once on a phone, by 1 s on a laptop), 3ad same place for the heading strokes, 3c.12 fits; the reviewer's 21st look passed

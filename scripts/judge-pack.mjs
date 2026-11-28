@@ -134,8 +134,11 @@ if (faults.length) { console.error(`NOT READY for the judges:\n  ${faults.join('
 // one brief for every judge of every site (26 Nov 2026: it was reworded by hand three times in a week, as the pack
 // grew): docs/judge-brief.md with {about} from judge.json and {folder}, written beside the pictures
 {
+  // the scoring words are main's own (judges.mjs --brief: seven areas with wow, and the Remember line, 28 Nov 2026);
+  // judge-brief.md only says what each picture in the pack is
+  const { JUDGE_BRIEF } = await import(new URL('./judges.mjs', import.meta.url));
   const brief = fs.readFileSync(path.join(ROOT, 'docs', 'judge-brief.md'), 'utf8')
-    .replace(/\{about\}/g, cfg.about || path.basename(path.resolve(dir))).replace(/\{folder\}/g, path.resolve(out));
+    .replace(/\{brief\}/g, JUDGE_BRIEF).replace(/\{about\}/g, cfg.about || path.basename(path.resolve(dir))).replace(/\{folder\}/g, path.resolve(out));
   fs.writeFileSync(path.join(out, 'BRIEF.md'), brief);
 }
 console.log(`judge pack for ${path.basename(path.resolve(dir))} (opening frames at 0.4 to 3.4 s, left to right):`);
