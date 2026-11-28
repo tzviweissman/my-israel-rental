@@ -4009,6 +4009,46 @@
    "status": "built"
   },
   {
+   "id": "R3an.8",
+   "rule": "When picked, the opening photo shrinks into a frame as the story writes in, laptop only",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "Picked on the treatments line; built per site",
+   "confirmed_by": "LOOK",
+   "status": "planned"
+  },
+  {
+   "id": "R3an.9",
+   "rule": "When picked, one full-screen colour panel per product line, wiping up over the last",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "Picked on the treatments line; built per site",
+   "confirmed_by": "LOOK",
+   "status": "planned"
+  },
+  {
+   "id": "R3an.10",
+   "rule": "When picked, the same giant name opens and closes the page",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "Picked on the treatments line; built per site",
+   "confirmed_by": "LOOK",
+   "status": "planned"
+  },
+  {
+   "id": "R3an.11",
+   "rule": "When picked, a small mark of the business trails down the margin as the visitor scrolls",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "Picked on the treatments line; built per site",
+   "confirmed_by": "LOOK",
+   "status": "planned"
+  },
+  {
    "id": "R3e.26",
    "rule": "Controls answer in 300 ms or less, ease out, never from scale(0), no bounce, pressed buttons shrink to 0.97",
    "how": [

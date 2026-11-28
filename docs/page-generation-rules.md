@@ -42,22 +42,22 @@ Sections (line each starts on; read with that offset):
 - 2893: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
 - 2942: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 3026: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 3074: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3356: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3396: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3494: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3569: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4")
-- 3624: 4. What is reported to the owner instead (content gaps)
-- 3633: 5. How to write
-- 3682: 5a. Lessons from the practice pages
-- 3713: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3762: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3779: 6. Playbooks for the most common businesses
-- 3906: 7. Choosing the three options (automatic page builder only)
-- 3930: 8. Photos, video and the tools
-- 4161: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4231: 9. The scroll sections: what the practice pages become
-- 4267: 10. Open decisions (need Tzvi)
+- 3076: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3358: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3398: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3496: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3571: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4")
+- 3646: 4. What is reported to the owner instead (content gaps)
+- 3655: 5. How to write
+- 3704: 5a. Lessons from the practice pages
+- 3735: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3784: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3801: 6. Playbooks for the most common businesses
+- 3928: 7. Choosing the three options (automatic page builder only)
+- 3952: 8. Photos, video and the tools
+- 4183: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4253: 9. The scroll sections: what the practice pages become
+- 4289: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3054,6 +3054,8 @@ together they made the page busy.
    - any small touch of 3bb that is there for looks;
    - the next section sliding over the last, the one moving strip of real facts and the page lifting off its footer
      (3an.3, 3an.4, 3an.7);
+   - the opening photo shrinking into a frame, a colour panel per product line, the same giant name opening and
+     closing the page, and a trail that follows the visitor (3an.8 to 3an.11);
    - any other effect added for looks counts the same way (3u.6 to 3u.8, 3v.8, 3x.5, 3x.6, 3x.12, 3g.7).
    The one small touch of 3p.5 is the first of the three (decided 22 Nov 2026): when it is something the visitor sees
    (a pointer, a sweep, a mark), it is written first on the `- treatments:` line as `touch: <what>`, so a site has
@@ -3620,6 +3622,26 @@ studios and showcases) are a wait before the product that a shop should not copy
    (`.foot` marked `data-lift`, right after `main`), which stays put while the page above it rises away, so the end
    is revealed rather than scrolled to. Laptop only, the footer shorter than the screen; a plain footer on a phone.
    Counts as one of the three decorations. Checked by LOOK: scrolled to the end on a laptop and a phone.
+
+8. **A choice (3ai.2): the opening photo shrinks into a frame** (Vineyard Hotel). As the visitor scrolls past the
+   opening, its full-screen photo or film's last picture scales down into a framed picture (a portrait or a rounded
+   card about a third of the screen) on the next section's ground, and the story or the first fact writes in beside or
+   under it. One picture, no generation needed; a laptop only, a plain photo then the text on a phone. Counts as one
+   of the three decorations.
+9. **A choice (3ai.2): one colour panel per product line** (MyFrida). A business with 3 to 6 lines (flavours, cakes,
+   cleaning types) shows each as a full-screen panel in its own colour, the same product photo or tub with that
+   line's own things around it, the name big, its price and Add on the panel; each panel wipes up over the last with a
+   curved or torn edge (3an.3's `data-over`). The colours come from the products themselves (3g.19), not a rainbow.
+   On a phone the panels stack. Counts as one of the three decorations.
+10. **A choice (3ai.2): the same giant name opens and closes the page** (ESR). The business's name is set huge in the
+   opening (a third of the screen wide or more, the photo or film beside or under it) and comes back the same size,
+   face and colour as the closing name (3ai), so the page reads as one piece. The headline that says the offer stays
+   on the first screen (3g.18). Counts as one of the three decorations.
+11. **A choice (3ai.2): a trail that follows the visitor** (House of Giants' footprints). A small mark of the business
+   (crumbs, paw prints, sparkles, the logo's own shape) appears one by one down the side of the page as the visitor
+   scrolls, and something of the business rises at the end (the product, the mascot). Marks are small, sit in the
+   margin, never cross words or a photo, laptop only, gone with reduced motion. Counts as one of the three
+   decorations, and as 3ae's object that travels with the visitor.
 
 ## 4. What is reported to the owner instead (content gaps)
 

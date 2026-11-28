@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 191: 3. Sections and worlds
-- 319: 4. Photos and media
-- 350: 5. Prices and savings
-- 373: 6. Order and booking flow
-- 399: 7. Motion
-- 431: 8. Phone
-- 446: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 453: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 464: 9. Finish
-- 469: Retired
+- 323: 4. Photos and media
+- 354: 5. Prices and savings
+- 377: 6. Order and booking flow
+- 403: 7. Motion
+- 435: 8. Phone
+- 450: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 457: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 468: 9. Finish
+- 473: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -312,6 +312,10 @@ R3an.4 | At most one strip moves by itself, marked data-strip, of real facts onl
 R3an.5 | A home page opening on a film arrives in steps within 2 s before any scroll: the film's first picture fades in and settles, then on a laptop the headline and line rise in (on a phone the words wait for the film, 3h.25), once, still with reduced motion; no loader or counter | 3an.5 | script: `node scripts/check-film-arrival.mjs <urls>` (STILL, LATE); n/a if the home page opens without a film (check-arrival)
 R3an.6 | The section after the scroll film (data-over) slides up over the film's last picture on a laptop, never a plain cut; a plain stack on a phone and with reduced motion | 3an.6 | script: `node scripts/check-film-arrival.mjs <urls>` (CUT); n/a if the home page has no scroll film
 R3an.7 | When picked (treatments line), the page lifts off its footer (.foot data-lift after main) holding the closing name, laptop only | 3an.7, 3ai.2 | LOOK: scrolled to the end on a laptop and a phone; n/a: not picked (treatments)
+R3an.8 | When picked (treatments line), the opening photo shrinks into a framed picture on the next ground as the story writes in beside it; laptop only | 3an.8, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone; n/a: not picked (treatments)
+R3an.9 | When picked (treatments line), each product line (3 to 6) is a full-screen panel in its own product colour, same photo, name big, price and Add, wiping up over the last; stacked on a phone | 3an.9, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone; n/a: not picked (treatments)
+R3an.10 | When picked (treatments line), the same giant name opens and closes the page, same size, face and colour; the offer headline stays on the first screen | 3an.10, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone; n/a: not picked (treatments)
+R3an.11 | When picked (treatments line), a small mark of the business appears one by one down the margin as the visitor scrolls, never over words or photos, laptop only, gone with reduced motion | 3an.11, 3ai.2, 3ae | LOOK: scrolled slowly on a laptop and a phone; n/a: not picked (treatments)
 R3u.8 | A tilted label over headings, if used, is this site's own shape from its world and in fingerprints.json, never another site's | 3u.8 | LOOK: its "label" in fingerprints.json differs from every other site's; n/a if none
 R3u.9 | Questions are rounded cards on `<details>`, "+" in an accent circle turning into "x", the answer opening smoothly inside the card | 3u.9 | LOOK: open two on a phone; n/a if no questions section
 R3u.10 | A business with two or more places has its list beside a map in the site's colours with numbered pins, the map held on a laptop and above the list on a phone | 3u.10 | LOOK; n/a with one place or none
