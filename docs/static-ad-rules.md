@@ -969,4 +969,24 @@ of it" (AI Labs, from Leon Lin), and Cook's critics see "only the side-by-side i
 wrote their own "Score: N" for A9.7, A10.7 and A10.8. Now two fresh Sonnet subagents each get the comparison sheet
 and the brief from `node scripts/judges.mjs --ad-brief`, nothing else, and answer `Judge: N`. Their lines go in
 `docs/ads/gen/<name>/judges.md` (`A9.7 Judge 1: 4.5`, `A9.7 Judge 2: 5`); when two differ by more than 1, a third is
-asked. The score written in the blueprint is their median or lower, and `ad-blueprint.mjs` refuses a higher one. The A10.17 sentence ("and then") is the sheet's caption.
+asked. The score written in the blueprint is their median or lower, and `ad-blueprint.mjs` refuses a higher one.
+
+The same day, two more (Tzvi: "do the 3 improvements"). **The file is its own proof:** it names the sheet the judges
+saw (`A9.7 sheet: <file>`, which must exist) and keeps each judge's own bullets under its line, so a number the
+builder typed with no judge behind it shows at once. **The headline is picked by judges too:** A2.11 still writes
+five and strikes the failures, but the survivors go to two fresh judges with `node scripts/judges.mjs
+--headline-brief` (the business's facts and the numbered headlines, never the writer's favourite), and "Chosen: N"
+is their most-picked one (two judges who pick differently call a third), unless Tzvi picks it himself and the answer
+says so with the same number ("Tzvi: 3"). This is Cook's critics again: they see only what they judge.
+```
+A2.11 headlines: 1) Hot bagels by 7 2) Your morning, boiled 3) Bagels before the bus
+A2.11 Judge 1: pick 3
+  - says what and when; "boiled" needs knowing the shop
+A2.11 Judge 2: pick 3
+  - the reader's own morning
+A9.7 sheet: docs/ads/gen/<name>/vs-library.jpg
+A9.7 Judge 1: 4.5
+  - the bagel is a third of the width; make it the hero
+A9.7 Judge 2: 5
+  - stops the scroll beside the 5s
+``` The A10.17 sentence ("and then") is the sheet's caption.

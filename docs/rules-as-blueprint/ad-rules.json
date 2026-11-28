@@ -752,9 +752,9 @@
   },
   {
    "id": "A29.4",
-   "rule": "Every ad score (A9.7, A10.7, A10.8) comes from two fresh judges that did not make the ad, a third when they differ by more than 1; the score written is their median or lower",
+   "rule": "Every ad score (A9.7, A10.7, A10.8) comes from two fresh judges that did not make the ad, a third when they differ by more than 1, the score written their median or lower; judges.md keeps the sheet they saw and each judge's own words; the headline (A2.11) is picked by fresh judges too unless Tzvi picks it",
    "how": ["ASK"],
-   "built_by": "scripts/judges.mjs --ad-brief and adJudged(); docs/ads/gen/<name>/judges.md",
+   "built_by": "scripts/judges.mjs --ad-brief, --headline-brief, adJudged() and adPicked(); docs/ads/gen/<name>/judges.md",
    "confirmed_by": "scripts/ad-blueprint.mjs --done refuses a missing judges.md, fewer than two judges, a spread over 1 with two, or a score above the median",
    "retried": false,
    "status": "built"

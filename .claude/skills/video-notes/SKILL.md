@@ -54,6 +54,14 @@ of the untouched opening, a slow mouse circle, then a slow scroll, and writes:
 - `summary.json`: what FOLLOWS (stays on screen while the page moves), what moves at its OWN SPEED (parallax), and
   what slides SIDEWAYS, FADES, GROWS or UNMASKS. Measured against where most of the page went, so it works on
   smooth-scroll sites too.
+- `pinnedByPixels` in `summary.json`: each part of the screen that stays put in the *picture* while the page scrolls,
+  with its size and place (`960x240 at the bottom (x 160, y 560)`). It reads the video, not the page's code, so it
+  finds what the code check cannot see: an ad bar from another site, an embedded frame, a canvas (28 Nov 2026: a
+  pinned ad on lapa.ninja was missed until this existed).
+- `--fps 60`: also keeps every repaint Chrome makes as `<name>/fast.mp4`, joined at 60 a second, and reports the
+  rate it really reached (43 to 55 a second while things moved on lapa.ninja and Apple's AirPods page, against about 25
+  in `run.webm`). Use it for a fast movement, then `video-frames.mjs --burst` on `fast.mp4`. This is what Vercel's
+  agent-browser records; ours also measures, which it does not.
 
 The counts are hints. Cookie bars, menus and loaders also "follow", so confirm each one on the scroll sheet before
 reporting it. To look at one moment of a recorded site, run `video-frames.mjs` on its `run.webm` with `--burst`.

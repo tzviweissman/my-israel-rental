@@ -16,22 +16,42 @@
  * from scrollY. A "FULL-SCREEN" follower is a layer (a pinned film, a background, a curtain or grain); look at the
  * scroll sheet to tell which. For a single moment's movement, run scripts/video-frames.mjs on run.webm with --burst.
  *
- *   node scripts/watch-site.mjs <outdir> <url> [more urls]
- *   node scripts/watch-site.mjs <outdir> --list <file of "name url" lines>
+ * summary.json also has pinnedByPixels: the top, bottom or side strip that stays the same in the picture while the
+ * page scrolls, which finds what the page's code does not show (an ad bar from another site, an embedded frame, a
+ * canvas; a menu bar or cookie bar shows here too, so look at the scroll sheet). With --fps 60, <name>/fast.mp4 holds
+ * every repaint Chrome made, joined at 60 a second, and summary.json says the rate it really reached (as agent-browser
+ * records; a page that repaints slower records slower). Run video-frames.mjs --burst on fast.mp4 for one movement.
+ *
+ *   node scripts/watch-site.mjs <outdir> <url> [more urls] [--fps 60]
+ *   node scripts/watch-site.mjs <outdir> --list <file of "name url" lines> [--fps 60]
  */
 import { chromium } from 'playwright';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const [outArg, ...rest] = process.argv.slice(2);
-if (!outArg || !rest.length) { console.error('usage: node scripts/watch-site.mjs <outdir> <url> [more] | --list <file>'); process.exit(2); }
-const outDir = path.resolve(outArg);
+// Imported (for pinnedStrips) it reads no arguments and makes no folder; only a run from the command line does.
+const IS_MAIN = !!process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+// --fps 60 (or --fps=60, or --fps alone for 60): also capture every repaint through Chrome's screencast (what
+// agent-browser records at up to 60 a second; Playwright's own video is about 25), written as <name>/fast.mp4 with the
+// rate measured, for fast movements. Roughly 150 KB a frame on disk while it runs, removed once fast.mp4 is made.
+const argv = IS_MAIN ? process.argv.slice(2) : [];
+let FAST = 0;
+for (let i = 0; i < argv.length; i++) {
+  const m = /^--fps(?:=(\d+))?$/.exec(argv[i]); if (!m) continue;
+  const next = !m[1] && /^\d+$/.test(argv[i + 1] || '') ? argv[i + 1] : null;
+  FAST = Math.min(60, Math.max(1, Number(m[1] || next) || 60));
+  argv.splice(i, next ? 2 : 1); break;
+}
+const [outArg, ...rest] = argv;
+if (IS_MAIN && (!outArg || !rest.length)) { console.error('usage: node scripts/watch-site.mjs <outdir> <url> [more] | --list <file> [--fps 60]'); process.exit(2); }
+const outDir = IS_MAIN ? path.resolve(outArg) : '';
 const nameOf = (u) => { const x = new URL(u); return (x.hostname.replace(/^www\./, '') + x.pathname).replace(/\W+/g, '-').replace(/-+$/, ''); };
-const sites = rest[0] === '--list'
+const sites = !IS_MAIN ? [] : rest[0] === '--list'
   ? fs.readFileSync(rest[1], 'utf8').trim().split(/\r?\n/).map((l) => l.trim().split(/\s+/))
   : rest.map((u) => [nameOf(u), u]);
-fs.mkdirSync(outDir, { recursive: true });
+if (IS_MAIN) fs.mkdirSync(outDir, { recursive: true });
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 mir-check';
 
 // in the page: the big boxes, media, headings and fixed or sticky things on screen now
@@ -104,14 +124,102 @@ function sheets(name, dir, marks) {
   part(tm, Math.min(60, Math.max(2, te - tm)), 1, 5, `${name}-scroll.jpg`);
 }
 
+// What stays put, read from the pictures, not the page's code (28 Nov 2026): an ad bar from another site, an embedded
+// frame or a canvas never shows in SAMPLE, so on lapa.ninja a bar pinned to the bottom all the way down was missed.
+// The scroll part of run.webm at 4 frames a second, as a 256x160 grey copy, cut into 8x8 squares. A step counts only
+// when the page really scrolled: the middle of the new frame matches the old one shifted up by some rows far better
+// than unshifted (a playing film on a still page does not count). A square stays when it has something drawn in it
+// (not a flat ground, which looks the same wherever the page is) and is unchanged in most of those steps. Nearby
+// squares are joined (a gap of one, so an ad whose middle animates is one group), and each group is reported by its
+// bounding box in screen pixels. Hints, like the rest: a long vertical rule or a repeating pattern can also look still.
+export function pinnedStrips(frames, w = 256, h = 160, W = 1280, H = 800) {
+  const C = 8, gw = w / C, gh = h / C;
+  const cell = (f, cx, cy) => { let s = 0, mn = 255, mx = 0; for (let y = cy * C; y < cy * C + C; y++) for (let x = cx * C; x < cx * C + C; x++) { const v = f[y * w + x]; s += v; if (v < mn) mn = v; if (v > mx) mx = v; } return { mean: s / (C * C), range: mx - mn }; };
+  const diff = (a, b, x0, x1, y0, y1) => { let s = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) s += Math.abs(a[y * w + x] - b[y * w + x]); return s / ((x1 - x0) * (y1 - y0)); };
+  const x0m = Math.round(w * 0.2), x1m = Math.round(w * 0.8), y0m = Math.round(h * 0.3), y1m = Math.round(h * 0.6);
+  const shifted = (a, b, k) => { let s = 0; for (let y = y0m; y < y1m; y++) for (let x = x0m; x < x1m; x++) s += Math.abs(a[(y + k) * w + x] - b[y * w + x]); return s / ((x1m - x0m) * (y1m - y0m)); };
+  const scrolled = (a, b) => {   // did the page content move up between a and b?
+    const d0 = diff(a, b, x0m, x1m, y0m, y1m); if (d0 < 5) return false;
+    let best = Infinity; for (let k = 1; k <= Math.round(h * 0.35); k++) best = Math.min(best, shifted(a, b, k));
+    return best < d0 * 0.5;
+  };
+  const stays = new Array(gw * gh).fill(0);
+  let moved = 0;
+  for (let i = 1; i < frames.length; i++) {
+    const a = frames[i - 1], b = frames[i];
+    if (!scrolled(a, b)) continue;
+    moved++;
+    for (let cy = 0; cy < gh; cy++) for (let cx = 0; cx < gw; cx++) {
+      const cb = cell(b, cx, cy);
+      if (cb.range > 24 && diff(a, b, cx * C, cx * C + C, cy * C, cy * C + C) < 2) stays[cy * gw + cx]++;
+    }
+  }
+  if (moved < 3) return [`not read: the page scrolled in only ${moved} of ${Math.max(0, frames.length - 1)} steps (blocked, a gate, or a page that moves by itself)`];
+  const on = stays.map((n) => n >= 3 && n >= 0.6 * moved), seen = new Array(on.length).fill(false), out = [];
+  for (let k = 0; k < on.length; k++) {
+    if (!on[k] || seen[k]) continue;
+    let x0 = gw, x1 = 0, y0 = gh, y1 = 0, n = 0; const q = [k]; seen[k] = true;
+    while (q.length) { const c = q.pop(), cx = c % gw, cy = (c / gw) | 0; n++; x0 = Math.min(x0, cx); x1 = Math.max(x1, cx); y0 = Math.min(y0, cy); y1 = Math.max(y1, cy);
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const nx = cx + dx, ny = cy + dy, nk = ny * gw + nx;   // a gap of one square (an animating part) still joins
+        if (nx >= 0 && ny >= 0 && nx < gw && ny < gh && on[nk] && !seen[nk]) { seen[nk] = true; q.push(nk); } } }
+    if (n < 3) continue;
+    const sx = W / gw, sy = H / gh, box = { x: Math.round(x0 * sx), y: Math.round(y0 * sy), w: Math.round((x1 - x0 + 1) * sx), h: Math.round((y1 - y0 + 1) * sy) };
+    const where = box.y + box.h / 2 < H * 0.25 ? 'top' : box.y + box.h / 2 > H * 0.75 ? 'bottom' : 'middle';
+    out.push({ where, ...box, squares: n });
+  }
+  return out.sort((a, b) => b.squares - a.squares).slice(0, 6)
+    .map((b) => `${b.w}x${b.h} at the ${b.where} (x ${b.x}, y ${b.y}) stays while the page scrolls (${moved} moves read)`);
+}
+function framesOf(video, from, len, w = 256, h = 160) {
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(from), '-t', String(len), '-i', video, '-vf', `fps=4,scale=${w}:${h},format=gray`, '-f', 'rawvideo', '-'], { maxBuffer: 1 << 28 });
+  const buf = r.stdout || Buffer.alloc(0), n = Math.floor(buf.length / (w * h));
+  return Array.from({ length: n }, (_, i) => buf.subarray(i * w * h, (i + 1) * w * h));
+}
+
+// Every repaint, as Chrome paints it (Page.startScreencast sends a frame per repaint, acknowledged one by one), saved
+// as it arrives so a long run never fills memory, then joined at FAST frames a second with each frame held until
+// the next one came. The rate actually reached is reported: a page that repaints slower records slower.
+async function startFast(ctx, p, dir) {
+  const fdir = path.join(dir, 'fast'); fs.rmSync(fdir, { recursive: true, force: true }); fs.mkdirSync(fdir);
+  const cdp = await ctx.newCDPSession(p), times = [];
+  let stopped = false;   // frames already on their way when the screencast stops are dropped, not written to a removed folder
+  cdp.on('Page.screencastFrame', async ({ data, metadata, sessionId }) => {
+    if (stopped) return;
+    fs.writeFileSync(path.join(fdir, `f${String(times.length).padStart(6, '0')}.jpg`), Buffer.from(data, 'base64'));
+    times.push(metadata.timestamp);
+    await cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
+  });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 80, maxWidth: 1280, maxHeight: 800, everyNthFrame: 1 });
+  return { async stop() {
+    stopped = true;
+    await cdp.send('Page.stopScreencast').catch(() => {});
+    if (times.length < 2) { fs.rmSync(fdir, { recursive: true, force: true }); return { frames: times.length, error: 'fewer than two frames came' }; }
+    const name = (i) => `f${String(i).padStart(6, '0')}.jpg`;
+    // the concat reader uses a duration only when another file follows, so the last frame is listed twice
+    const list = times.map((t, i) => `file '${name(i)}'\nduration ${Math.max(0.001, (times[i + 1] ?? t + 1 / FAST) - t).toFixed(4)}`).join('\n') + `\nfile '${name(times.length - 1)}'`;
+    fs.writeFileSync(path.join(fdir, 'list.txt'), `ffconcat version 1.0\n${list}\n`);
+    const out = path.join(dir, 'fast.mp4');
+    const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'list.txt', '-vf', `fps=${FAST},scale=trunc(iw/2)*2:trunc(ih/2)*2`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', out], { cwd: fdir, encoding: 'utf8' });
+    const secs = times[times.length - 1] - times[0];
+    // the busiest second: how close a moving moment came to the asked rate
+    let peak = 0; for (let i = 0, j = 0; i < times.length; i++) { while (times[i] - times[j] > 1) j++; peak = Math.max(peak, i - j + 1); }
+    fs.rmSync(fdir, { recursive: true, force: true });
+    const made = r.status === 0 && fs.existsSync(out);
+    return { frames: times.length, seconds: +secs.toFixed(1), averageFps: +(times.length / Math.max(secs, 0.001)).toFixed(1), peakFps: peak,
+      ...(made ? { file: 'fast.mp4' } : { error: `ffmpeg did not make fast.mp4: ${(r.stderr || r.error?.message || '').trim().slice(0, 160)}` }) };
+  } };
+}
+
 const summary = {};
 async function one(b, [name, url]) {
   const dir = path.join(outDir, name); fs.mkdirSync(dir, { recursive: true });
   const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, userAgent: UA, recordVideo: { dir, size: { width: 1280, height: 800 } } });
   const p = await ctx.newPage();
   const log = { name, url, marks: [] }, t0 = Date.now(), samples = [];
+  let fast = null;
   const mark = (m) => log.marks.push([((Date.now() - t0) / 1000).toFixed(1), m]);
   try {
+    if (FAST) fast = await startFast(ctx, p, dir);   // inside the try: a failed screencast ends this site, not the run
     await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     mark('loaded');
     await p.waitForTimeout(8000);
@@ -135,17 +243,22 @@ async function one(b, [name, url]) {
     mark(`scroll done after ${samples.length - 1} steps`);
   } catch (e) { log.error = e.message.slice(0, 120); }
   log.samples = samples;
+  if (fast) log.fast = await fast.stop();
   await ctx.close();
   const vid = fs.readdirSync(dir).find((f) => f.endsWith('.webm') && f !== 'run.webm');
   if (vid) fs.renameSync(path.join(dir, vid), path.join(dir, 'run.webm'));
   fs.writeFileSync(path.join(dir, 'motion.json'), JSON.stringify(log));
   sheets(name, dir, log.marks);
   summary[name] = analyse(log);
+  const m = Object.fromEntries(log.marks.map(([t, s]) => [s.split(' after')[0], +t]));
+  const tm = m['mouse circle done'], te = m['scroll done'];
+  summary[name].pinnedByPixels = tm && te && fs.existsSync(path.join(dir, 'run.webm')) ? pinnedStrips(framesOf(path.join(dir, 'run.webm'), tm, te - tm)) : [];
+  if (log.fast) summary[name].fast = log.fast;
   const c = summary[name].counts;
-  console.log(`${name}: ${log.error || 'ok'}, ${Math.max(0, samples.length - 1)} scroll steps; follows ${c.follows}, own speed ${c.ownSpeed}, sideways ${c.sideways}, fades ${c.fades}, grows ${c.grows}, unmasks ${c.unmask}`);
+  console.log(`${name}: ${log.error || 'ok'}, ${Math.max(0, samples.length - 1)} scroll steps; follows ${c.follows}, own speed ${c.ownSpeed}, sideways ${c.sideways}, fades ${c.fades}, grows ${c.grows}, unmasks ${c.unmask}; pinned by pixels: ${summary[name].pinnedByPixels.join('; ') || 'none'}${!log.fast ? '' : log.fast.error ? `; fast: ${log.fast.error}` : `; fast: ${log.fast.frames} frames, ${log.fast.averageFps} a second on average, ${log.fast.peakFps} at the busiest`}`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1'))) {
+if (IS_MAIN) {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist'] });
   const q = [...sites];
   await Promise.all([0, 1, 2].map(async () => { while (q.length) await one(b, q.shift()); }));
