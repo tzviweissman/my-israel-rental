@@ -134,7 +134,11 @@ Prices are read with `get_cost` at the time, never from memory.
    NOFIVE line (its other lines wait for the judging).
 3. **Ideas in words, and the brand sheet (free).** One Fable subagent (see Models) writes the opening ideas,
    the "Own:" idea, the film stories and the headlines into IDEAS.md. Run the one-sentence test on the words:
-   "you land and ___ happens" must be about the business (§3n). Write BRAND.md (new builds from 25 Nov 2026), opening
+   "you land and ___ happens" must be about the business (§3n). When the product has a shape of its own (a letter or
+   number cake, a knotted challah, a round pie), the brief asks for one idea where that product, cut from the owner's
+   own photo, stands as a letter or mark of the business's name and grows into the opening photo. It is an option to
+   weigh, not a gate, and needs no film (Cakes by Tova, 28 Nov 2026: her letter cake as the E of CAKES, after ten
+   rounds of polish left the opening "decent, basic"). Write BRAND.md (new builds from 25 Nov 2026), opening
    on a `- look:` line: one family from `docs/inspo/by-look.md` and the 3 to 5 look words most repeated among
    REFERENCES.md's kept pictures of it ("warm paper ground, thin serif, round plate photos"). The colours, fonts
    and image style below follow from those words. When another build of the same category already took that

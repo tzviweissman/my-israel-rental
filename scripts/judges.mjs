@@ -55,7 +55,9 @@ Scale: 5 one of the most striking sites of its kind anywhere; 4 clearly professi
 references; 3 a decent but forgettable small-business site. Be strict; compare directly with the references.
 Answer with one line first, exactly:
 Judge: layout N, light N, colour N, type N, detail N, motion N, wow N
-then up to 5 short bullets: what would most make the site more striking, naming the screen.`;
+then up to 5 short bullets: what would most make the site more striking, naming the screen.
+Last, one line exactly: Remember: <what a visitor would tell a friend about the FIRST screen, in under ten words>,
+or "Remember: nothing" if nothing on it would be retold.`;
 // Versions of one screen side by side (rules 3aj.18, 27 Nov 2026): the judges rank them before one is chosen, so a
 // fix is chosen with everything that sits on it, never judged alone after the build
 export const VARIANTS_BRIEF = `You are a design judge. You did not build this site and have no stake in it.
@@ -119,7 +121,13 @@ export function judgeReview(text) {
   const why = rating < 4 ? `rated ${rating} of 5 after calibration ${off.toFixed(2)} (areas ${areas.map((a) => `${a} ${med[a]}`).join(', ')}): fix the lowest and judge again until 4 (3aj.4)`
     : low.length ? `${low.join(', ')} under 3.5 after calibration: one weak area cannot hide behind the rest (3aj.4)`
     : !(Math.abs(said - rating) < 0.06) ? `review.md's "Rating:" line must say ${rating}/5 (median per area, calibration ${off.toFixed(2)})` : '';
-  return { why, rating, med, off };
+  // what a visitor would retell about the first screen (Tzvi, 28 Nov 2026, from Cakes by Tova: ten rounds of polish
+  // left a forgettable opening at 3.4). Judgings from before this line was asked have none and are not held to it.
+  const tell = (text.slice(Math.max(0, last)).match(/^Remembers*:.*$/gim) || []).map((l) => l.replace(/^Remembers*:s*/i, '').trim());
+  const blank = tell.filter((t) => /^(?:nothing|none|-|).?$/i.test(t)).length;
+  const forget = tell.length >= 2 && blank * 2 > tell.length
+    ? `${blank} of ${tell.length} judges would remember nothing of the first screen: give the opening one idea of the business's own before polishing the rest (3aj.4)` : '';
+  return { why: why || forget, rating, med, off, tell };
 }
 
 // An ad's judging file (docs/ads/gen/<name>/judges.md, A29.4). Per rule, the sheet the judges saw, then each judge's

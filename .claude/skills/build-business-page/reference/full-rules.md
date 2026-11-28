@@ -43,22 +43,22 @@ Sections (line each starts on; read with that offset):
 - 2943: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 3027: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 3079: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3384: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3424: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3522: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3597: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3681: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3707: 4. What is reported to the owner instead (content gaps)
-- 3716: 5. How to write
-- 3765: 5a. Lessons from the practice pages
-- 3796: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3845: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3862: 6. Playbooks for the most common businesses
-- 3989: 7. Choosing the three options (automatic page builder only)
-- 4013: 8. Photos, video and the tools
-- 4244: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4314: 9. The scroll sections: what the practice pages become
-- 4350: 10. Open decisions (need Tzvi)
+- 3389: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3429: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3527: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3602: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3686: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3712: 4. What is reported to the owner instead (content gaps)
+- 3721: 5. How to write
+- 3770: 5a. Lessons from the practice pages
+- 3801: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3850: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3867: 6. Playbooks for the most common businesses
+- 3994: 7. Choosing the three options (automatic page builder only)
+- 4018: 8. Photos, video and the tools
+- 4249: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4319: 9. The scroll sections: what the practice pages become
+- 4355: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3120,6 +3120,11 @@ is asked of a site published before 22 Nov 2026.
      marks a site down for missing reviews, ratings, team photos or how much content it has: those come from the owner.
      Applies to every judging from 23 Nov 2026; a review judged before then is read with its six areas.
    - review.md gets one line per judge: `Judge 1: layout 4, light 4, colour 3.5, type 4, detail 4, motion 4`.
+   - **What a visitor would retell** (Tzvi, 28 Nov 2026, from Cakes by Tova, where ten rounds of polish left a
+     forgettable opening at 3.4): each judge ends with `Remember: <what a visitor would tell a friend about the first
+     screen>` or `Remember: nothing`. When most judges answer nothing, the site does not pass, whatever its rating:
+     the opening needs one idea of the business's own before the rest is polished. Applies to judgings from 28 Nov
+     2026; one with no `Remember:` lines is not held to it.
    - When two judges differ by more than 1 on an area, a third is asked.
    - The median of each area is taken, and their average plus the calibration is the `Rating:`.
    - It passes at 4 or more, with no area under 3.5, so one weak area cannot hide behind the rest.
