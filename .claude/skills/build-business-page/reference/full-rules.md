@@ -43,21 +43,21 @@ Sections (line each starts on; read with that offset):
 - 2942: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 3026: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 3076: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3358: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3398: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3496: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3571: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3655: 4. What is reported to the owner instead (content gaps)
-- 3664: 5. How to write
-- 3713: 5a. Lessons from the practice pages
-- 3744: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3793: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3810: 6. Playbooks for the most common businesses
-- 3937: 7. Choosing the three options (automatic page builder only)
-- 3961: 8. Photos, video and the tools
-- 4192: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4262: 9. The scroll sections: what the practice pages become
-- 4298: 10. Open decisions (need Tzvi)
+- 3381: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3421: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3519: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3594: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3678: 4. What is reported to the owner instead (content gaps)
+- 3687: 5. How to write
+- 3736: 5a. Lessons from the practice pages
+- 3767: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3816: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3833: 6. Playbooks for the most common businesses
+- 3960: 7. Choosing the three options (automatic page builder only)
+- 3984: 8. Photos, video and the tools
+- 4215: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4285: 9. The scroll sections: what the practice pages become
+- 4321: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3354,6 +3354,29 @@ is asked of a site published before 22 Nov 2026.
      hand from their own footage beats a generated one, and it can lead an opening (3aj.21's key frame) at no cost.
    - Why: on Boxed Israel both judges, in every round, pointed to Milk Bar's real hands as what the screens lacked.
    - Checked by eye: message-to-owner.md asks for it.
+
+26. **The references are scored blind beside our screens before the board** (Tzvi, 28 Nov 2026: "do all 4", after Boxed Israel's blind calibration).
+   - When: phase 4, after the three first screens are first built and before any round of fixing toward 4 (3aj.10).
+   - Two fresh judges score the two top sites' first screens and our three as stills, unnamed and mixed
+     (gen/board/blind/, the key in KEY.txt). The references' median wow is the target: a screen at or above it is level
+     with the best of the category, and fixing rounds aim at that, not at a number the references themselves do not reach.
+   - Why: Boxed Israel ran three rounds toward 4; blind, the same judges gave Levain and Milk Bar 3.5 to 4 and our seam
+     screen 4 and 4, first of the five.
+   - Checked by `scripts/check-concept.mjs` (Calibration): a `## Calibration` part in gen/board/judged.md.
+
+27. **A combination is scored on paper beside its parents** (Tzvi, 28 Nov 2026: "do all 4", after Boxed Israel's blind calibration).
+   - When: phase 4, whenever two or more first screens are merged into one (the judges often suggest it).
+   - The sketch of the mix and the built parents go to one fresh judge together; the mix is built only when it scores
+     above its best parent. This extends 3aj.22.
+   - Why: Boxed Israel's D (A's seam with C's doorstep) scored 3.5 on paper and 3 to 3.5 built, below A alone at 4.
+   - Checked by eye: the `## Ideas on paper` part names the parents' scores beside the mix.
+
+28. **How phones get a film is asked with the first board** (Tzvi, 28 Nov 2026: "do all 4", after Boxed Israel's blind calibration).
+   - When: phase 4, any site whose blueprint says film=yes, in the same message as the three first screens. It moves
+     3aa.26's question earlier, so no clip waits on it.
+   - Tzvi's answer is quoted on CONCEPT.md's `- phones:` line and copied to the film brief's "Phones asked:" line.
+   - Why: Boxed Israel's hand-over clip waited for this one answer after its stills were made.
+   - Checked by `scripts/check-concept.mjs` (Phones), film sites only, once a first screen is picked.
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
 

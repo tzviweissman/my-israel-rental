@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 191: 3. Sections and worlds
-- 323: 4. Photos and media
-- 354: 5. Prices and savings
-- 377: 6. Order and booking flow
-- 403: 7. Motion
-- 435: 8. Phone
-- 450: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 457: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 468: 9. Finish
-- 473: Retired
+- 326: 4. Photos and media
+- 357: 5. Prices and savings
+- 380: 6. Order and booking flow
+- 406: 7. Motion
+- 438: 8. Phone
+- 453: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 460: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 471: 9. Finish
+- 476: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -289,6 +289,9 @@ R3aj.22 | The strongest ideas were scored on paper by a fresh judge before they 
 R3aj.23 | CONCEPT.md names the product's weakest-looking item and how the ideas keep it from leading | 3aj.23 | script: `node scripts/check-concept.mjs <build>` (Weakest)
 R3aj.24 | Judging stopped on a split only with every screen 3.5 or more, a - split: line and the split shown to Tzvi | 3aj.24 | script: `node scripts/check-concept.mjs <build>` (Judged)
 R3aj.25 | The owner was asked for a short phone video of their hand giving the product over or using it | 3aj.25 | look: message-to-owner.md
+R3aj.26 | The two top sites and our three first screens were scored blind before fixing toward 4 | 3aj.26 | script: `node scripts/check-concept.mjs <build>` (Calibration)
+R3aj.27 | A mix of first screens was scored on paper beside its parents before it was built | 3aj.27 | look: gen/board/judged.md ## Ideas on paper
+R3aj.28 | A film site asked how phones get the film with the first board, the answer quoted | 3aj.28 | script: `node scripts/check-concept.mjs <build>` (Phones)
 R3ak.1 | A choice (3ai.2): when picked, live art drawn in code behind the words is seeded from the business's name, uses only the site's colours, bends round the pointer on mouse devices only, has fewer lines on a phone, holds still under reduced motion, is aria-hidden and is never on the product photo, prices or order form; n/a when not picked | 3ak.1, 3ai | LOOK: laptop and phone, reduced motion on, plus script: readable for the words over it
 R3al.1 | Each clip's end still (made first: R3aa.27) names in its prompt the room for the words; a clip where only light, smoke or steam moves says "static locked-off camera, nothing moves except the light" | 3al.1 | LOOK: each clip's end still and its prompt in the brief; n/a with no film when:film
 R3al.2 | The scroll film lands softly: the playback rate eases down onto a sharp resting frame with no motion blur, never a hard stop or a pause that reads as a freeze | 3al.2 | LOOK: the opening scrolled to its end, laptop and phone, the frame it holds; n/a with no film when:film

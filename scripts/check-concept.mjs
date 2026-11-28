@@ -163,6 +163,19 @@ export function checkConcept(dir) {
       if (best < 4 && parts.length < 2) problems.push(`Paper: the best idea scored wow ${best} on paper; change the ideas and score them on paper again, a second "## Ideas on paper" part, before building (3aj.22)`);
     }
   }
+  if (!newer.has('R3aj.26')) {
+    // the references scored blind beside our screens (rules 3aj.26, 28 Nov 2026)
+    const jf = path.join(dir, 'gen', 'board', 'judged.md');
+    if (!/^##\s*Calibration\b/im.test(fs.existsSync(jf) ? fs.readFileSync(jf, 'utf8') : '')) problems.push('Calibration: gen/board/judged.md has no "## Calibration" part: two fresh judges score the two top sites and our three first screens blind before fixing toward 4 (3aj.26)');
+  }
+  if (!newer.has('R3aj.28')) {
+    // how phones get the film, asked with the first board (rules 3aj.28, 28 Nov 2026): film sites, once a screen is picked
+    const bp = path.join(dir, 'BLUEPRINT.md');
+    const film = fs.existsSync(bp) && /^-\s*film:\s*yes/im.test(fs.readFileSync(bp, 'utf8'));
+    const picked = /^\s*[-*]\s*first screens\s*:.*["“][^"”]+["”]/im.test(s);
+    const ph = (/^\s*[-*]\s*phones\s*:(.*)$/im.exec(s) || [])[1] || '';
+    if (film && picked && !/["“][^"”]+["”]/.test(ph)) problems.push('Phones: a film site quotes Tzvi on how phones get the film on a "- phones:" line, asked with the first board (3aj.28)');
+  }
   if (!newer.has('R3aj.23')) {
     // the product's weakest-looking item named before the ideas (rules 3aj.23, 27 Nov 2026)
     const w = (/^\s*[-*]\s*weakest\s*:(.*)$/im.exec(s) || [])[1] || '';

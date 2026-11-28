@@ -41,15 +41,15 @@ Sections (line each starts on; read with that offset):
 - 1299: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
 - 1315: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
 - 1329: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1396: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1409: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1431: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1453: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1476: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1484: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1517: 5a. Design and story (from rules 5a, 5b and 8)
-- 1547: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1570: 3a. (cont.) Look through it, fix it, then show it
+- 1401: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1414: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1436: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1458: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1481: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1489: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1522: 5a. Design and story (from rules 5a, 5b and 8)
+- 1552: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1575: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1392,6 +1392,11 @@ Full text: reference/full-rules.md section 3aj. Not asked of a site published be
     point or less, stop: `- split:` and `Rating:` lines in judged.md, the split on the board, Tzvi decides (Judged).
 25. The owner message asks for a 10 to 20 second phone video of their hand giving the product over or using it.
     (23 to 25: Tzvi, 27 Nov 2026, from Boxed Israel's four rounds.)
+26. Before fixing toward 4, two fresh judges score the two top sites and our three screens blind as stills; the
+    references' median wow is the target (judged.md `## Calibration`, check-concept, Calibration).
+27. A mix of first screens is scored on paper beside its built parents and built only when it beats the best parent.
+28. Film sites ask how phones get the film with the first board; `- phones:` quotes Tzvi (check-concept, Phones).
+    (26 to 28: Tzvi, 28 Nov 2026, from Boxed Israel's calibration.)
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
 

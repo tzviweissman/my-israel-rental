@@ -3723,6 +3723,36 @@
    "status": "built"
   },
   {
+   "id": "R3aj.26",
+   "rule": "The two top sites and our three first screens are scored blind before fixing toward 4",
+   "how": [
+    "EYE"
+   ],
+   "built_by": "Phase 4: gen/board/blind/ and judged.md ## Calibration",
+   "confirmed_by": "node scripts/check-concept.mjs <build> (Calibration)",
+   "status": "built"
+  },
+  {
+   "id": "R3aj.27",
+   "rule": "A mix of first screens is scored on paper beside its parents before it is built",
+   "how": [
+    "EYE"
+   ],
+   "built_by": "Phase 4: judged.md ## Ideas on paper",
+   "confirmed_by": "LOOK",
+   "status": "built"
+  },
+  {
+   "id": "R3aj.28",
+   "rule": "Film sites ask how phones get the film with the first board",
+   "how": [
+    "ASK"
+   ],
+   "built_by": "Phase 4: CONCEPT.md - phones: line",
+   "confirmed_by": "node scripts/check-concept.mjs <build> (Phones)",
+   "status": "built"
+  },
+  {
    "id": "R3aj.17",
    "rule": "Each first screen's photo on a plain ground is checked for a direction of light (ground spread); an EVEN one is re-lit or kept even with the reason",
    "how": [
