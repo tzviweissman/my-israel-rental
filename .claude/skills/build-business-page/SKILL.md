@@ -278,7 +278,10 @@ Prices are read with `get_cost` at the time, never from memory.
    to the built page is lost at the next build (Burnt's sizes change was, 25 Nov 2026), serve it with
    `node scripts/serve-builds.mjs` (a server that cannot jump inside a video leaves the film on its first frame), then
    record the preview with the skill's `scripts/record.mjs` (with
-   `--expect "<business name>"`, so a wrong site on that port stops it) and look at its contact sheet. Render at the six sizes of §3p.6, both languages, reduced motion, phones as phones
+   `--expect "<business name>"`, so a wrong site on that port stops it; `--opening <seconds>` when the opening is an
+   event, so it plays at real speed) and look at its contact sheet. Record each size as its own background command,
+   never two chained: stopping a stuck one then stops only that run (Cakes by Tova, 29 Nov 2026: the chained laptop
+   take ran on and wrote the same files as the retry). Render at the six sizes of §3p.6, both languages, reduced motion, phones as phones
    (§3a). Run `node scripts/compare-sheet.mjs <build> <pic 1> <pic 2>` again, with the same two sites as
    `## Why they are a 5`, only if the page changed since phase 7, and bring REFERENCES.md's `## Compared` up to
    date (§3ag). Two Sonnet judges, each given only the brief `node scripts/judges.mjs --brief` prints

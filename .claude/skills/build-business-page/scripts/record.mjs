@@ -47,7 +47,12 @@ const REDO = [];
 for (let i = argv.indexOf('--redo'); i >= 0; i = argv.indexOf('--redo')) { REDO.push(argv[i + 1]); argv.splice(i, 2); }
 // Videos for Tzvi play at 1.5x (Tzvi, 6 Nov 2026: "its always slow"). A script that names its own fps (the
 // showcase tiles, which cut at exact seconds) keeps real time. --speed <n> overrides either.
-let SPEED = argv[5] ? 1 : 1.5;
+// --opening <seconds>: the opening holds that long and plays at real speed in the finished video, however fast the
+// rest runs (29 Nov 2026: Tova's cake-E opening went by in under two seconds at 1.5x). Read before SPEED, which
+// looks at argv[5].
+let OPEN = 0;
+{ const i = argv.indexOf('--opening'); if (i >= 0) { OPEN = Number(argv[i + 1]); argv.splice(i, 2); } }
+let SPEED = argv[5] && !argv[5].startsWith('--') ? 1 : 1.5;
 { const i = argv.indexOf('--speed'); if (i >= 0) { SPEED = Number(argv[i + 1]); argv.splice(i, 2); } }
 const [url, w, h, out] = [argv[0], Number(argv[1] || 390), Number(argv[2] || 844), argv[3] || 'preview.mp4'];
 const secs = Number(argv[4] || 40);
@@ -148,7 +153,8 @@ async function step(ms, extra = 0) {
     // Pictures that came into view (lazy loading) must be in before the shot.
     for (const i of document.images) {
       const r = i.getBoundingClientRect();
-      if (!i.complete && r.bottom > 0 && r.top < innerHeight) waits.push(i.decode().catch(() => {}));
+      // at most 3 s each: a decode that never settles hung Cakes by Tova's phone video for three hours (29 Nov 2026)
+      if (!i.complete && r.bottom > 0 && r.top < innerHeight) waits.push(Promise.race([i.decode().catch(() => {}), new Promise((ok) => __wait(ok, 3000))]));
     }
     await Promise.all(waits);
   }, ms);
@@ -165,7 +171,7 @@ for (const [sel, hold, tap] of STOPS) {
   legs.push({ y: Math.round(y), hold: Number(hold || 3), tap, sel });
 }
 legs.push({ y: max, hold: 0 });
-const plan = JSON.stringify({ w, h, fps, secs, stops: STOPS, max, legs });
+const plan = JSON.stringify({ w, h, fps, secs, stops: STOPS, max, legs, open: OPEN, speed: SPEED });
 const planFile = join(dir, 'plan.json');
 let partial = false;
 if (REDO.length) {
@@ -174,7 +180,14 @@ if (REDO.length) {
   else console.log(old ? 'the page or the plan changed since the last recording: recording everything' : 'no earlier recording to reuse: recording everything');
 }
 if (!partial) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); }
-let n = 0, redrawn = 0, pend = 0, curY = 0, atY = 0;
+let n = 0, redrawn = 0, pend = 0, curY = 0, atY = 0, tick = dt, lastShot = Date.now();
+// A frame that never comes stops the run with the reason, not hours later (29 Nov 2026: Tova's phone video sat on
+// frame 756 for three hours waiting on one photo).
+const watchdog = setInterval(() => {
+  if (Date.now() - lastShot < 60000) return;
+  console.error(`STOPPED: no frame drawn for a minute (stuck after frame ${n}, scrolled to ${curY}px). Something on the page never finished loading.`);
+  process.exit(3);
+}, 5000);
 // Where the --redo elements sit on the page (the plan is unchanged, so the
 // layout is too): a reused frame is skipped without touching the page at all.
 const zones = REDO.length ? await p.evaluate((sels) => sels.flatMap((s) => [...document.querySelectorAll(s)].map((e) => { const r = e.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; })), REDO) : [];
@@ -182,9 +195,9 @@ const inZone = (y) => zones.some(([t, b]) => t < y + h && b > y);
 const shot = async (y = curY) => {
   curY = y;
   const f = join(dir, `${String(n++).padStart(5, '0')}.jpg`);
-  if (partial && existsSync(f) && !inZone(y)) { pend += dt; return; }
+  if (partial && existsSync(f) && !inZone(y)) { pend += tick; return; }
   if (y !== atY) { await p.evaluate((y) => scrollTo(0, y), y); atY = y; }
-  await step(dt + pend); pend = 0; redrawn++;
+  await step(tick + pend); pend = 0; redrawn++; lastShot = Date.now();
   // Chrome's capture ignores the pixel density unless given a clip with a
   // scale: without it every video was drawn at half sharpness and the words
   // looked soft on a phone or a sharp laptop (Tzvi, 7 Nov 2026).
@@ -195,7 +208,9 @@ const shot = async (y = curY) => {
 // misses what moves for a second (Clean Plus: the phone filling in, the dot driving the map read as "little
 // motion"). Each still moment (the opening and every --stop) keeps its frame range; six frames of it go on one sheet.
 const BURSTS = [{ name: 'opening', from: 0 }];
-for (let i = 0; i < holdN; i++) await shot();
+// the opening at real speed: the page's clock moves 1/SPEED of a frame per frame, so the speed-up cancels out
+if (OPEN) { tick = dt / SPEED; for (let i = 0; i < Math.round(OPEN * fps * SPEED); i++) await shot(); tick = dt; }
+else for (let i = 0; i < holdN; i++) await shot();
 BURSTS[0].to = n - 1;
 const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 if (!STOPS.length) {
@@ -218,6 +233,7 @@ if (!STOPS.length) {
   }
 }
 for (let i = 0; i < holdN; i++) await shot();
+clearInterval(watchdog);
 await ctx.close(); await b.close();
 writeFileSync(planFile, plan);
 
