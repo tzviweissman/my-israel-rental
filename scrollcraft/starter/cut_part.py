@@ -79,7 +79,9 @@ def find(part_bgr, alpha, path):
         if best is None or v > best[0]:
             best = (v, loc, tw, th)
     v, (x, y), tw, th = best
-    warn = '' if v > 0.9 else '  (weak match: check it by eye)'
+    # good matches score 0.985 or more; a part running past the picture's edge (a tighter crop) scores lower and its
+    # numbers are off: work them out from the crop instead (Cakes by Tova, 29 Nov 2026: 0.949, about 10% wrong)
+    warn = '' if v > 0.975 else '  (weak match: the part may run past the edge of this picture; work its place out from the crop)'
     print(f'in {path}: {x / W:.4f},{y / H:.4f},{tw / W:.4f},{th / H:.4f}  match {v:.3f}{warn}')
 
 
