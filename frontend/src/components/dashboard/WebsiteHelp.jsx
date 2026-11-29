@@ -24,6 +24,8 @@ export default function WebsiteHelp({ business, onListings, API, auth, onSaved }
     fetch(`/pages/${business.slug}/index.html`).then((r) => (r.ok ? r.text() : '')).then((h) => { if (live) setFollows(/data-mir-holiday/.test(h)); }).catch(() => {});
     return () => { live = false; };
   }, [business.slug]);
+  // after its last day the site drops the deal by itself (page_edits.live_deal); say so here too (dead-ends audit 29 Nov 2026)
+  const dealEnded = !!business.deal?.ends_on && business.deal.ends_on < new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
   const rows = [
     [Palette, t('websiteHelp.words', 'Change words or a photo on your site'), t('websiteHelp.wordsHow', 'Tap anything on the page to change it.'),
       t('websiteHelp.wordsBtn', 'Edit your page'), () => navigate(`/dashboard/page-editor/${business.id}`)],
@@ -31,7 +33,7 @@ export default function WebsiteHelp({ business, onListings, API, auth, onSaved }
       t('websiteHelp.itemsBtn', 'Your listings'), onListings],
     follows && [CalendarHeart, t('websiteHelp.holiday', 'Show or hide a holiday menu'), t('websiteHelp.holidayHow', 'Pause the holiday listing and its part of your site goes away. Turn it back on and it comes back. A new holiday listing gets its own part of the site.'),
       t('websiteHelp.holidayBtn', 'Your listings'), onListings],
-    [BadgePercent, t('websiteHelp.deal', 'Advertise a special deal'), business.deal?.title ? t('websiteHelp.dealOn', 'On your site now: {{title}}', { title: business.deal.title }) : t('websiteHelp.dealHow', 'A card on your site with your deal, until the day you choose.'),
+    [BadgePercent, t('websiteHelp.deal', 'Advertise a special deal'), business.deal?.title ? (dealEnded ? t('websiteHelp.dealEnded', 'Its last day has passed, so it is off your site: {{title}}', { title: business.deal.title }) : t('websiteHelp.dealOn', 'On your site now: {{title}}', { title: business.deal.title })) : t('websiteHelp.dealHow', 'A card on your site with your deal, until the day you choose.'),
       dealOpen ? t('websiteHelp.dealClose', 'Close') : (business.deal?.title ? t('websiteHelp.dealEdit', 'Change the deal') : t('websiteHelp.dealBtn', 'Add a deal')), () => setDealOpen(!dealOpen), 'deal'],
     [PauseCircle, t('websiteHelp.pause', 'Close orders for a while'), t('websiteHelp.pauseHow', 'Your site says when orders open again, and nobody can order until then.'),
       t('websiteHelp.pauseBtn', 'Pause orders'), () => navigate(`/dashboard?tab=orders&panel=pause&business=${encodeURIComponent(business.id)}`)],
