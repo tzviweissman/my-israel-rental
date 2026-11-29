@@ -44,6 +44,13 @@ one edge-to-edge section.
 
    Serve the three with `<picture>` as RS Modest's doors do.
 
+   **Cut one part out of a busy photo, free** (a letter cake off its board, a bottle off a shelf; 28 Nov 2026):
+   `cut_part.py photo.png --grid` writes a gridded copy to read a rough outline off, in percent; then
+   `cut_part.py photo.png --outline "x,y x,y ..." --not "<ground between bars>" --out assets/part.webp --find
+   assets/<photo>-wide.webp --find assets/<photo>-tall.webp` cuts it (GrabCut), writes `<out>-check.jpg` to look at
+   for leftover ground, and prints where the part sits in each picture as fractions, ready for `data-*` attributes.
+   One product on a plain ground needs no outline: `backend/utils/cutout.py` (ISNet).
+
 1a. **Write the blueprint before anything else** (page rules 0b.0): `node scripts/blueprint.mjs <folder>` (from the
    repo root) writes `BLUEPRINT.md`, every rule as a step with what the record decides filled in. Plan each
    stage, `node scripts/blueprint.mjs --check <folder> <stage>`, then build it and tick its lines.

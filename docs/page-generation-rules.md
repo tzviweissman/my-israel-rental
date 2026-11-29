@@ -41,24 +41,24 @@ Sections (line each starts on; read with that offset):
 - 2861: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
 - 2894: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
 - 2943: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 3033: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 3085: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3395: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3435: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3533: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3608: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3692: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3718: 4. What is reported to the owner instead (content gaps)
-- 3727: 5. How to write
-- 3776: 5a. Lessons from the practice pages
-- 3807: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3856: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3873: 6. Playbooks for the most common businesses
-- 4000: 7. Choosing the three options (automatic page builder only)
-- 4024: 8. Photos, video and the tools
-- 4255: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4325: 9. The scroll sections: what the practice pages become
-- 4361: 10. Open decisions (need Tzvi)
+- 3027: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 3079: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3398: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3438: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3536: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3611: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3695: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3721: 4. What is reported to the owner instead (content gaps)
+- 3730: 5. How to write
+- 3779: 5a. Lessons from the practice pages
+- 3810: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3859: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3876: 6. Playbooks for the most common businesses
+- 4003: 7. Choosing the three options (automatic page builder only)
+- 4027: 8. Photos, video and the tools
+- 4258: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4328: 9. The scroll sections: what the practice pages become
+- 4364: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3023,12 +3023,6 @@ one of the judge's reasons. Not asked of a site published before 20 Nov 2026.
    a detail. Choose by what fits the business (3t; a cleaner or a rental has work or a place to show, not a product
    to stage). The three first screens (3aj.2) are three different opening types, so Tzvi chooses between real
    alternatives, never three versions of one look.
-9. **The small words people still read are 16 px too** (Tzvi, 25 Nov 2026, "do 3 improvements"; Cakes by Tova: four
-   judges in a row marked detail 3 for "tiny captions, footer links and contact details"). At a laptop, a product card's
-   short line, the three facts under the main button, and the footer's links and lines of three words or more are
-   16 px or bigger, at full strength (no faded opacity on them). Only the copyright line and labels of one or two words
-   stay small. This narrows item 4's "the footer" for new sites. Checked by `scripts/check-small-text.mjs`.
-   New sites only: a site made before keeps its footer.
 
 ## 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 
@@ -3391,6 +3385,15 @@ is asked of a site published before 22 Nov 2026.
    - Tzvi's answer is quoted on CONCEPT.md's `- phones:` line and copied to the film brief's "Phones asked:" line.
    - Why: Boxed Israel's hand-over clip waited for this one answer after its stills were made.
    - Checked by `scripts/check-concept.mjs` (Phones), film sites only, once a first screen is picked.
+
+29. **Two site rounds at the same rating, Tzvi is asked before a third** (Tzvi, 29 Nov 2026: "Do all 4", after Bawk Bawk's three site rounds at 3.5).
+   - When: phase 9, judging the built site (3aj.4), once two rounds in a row give the same `Rating:` under 4. It
+     carries 3aj.24 (the first screens and the grey-box page) over to the finished site; the two never judge the same round.
+   - The newest part of gen/board/judged.md gets `- plateau: <rating> twice; notes left: <the notes both rounds gave>`,
+     and Tzvi is asked whether the next round changes the structure those notes name (often a part he chose) or he
+     sees the site first. No third round of code before his answer.
+   - Why: Bawk Bawk's site rounds 1 to 3 each gave 3.5; the third repeated the second's notes and took about 25 minutes.
+   - Checked by eye: the `- plateau:` line in judged.md and the question in the chat.
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
 

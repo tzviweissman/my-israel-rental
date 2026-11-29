@@ -54,31 +54,51 @@ if (pics.length >= 2) {
   made.push(path.join(out, 'compare.jpg'));
 } else console.error('no compare sheet: REFERENCES.md "## Compared" names fewer than two pictures found under docs/inspo');
 
-// the opening as it plays, laptop and phone
+// the opening as it plays, laptop and phone, at its true moments (Cakes by Tova, 28 Nov 2026: a screenshot takes
+// 100 to 300 ms, so a frame labelled 1.4 s was really nearer 2 s and the judges saw moments out of order). The page
+// runs at a quarter speed, its CSS animations (Animation.setPlaybackRate) and its own clock (timers, rAF,
+// performance.now, Date) alike, and each frame is labelled with the page's clock when it was taken, the frame nearest
+// each moment kept. Photos and fonts still arrive at network speed, so they can look a little early, never late.
+const RATE = 0.25, MOMENTS = [400, 700, 1000, 1400, 1800, 2200, 2700, 3400];
 const browser = await chromium.launch();
 for (const [w, h] of [[1366, 800], [390, 844]]) {
-  const p = await browser.newPage({ viewport: { width: w, height: h } });
-  const t0 = Date.now(), shots = [];
+  const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+  const p = await ctx.newPage();
+  const cdp = await ctx.newCDPSession(p);
+  await cdp.send('Animation.enable');
+  await cdp.send('Animation.setPlaybackRate', { playbackRate: RATE });
+  await p.addInitScript((r) => {
+    const now = performance.now.bind(performance), dn = Date.now, d0 = dn();
+    performance.now = () => now() * r;
+    Date.now = () => d0 + (dn() - d0) * r;
+    for (const k of ['setTimeout', 'setInterval']) { const f = window[k]; window[k] = (fn, d, ...a) => f(fn, (d || 0) / r, ...a); }
+    const raf = window.requestAnimationFrame; window.requestAnimationFrame = (cb) => raf((t) => cb(t * r));
+  }, RATE);
+  const shots = [];
   await p.goto(base, { waitUntil: 'commit' });
+  await cdp.send('Animation.setPlaybackRate', { playbackRate: RATE });
   // from 0.4 s: at 0.1 s every entrance is mid-way, a moment no visitor sees, and both judges marked it a glitch
   // (Cakes by Tova, 25 Nov 2026)
-  for (const t of [400, 700, 1000, 1400, 1800, 2200, 2700, 3400]) {
-    const d = t - (Date.now() - t0);
-    if (d > 0) await p.waitForTimeout(d);
-    const f = path.join(out, `_open-${w}-${t}.png`);
+  for (let i = 0; ; i++) {
+    const t = await p.evaluate(() => performance.now()).catch(() => 0);
+    if (t > MOMENTS.at(-1) + 150) break;
+    const f = path.join(out, `_open-${w}-${i}.png`);
     await p.screenshot({ path: f });
-    shots.push(f);
+    shots.push({ f, t: (t + (await p.evaluate(() => performance.now()))) / 2 });
   }
-  await p.close();
+  await ctx.close();
+  const keep = MOMENTS.map((m) => shots.reduce((a, s) => (Math.abs(s.t - m) < Math.abs(a.t - m) ? s : a)));
+  const labels = keep.map((s) => (s.t / 1000).toFixed(2));
   // each frame labelled with its time (25 Nov 2026: both judges read eight phone frames side by side as one "repeated
   // wordmark marquee")
   const sheet = path.join(out, `opening-${w}x${h}.jpg`), tw = w > 800 ? 480 : 195, th = Math.round((tw * h) / w), cols = w > 800 ? 4 : 8;
   const sp = await browser.newPage({ viewport: { width: cols * (tw + 8) + 8, height: Math.ceil(8 / cols) * (th + 8) + 8 } });
-  await sp.setContent(`<body style="margin:0;padding:4px;background:#111;display:flex;flex-wrap:wrap">${shots.map((s, i) =>
-    `<div style="position:relative;margin:4px"><img src="data:image/png;base64,${fs.readFileSync(s).toString('base64')}" style="width:${tw}px;height:${th}px;display:block"><b style="position:absolute;left:4px;bottom:4px;font:bold 12px sans-serif;color:#fff;background:#c00;padding:1px 5px">${[400, 700, 1000, 1400, 1800, 2200, 2700, 3400][i] / 1000} s</b></div>`).join('')}</body>`);
+  await sp.setContent(`<body style="margin:0;padding:4px;background:#111;display:flex;flex-wrap:wrap">${keep.map((s, i) =>
+    `<div style="position:relative;margin:4px"><img src="data:image/png;base64,${fs.readFileSync(s.f).toString('base64')}" style="width:${tw}px;height:${th}px;display:block"><b style="position:absolute;left:4px;bottom:4px;font:bold 12px sans-serif;color:#fff;background:#c00;padding:1px 5px">${labels[i]} s</b></div>`).join('')}</body>`);
   await sp.screenshot({ path: sheet, type: 'jpeg', quality: 82, fullPage: true });
   await sp.close();
-  shots.forEach((s) => fs.rmSync(s));
+  shots.forEach((s) => fs.rmSync(s.f));
+  console.log(`opening ${w}x${h}: ${shots.length} frames, kept at ${labels.join(', ')} s`);
   made.push(sheet);
 }
 await browser.close();
