@@ -5023,6 +5023,8 @@ const en = {
         strips: "Headline on strips",
         withReview: "Add a customer review",
         withLogo: "Show my logo",
+        buttonWords: "Button words",
+        showButton: "Show the button",
         logoUnclear: "The letters in your logo are too small to read on a phone. Open your business details: we can make a version with just your name for your ads.",
         withPrice: "Show the price",
         shotIdeaLabel: "The picture",

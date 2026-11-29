@@ -244,7 +244,11 @@ function qrTile(ctx, qr, qx, qy, QR, m) {
 function linkPiece(ctx, { rtl, x, lines, width, onPlate = false }) {
   // The action is a button (the pros' ads end on one, 7 Nov 2026), so it reads as the thing to do.
   const BTN = 22;
-  const shown = lines.map((l, i) => {
+  // The owner can switch the button off (Tzvi, 26 Nov 2026): then only the link is drawn, where it always sits.
+  const btn = !!lines[0].text;
+  if (!btn) lines = lines.slice(1);
+  const shown = lines.map((l, j) => {
+    const i = btn ? j : j + 1;
     ctx.font = l.font;
     const text = wrap(ctx, l.text, width - (i ? 0 : BTN * 2), 1)[0] || '';
     return { ...l, text, w: ctx.measureText(text).width + (i ? 0 : BTN * 2) };
@@ -268,7 +272,7 @@ function linkPiece(ctx, { rtl, x, lines, width, onPlate = false }) {
       // A link reads left to right on a Hebrew ad too, its slash in place.
       ctx.direction = dirOf(l.text, rtl);
       const colour = plate ? l.strong : l.colour;
-      if (i === 0) {
+      if (i === 0 && btn) {
         const light = lightColour(colour);
         ctx.fillStyle = light ? '#FFFFFF' : INK;
         ctx.beginPath();
@@ -810,7 +814,7 @@ function drawGrid(canvas, { format, words, eyebrow, price, cta, shortUrl, rtl, i
   ctx.font = `700 30px ${body}`;
   const ctaLines = wrap(ctx, cta, iw - QR - 28, 2);
   const ctaX = rtl ? qx - 28 : qx + QR + 28;
-  const ctaW = Math.max(...ctaLines.map((l) => ctx.measureText(l).width));
+  const ctaW = Math.max(0, ...ctaLines.map((l) => ctx.measureText(l).width));
   part(ctx, 'link', [(rtl ? ctaX - ctaW : ctaX) - 18, qy + QR / 2 - 42, ctaW + 36, ctaLines.length * 38 + 32], () => {
     const plate = isMoved('link');
     if (plate) {
@@ -3741,6 +3745,8 @@ export default function AdMaker({ API, token, targetType, target, onClose, start
   const [lookBy, setLookBy] = useState({});
   const [holidayPick, setHolidayPick] = useState(HOLIDAYS.includes(start?.look) ? start.look : (start?.festive || ''));
   // 'decor': the owner's own design with the holiday's props around it; 'full': the holiday's own colours and set.
+  const [ctaWords, setCtaWords] = useState(null); // the owner's own button words; null = ours
+  const [ctaOff, setCtaOff] = useState(false);
   const [holidayStyle, setHolidayStyle] = useState(HOLIDAYS.includes(start?.look) ? 'full' : 'decor');
   const holidayFull = !!holidayPick && (holidayStyle === 'full' || !DECOR[holidayPick]);
   const decorOn = !!holidayPick && !holidayFull;
@@ -3950,6 +3956,8 @@ export default function AdMaker({ API, token, targetType, target, onClose, start
       if (st.look) setLookBy((m) => ({ ...m, [savedLayout]: st.look }));
     }
     setCustomBy((m) => ({ ...m, [savedLayout]: st.customHex || '' }));
+    setCtaWords(st.ctaWords ?? null);
+    setCtaOff(!!st.ctaOff);
     setPickBy((m) => ({ ...m, [savedLayout]: row.item || undefined }));
     setReviewIdx(st.reviewIdx || 0);
     setFaqIdx(st.faqIdx || 0);
@@ -4200,6 +4208,9 @@ export default function AdMaker({ API, token, targetType, target, onClose, start
     if (okKeys && !ok.includes(design)) setDesignRaw(ok.includes('behind') ? 'behind' : ok[0]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [okKeys]);
+  // The button names the thing in the picture when the name is short (the pros' "Shop pineapple coconut").
+  const autoCta = (it) => (targetType === 'business' && it?.name && it.price && it.name.length <= 20
+    ? lt('ads.ctaItem', 'Order {{item}}', { item: it.name }) : cta);
   const args = (d) => {
     const review = reviews.length ? reviews[reviewIdx % reviews.length] : null;
     const l = d.split(':')[0];
@@ -4213,8 +4224,8 @@ export default function AdMaker({ API, token, targetType, target, onClose, start
       if (hex) col = hexRgb(hex);
       else if (DARK_RGB[lookBy[l]]) col = DARK_RGB[lookBy[l]];
     }
-    // The button names the thing in the picture when the name is short (the pros' "Shop pineapple coconut").
-    const itemCta = targetType === 'business' && it?.name && it.price && it.name.length <= 20 ? lt('ads.ctaItem', 'Order {{item}}', { item: it.name }) : '';
+    // The owner's own words or none (Tzvi, 26 Nov 2026); left empty, ours come back.
+    const btnText = ctaOff ? '' : (ctaWords || '').trim() || autoCta(it);
     const today = new Date().toISOString().slice(0, 10);
     const dealOn = deal.text.trim() && deal.until && deal.until >= today;
     // The holiday's own set behind the product; the product photo design is photographed in it already.
@@ -4229,7 +4240,7 @@ export default function AdMaker({ API, token, targetType, target, onClose, start
       strips, reviewChip: withReview && review ? review : null, logo: logoOn ? logoImg : null,
       deal: dealOn ? `${deal.text.trim()} · ${lt('ads.dealUntil', 'until {{date}}', { date: new Date(`${deal.until}T12:00`).toLocaleDateString(rtl ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'short' }) })}` : '',
       // A deal takes the business name's place at the top: the name is in the link and the eyebrow sits where the deal goes.
-      format: d === 'native' ? 'story' : format, words: wordsFor(l), eyebrow: dealOn ? '' : eyebrow, price: priceOf(it), cta: itemCta || cta, shortUrl, rtl, imgs: imgsOf(it), items, pool: poolFor(l), qr: qrRef.current,
+      format: d === 'native' ? 'story' : format, words: wordsFor(l), eyebrow: dealOn ? '' : eyebrow, price: priceOf(it), cta: btnText, shortUrl, rtl, imgs: imgsOf(it), items, pool: poolFor(l), qr: qrRef.current,
       photo: l === 'custom' ? null : photoBy[l]?.img || null, col, grain: !hex,
       item: it, fromWord: lt('ads.fromWord', 'from'), addLabel: lt('ads.addToOrder', 'Add to order'),
       callingLabel: lt('ads.isCalling', 'is calling…'), acceptLabel: lt('ads.callAccept', 'Order'),
@@ -4293,7 +4304,7 @@ export default function AdMaker({ API, token, targetType, target, onClose, start
     })();
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [words, format, design, imgs, itemImgs, cutItems, pickBy, rtl, eyebrow, cta, shortUrl, reviews, reviewIdx, faqs, faqIdx,
+  }, [words, format, design, imgs, itemImgs, cutItems, pickBy, rtl, eyebrow, cta, ctaWords, ctaOff, shortUrl, reviews, reviewIdx, faqs, faqIdx,
     lookBy, holidayPick, holidayStyle, decorImgs, customBy, photoBy, fontIdx, ink, bg, moves, situationIdx, strips, withReview, logoOn, logoImg, priceOn, deal, sceneImgs, shotImgs, shots]);
 
   // Every design at once, small, so the owner picks one by eye (rules 9b).
@@ -4324,7 +4335,7 @@ export default function AdMaker({ API, token, targetType, target, onClose, start
     }, 300);
     return () => { cancelled = true; clearTimeout(timer); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [words, format, imgs, itemImgs, cutItems, pickBy, rtl, eyebrow, cta, shortUrl, reviews, reviewIdx, faqs, faqIdx,
+  }, [words, format, imgs, itemImgs, cutItems, pickBy, rtl, eyebrow, cta, ctaWords, ctaOff, shortUrl, reviews, reviewIdx, faqs, faqIdx,
     lookBy, holidayPick, holidayStyle, decorImgs, customBy, photoBy, fontIdx, ink, bg, sceneImgs, shotImgs, shots]);
 
   // The QR code and the post's link name the design (/p/{slug}/{design}),
@@ -4392,7 +4403,7 @@ export default function AdMaker({ API, token, targetType, target, onClose, start
       const { data } = await axios.post(`${API}/ads/saved`, {
         target_type: targetType, target_id: target.id, id: asNew ? null : (savedId || null), lang, design, kept,
         item: featured?.name || '', words: { ...wordsFor(layout), picked: true }, thumb: c.toDataURL('image/jpeg', 0.7),
-        settings: { format, look, festive: decorOn ? holidayPick : '', customHex, fontIdx, ink, strips, withReview, logo: logoOn, price: priceOn, deal, moves, adName, bg: bg.src ? { src: bg.src } : { id: bg.id || 'sand' }, photo: photoBy[layout]?.src || null, reviewIdx, faqIdx, situationIdx },
+        settings: { format, look, festive: decorOn ? holidayPick : '', ctaWords, ctaOff, customHex, fontIdx, ink, strips, withReview, logo: logoOn, price: priceOn, deal, moves, adName, bg: bg.src ? { src: bg.src } : { id: bg.id || 'sand' }, photo: photoBy[layout]?.src || null, reviewIdx, faqIdx, situationIdx },
       }, auth);
       setSavedId(data.id);
       loadSaved();
@@ -5154,6 +5165,15 @@ export default function AdMaker({ API, token, targetType, target, onClose, start
                   {t('ads.headline', 'Headline')}
                   <input dir="auto" className={`${field} mt-1 font-normal`} value={wordsFor(layout).headline} maxLength={60} onChange={(e) => setWords({ ...wordsFor(layout), headline: e.target.value, picked: true })} data-testid="ad-headline" />
                 </label>
+                <div className="text-xs font-semibold" style={{ color: 'var(--ink)' }} data-testid="ad-button">
+                  <label htmlFor="ad-cta-words">{t('ads.buttonWords', 'Button words')}</label>
+                  <input id="ad-cta-words" dir="auto" className={`${field} mt-1 font-normal`} maxLength={28} disabled={ctaOff}
+                    value={ctaWords ?? autoCta(featured)} onChange={(e) => setCtaWords(e.target.value)} data-testid="ad-cta-words" />
+                  <label className="inline-flex items-center gap-2 mt-1.5 font-normal">
+                    <input type="checkbox" checked={!ctaOff} onChange={(e) => setCtaOff(!e.target.checked)} data-testid="ad-cta-on" />
+                    {t('ads.showButton', 'Show the button')}
+                  </label>
+                </div>
                 {headlineWords > 9 && (
                   <p className="text-xs font-semibold rounded-lg px-2.5 py-2" style={{ background: '#FFF4E5', color: '#7A4100' }} data-testid="ad-one-message">
                     {t('ads.oneMessage', 'One idea per ad works best: try 9 words or fewer in the headline.')}

@@ -280,6 +280,32 @@ for (const l of ['en', 'he']) {
   await p.waitForTimeout(1500);
 }
 
+// The owner's own button words, or no button (Tzvi, 26 Nov 2026): what they type is drawn; switched off, the button
+// goes and the link stays.
+{
+  await tap('[data-testid="ad-cta-words"]');
+  const box = p.locator('[data-testid="ad-cta-words"]');
+  const ours = await box.inputValue();
+  for (const k of ['behind', 'clean', 'grid']) {
+    if (only && !only.has(k)) continue;
+    progress(`button ${k}`);
+    // Typing alone must redraw the ad: no other tap here (26 Nov 2026, the preview kept the old button until one was).
+    await tap(`[data-testid="ad-g-${k}"]`);
+    await box.fill('');
+    await p.waitForTimeout(800);
+    let drawn = await drawOf(async () => { await box.fill('Order for Chanukah'); });
+    // The grid design wraps the button over two lines, so the words are looked for in all drawn text joined.
+        const said = (ds) => ds.map((d) => d.t || '').join(' ').replace(/\s+/g, ' ');
+        if (!said(drawn).includes('Order for Chanukah')) fails.push(`button ${k}: the owner's button words were not drawn`);
+    drawn = await drawOf(async () => { await tap('[data-testid="ad-cta-on"]'); });
+    if (said(drawn).includes('Order for Chanukah')) fails.push(`button ${k}: the button still shows when switched off`);
+    if (!drawn.some((d) => d.t && /myisraelrental/.test(d.t))) fails.push(`button ${k}: the link went with the button`);
+    await tap('[data-testid="ad-cta-on"]');
+  }
+  await box.fill(ours);
+  console.log('button: own words drawn, gone when switched off');
+}
+
 // A logo whose letters cannot read (A4.6, 18 Nov 2026): the test logo is M and N's oval medal, letters 3% of its
 // height (L.A. Cholent's badge is 5%), so the owner is told to upload a version that is just the name.
 if (!(await p.locator('[data-testid="ad-logo-unclear"]').count())) fails.push('logo: a medal logo with tiny letters was drawn with no note to the owner');
