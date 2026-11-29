@@ -156,7 +156,8 @@ async def _send(r: dict[str, Any]) -> bool:
     from .order_texts import _biz_name, _text, texts_on
     from .orders import _frontend_url, _subject
     biz = await db.businesses.find_one({"_id": r["business_id"]}) or {}
-    if not biz:
+    # a business its owner hid is hidden from the public (businesses.py public_business): no text in its name
+    if not biz or not biz.get("active", True):
         return False
     lang = "he" if r.get("lang") == "he" else "en"
     business = _biz_name(biz, lang)
