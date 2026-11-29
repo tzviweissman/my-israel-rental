@@ -55,7 +55,7 @@ for (const url of urls) {
         const r = img.getBoundingClientRect(), cs = getComputedStyle(img);
         const sec = img.closest('section');
         if (!r.width || cs.visibility === 'hidden' || +cs.opacity === 0 || img.closest('[aria-hidden="true"]') || (sec && pinned(sec))) continue;
-        if (r.height > room + 2) out.push(`photo ${img.getAttribute('src') || ''} is ${Math.round(r.height)}px tall, the screen has ${Math.round(room)}px`);
+        if (r.height > room + 2) out.push(`photo ${img.getAttribute('src') || ''} is ${Math.round(r.height)}px tall, the screen has ${Math.round(room)}px (to show its subject bigger, crop the photo nearer, never scale it in CSS: scrollcraft/builds/cakes-by-tova/gen/near.py)`);
         // a photo shown much bigger than it is looks soft and zoomed in (Tzvi, 20 Oct 2026, The
         // Whipped Cup: a 1170px phone photo filled a 1920px screen). object-fit: cover crops too.
         if (img.tagName === 'IMG' && img.naturalWidth) {
