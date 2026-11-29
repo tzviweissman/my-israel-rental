@@ -128,7 +128,10 @@ Prices are read with `get_cost` at the time, never from memory.
    `by-look.html`): the look families with their category, and the look words to reuse in REFERENCES.md.
    `node scripts/unused-looks.mjs <category>` lists the looks our sites of this category have not used yet, each
    with three real sites of the category in it: open them and keep two or three in REFERENCES.md, so the site starts
-   from a look we have not built before. Whatever the category, `node scripts/inspo-local.mjs <category>
+   from a look we have not built before. `node scripts/unused-moves.mjs <category>` does the same for the opening
+   move: open its MotionSites sheets and keep one as CONCEPT.md's `- move: <move> (from: <sheet>.webp)`, with its
+   phone version (§3aq.2). `node scripts/inspo-local.mjs all <words>` searches everything we saved, ads and video
+   lessons too. Whatever the category, `node scripts/inspo-local.mjs <category>
    <words>` searches only its saved sites and notes: name three of them on REFERENCES.md's `- category:` line, and give
    every Inspo search its industry filter, saying so on the `- inspo:` line (§3ao.5).
    Then `reference/playbooks.md`, `docs/inspo/`, Inspo,

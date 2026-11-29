@@ -4276,6 +4276,27 @@
    "built_by": "the platform's return tools (occasion_reminders.py, orders.reorder_path) need no build; the hook in the body is written per site",
    "confirmed_by": "LOOK: the returns line in CONCEPT.md and where the body shows it",
    "status": "built"
+  },
+  {
+   "id": "R3aq.1",
+   "rule": "Every page is the home page's brand: two font families, grounds from the home page or BRAND.md (four at most site-wide), the same main button on each kind of ground",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "BRAND.md sets the fonts, grounds and button once and every page reads them from site.css; publish-page runs check-one-look on every page",
+   "confirmed_by": "check-one-look FONTS, GROUNDS, BUTTONS",
+   "status": "built"
+  },
+  {
+   "id": "R3aq.2",
+   "rule": "CONCEPT.md's - move: line names the opening move from unused-moves.mjs and its MotionSites sheet; the opening is judged beside it; ## Compared holds a picture of BRAND.md's look family",
+   "how": [
+    "ASK",
+    "EYE"
+   ],
+   "built_by": "build phase 2: unused-moves.mjs and unused-looks.mjs; judge-pack draws opening-vs-reference.jpg",
+   "confirmed_by": "check-compared MOVE, LOOK",
+   "status": "built"
   }
  ]
 }

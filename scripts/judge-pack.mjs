@@ -101,6 +101,27 @@ for (const [w, h] of [[1366, 800], [390, 844]]) {
   console.log(`opening ${w}x${h}: ${shots.length} frames, kept at ${labels.join(', ')} s`);
   made.push(sheet);
 }
+// the opening beside the move it took (rules 3aq.2, Tzvi 29 Nov 2026: "judge the finished site beside its
+// references"): CONCEPT.md's "- move: <move> (from: <sheet>.webp)" names a MotionSites sheet (a frame every half
+// second); our laptop opening frames sit above it, so a judge sees whether ours reached the reference's motion
+{
+  const concept = fs.existsSync(path.join(dir, 'CONCEPT.md')) ? fs.readFileSync(path.join(dir, 'CONCEPT.md'), 'utf8') : '';
+  const want = /^- move:.*?([\w.-]+\.(?:webp|jpe?g|png))/m.exec(concept)?.[1];
+  const refPic = want && find(want);
+  const ours = path.join(out, 'opening-1366x800.jpg');
+  if (want && !refPic) console.error(`no opening-vs-reference sheet: ${want} (CONCEPT.md - move:) is not under docs/inspo`);
+  if (refPic && fs.existsSync(ours)) {
+    const img = (f) => `data:image/${f.endsWith('.webp') ? 'webp' : 'jpeg'};base64,${fs.readFileSync(f).toString('base64')}`;
+    const sp = await browser.newPage({ viewport: { width: 1960, height: 400 } });
+    await sp.setContent(`<body style="margin:0;padding:8px;background:#111;color:#fff;font:bold 16px sans-serif">
+      <div style="margin:4px 0">OURS: the opening, 0.4 to 3.4 s</div><img src="${img(ours)}" style="width:1940px;display:block">
+      <div style="margin:12px 0 4px">REFERENCE: ${want}, a frame every 0.5 s</div><img src="${img(refPic)}" style="width:1940px;display:block"></body>`);
+    const f = path.join(out, 'opening-vs-reference.jpg');
+    await sp.screenshot({ path: f, type: 'jpeg', quality: 80, fullPage: true });
+    await sp.close();
+    made.push(f);
+  }
+}
 await browser.close();
 
 // close-ups at real size (Cakes by Tova, 25 Nov 2026: the strips show a 1280 screen at 480 px, so 16 px text reads as

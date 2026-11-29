@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 192: 3. Sections and worlds
-- 340: 4. Photos and media
-- 371: 5. Prices and savings
-- 394: 6. Order and booking flow
-- 421: 7. Motion
-- 453: 8. Phone
-- 468: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 475: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 486: 9. Finish
-- 491: Retired
+- 342: 4. Photos and media
+- 373: 5. Prices and savings
+- 396: 6. Order and booking flow
+- 423: 7. Motion
+- 455: 8. Phone
+- 470: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 477: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 488: 9. Finish
+- 493: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -256,6 +256,8 @@ R3ag.3 | The home page's sections use two grounds taking turns, three at most | 
 R3ag.4 | The opening photo fills the screen (3h.1) with the product whole, extended on its plain side, and the words stand on that plain ground, never on a panel over the product | 3ag.4, 3h.1, 3c.12 | LOOK: 1366x800 and 390x844
 R3ag.5 | Every section headline is one size; the only other size is 3ad.3's one jump. A small label above a headline is used only where it adds a fact the headline lacks (the occasion, the place), in plain small type, never on every section (5b.6) | 3ag.5, 5b.6 | script: `node scripts/check-look.mjs <home url>` (HEADINGS) + LOOK: count the labels
 R3ag.6 | Before review, compare.jpg puts screens.jpg beside two top sites of the same category, at least one a live shipped site named by its address, and REFERENCES.md has a ## Compared part naming each difference and what changed | 3ag.6 | script: `node scripts/check-compared.mjs <build>` (LIVE)
+R3aq.1 | Every page is the home page's brand: its two font families, grounds from the home page or BRAND.md (four at most across the site), and the same main button fill and corners on each kind of ground; a section that changes colour on purpose is marked data-worlds or data-own-ground | 3aq.1, 3x.8 | script: `node scripts/check-one-look.mjs <build>` (FONTS, GROUNDS, BUTTONS)
+R3aq.2 | CONCEPT.md's - move: line names the opening move from unused-moves.mjs and its MotionSites sheet, judge-pack's opening-vs-reference.jpg is judged, and ## Compared holds a picture of BRAND.md's look family | 3aq.2 | script: `node scripts/check-compared.mjs <build>` (MOVE, LOOK)
 R3ah.1 | The first screen has one big headline with a feeling, the offers named in the line directly under it, and one main button, on one photo; no other text of 28 px or more | 3ah.1, 3g.13, 3g.18 | script: `node scripts/check-five.mjs <page urls>` (OPENING) + check-says-offer
 R3ah.8 | The opening is dramatic and premium, as Tova's, and opens on an event (one wow as it arrives, under 2 s, once, still under reduced motion); its type is chosen per business (a staged side-lit product, the film, a light reveal, a split opening, layered parallax, live art behind the words on the plain side with the photo keeping its 70%), never one look for every site | 3ah.8, 3al.7, 3t | LOOK: 1366x800 and 390x844 + check-arrival
 R3ah.2 | Every product card is led by its photo edge to edge, then name, price and one short line (16 words at most besides them); choices in the item's sheet; a 3af.4 colour card's cut-out spans the card | 3ah.2, 3af.4, 3l.3 | script: `node scripts/check-five.mjs <page urls>` (CARDS)

@@ -15,6 +15,12 @@ by look family (warm editorial, dark studio, giant type...), with 3 to 5 words n
 of business it suits (rule 3t). Use its words in REFERENCES.md. New site pictures: add their lines to
 `by-look.tsv` and run `node scripts/build-inspo-by-look.mjs` (`--check` lists any not yet in it).
 
+**Searching and choosing** (rules 3aq, 29 Nov 2026): `node scripts/inspo-local.mjs all <words>` searches every
+note, picture tag, ad record and moving reference here; `inspo-local.mjs <category> <words>` one category's.
+`node scripts/unused-looks.mjs <category>` and `unused-moves.mjs <category>` list the looks and the opening moves our
+sites of that category have not used yet, with real examples of each (our sites' own: `our-looks.tsv`,
+`our-moves.tsv`).
+
 **Collecting more sites** (29 Nov 2026: helpers guessed each site's look from memory and most guesses were wrong,
 so the second search for thin looks found mostly more of the common ones). A helper searching for sites:
 - names a site's look only from what the gallery itself shows: its style tags (Awwwards, Lapa, siteinspire,

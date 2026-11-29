@@ -16,6 +16,27 @@ in `../by-look.tsv`, so they show in by-look.md), which of our categories it sui
 second it happens, what moves and how, **what the mouse does** where a cursor is visible, and the idea a small
 business site could take.
 
+**Its move** (`move` column, added the same day for rule 3aq.2): each design's wow as one of 14 opening moves,
+set by a Sonnet reader from its wow and motion lines. Our own sites' moves are in `../our-moves.tsv`, and
+`node scripts/unused-moves.mjs <category>` lists the moves our sites of a category have not used, with these sheets.
+
+| Move | What happens | Designs |
+|---|---|---|
+| pointer-reveal | the pointer reveals, lights, grows or scatters things where it passes | 29 |
+| type-stage | giant type is the stage; the product rises in front of or through the letters | 28 |
+| cards-arrive | photos or cards rise, fan or slide in and arrange into the layout | 27 |
+| rail-hover | a row, fan or rail of products; one lifts forward and opens in place | 25 |
+| product-worlds | switching product changes the whole screen: colour, giant word, props | 20 |
+| product-turn | the product turns, tilts or orbits in 3D | 20 |
+| camera-fly-in | the camera travels from outside or above into the place | 16 |
+| zoom-through | an endless zoom or push through frames, doorways or pictures | 15 |
+| particles-form | particles, dust or light gather into the subject | 15 |
+| scroll-film | the scroll plays a filmed story or journey | 14 |
+| split-assemble | the product splits into its parts or builds itself from pieces | 12 |
+| pour-flood | the product opens, pours or rips and fills the page, becoming the next ground | 10 |
+| day-night | the same scene changes light or time | 8 |
+| facts-pin | labels, tags or small widgets pop onto the photo | 8 |
+
 **Mouse effects:** MotionSites has no live demos (the design pages link nowhere outside the paid plan), so mouse
 effects are known only where the preview shows the cursor: 148 of 247 do, and in 17 of those nothing visibly reacts.
 "None seen" never means the design has no mouse effect, only that the preview shows none.

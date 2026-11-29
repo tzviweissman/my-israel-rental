@@ -7,7 +7,13 @@
  * category's study notes. This reads only that category's pictures and notes and returns the best matches.
  *
  *   node scripts/inspo-local.mjs <category> <words...>   e.g. inspo-local.mjs food-shop menu many options grid
+ *   node scripts/inspo-local.mjs all <words...>          every note, picture tag, ad record and moving reference
  *   node scripts/inspo-local.mjs --list                   the categories, their saved sites and note folders
+ *
+ * A category's search also holds the MotionSites designs that suit it (motionsites-2026-11-29/motion.tsv: each one's
+ * move, wow and mouse). "all" (Tzvi, 29 Nov 2026: "how can we use inspo better") searches every category and adds
+ * the records of every JSON list under docs/inspo (the Pinterest ads' idea, category and picture), so ads, film
+ * stills and video lessons are found as well as sites.
  *
  * The category is a site's own <meta name="site-category"> (food-shop, beauty, events, fashion-shop, service,
  * trainer, rental, place); food, fashion and cleaning work too.
@@ -75,6 +81,30 @@ function entries(file) {
   return out;
 }
 
+// each moving reference with its move, wow and mouse together (motionsites-2026-11-29/motion.tsv)
+function moves() {
+  const f = path.join(INSPO, 'motionsites-2026-11-29', 'motion.tsv');
+  if (!fs.existsSync(f)) return [];
+  const [head, ...rs] = fs.readFileSync(f, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => l.split('\t'));
+  const k = Object.fromEntries(head.map((h, i) => [h, i]));
+  return rs.map((r) => ({ cats: r[k.suits].split(',').map((x) => x.trim()), where: `docs/inspo/motionsites-2026-11-29/${r[k.folder]}/${r[k.name]}.webp`,
+    text: `${r[k.title]} (move ${r[k.move]}): ${r[k.wow]}; mouse: ${r[k.mouse]}; take: ${r[k.take]}` }));
+}
+
+// every record of every JSON list under docs/inspo, read as one entry (an ad's idea, category and picture together)
+function records(dir = INSPO) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) return records(p);
+    if (!e.name.endsWith('.json') || fs.statSync(p).size > 3e6) return [];
+    const recs = [];
+    const find = (x) => { if (Array.isArray(x)) x.forEach((y) => (y && typeof y === 'object' && !Array.isArray(y) ? recs.push(y) : find(y))); else if (x && typeof x === 'object') Object.values(x).forEach(find); };
+    try { find(JSON.parse(fs.readFileSync(p, 'utf8'))); } catch { return []; }
+    const rel = path.relative(ROOT, p).replace(/\\/g, '/');
+    return recs.map((r, i) => ({ where: `${rel} #${i + 1}`, text: Object.entries(r).map(([n, v]) => `${n}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join('; ') }));
+  });
+}
+
 function cli() {
   const args = process.argv.slice(2);
   const cats = [...new Set(rows().flatMap((r) => r.cats))].sort();
@@ -84,18 +114,18 @@ function cli() {
   }
   const [raw, ...words] = args;
   if (!raw || !words.length) { console.error('usage: node scripts/inspo-local.mjs <category> <words...>   (--list for the categories)'); process.exit(2); }
-  const c = category(raw);
-  if (!cats.includes(c)) { console.error(`no saved inspo for "${raw}"; categories: ${cats.join(', ')}`); process.exit(1); }
+  const c = category(raw), all = c === 'all';
+  if (!all && !cats.includes(c)) { console.error(`no saved inspo for "${raw}"; categories: ${cats.join(', ')}, or all`); process.exit(1); }
   // a word matches its first five letters, so "platters" finds "platter"
   const stems = words.map((w) => w.toLowerCase().slice(0, 5));
-  const pics = rows().filter((r) => r.cats.includes(c)).map((r) => ({ where: r.file, text: `${r.site} (${r.look}): ${r.words}` }));
-  const notes = folders(c).flatMap(mdFiles).flatMap(entries);
-  const hits = [...pics, ...notes]
+  const pics = rows().filter((r) => all || r.cats.includes(c)).map((r) => ({ where: r.file, text: `${r.site} (${r.look}): ${r.words}` }));
+  const notes = (all ? mdFiles(INSPO).filter((f) => !/by-look\.md$/.test(f)) : folders(c).flatMap(mdFiles)).flatMap(entries);
+  const hits = [...pics, ...notes, ...moves().filter((m) => all || m.cats.includes(c)), ...(all ? records() : [])]
     .map((e) => ({ ...e, score: stems.filter((s) => e.text.toLowerCase().includes(s)).length }))
     .filter((e) => e.score)
     .sort((a, b) => b.score - a.score || a.text.length - b.text.length)
     .slice(0, 15);
-  console.log(`${c}: ${savedSites(c).length} saved sites, ${folders(c).length} note folders; best matches for "${words.join(' ')}"\n`);
+  console.log(`${all ? 'all our inspo' : `${c}: ${savedSites(c).length} saved sites, ${folders(c).length} note folders`}; best matches for "${words.join(' ')}"\n`);
   for (const h of hits) console.log(`${h.where}  (${h.score}/${stems.length})\n  ${h.text.replace(/\s+/g, ' ').slice(0, 260)}\n`);
 }
 

@@ -160,3 +160,28 @@ html.arriving .curtain > i { transform-origin: top; animation: slab-out 520ms cu
 @keyframes waphone-in { from { opacity: 0; transform: translateY(10px) scale(.92); } }
 @keyframes waphone-dot { 50% { opacity: .3; transform: translateY(-2px); } }
 @media (prefers-reduced-motion: reduce) { .waphone-msg.in, .waphone-typing i { animation: none; } .waphone-msg.out { transition: none; } }
+
+/* 3aq.4 Product worlds (29 Nov 2026, from MotionSites' Smoothie Slider, Gelato Shop and Cereal Boxes): each of three
+   to five best sellers brings its own world. Choosing one wipes the whole section to its colour, swaps the giant word
+   behind it and lifts the product in. An option for a shop with a few hero products, never a default.
+   <section class="worlds" data-worlds> <div class="worlds-wipe"></div> <p class="worlds-word" aria-hidden="true"></p>
+     <div class="world" data-colour="#C9B8E6" data-word="Berry"><img src alt="Berry smoothie"><p>one line, price</p></div> …
+     <div class="worlds-tabs" role="tablist" aria-label="Flavours"><button role="tab">Berry</button> …</div> </section>
+   Best with cut-out products (cutout.py) so the word shows round them; a boxed photo hides it. Words over each
+   colour are checked with readable.mjs on every world. */
+.worlds { position: relative; overflow: hidden; isolation: isolate; container-type: inline-size; min-height: min(88svh, 760px); display: grid; place-items: center;
+  background: var(--w-bg, var(--ground, #fff)); transition: background-color 0s .62s; }
+.worlds-wipe { position: absolute; inset: 0; z-index: -1; background: var(--w-next, transparent); clip-path: inset(0 100% 0 0); }
+.worlds.go .worlds-wipe { clip-path: inset(0 0 0 0); transition: clip-path .62s cubic-bezier(.65, 0, .35, 1); }
+.worlds-word { position: absolute; inset: auto 0 50% 0; translate: 0 50%; margin: 0; z-index: -1; text-align: center; white-space: nowrap;
+  font: 800 clamp(3rem, min(19cqi, 150cqi / var(--w-len, 6)), 17rem)/.9 var(--font-head, inherit); letter-spacing: -.03em; color: var(--w-word, rgba(255,255,255,.9)); transition: opacity .3s, translate .5s cubic-bezier(.2, .8, .2, 1); }
+.worlds-word.out { opacity: 0; translate: -6% 50%; }
+.world { grid-area: 1 / 1; display: grid; justify-items: center; gap: .5rem; text-align: center; opacity: 0; translate: 0 40px; pointer-events: none;
+  transition: opacity .35s, translate .6s cubic-bezier(.2, .8, .2, 1); }
+.world.on { opacity: 1; translate: 0 0; pointer-events: auto; transition-delay: .25s; }
+.world img { width: min(320px, 62vw); height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.18)); }
+.worlds-tabs { position: absolute; bottom: clamp(16px, 4vh, 40px); inset-inline: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.worlds-tabs button { font: inherit; font-weight: 600; min-height: 44px; padding: .45rem 1.1rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid currentColor; background: transparent; color: var(--w-ink, var(--ink, #111)); }
+.worlds-tabs button[aria-selected="true"] { background: var(--w-ink, var(--ink, #111)); color: var(--w-bg, #fff); border-color: var(--w-ink, var(--ink, #111)); }
+@media (prefers-reduced-motion: reduce) { .worlds.go .worlds-wipe, .world, .worlds-word { transition: none; } }

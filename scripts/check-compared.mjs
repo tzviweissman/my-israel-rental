@@ -57,5 +57,23 @@ else if ((mo[1].match(/\d+(?:\.\d+)?\s?(?:ms|s|px|%)(?![a-z])/gi) || []).length 
   try { newer = newerRules(ROOT, dir); } catch { /* no git: hold the build to it */ }
   if (!newer.has('R3al.4')) why.push('MOTION: the "- motion:" line has fewer than three numbers with a unit ("over 1.2 s", "120 ms apart", "rise 24 px", "scale from 96%"); give each moment its duration, distance or scale and stagger (3al.4)');
 }
+// judged beside the references it set out to reach (rules 3aq.2, Tzvi 29 Nov 2026): CONCEPT.md's "- move:" names the
+// opening move and the MotionSites sheet it takes it from (judge-pack puts our opening above it), and one picture in
+// "## Compared" has the look family BRAND.md's "- look:" chose, so the site is judged against its own kind of look
+{
+  let newer = new Set();
+  try { newer = newerRules(ROOT, dir); } catch { /* no git: hold the build to it */ }
+  if (!newer.has('R3aq.2')) {
+    const mv = /^- move:\s*(\S.*)$/m.exec(concept);
+    if (!mv || !/[\w.-]+\.(webp|jpe?g|png)/.test(mv[1])) why.push('MOVE: CONCEPT.md has no "- move: <move> (from: <sheet>.webp)" line naming the opening move and its MotionSites sheet (node scripts/unused-moves.mjs <category>; 3aq.2)');
+    const brandTxt = existsSync(join(dir, 'BRAND.md')) ? readFileSync(join(dir, 'BRAND.md'), 'utf8') : '';
+    const look = /^- look:\s*([a-z-]+)/m.exec(brandTxt)?.[1];
+    const tsv = existsSync(join(ROOT, 'docs/inspo/by-look.tsv')) ? readFileSync(join(ROOT, 'docs/inspo/by-look.tsv'), 'utf8') : '';
+    const fam = Object.fromEntries(tsv.split(/\r?\n/).map((l) => l.split('\t')).filter((f) => f[2]).map((f) => [f[0].split('/').pop(), f[2]]));
+    const pics = [...(part || '').matchAll(/[\w.-]+\.(?:jpe?g|png|webp)/g)].map((m) => m[0]);
+    if (!look) why.push('LOOK: BRAND.md has no "- look: <family>" line (node scripts/unused-looks.mjs <category>; 3aq.2)');
+    else if (!pics.some((p) => fam[p] === look)) why.push(`LOOK: no picture in "## Compared" is a ${look} site (by-look.tsv); compare with one of the look this site chose (3aq.2)`);
+  }
+}
 if (why.length) { console.log(`COMPARED  ${dir}\n  ${why.join('\n  ')}`); process.exit(1); }
 console.log(`${dir}: compared`);

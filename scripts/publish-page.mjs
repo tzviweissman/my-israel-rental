@@ -164,7 +164,9 @@ ${lp.stdout}${lp.stderr}`);
   for (const f of allPages) if (!changed.includes(f)) console.log(`${f}: unchanged since it went live, its checks are not run again (--all runs them)`);
   const pages = changed.map((f) => base + f);
   const sitePages = allPages.map((f) => base + f);
-  const run = (script) => new Promise((r) => { let out = ''; const c = spawn(process.execPath, [path.join(ROOT, 'scripts', script), ...(script === 'check-order-data.mjs' ? sitePages : pages)], { cwd: ROOT });
+  // one look across the site is judged on every page with the home page first (rules 3aq.1), whenever any page changed
+  const homeFirst = [base + 'index.html', ...sitePages.filter((u) => !u.endsWith('/index.html'))];
+  const run = (script) => new Promise((r) => { let out = ''; const c = spawn(process.execPath, [path.join(ROOT, 'scripts', script), ...(script === 'check-order-data.mjs' ? sitePages : script === 'check-one-look.mjs' ? homeFirst : pages)], { cwd: ROOT });
     c.stdout.on('data', (d) => { out += d; }); c.stderr.on('data', (d) => { out += d; }); c.on('exit', (code) => r({ code, out })); });
   // one after another (check-motion times frames, so it must not share the machine), never stopping early
   const results = [];
@@ -212,6 +214,8 @@ ${lp.stdout}${lp.stderr}`);
     ['check-rhythm.mjs', 'has a home page with no rhythm (one ground, one heading size, no edge-to-edge section)', 'R3ad.3'],
     // beside the best of its kind: two grounds, one headline size, products as big photo cards (Tzvi, 19 Nov 2026, rules 3ag)
     ['check-look.mjs', 'looks worse than the best sites of its kind (too many grounds or headline sizes, products too small)', 'R3ag.2'],
+    // one brand on every page: the home page's fonts, grounds and main button (Tzvi, 29 Nov 2026, rules 3aq.1)
+    ['check-one-look.mjs', 'has pages that leave the look of its home page (fonts, grounds or main button)', 'R3aq.1'],
     // a 5 the first time: one statement opens it, photo-led cards, a shop that opens on its products, words 16 px+ (Tzvi, 20 Nov 2026, rules 3ah)
     ['check-five.mjs', 'falls short of a 5 beside the best of its kind (opening, cards, shop or small words)', 'R3ah.1'],
     // the small words people still read: card lines, the three facts, the footer (Tzvi, 25 Nov 2026, rules 3ah.9)
