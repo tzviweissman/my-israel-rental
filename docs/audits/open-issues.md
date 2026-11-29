@@ -657,3 +657,10 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - [Low] Site deal: a deal on an item that sold out is hidden on the site while the card says "On your site now"; a last day already past is accepted with "Your deal is on your site" (`businesses.py SiteDeal`, `page_edits.py live_deal`). First seen 29 Nov 2026 (2026-11-29-dead-ends.md). Needs Tzvi.
 - Fixed: tooling `check-shop-subcategories.mjs` takes `--api` (22 Nov line). Audit setup: MongoDB and Playwright both OK on 29 Nov.
 - Still open, re-checked 29 Nov: checkout codes "Show it at checkout" on one checkout of four (22 Nov); "Add common questions" opens the services list (15 Nov); renter "Add a listing to start counting" (2 Oct); "Worth keeping?" hints without a link (15 Nov); admin "Preview public page" (15 Nov); `/notifications/preferences` unread (1 Nov).
+
+## Code review of 29 Nov 2026 (claude/exciting-bell-tfn38l)
+- [Low] Site special deal: a deal keeps showing its discount code after the owner deletes or switches off that code; customers copy a code the order then refuses ("This code is not valid"). The code is checked only when the deal is saved (`businesses.py:876-881`), not when it is shown (`page_edits.py:211` live_deal). First seen 29 Nov 2026 (2026-11-29-site-audit.md).
+- [Low] Remind me next time: a reminder is moved to next year before it is sent, so when the text fails and there is no email (phone-only orders) nothing goes and the year is lost (`occasion_reminders.py:292-298`). First seen 29 Nov 2026 (2026-11-29-site-audit.md).
+- [Low] Remind me next time: reminders went out for a business its owner had hidden. First seen 29 Nov 2026. Fixed 29 Nov, bc90a5fd (not on main yet).
+- (info, tests) `test_page_edits.py::test_most_ordered_counts_orders_not_quantities` is flaky: Classic and House tie at 3 orders and their order depends on Python's set order (`rank_most_ordered`, unchanged since 24 Nov). 29 Nov 2026.
+- Still open, 29 Nov: test-i18n-parity's 3 checks (`browse.*`, `wizard.pick*`, two plural sets) fail on main; the fixes sit on the audit merge branches.
