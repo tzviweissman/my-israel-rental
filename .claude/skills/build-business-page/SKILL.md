@@ -288,6 +288,8 @@ Prices are read with `get_cost` at the time, never from memory.
    take ran on and wrote the same files as the retry). Render at the six sizes of §3p.6, both languages, reduced motion, phones as phones
    (§3a). Run `node scripts/compare-sheet.mjs <build> <pic 1> <pic 2>` again, with the same two sites as
    `## Why they are a 5`, only if the page changed since phase 7, and bring REFERENCES.md's `## Compared` up to
+   Also make the side-pane strip, `node scripts/screen-strip.mjs <url> <build>/gen/screens-narrow.jpg --size 1000x700`, and give it to
+   judges 1 and 2 beside screens.jpg (Tzvi, 29 Nov 2026: a layout that looked right at 1440 was wrong in his side pane).
    date (§3ag). Two Sonnet judges, each given only the brief `node scripts/judges.mjs --brief` prints
    (the look, never reviews or how much content; seven areas with wow), compare.jpg, the build's kept inspo and
    Pinterest pictures and
