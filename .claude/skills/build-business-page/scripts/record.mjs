@@ -109,6 +109,9 @@ async function step(ms, extra = 0) {
   await p.evaluate(async (ms) => {
     const seen = (window.__rec ||= new WeakMap());
     for (const a of document.getAnimations()) {
+      // a scroll-led animation (animation-timeline: view() or scroll()) follows the scroll we set, and refuses a time
+      // in ms: setting one crashed Bawk Bawk's recording (29 Nov 2026)
+      if (a.timeline && typeof DocumentTimeline !== 'undefined' && !(a.timeline instanceof DocumentTimeline)) continue;
       // A new animation starts at 0, not at however far real time took it.
       seen.set(a, seen.has(a) ? seen.get(a) + ms : 0);
       a.pause(); a.currentTime = seen.get(a);
@@ -159,7 +162,7 @@ const holdN = Math.round(HOLD * fps), scrollN = Math.round(secs * fps);
 const legs = [];
 for (const [sel, hold, tap] of STOPS) {
   const y = await p.evaluate((s) => { const e = document.querySelector(s), r = e.getBoundingClientRect(); return Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, r.top + scrollY - (innerHeight - r.height) / 2)); }, sel);
-  legs.push({ y: Math.round(y), hold: Number(hold || 3), tap });
+  legs.push({ y: Math.round(y), hold: Number(hold || 3), tap, sel });
 }
 legs.push({ y: max, hold: 0 });
 const plan = JSON.stringify({ w, h, fps, secs, stops: STOPS, max, legs });
@@ -188,7 +191,12 @@ const shot = async (y = curY) => {
   const sy = await p.evaluate(() => scrollY);
   writeFileSync(f, Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 92, optimizeForSpeed: true, clip: { x: 0, y: sy, width: w, height: h, scale: 2 } })).data, 'base64'));
 };
+// Burst sheets (29 Nov 2026): the judges open pictures, not videos, and a contact sheet of twelve frames over 40 s
+// misses what moves for a second (Clean Plus: the phone filling in, the dot driving the map read as "little
+// motion"). Each still moment (the opening and every --stop) keeps its frame range; six frames of it go on one sheet.
+const BURSTS = [{ name: 'opening', from: 0 }];
 for (let i = 0; i < holdN; i++) await shot();
+BURSTS[0].to = n - 1;
 const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 if (!STOPS.length) {
   for (let i = 1; i <= scrollN; i++) {
@@ -204,7 +212,9 @@ if (!STOPS.length) {
     for (let i = 1; i <= frames; i++) await shot(Math.round(y0 + (l.y - y0) * ease(i / frames)));
     y0 = l.y;
     if (l.tap) { if (atY !== l.y) { await p.evaluate((y) => scrollTo(0, y), l.y); atY = l.y; } await p.evaluate((s) => document.querySelector(s)?.click(), l.tap); }
+    const from = n;
     for (let i = 0; i < Math.round(l.hold * fps); i++) await shot();
+    if (l.sel && n - from >= 6) BURSTS.push({ name: l.sel.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, ''), from, to: n - 1 });
   }
 }
 for (let i = 0; i < holdN; i++) await shot();
@@ -219,6 +229,12 @@ execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-framerate', String(fps), '
 const every = Math.max(1, Math.floor(n / SPEED / 12));
 execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', out, '-vf', `select=not(mod(n\\,${every})),scale=-2:540,tile=6x2`,
   '-frames:v', '1', out.replace(/\.mp4$/i, '') + '-sheet.jpg']);
+const bursts = BURSTS.map((bu, k) => {
+  const f = out.replace(/\.mp4$/i, '') + `-burst-${k + 1}-${bu.name}.jpg`, step = Math.max(1, Math.floor((bu.to - bu.from) / 5));
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-start_number', String(bu.from), '-i', join(dir, '%05d.jpg'),
+    '-vf', `select=not(mod(n\\,${step})),scale=-2:540,tile=3x2`, '-frames:v', '1', f]);
+  return f;
+});
 // A copy small enough to send on WhatsApp (Cakes by Tova, 18 Nov 2026: crf 18 gave 19 MB for 57 s; crf 27 gave
 // 3.6 MB with no visible loss). Wide videos too, at 1080 high (Burnt, 25 Nov 2026: the laptop video was 28 MB,
 // over WhatsApp's 16 MB; 1080p at crf 27 gave 4.5 MB).
@@ -228,4 +244,5 @@ execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', out, ...(phone ? [] : 
 // The frames stay in <out>.frames/ for the next --redo.
 const mb = f => (statSync(f).size / 1048576).toFixed(1) + ' MB';
 console.log(`wrote ${out} (${mb(out)}, ${n} frames at ${fps} fps, ${partial ? redrawn + ' drawn again, ' + (n - redrawn) + ' reused' : 'all drawn'}) and its contact sheet` +
-  `; ${wa} (${mb(wa)}) is the one to send on WhatsApp`);
+  `; ${wa} (${mb(wa)}) is the one to send on WhatsApp` +
+  `\nburst sheets for the judges (six frames of each still moment, in time order): ${bursts.join(', ')}`);
