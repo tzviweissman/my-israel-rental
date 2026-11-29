@@ -133,7 +133,9 @@ Prices are read with `get_cost` at the time, never from memory.
    **Gate:** `node scripts/check-references.mjs <build>` passes, and `node scripts/check-compared.mjs <build>` prints no
    NOFIVE line (its other lines wait for the judging).
 3. **Ideas in words, and the brand sheet (free).** One Fable subagent (see Models) writes the opening ideas,
-   the "Own:" idea, the film stories and the headlines into IDEAS.md; its brief includes
+   the "Own:" idea, the film stories, the headlines and the return hook (§3ap: what brings this business's
+   customers back, in its own products, e.g. a Rosh Hashana row of their real boxes from three weeks before; it
+   becomes CONCEPT.md's `- returns:` line) into IDEAS.md; its brief includes
    `node scripts/judge-lessons.mjs --top`, what our judges asked for most on past sites, and CONCEPT.md answers each
    with a `- lesson <id>:` line (§3aj.32). Run the one-sentence test on the words:
    "you land and ___ happens" must be about the business (§3n). When the product has a shape of its own (a letter or
