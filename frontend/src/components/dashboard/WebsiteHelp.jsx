@@ -34,7 +34,7 @@ export default function WebsiteHelp({ business, onListings, API, auth, onSaved }
     [BadgePercent, t('websiteHelp.deal', 'Advertise a special deal'), business.deal?.title ? t('websiteHelp.dealOn', 'On your site now: {{title}}', { title: business.deal.title }) : t('websiteHelp.dealHow', 'A card on your site with your deal, until the day you choose.'),
       dealOpen ? t('websiteHelp.dealClose', 'Close') : (business.deal?.title ? t('websiteHelp.dealEdit', 'Change the deal') : t('websiteHelp.dealBtn', 'Add a deal')), () => setDealOpen(!dealOpen), 'deal'],
     [PauseCircle, t('websiteHelp.pause', 'Close orders for a while'), t('websiteHelp.pauseHow', 'Your site says when orders open again, and nobody can order until then.'),
-      t('websiteHelp.pauseBtn', 'Pause orders'), () => navigate('/dashboard?tab=orders&panel=pause')],
+      t('websiteHelp.pauseBtn', 'Pause orders'), () => navigate(`/dashboard?tab=orders&panel=pause&business=${encodeURIComponent(business.id)}`)],
   ].filter(Boolean);
   return (
     <div className="col-span-full rounded-xl border p-3 sm:p-4" style={{ borderColor: 'var(--brand-border)', background: '#F9FAFB' }} data-testid={`website-help-${business.id}`}>
