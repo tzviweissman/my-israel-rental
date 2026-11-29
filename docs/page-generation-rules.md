@@ -43,22 +43,22 @@ Sections (line each starts on; read with that offset):
 - 2943: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 3027: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 3079: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3398: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3438: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3536: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3611: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3695: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3721: 4. What is reported to the owner instead (content gaps)
-- 3730: 5. How to write
-- 3779: 5a. Lessons from the practice pages
-- 3810: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3859: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3876: 6. Playbooks for the most common businesses
-- 4003: 7. Choosing the three options (automatic page builder only)
-- 4027: 8. Photos, video and the tools
-- 4258: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4328: 9. The scroll sections: what the practice pages become
-- 4364: 10. Open decisions (need Tzvi)
+- 3418: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3458: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3556: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3631: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3715: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3741: 4. What is reported to the owner instead (content gaps)
+- 3750: 5. How to write
+- 3799: 5a. Lessons from the practice pages
+- 3830: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3879: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3896: 6. Playbooks for the most common businesses
+- 4023: 7. Choosing the three options (automatic page builder only)
+- 4047: 8. Photos, video and the tools
+- 4278: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4348: 9. The scroll sections: what the practice pages become
+- 4384: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3394,6 +3394,26 @@ is asked of a site published before 22 Nov 2026.
      sees the site first. No third round of code before his answer.
    - Why: Bawk Bawk's site rounds 1 to 3 each gave 3.5; the third repeated the second's notes and took about 25 minutes.
    - Checked by eye: the `- plateau:` line in judged.md and the question in the chat.
+
+30. **A version goes in only if it beats the page's own scores** (Tzvi, 29 Nov 2026: "Do all 4", after Clean Plus's versions round).
+   - When: every "## Versions" round of 3aj.18 once the whole site has been judged at least once.
+   - The version judges score on the whole-page scale (`judges.mjs --brief-variants` gives it). The best version goes in
+     only if its light and its wow are both above the medians of the page's last judging in review.md. If none is,
+     none goes in: the screen needs a new idea or a new picture, not another arrangement of the same parts.
+   - judged.md's "Best:" line is followed by `Beats page: light 4 > 3, wow 4 > 3` or `Beats page: no`.
+   - Why: Clean Plus's navy word card won its side-by-side round with wow 4, then scored wow 3 on the whole page, a
+     round spent on a change that looked better only beside two weaker versions.
+   - Checked by `scripts/check-concept.mjs` (Versions): a "## Versions" part with no "Beats page:" line.
+
+31. **A service business with no photos of its own gets a photo plan with a person or a finished result** (Tzvi, 29 Nov 2026: "Do all 4", after Clean Plus's versions round).
+   - When: phase 6 of any service business (cleaning, repairs, moving, care...) whose owner sent no photos of the work.
+   - CONCEPT.md's `- photo plan:` line lists each picture the site needs and, for the first screen's, either a person
+     doing the work (hands, not a posed face) or the finished result at its best (a gleam, a made bed in low sun),
+     in bright light. An empty tidy room is not a first-screen picture. The pictures are made at phase 6, before any
+     judging.
+   - Why: Clean Plus's judges called its photos "stock" in round after round, and its light stayed at 3 through every
+     layout, because the opening was an empty room.
+   - Checked by looking: CONCEPT.md `- photo plan:`.
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
 

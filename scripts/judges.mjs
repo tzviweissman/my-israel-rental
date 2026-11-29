@@ -64,6 +64,9 @@ export const VARIANTS_BRIEF = `You are a design judge. You did not build this si
 You are shown versions A, B and maybe C of ONE screen of a site, side by side (scripts/variants-sheet.mjs), and the
 best sites of its kind. Judge only how each LOOKS: light (depth, photography, light and shadow), layout, colour, type
 and wow (would someone remember it tomorrow). Do not judge missing reviews or content.
+Score on the same scale as a whole site (rules 3aj.30): 5 one of the most striking sites of its kind anywhere; 4 clearly
+professional and memorable, level with the references; 3 decent but forgettable. Rank against the references, not
+only against each other: a version is not a 4 because the others are weaker. Be strict.
 Answer with one line per version first, exactly:
 A: layout N, light N, colour N, type N, wow N
 B: layout N, light N, colour N, type N, wow N
