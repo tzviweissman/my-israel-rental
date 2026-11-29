@@ -12,19 +12,19 @@ The top 8 go to the ideas writer, the page-plan judges (`--brief-plan`) and CONC
 1. **photos-first**: Before any layout, every hero and product photo is bright, lit from one side and the product cut out or on a clean ground: re-light or generate it; no screen leans on a dim, flat, muddy or boxed photo.
    Raised in 19 judgings on 4 sites (bawk-bawk, rendrly, boxed-israel, clean-plus); when answered: +0.13 over 6.
 2. **signature-big**: The one idea only this business has (the map, the board, the platter, the ribbon) is built at least half the screen wide and given its own screen, never a small widget.
-   Raised in 13 judgings on 2 sites (bawk-bawk, clean-plus); when answered: +0.01 over 5.
+   Raised in 14 judgings on 2 sites (bawk-bawk, clean-plus); when answered: +0.01 over 5.
 3. **one-big-thing**: Each middle section is built around one oversized object or photo that bleeds off the edge or breaks its frame; never a row of equal cards or the same photo-beside-words template twice in a row (menus go in as a plain list).
-   Raised in 12 judgings on 4 sites (bawk-bawk, cakes-by-tova, rendrly, clean-plus); when answered: +0.03 over 5.
+   Raised in 13 judgings on 4 sites (bawk-bawk, cakes-by-tova, rendrly, clean-plus); when answered: +0.03 over 5.
 4. **one-scene-opening**: The first screen is one scene: the words sit straight on the picture with no panels or stacked boxes, the headline is huge and overlaps the product, and one event shows in a still.
-   Raised in 11 judgings on 4 sites (bawk-bawk, rendrly, boxed-israel, clean-plus); when answered: +0.09 over 5.
+   Raised in 11 judgings on 4 sites (bawk-bawk, rendrly, boxed-israel, clean-plus); when answered: +0.07 over 6.
 5. **type-scale**: The type scale is set before building: the headline at least twice the section headings, section headings in two sizes, prices and numbers as big type moments.
    Raised in 9 judgings on 5 sites (bawk-bawk, cakes-by-tova, rendrly, boxed-israel, clean-plus); when answered: +0.02 over 7.
-6. **strong-close**: The page ends as strongly as it opens: a full-bleed photo pause before the end, a close as big as the opening, and no hard colour cut between sections.
-   Raised in 6 judgings on 3 sites (bawk-bawk, rendrly, clean-plus); when answered: +0.06 over 4.
-7. **colour-blocks**: Colour comes in whole blocks and grounds taken from the product, not one accent on a pale ground.
-   Raised in 6 judgings on 3 sites (bawk-bawk, boxed-israel, clean-plus); when answered: +0.05 over 5.
+6. **colour-blocks**: Colour comes in whole blocks and grounds taken from the product, not one accent on a pale ground.
+   Raised in 7 judgings on 3 sites (bawk-bawk, boxed-israel, clean-plus); when answered: +0.05 over 5.
+7. **strong-close**: The page ends as strongly as it opens: a full-bleed photo pause before the end, a close as big as the opening, and no hard colour cut between sections.
+   Raised in 6 judgings on 3 sites (bawk-bawk, rendrly, clean-plus); when answered: +0.05 over 5.
 8. **visible-motion**: Each moving moment is planned so it shows in a still too (the end state of the event is a picture worth stopping on), and the judges see final stills at the real timing, never stand-ins.
-   Raised in 3 judgings on 2 sites (rendrly, boxed-israel); when answered: -0.18 over 1.
+   Raised in 4 judgings on 3 sites (rendrly, boxed-israel, clean-plus); when answered: -0.18 over 1.
 9. **brand-craft**: Small brand pieces repeat the signature: stickers, stamps, badges or the mascot on plain areas (lists, footer, forms), so no stretch of the page is a plain utility table.
    Raised in 2 judgings on 1 sites (bawk-bawk); when answered: -0.03 over 1.
 10. **tactile-controls**: Choices a visitor taps are big and tactile (large tiles, not small pills), and each tap moves the product itself.
@@ -41,7 +41,7 @@ between paper and built means the early judging is learning to predict the finis
 | cakes-by-tova | 2 | - | - | - | 3.46 to 3.54 |
 | rendrly | 16 | - | 3.07 to 3.93 | 3.61 to 3.71 | - |
 | boxed-israel | 6 | 3.55 to 3.5 | 3.29 to 3.68 | - | 3.61 |
-| clean-plus | 20 | - | 3.49 to 4 | - | 3.25 to 3.5 |
+| clean-plus | 21 | - | 3.49 to 4 | - | 3.25 to 3.5 |
 
 ## Not yet a theme
 
