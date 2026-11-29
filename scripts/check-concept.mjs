@@ -38,6 +38,7 @@ import { checkReferences } from './check-references.mjs';
 import { checkIdeas } from './check-ideas.mjs';
 import { newerRules } from './rule-dates.mjs';
 import { judgeReview } from './judges.mjs';
+import { top } from './judge-lessons.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 
@@ -192,6 +193,30 @@ export function checkConcept(dir) {
     // the signature returns through the page (rules 3aj.15, 26 Nov 2026)
     const t = (/^\s*[-*]\s*thread\s*:(.*)$/im.exec(s) || [])[1] || '';
     if (t.split(/[,;]/).filter((x) => x.trim()).length < 3) problems.push('Thread: no "- thread: <the idea>; returns as <place 1>, <place 2>" line: the signature comes back at least twice in a small form (3aj.15)');
+  }
+  // the judges' playbook before building (rules 3aj.32 to 3aj.34, Tzvi, 29 Nov 2026: "run it by them earlier and build
+  // based on their input"). They change the steps before building, so a build already judged before that day is not
+  // held to them: one whose gen/board/judged.md names an earlier date.
+  const jf = path.join(dir, 'gen', 'board', 'judged.md');
+  const jt = fs.existsSync(jf) ? fs.readFileSync(jf, 'utf8') : '';
+  const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+  const dates = [...jt.matchAll(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* (20\d\d)\b/g)].map((m) => Date.UTC(Number(m[3]), MONTHS.indexOf(m[2]), Number(m[1])));
+  const before = dates.some((d) => d < Date.UTC(2026, 10, 29));
+  if (!before && !newer.has('R3aj.32')) {
+    // one "- lesson <id>: <how this site answers it>" line for each of the playbook's top lessons
+    const missing = top().filter((t) => ((new RegExp(`^\\s*[-*]\\s*lesson\\s+${t.id}\\s*:(.*)$`, 'im').exec(s) || [])[1] || '').trim().split(/\s+/).length < 6);
+    if (missing.length) problems.push(`Lessons: no "- lesson <id>: <how this site answers it, or n/a: why>" line for ${missing.map((t) => t.id).join(', ')} (node scripts/judge-lessons.mjs --top lists them; 3aj.32)`);
+  }
+  if (!before && !newer.has('R3aj.33')) {
+    // the whole page plan judged on paper, with the playbook, before it is built
+    const plan = [...jt.matchAll(/^##\s*Page plan on paper\b[^\n]*\n([\s\S]*?)(?=^##\s|(?![\s\S]))/gim)].map((m) => m[1]);
+    if (!plan.length) problems.push('Plan: gen/board/judged.md has no "## Page plan on paper, <date>" part: two fresh judges given judge-lessons.mjs --brief-plan score the page plan, the owner\'s real photos in it, before it is built (3aj.33)');
+    else if ((plan[plan.length - 1].match(/^\s*[-*]?\s*Judge\s*\d*\s*:/gim) || []).length < 2) problems.push('Plan: the newest "## Page plan on paper" part has fewer than two "Judge N:" lines (3aj.33)');
+  }
+  if (!before && !newer.has('R3aj.34') && /^\s*[-*]\s*first screens\s*:.*["“][^"”]+["”]/im.test(s)) {
+    // Tzvi picks knowing what the judges would still change in each option
+    const wants = [...s.matchAll(/^\s*[-*]\s*judges want\s*:\s*(\S+?)\s*:\s*(.+)$/gim)];
+    if (wants.length < 3) problems.push('Wants: no "- judges want: <option>: <their notes, and what they would change in it later>" line for each first screen shown to Tzvi, written before his pick (3aj.34)');
   }
   return problems;
 }

@@ -1175,6 +1175,17 @@
    "confirmed_by": "LOOK: the sheet exists and the pick is tagged IN AD",
    "retried": false,
    "status": "planned"
+  },
+  {
+   "id": "A29.5",
+   "rule": "Before a moving ad's storyboard, two product videos of the same kind from productvideoexamples.com are watched for pace and the first second, named by their links",
+   "how": [
+    "ASK"
+   ],
+   "built_by": "docs/static-ad-rules.md section 29; scripts/video-frames.mjs for the cut count when a file can be had",
+   "confirmed_by": "LOOK: the answer names two productvideoexamples.com links and what was taken",
+   "retried": false,
+   "status": "planned"
   }
  ]
 }

@@ -3794,6 +3794,36 @@
    "status": "built"
   },
   {
+   "id": "R3aj.32",
+   "rule": "The playbook's top lessons go to the ideas writer, CONCEPT.md answers each, and the site's judgings are logged",
+   "how": [
+    "EYE"
+   ],
+   "built_by": "Phase 3 brief and phase 9: judge-lessons.mjs --top and --add",
+   "confirmed_by": "node scripts/check-concept.mjs <build> (Lessons)",
+   "status": "built"
+  },
+  {
+   "id": "R3aj.33",
+   "rule": "The page plan, with the owner's real photos, is judged on paper with the playbook before it is built",
+   "how": [
+    "EYE"
+   ],
+   "built_by": "Phase 5: judge-lessons.mjs --brief-plan, ## Page plan on paper",
+   "confirmed_by": "node scripts/check-concept.mjs <build> (Plan)",
+   "status": "built"
+  },
+  {
+   "id": "R3aj.34",
+   "rule": "Each option shown to Tzvi carries the judges' notes beside it",
+   "how": [
+    "ASK"
+   ],
+   "built_by": "Phase 4 and 5 boards: - judges want: lines",
+   "confirmed_by": "node scripts/check-concept.mjs <build> (Wants)",
+   "status": "built"
+  },
+  {
    "id": "R3aj.17",
    "rule": "Each first screen's photo on a plain ground is checked for a direction of light (ground spread); an EVEN one is re-lit or kept even with the reason",
    "how": [
@@ -4138,6 +4168,16 @@
    "built_by": "build phase 6 (SKILL.md); gen/board part D",
    "confirmed_by": "LOOK",
    "status": "planned"
+  },
+  {
+   "id": "R3ao.3",
+   "rule": "REFERENCES.md has lapa, refero and fonts lines naming Lapa Ninja pages, Refero Styles systems and Fontshare fonts by their links",
+   "how": [
+    "ASK"
+   ],
+   "built_by": "build phase 2 (SKILL.md); scripts/check-references.mjs refuses a missing line or link",
+   "confirmed_by": "check-references",
+   "status": "built"
   },
   {
    "id": "R3e.26",

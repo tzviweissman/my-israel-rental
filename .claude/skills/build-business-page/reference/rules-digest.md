@@ -41,16 +41,16 @@ Sections (line each starts on; read with that offset):
 - 1300: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
 - 1316: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
 - 1330: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1409: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1422: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1444: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1466: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1489: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1498: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1506: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1539: 5a. Design and story (from rules 5a, 5b and 8)
-- 1569: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1592: 3a. (cont.) Look through it, fix it, then show it
+- 1415: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1428: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1450: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1472: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1495: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1507: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1515: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1548: 5a. Design and story (from rules 5a, 5b and 8)
+- 1578: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1601: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1405,6 +1405,12 @@ Full text: reference/full-rules.md section 3aj. Not asked of a site published be
 30. A version goes in only if its light and wow beat the page's last judged medians; "Beats page:" under "Best:".
 31. A service business with no photos: `- photo plan:` at phase 6, first picture a person at work or a finished result.
     (30 and 31: Tzvi, 29 Nov 2026, from Clean Plus.)
+32. The judges' playbook: `judge-lessons.mjs --top` goes to the ideas writer, CONCEPT.md answers each with
+    `- lesson <id>:`, and `--add <build>` at the end of phase 9 logs the site's judgings (check-concept, Lessons).
+33. The page plan uses the owner's real photos and its judges get `judge-lessons.mjs --brief-plan`; a section missing
+    a lesson is redrawn before building (`## Page plan on paper`, check-concept, Plan).
+34. Each option on the board shows the judges' notes beside it; `- judges want: <option>:` lines before Tzvi's pick
+    (check-concept, Wants). (32 to 34: Tzvi, 29 Nov 2026, from 52 judgings of five sites.)
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
 
@@ -1494,6 +1500,9 @@ Full text: reference/full-rules.md section 3ao; notes and frames in docs/inspo/v
    "One task left." over the Join button). Starts after the film when there is one; same on a phone.
 2. With a film: the key moment (3h.21.2) is three stills A, B and C on part D of the board, Tzvi's pick tagged
    `IN FILM`, the others kept. Part D gives each clip its words on screen and `sound: silent`.
+3. Sites not published by 29 Nov 2026: REFERENCES.md also has `- lapa:` (kept pages by lapa.ninja links, the order
+   of sections taken), `- refero:` (one or two design systems by styles.refero.design links, what went into
+   BRAND.md) and `- fonts:` (the pair chosen or tried by fontshare.com links, or why the fonts stay). check-references.
 
 ## 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
 

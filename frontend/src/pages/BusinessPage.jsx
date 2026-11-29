@@ -60,6 +60,7 @@ import { accentFor, accentColors, brandColors } from '../utils/businessAccent';
 import { useBrandFonts } from '../utils/brandFonts';
 import NoticeBar, { liveNotice } from '../components/marketplace/NoticeBar';
 import ShabbatClosedBar from '../components/marketplace/ShabbatClosedBar';
+import HolidaySoonBar from '../components/marketplace/HolidaySoonBar';
 import BusinessMenu from '../components/marketplace/BusinessMenu';
 import useCoverScrim from '../hooks/useCoverScrim';
 
@@ -486,6 +487,12 @@ const BusinessPage = ({ business: injected = null, preview = false, pageSlug: pr
       {(preview ? biz.notice?.text : liveNotice(biz)) && (
         <div className={`${columnWidth} mx-auto px-4 pt-4`} style={brandFontStyle}>
           <NoticeBar business={biz} always={preview} />
+        </div>
+      )}
+      {/* A holiday within three weeks, food, gift and flower businesses only (occasion_reminders.holiday_soon). */}
+      {!preview && biz.holiday_soon && (biz.listings || []).some((g) => g?.gig_type === 'store') && (
+        <div className={`${columnWidth} mx-auto px-4 pt-4`}>
+          <HolidaySoonBar holiday={biz.holiday_soon} gigId={(biz.listings || []).find((g) => g?.gig_type === 'store').id} />
         </div>
       )}
       {/* Closed for Shabbat or a holiday right now (backend shabbat.py). */}

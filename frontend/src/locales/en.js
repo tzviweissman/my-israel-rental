@@ -7138,6 +7138,20 @@ const en = {
         until: "Order by {{d}}",
       },
       // "Order again" (17 Oct 2026).
+      // "Remind me next time" (29 Nov 2026, occasion_reminders.py).
+      remindNext: {
+        formBody: "Optional. Is it for a day that comes round every year? A week before next time, we will send you one message to order again.",
+        holidaySoon: "{{name}} is on {{date}}.",
+        holidaySend: "Send something",
+        title: "Remind me next time",
+        body: "What was it for? A week before it comes round again, we will send you one message to order again.",
+        day: "The day",
+        who: "Who it is for (optional)",
+        save: "Remind me",
+        saved: "Done. We will remind you a week before {{date}}.",
+        failed: "That did not save. Please try again.",
+        o: { birthday: "Birthday", anniversary: "Anniversary", other: "Another day", rosh_hashana: "Rosh Hashana", chanukah: "Chanukah", purim: "Purim", pesach: "Pesach", shavuot: "Shavuot", sukkot: "Sukkot" },
+      },
       reorder: {
         button: "Order again",
       },

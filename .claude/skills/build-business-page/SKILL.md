@@ -127,13 +127,15 @@ Prices are read with `get_cost` at the time, never from memory.
    "every kind" part and the business's own (§3aj.3). Start our own inspo from `docs/inspo/by-look.md` (or
    `by-look.html`): the look families with their category, and the look words to reuse in REFERENCES.md.
    Then `reference/playbooks.md`, `docs/inspo/`, Inspo,
-   Mobbin, 21st and Pinterest: one study a build (§3g.17, §3aa.7). Write REFERENCES.md: a line for every
-   source, `Take:` and `Skip:` on each kept picture (§3aj.1), and `## Why they are a 5` from the two best
+   Mobbin, 21st and Pinterest, then Lapa Ninja, Refero Styles and Fontshare (§3ao.3): one study a build (§3g.17,
+   §3aa.7). Write REFERENCES.md: a line for every source, `Take:` and `Skip:` on each kept picture (§3aj.1), and `## Why they are a 5` from the two best
    sites of the kind, one of them a live site named by its address (§3ah.7, §3ag). Start the board with part A.
    **Gate:** `node scripts/check-references.mjs <build>` passes, and `node scripts/check-compared.mjs <build>` prints no
    NOFIVE line (its other lines wait for the judging).
 3. **Ideas in words, and the brand sheet (free).** One Fable subagent (see Models) writes the opening ideas,
-   the "Own:" idea, the film stories and the headlines into IDEAS.md. Run the one-sentence test on the words:
+   the "Own:" idea, the film stories and the headlines into IDEAS.md; its brief includes
+   `node scripts/judge-lessons.mjs --top`, what our judges asked for most on past sites, and CONCEPT.md answers each
+   with a `- lesson <id>:` line (§3aj.32). Run the one-sentence test on the words:
    "you land and ___ happens" must be about the business (§3n). When the product has a shape of its own (a letter or
    number cake, a knotted challah, a round pie), the brief asks for one idea where that product, cut from the owner's
    own photo, stands as a letter or mark of the business's name and grows into the opening photo. It is an option to
@@ -176,7 +178,7 @@ Prices are read with `get_cost` at the time, never from memory.
    before the board, or shown on the board with its share written beside it, so Tzvi picks knowing (Bawk Bawk, 26 Nov
    2026: all three were 27 to 42% and it was found only after the build). Measure each screen's photo with `python scripts/check-light-pool.py <photo> [--soft]` beside the two top sites' first screens (`gen/compare/`); one more than 8 under them is re-lit or replaced, or shown on the board with both numbers, and CONCEPT.md's `- light:` line keeps them (3aj.14). Once the words and their shade sit on it, `node scripts/check-screen-light.mjs <screen url> <ref> <ref>` measures the finished screen too; DIM or FLAT is fixed before judging. The same run prints a photo's ground spread; one EVEN (no direction of light) is re-lit or kept even with the reason, written on that line before the board (3aj.17). Then two
    fresh Sonnet judges score each screen with `judges.mjs --brief` beside the two top sites; fix any under 4 and
-   judge again before Tzvi sees them (first score Levain-level references and our three blind, the references' wow is the target, §3aj.26; a mix of screens is scored on paper beside its parents before it is built, §3aj.27; a film site asks how phones get the film in the same message, `- phones:`, §3aj.28; when every screen is 3.5 or more, the judges pick different winners and a round moved each by half a point or less, stop and show him the split, §3aj.24), the lines in `gen/board/judged.md` (§3aj.10). They are part B of the board. On the next new site (Tzvi, 22 Nov 2026), one of the three tries the split
+   judge again before Tzvi sees them (first score Levain-level references and our three blind, the references' wow is the target, §3aj.26; a mix of screens is scored on paper beside its parents before it is built, §3aj.27; a film site asks how phones get the film in the same message, `- phones:`, §3aj.28; when every screen is 3.5 or more, the judges pick different winners and a round moved each by half a point or less, stop and show him the split, §3aj.24), the lines in `gen/board/judged.md` (§3aj.10). They are part B of the board, each screen with the judges' notes beside it, including what they would still change in it, and a `- judges want: <screen>:` line in CONCEPT.md, before Tzvi picks (§3aj.34). On the next new site (Tzvi, 22 Nov 2026), one of the three tries the split
    opening and one the panel wipe (§3al.7), both free code, set beside Ruben Stom's frames
    (`docs/inspo/videos-ruben-stom-2026-11-22/Op5kncXOL-A-split-intro-halves-opening.png`,
    `MJojygFwGjA-panel-rises-wipes-over-image-labels-up.png`), to see whether they stop our openings looking alike.
@@ -202,6 +204,9 @@ Prices are read with `get_cost` at the time, never from memory.
    its own clip (rules 3h.21); the Enough line (3aa.31); the scroll timeline, a line for each scene saying
    where in the scroll it starts and ends, what moves, and when its words come and go (§3ak); and the
    question of how phones get the film (3aa.26). The grey-box page and the sketch sheet are part C of the board.
+   The grey-box page uses the owner's real photos wherever they will be used, grey only for pictures still to be
+   made, and its two judges get `node scripts/judge-lessons.mjs --brief-plan` (`## Page plan on paper`, §3aj.33); a
+   section that misses a lesson is redrawn before building.
    Two fresh judges score the grey-box page (told which part is the showpiece) before Tzvi sees it; under 4 is
    fixed and judged again (§3aj.10, `gen/board/judged.md`, its newest judging 4 or more). Every structure note (two things fighting for the eye, small or alike cards, an empty area, a hard cut, a showpiece too small) is fixed here, in grey boxes, and listed as `- fixed: <note>: <change>`; only finish notes wait for the pictures (3aj.16). Write CONCEPT.md's `- thread:` line: the signature idea and at least two places it comes back small, a divider, the steps line, a footer rule (3aj.15). A site whose order goes out on WhatsApp uses the kit's WhatsApp phone (`.waphone`, `waPhone(el).set(lines)`), never a lone bubble.
    **Gate, yes 2:** CONCEPT.md has `- page plan: Tzvi: "<his words>"` (§3aj.8). With a film, the brief quotes
@@ -272,7 +277,7 @@ Prices are read with `get_cost` at the time, never from memory.
    Pinterest pictures and
    that did not build it score layout, light, colour, type, detail and motion from compare.jpg and the preview's
    contact sheet, one `Judge N:` line each in review.md; the median plus Tzvi's calibration is the `Rating:`, 4 or
-   more with no area under 3.5 (§3aj.4). A third Sonnet judge is given only the contact sheet record.mjs writes beside the video (`<name>-sheet.jpg`; wait for the recording to finish, never make one by hand) and the motion notes, never the stills, and adds its own `Judge 3:` line (26 Nov 2026: two judges on the same stills gave identical scores and notes). Before the next round, list every judge note from every round in review.md and plan one round that answers each note given twice; each fix to the first screen or a section under 3.5 is built as two or three versions and ranked side by side (`scripts/variants-sheet.mjs`, `judges.mjs --brief-variants`, 3aj.18), never one change judged alone; a version goes in only if its light and wow beat the page's last judged medians (3aj.30); a returning note changes that section's structure, not its styling (Clean Plus sat at 3.5 for five rounds, 24 to 26 Nov 2026), and a note on something Tzvi chose is asked of him first; two rounds in a row at the same Rating under 4 stop for his answer before a third (`- plateau:`, §3aj.29). After each section change run check-fits.mjs, check-speed.mjs and readable.mjs before judging again. Then a Sonnet subagent that did not build the site uses it against
+   more with no area under 3.5 (§3aj.4). A third Sonnet judge is given only the contact sheet record.mjs writes beside the video (`<name>-sheet.jpg`; wait for the recording to finish, never make one by hand) and the motion notes, never the stills, and adds its own `Judge 3:` line (26 Nov 2026: two judges on the same stills gave identical scores and notes). Before the next round, list every judge note from every round in review.md and plan one round that answers each note given twice; each fix to the first screen or a section under 3.5 is built as two or three versions and ranked side by side (`scripts/variants-sheet.mjs`, `judges.mjs --brief-variants`, 3aj.18), never one change judged alone; a version goes in only if its light and wow beat the page's last judged medians (3aj.30); a returning note changes that section's structure, not its styling (Clean Plus sat at 3.5 for five rounds, 24 to 26 Nov 2026), and a note on something Tzvi chose is asked of him first; two rounds in a row at the same Rating under 4 stop for his answer before a third (`- plateau:`, §3aj.29). After each section change run check-fits.mjs, check-speed.mjs and readable.mjs before judging again, readable at the six sizes of §3p.6 before comparing any screenshot by eye (Cakes by Tova, 29 Nov 2026: four rounds of screenshots missed the headline over the cake board at 1440x900, which readable caught at once). Then a Sonnet subagent that did not build the site uses it against
    `docs/page-review-checklist.md`; fix every FAIL, it looks again (§3r.2). Its brief lists CONCEPT.md's quoted
    yeses, FEEDBACK.md's done items and the every-site parts (three facts, full footer, menu): an item that only
    repeats one of those is "PASS (Tzvi chose: ...)", never FAIL (§3aj.13). Finish the wow-gate answers (§3n). Do not also run
@@ -283,7 +288,8 @@ Prices are read with `get_cost` at the time, never from memory.
 10. **Tzvi sees the site (Tzvi).** Send the link to the local preview and the video already made in phase 9, at
     1.5x with an HTML link (§3c.11). New words from
     him go into FEEDBACK.md first, then the work goes back to the phase they belong to. Each time he gives a
-    verdict on a judged site, add it to `docs/judge-calibration.json`.
+    verdict on a judged site, add it to `docs/judge-calibration.json`. When the judging is done, `node
+    scripts/judge-lessons.mjs --add <build>` logs it and rewrites the playbook; file any "Not yet a theme" note (§3aj.32).
     **Gate, yes 4:** his yes to publish, quoted in the report.
 11. **Publish, check it live, report (free).** `node scripts/publish-page.mjs <folder> <slug> --check` lists
     every problem. Then publish in the background (`run_in_background`), never in the foreground: re-recording

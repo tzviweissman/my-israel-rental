@@ -2516,6 +2516,9 @@ class OrderLineIn(BaseModel):
     option_ids: list[str] = Field(default_factory=list, max_length=10)
 
 
+from .occasion_reminders import RemindIn  # noqa: E402
+
+
 class WebsiteOrderIn(BaseModel):
     lines: list[OrderLineIn] = Field(default_factory=list, max_length=40)
     extra_items: str = Field("", max_length=500)
@@ -2543,6 +2546,8 @@ class WebsiteOrderIn(BaseModel):
     discount_code: Optional[str] = Field(None, max_length=40)
     # "MM-DD", optional, for the birthday treat (birthdays.py).
     birthday: Optional[str] = Field(None, pattern=r"^\d{2}-\d{2}$")
+    # "Remind me next time" asked on the form (occasion_reminders.py), optional.
+    remind: Optional[RemindIn] = None
     # The page's language, for the words of a refusal (closed, full).
     lang: Optional[str] = Field(None, max_length=5)
 
@@ -2956,6 +2961,12 @@ async def place_website_order(gig_id: str, payload: WebsiteOrderIn, request: Req
     in_background(products_sold(biz["_id"], doc.get("gig_id"), doc.get("lines") or []))
     from .birthdays import remember
     await remember(biz["_id"], payload.customer_email, payload.customer_name, payload.birthday, None, "order")
+    if payload.remind and not doc.get("table"):
+        try:
+            from .occasion_reminders import save_for_order
+            await save_for_order(payload.remind, doc)
+        except Exception as exc:  # noqa: BLE001 - the order is placed; a reminder never blocks it
+            logger.warning("order reminder not saved: %s", getattr(exc, "detail", type(exc).__name__))
     doc = await auto_assign(doc, biz)
     # Lines a partner supplies go to that partner as its own order
     # (dropship.py). Never raises: the customer's order is already placed.

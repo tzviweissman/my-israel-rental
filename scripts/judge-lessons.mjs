@@ -1,0 +1,134 @@
+#!/usr/bin/env node
+/**
+ * What the judges keep asking for, learned from every site we build (Tzvi, 29 Nov 2026: "let's be self improving and
+ * learn what makes websites great so each time we require less and less remakes", rules 3aj.32 to 3aj.34). Every site
+ * sat at 3.5 for three to eight rounds on the same few notes (cards in rows, dim photos, a small signature); a plan
+ * that answers them before it is built skips those rounds.
+ *
+ *   node scripts/judge-lessons.mjs --add <build-folder>   log every judging in its gen/board/judged.md and review.md
+ *                                                         to docs/judge-notes.jsonl (again replaces), then rewrite the
+ *                                                         playbook; run at the end of every build (phase 9)
+ *   node scripts/judge-lessons.mjs                        rewrite docs/judge-lessons.md from the log
+ *   node scripts/judge-lessons.mjs --brief-plan           the judge brief for a page plan (3aj.32): the usual brief plus
+ *                                                         the playbook's top lessons
+ *   node scripts/judge-lessons.mjs --top                  the top lessons, for the ideas writer and CONCEPT.md
+ *
+ * docs/judge-themes.json is the hand-kept list of themes: an id, the instruction that answers it, and the words that
+ * recognise it in a judge's notes. A note that matches none is listed under "Not yet a theme" in the playbook: file
+ * it under a theme or add one, so the list keeps growing with what the judges say.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { JUDGE_BRIEF } from './judges.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+const LOG = path.join(ROOT, 'docs', 'judge-notes.jsonl'), OUT = path.join(ROOT, 'docs', 'judge-lessons.md');
+export const TOP = 8;
+export const themes = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'judge-themes.json'), 'utf8'));
+const readLog = () => fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+const hits = (t, text) => t.words.some((w) => new RegExp(w, 'i').test(text));
+
+// "Judge 1: ..." and Boxed Israel's "- A Judge 1: ..." (one line per screen and judge)
+const JUDGE = /^[-*\s]*(?:[A-Z]\s+)?Judge\s*\d*\s*:(.*)$/gim, JUDGE_LINE = /^[-*\s]*(?:[A-Z]\s+)?Judge\s*\d*\s*:/i;
+// one record per judging: a "## " part holding Judge lines
+export function parseJudgings(text, site, file) {
+  const out = [];
+  for (const part of text.replace(/\r\n/g, '\n').split(/^## /m).slice(1)) {
+    const heading = part.split('\n')[0].trim();
+    const judges = [...part.matchAll(JUDGE)].map((m) => [...m[1].matchAll(/(\d(?:\.\d+)?)/g)].map((x) => Number(x[1])).filter((n) => n >= 1 && n <= 5));
+    if (!judges.some((j) => j.length >= 5) || /calibration/i.test(heading)) continue;   // calibration scores the references
+    const all = judges.flat(), r = /^Rating:\s*(\d(?:\.\d+)?)\s*\/\s*5/im.exec(part);
+    const kind = /paper/i.test(heading) ? 'paper' : /grey|page plan|plan on paper/i.test(heading) ? 'plan'
+      : file === 'review.md' || /site|built/i.test(heading) ? 'built' : 'first';
+    const notes = part.split('\n').slice(1).filter((l) => !JUDGE_LINE.test(l) && !/^Rating\s*:/i.test(l)).join('\n').trim().slice(0, 2000);
+    out.push({ site, file, heading, kind, rating: r ? Number(r[1]) : Math.round(all.reduce((a, b) => a + b, 0) / all.length * 100) / 100, notes });
+  }
+  return out;
+}
+
+export function add(dir) {
+  const site = path.basename(path.resolve(dir));
+  const found = ['gen/board/judged.md', 'review.md'].flatMap((f) => { const p = path.join(dir, f); return fs.existsSync(p) ? parseJudgings(fs.readFileSync(p, 'utf8'), site, path.basename(f)) : []; });
+  const keep = readLog().filter((r) => r.site !== site);
+  fs.writeFileSync(LOG, [...keep, ...found].map((r) => JSON.stringify(r)).join('\n') + '\n');
+  return found.length;
+}
+
+// the themes, most raised first; reads only (check-concept asks here during a commit)
+export function rank() {
+  const log = readLog(), sites = [...new Set(log.map((r) => r.site))];
+  return themes().map((t) => {
+    const on = log.filter((r) => hits(t, r.notes));
+    // when a theme stops being raised on a site, how the rating moved between those two judgings of the same kind
+    const moved = [];
+    for (const s of sites) {
+      const rs = log.filter((r) => r.site === s);
+      for (let i = 0; i + 1 < rs.length; i++) if (hits(t, rs[i].notes) && !hits(t, rs[i + 1].notes) && rs[i].kind === rs[i + 1].kind) moved.push(rs[i + 1].rating - rs[i].rating);
+    }
+    return { t, n: on.length, sites: [...new Set(on.map((r) => r.site))], moved };
+  }).sort((a, b) => b.n - a.n || b.sites.length - a.sites.length);
+}
+
+export function write() {
+  const log = readLog(), th = themes(), sites = [...new Set(log.map((r) => r.site))], rows = rank();
+  const avg = (v) => v.length ? `${v.reduce((a, b) => a + b, 0) / v.length >= 0 ? '+' : ''}${(v.reduce((a, b) => a + b, 0) / v.length).toFixed(2)} over ${v.length}` : 'not yet answered';
+  const site = sites.map((s) => {
+    const rs = log.filter((r) => r.site === s), of = (k) => rs.filter((r) => r.kind === k).map((r) => r.rating);
+    const f = (v) => v.length ? (v.length > 1 ? `${v[0]} to ${v[v.length - 1]}` : `${v[0]}`) : '-';
+    return `| ${s} | ${rs.length} | ${f(of('paper'))} | ${f(of('first'))} | ${f(of('plan'))} | ${f(of('built'))} |`;
+  });
+  const loose = log.filter((r) => r.notes.length > 60 && !th.some((t) => hits(t, r.notes))).map((r) => `- ${r.site}, ${r.heading}: ${r.notes.replace(/\s+/g, ' ').slice(0, 220)}`);
+  fs.writeFileSync(OUT, `# What the judges keep asking for
+
+Written by \`node scripts/judge-lessons.mjs\` from docs/judge-notes.jsonl (every judging of every site, added with
+\`--add <build>\` at the end of each build) and docs/judge-themes.json (the themes and the words that find them). Do not
+edit by hand: change the themes file and run the script. Rules 3aj.32 to 3aj.34.
+
+## The playbook, most asked first
+
+The top ${TOP} go to the ideas writer, the page-plan judges (\`--brief-plan\`) and CONCEPT.md's \`- lesson <id>:\` lines.
+"When answered" is how the rating moved at the next judging once the judges stopped raising it.
+
+${rows.map((r, i) => `${i + 1}. **${r.t.id}**: ${r.t.rule}\n   Raised in ${r.n} judgings on ${r.sites.length} sites (${r.sites.join(', ') || 'none yet'}); when answered: ${avg(r.moved)}.`).join('\n')}
+
+## Each site: ratings by stage
+
+Paper is ideas on paper, first is the first screens, plan is the page plan, built is the built site. A falling gap
+between paper and built means the early judging is learning to predict the finished site.
+
+| Site | Judgings | Paper | First screens | Plan | Built |
+|---|---|---|---|---|---|
+${site.join('\n')}
+
+## Not yet a theme
+
+Notes that match no theme. File each under a theme (add its words) or add a theme to docs/judge-themes.json.
+
+${loose.length ? loose.join('\n') : 'None.'}
+`);
+  return rows;
+}
+
+export const top = () => rank().slice(0, TOP).map((r) => r.t);
+
+const self = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+if (self) {
+  const a = process.argv.slice(2);
+  if (a[0] === '--add') {
+    if (!a[1] || !fs.existsSync(a[1])) { console.error('usage: node scripts/judge-lessons.mjs --add <build-folder>'); process.exit(2); }
+    console.log(`${path.basename(path.resolve(a[1]))}: ${add(a[1])} judgings logged`);
+  }
+  if (a[0] === '--brief-plan') {
+    console.log(`${JUDGE_BRIEF}
+
+This is a PLAN, judged before the site is built: each section is a rough layout with the owner's real photos where they
+will be used (grey only for pictures still to be made). Score it as if it were built as drawn. Our past judges asked for
+these most often; after your bullets, add one line per section: "<section>: misses <lesson ids>" or "<section>: ok".
+${top().map((t) => `- ${t.id}: ${t.rule}`).join('\n')}`);
+  } else if (a[0] === '--top') {
+    for (const t of top()) console.log(`- lesson ${t.id}: ${t.rule}`);
+  } else {
+    const rows = write();
+    console.log(`wrote ${path.relative(ROOT, OUT)}: ${rows.length} themes from ${readLog().length} judgings`);
+  }
+}

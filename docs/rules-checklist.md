@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 191: 3. Sections and worlds
-- 332: 4. Photos and media
-- 363: 5. Prices and savings
-- 386: 6. Order and booking flow
-- 412: 7. Motion
-- 444: 8. Phone
-- 459: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 466: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 477: 9. Finish
-- 482: Retired
+- 336: 4. Photos and media
+- 367: 5. Prices and savings
+- 390: 6. Order and booking flow
+- 416: 7. Motion
+- 448: 8. Phone
+- 463: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 470: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 481: 9. Finish
+- 486: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -296,6 +296,9 @@ R3aj.28 | A film site asked how phones get the film with the first board, the an
 R3aj.29 | After two site rounds in a row at the same Rating under 4, Tzvi was asked before a third, with a - plateau: line | 3aj.29 | look: gen/board/judged.md and the chat
 R3aj.30 | A version went in only with light and wow above the page's last judged medians | 3aj.30 | script: `node scripts/check-concept.mjs <build>` (Versions)
 R3aj.31 | A service business with no photos of its own had a photo plan whose first picture shows a person at work or a finished result | 3aj.31 | look: CONCEPT.md - photo plan:
+R3aj.32 | The playbook's top lessons went to the ideas writer, CONCEPT.md answers each with a - lesson <id>: line, and the site's judgings were logged with judge-lessons.mjs --add | 3aj.32 | script: `node scripts/check-concept.mjs <build>` (Lessons)
+R3aj.33 | The page plan, with the owner's real photos, was judged on paper by two fresh judges given judge-lessons.mjs --brief-plan before it was built | 3aj.33 | script: `node scripts/check-concept.mjs <build>` (Plan)
+R3aj.34 | Each option shown to Tzvi carried the judges' notes beside it, in - judges want: lines written before his pick | 3aj.34 | script: `node scripts/check-concept.mjs <build>` (Wants)
 R3ak.1 | A choice (3ai.2): when picked, live art drawn in code behind the words is seeded from the business's name, uses only the site's colours, bends round the pointer on mouse devices only, has fewer lines on a phone, holds still under reduced motion, is aria-hidden and is never on the product photo, prices or order form; n/a when not picked | 3ak.1, 3ai | LOOK: laptop and phone, reduced motion on, plus script: readable for the words over it
 R3al.1 | Each clip's end still (made first: R3aa.27) names in its prompt the room for the words; a clip where only light, smoke or steam moves says "static locked-off camera, nothing moves except the light" | 3al.1 | LOOK: each clip's end still and its prompt in the brief; n/a with no film when:film
 R3al.2 | The scroll film lands softly: the playback rate eases down onto a sharp resting frame with no motion blur, never a hard stop or a pause that reads as a freeze | 3al.2 | LOOK: the opening scrolled to its end, laptop and phone, the frame it holds; n/a with no film when:film
@@ -325,6 +328,7 @@ R3an.10 | When picked (treatments line), the same giant name opens and closes th
 R3an.11 | When picked (treatments line), a small mark of the business appears one by one down the margin as the visitor scrolls, never over words or photos, laptop only, gone with reduced motion | 3an.11, 3ai.2, 3ae | scripts/check-award-body.mjs (TRAIL); LOOK: scrolled slowly on a laptop; n/a: not picked (treatments)
 R3ao.1 | When picked (treatments line), one device of the business's own advances a step a section, every step real, and its last step is the call to action; after the film when there is one, the same on a phone | 3ao.1, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone, each step read against the listing; n/a: not picked (treatments)
 R3ao.2 | The film's key moment is three stills A, B and C on part D of the board, Tzvi's pick tagged IN FILM, the others kept; part D gives each clip its words on screen and its sound | 3ao.2 | LOOK: gen/board part D, the pick quoted; n/a for a site with no generated film when:film
+R3ao.3 | REFERENCES.md has a lapa: line (kept pages by lapa.ninja links), a refero: line (design systems by styles.refero.design links) and a fonts: line (fontshare.com links, or why the fonts stay) | 3ao.3 | script: check-references (concept runs it); sites published before 29 Nov 2026 keep their REFERENCES.md
 R3u.8 | A tilted label over headings, if used, is this site's own shape from its world and in fingerprints.json, never another site's | 3u.8 | LOOK: its "label" in fingerprints.json differs from every other site's; n/a if none
 R3u.9 | Questions are rounded cards on `<details>`, "+" in an accent circle turning into "x", the answer opening smoothly inside the card | 3u.9 | LOOK: open two on a phone; n/a if no questions section
 R3u.10 | A business with two or more places has its list beside a map in the site's colours with numbered pins, the map held on a laptop and above the list on a phone | 3u.10 | LOOK; n/a with one place or none
