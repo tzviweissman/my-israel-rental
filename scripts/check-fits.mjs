@@ -33,6 +33,9 @@ for (const url of urls) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     await page.goto(url, { waitUntil: 'load' });
     await page.waitForTimeout(400);
+    // a photo that settles in from a slight zoom was measured mid-zoom (Clean Plus, 29 Nov 2026: 837px in an 832px
+    // frame that clips it): let every finite animation end, up to 4 s, so heights are the resting ones
+    await page.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 4000))]));
     const found = await page.evaluate((laptop) => {
       // show every reveal as it ends up, so heights are the finished ones
       document.querySelectorAll('.rev, [data-rev], [data-sc-in]').forEach((e) => e.classList.add('in', 'is-in'));

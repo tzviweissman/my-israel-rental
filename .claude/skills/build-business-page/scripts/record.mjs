@@ -226,10 +226,11 @@ if (!STOPS.length) {
     const frames = Math.max(Math.round(fps * 0.8), Math.round(scrollN * Math.abs(l.y - y0) / dist));
     for (let i = 1; i <= frames; i++) await shot(Math.round(y0 + (l.y - y0) * ease(i / frames)));
     y0 = l.y;
+    // the burst starts a second before arrival: a count-up started by scrolling in had ended by the hold (29 Nov 2026)
+    const from = Math.max(0, n - fps);
     if (l.tap) { if (atY !== l.y) { await p.evaluate((y) => scrollTo(0, y), l.y); atY = l.y; } await p.evaluate((s) => document.querySelector(s)?.click(), l.tap); }
-    const from = n;
     for (let i = 0; i < Math.round(l.hold * fps); i++) await shot();
-    if (l.sel && n - from >= 6) BURSTS.push({ name: l.sel.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, ''), from, to: n - 1 });
+    if (l.sel && n - from >= 6) BURSTS.push({ name: l.sel.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, ''), from, to: n - 1, tap: n - Math.round(l.hold * fps) });
   }
 }
 for (let i = 0; i < holdN; i++) await shot();
@@ -245,10 +246,18 @@ execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-framerate', String(fps), '
 const every = Math.max(1, Math.floor(n / SPEED / 12));
 execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', out, '-vf', `select=not(mod(n\\,${every})),scale=-2:540,tile=6x2`,
   '-frames:v', '1', out.replace(/\.mp4$/i, '') + '-sheet.jpg']);
+// Six frames crowded where things change: the arrival, then just after it (a tick or a pop is over in half a second,
+// and evenly spread frames missed it: the Clean Plus judges saw no tick and scored motion 3, 29 Nov 2026), then the end.
+const still = [];
 const bursts = BURSTS.map((bu, k) => {
-  const f = out.replace(/\.mp4$/i, '') + `-burst-${k + 1}-${bu.name}.jpg`, step = Math.max(1, Math.floor((bu.to - bu.from) / 5));
+  const f = out.replace(/\.mp4$/i, '') + `-burst-${k + 1}-${bu.name}.jpg`, len = bu.to - bu.from, at = (bu.tap ?? bu.from) - bu.from;
+  const picks = [...new Set([0, at, at + fps * 0.15, at + fps * 0.4, at + fps, len].map((x) => Math.min(len, Math.round(x))))];
+  while (picks.length < 6) picks.splice(picks.length - 1, 0, Math.round((picks[picks.length - 2] + len) / 2));
+  const file = (i) => join(dir, String(bu.from + i).padStart(5, '0') + '.jpg');
+  // the frames are drawn from a fixed clock, so a frame where nothing moved is byte for byte the one before it
+  if (new Set(picks.map((i) => readFileSync(file(i)).toString('base64'))).size === 1) still.push(f);
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-start_number', String(bu.from), '-i', join(dir, '%05d.jpg'),
-    '-vf', `select=not(mod(n\\,${step})),scale=-2:540,tile=3x2`, '-frames:v', '1', f]);
+    '-vf', `select=${picks.map((i) => `eq(n\\,${i})`).join('+')},scale=-2:540,tile=3x2`, '-fps_mode', 'passthrough', '-frames:v', '1', f]);
   return f;
 });
 // A copy small enough to send on WhatsApp (Cakes by Tova, 18 Nov 2026: crf 18 gave 19 MB for 57 s; crf 27 gave
@@ -262,3 +271,4 @@ const mb = f => (statSync(f).size / 1048576).toFixed(1) + ' MB';
 console.log(`wrote ${out} (${mb(out)}, ${n} frames at ${fps} fps, ${partial ? redrawn + ' drawn again, ' + (n - redrawn) + ' reused' : 'all drawn'}) and its contact sheet` +
   `; ${wa} (${mb(wa)}) is the one to send on WhatsApp` +
   `\nburst sheets for the judges (six frames of each still moment, in time order): ${bursts.join(', ')}`);
+if (still.length) console.log(`WARNING nothing moves in ${still.join(', ')}: the judges will score its motion low. Tap something with --stop "<sel>|<s>|<tap>", or move the stop to where the motion is.`);
