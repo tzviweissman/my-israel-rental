@@ -6,14 +6,17 @@
  * such picture and a script had to be written for it). publish-page writes it for every check, as
  * <build>/screens.jpg; it never blocks a publish.
  *
- *   node scripts/screen-strip.mjs <url> <out.jpg> [max screens, default 16]
+ *   node scripts/screen-strip.mjs <url> <out.jpg> [max screens, default 16] [--size 1000x700]
+ *   --size: a narrower window (1000x700 is a side pane); the judges get both (Tzvi, 29 Nov 2026: the Clean Plus phone
+ *   looked wrong in his side pane and no judge had seen that width)
  */
 import fs from 'node:fs';
 import { chromium } from 'playwright';
 
-const [url, out, maxArg] = process.argv.slice(2).filter((a) => a !== "--consent");
+const rest = process.argv.slice(2), si = rest.indexOf("--size"), SIZE = si >= 0 ? rest.splice(si, 2)[1] : "1280x800";
+const [url, out, maxArg] = rest.filter((a) => a !== "--consent");
 if (!url || !out) { console.error('usage: node scripts/screen-strip.mjs <url> <out.jpg> [max screens]'); process.exit(2); }
-const MAX = Number(maxArg) || 16, W = 1280, H = 800, cols = 4, tw = 480, th = 300;
+const MAX = Number(maxArg) || 16, [W, H] = SIZE.split("x").map(Number), cols = 4, tw = 480, th = 300;
 // the preview server must answer before any browser starts (26 Nov 2026: a stopped server crashed three runs in ways
 // that looked like faults in the tools)
 if (/^https?:/i.test(url)) { try { await fetch(url, { signal: AbortSignal.timeout(8000) }); } catch { console.error(`${url} does not answer: start the preview server first (node scripts/serve-builds.mjs 8991)`); process.exit(2); } }

@@ -128,7 +128,9 @@ Prices are read with `get_cost` at the time, never from memory.
    `by-look.html`): the look families with their category, and the look words to reuse in REFERENCES.md.
    `node scripts/unused-looks.mjs <category>` lists the looks our sites of this category have not used yet, each
    with three real sites of the category in it: open them and keep two or three in REFERENCES.md, so the site starts
-   from a look we have not built before.
+   from a look we have not built before. Whatever the category, `node scripts/inspo-local.mjs <category>
+   <words>` searches only its saved sites and notes: name three of them on REFERENCES.md's `- category:` line, and give
+   every Inspo search its industry filter, saying so on the `- inspo:` line (§3ao.5).
    Then `reference/playbooks.md`, `docs/inspo/`, Inspo,
    Mobbin, 21st and Pinterest, then Lapa Ninja, Refero Styles and Fontshare (§3ao.3), and MotionSites' free previews of the category for how
    an opening moves: one study a build (§3g.17,
@@ -210,7 +212,7 @@ Prices are read with `get_cost` at the time, never from memory.
    (§0b.5); every object's source and end (rules 3h.18); how it really happens, from a real reference, and the key moment with
    its own clip (rules 3h.21); the Enough line (3aa.31); the scroll timeline, a line for each scene saying
    where in the scroll it starts and ends, what moves, and when its words come and go (§3ak); and the
-   question of how phones get the film (3aa.26). Before any grey box is built, two fresh Sonnet judges read the written `## Body` with `judges.mjs --brief-plan` and the two top sites; every "To a 5" change goes into the plan, and the plan is judged again until both give 4.5 or more (Tzvi, 29 Nov 2026: "make it a 5 before we even build anything"). Grey boxes for photos are rough stand-ins in the photo's own colour and light (a blurred crop of the owner's photo, or a gradient of the brand colours), never flat grey, so light and colour can be judged. A plan's paper score leaves out light, so expect the built page to judge up to half a point lower until real photos exist (Boxed Israel, 29 Nov 2026: plan 4, built 3.5, light 3). So before the built grey-box page is first judged, make the one or two hero photos it hangs on (the first screen's product and the showpiece's), paid through `scripts/hf.py` with the price read first. Plan one oversized product per screen with a single light direction and a real cast shadow on its ground (from Kervan's product on its disc and Bramble's backlit bottle), never a flat cut-out pasted on a gradient. The grey-box page and the sketch sheet are part C of the board.
+   question of how phones get the film (3aa.26). Before any grey box is built, two fresh Sonnet judges read the written `## Body` with `judges.mjs --brief-plan` and the two top sites; every "To a 5" change goes into the plan, and the plan is judged again until both give 4.5 or more (Tzvi, 29 Nov 2026: "make it a 5 before we even build anything"). Grey boxes for photos are rough stand-ins in the photo's own colour and light (a blurred crop of the owner's photo, or a gradient of the brand colours), never flat grey, so light and colour can be judged. A plan's paper score leaves out light, so expect the built page to judge up to half a point lower until real photos exist (Boxed Israel, 29 Nov 2026: plan 4, built 3.5, light 3). So before the built grey-box page is first judged, make the one or two hero photos it hangs on (the first screen's product and the showpiece's), paid through `scripts/hf.py` with the price read first. Plan one oversized product per screen, each in a different shot, with a single light direction and a real cast shadow on its ground (from Kervan's product on its disc and Bramble's backlit bottle), never a flat cut-out pasted on a gradient. The `## Body` carries a `- shots:` line: each section's kind of shot (close-up of the texture, in hand, angled on a table, where it is eaten, the people who make it, from above), no two neighbours the same kind and no photo used more than twice; the plan judges check it (Tzvi, 29 Nov 2026, Boxed Israel: one overhead box photo used 8 times read as "a bit repetitive"). Before judging the built page and before publishing, `node scripts/check-photos.mjs <page url>` passes: no photo more than twice, no product photo cropped by more than 15% (it caught Boxed Israel's cut-off Chanukah boxes, which every box-measuring check had passed). Every judge gets each screen at full size, one picture per screen at the real width, beside the contact sheet; scale is judged only from the full-size screens (Tzvi, 29 Nov 2026: "is everything too small only because it's a phone view?": on a five-across sheet a 320 px box reads as tiny). The grey-box page and the sketch sheet are part C of the board.
    The grey-box page uses the owner's real photos wherever they will be used, grey only for pictures still to be
    made, and its two judges get `node scripts/judge-lessons.mjs --brief-plan` (`## Page plan on paper`, §3aj.33); a
    section that misses a lesson is redrawn before building. Every moment the `- motion:` line names (the arrival,
@@ -258,6 +260,8 @@ Prices are read with `get_cost` at the time, never from memory.
    change (a new layout, a scroll effect, anything touching the order flow), write back in two or three lines
    what you understood, then build; and build each section from its own reference picture, still first, motion
    second. Hold the built first screen to the mockup Tzvi picked with the repo's `visual-diff` skill. No grey picture is left on any page.
+   While building, after each round of changes run `node scripts/page-checks.mjs <url> <build>`: the seven quick checks, and it
+   prints only what newly fails since its last run, so the cause is what you just changed (29 Nov 2026).
    **Gate:** with `scripts/serve-builds.mjs` running, `node scripts/check-build.mjs scrollcraft/builds/<folder>`
    passes every line except `independent review`, `check-compared`, `check-rules` (its only `todo` lines are those of
    the clips, the judging, the report and the publish) and, with a film, the film checks. A real test order went
@@ -284,6 +288,8 @@ Prices are read with `get_cost` at the time, never from memory.
    take ran on and wrote the same files as the retry). Render at the six sizes of §3p.6, both languages, reduced motion, phones as phones
    (§3a). Run `node scripts/compare-sheet.mjs <build> <pic 1> <pic 2>` again, with the same two sites as
    `## Why they are a 5`, only if the page changed since phase 7, and bring REFERENCES.md's `## Compared` up to
+   Also make the side-pane strip, `node scripts/screen-strip.mjs <url> <build>/gen/screens-narrow.jpg --size 1000x700`, and give it to
+   judges 1 and 2 beside screens.jpg (Tzvi, 29 Nov 2026: a layout that looked right at 1440 was wrong in his side pane).
    date (§3ag). Two Sonnet judges, each given only the brief `node scripts/judges.mjs --brief` prints
    (the look, never reviews or how much content; seven areas with wow), compare.jpg, the build's kept inspo and
    Pinterest pictures and
@@ -305,13 +311,24 @@ Prices are read with `get_cost` at the time, never from memory.
     **Gate, yes 4:** his yes to publish, quoted in the report.
 11. **Publish, check it live, report (free).** `node scripts/publish-page.mjs <folder> <slug> --check` lists
     every problem. Then publish in the background (`run_in_background`), never in the foreground: re-recording
-    the preview passes 10 minutes on long sites (The Gift Boutique, 16 Nov 2026). Pushing is Tzvi's call; it
+    the preview passes 10 minutes on long sites (The Gift Boutique, 16 Nov 2026). Pushing is Tzvi's call; before asking him, `git fetch` and look for the change on
+    `origin/main` (`git log origin/main -S"<a line of it>" -- <file>`): another session may have pushed it already
+    (the recorder fix, 29 Nov 2026, was asked about after it had landed). Pushing it
     runs `check-push-rules` (.githooks/pre-push), so push a new rule together with the sites whose RULES.md
     answer it, then `node scripts/wait-deploy.mjs`. On live: `check-showcase-previews.mjs` and
     `check-business-pages` (§0b.12). The owner's video comes last, from the live page, at normal speed
     (`--speed 1`); send its `-whatsapp.mp4` copy. The report is written only after the change is seen live. It
     ends with "Not done yet", "For your call" and "How we can do better", after a shorter-version pass on every
     long line (§0b.10a), and it states the credits spent.
+
+## A layout idea, shown before it is built
+
+When a new layout for a section is put to Tzvi (a "How we can do better" point, a judge's want, his own question),
+show it beside what is there before asking. Mock it up in `gen/board/<idea>/index.html` with the site's own photos,
+colours and fonts; screenshot the live section and the mock-up at 1440x900 and 390x844; join them into one
+picture labelled NOW and IDEA (`gen/board/<idea>/side-by-side.jpg`) and send it. Under it, say what the mock-up
+shows that the build cannot keep as it is: soft photos, a font beyond BRAND.md, a fact still to confirm. It is
+free and takes minutes; Tzvi decided the Bawk Bawk tray counter from one such picture (29 Nov 2026).
 
 ## Fixing a fault on a site already live
 

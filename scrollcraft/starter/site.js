@@ -36,7 +36,9 @@ document.body.classList.remove('no-js');
   addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(frame); }, { passive: true });
   frame();
 
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  // sites started from 29 Nov 2026 load ahead of the scroll (sitekit.new_site): a section arrives a third of a screen early
+  var ahead = document.body.hasAttribute('data-load-ahead');
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: ahead ? '0px 0px 35% 0px' : '0px 0px -8% 0px' });
   [].forEach.call(document.querySelectorAll('.rev'), function (el) { io.observe(el); });
 
   // An Add link anywhere (data-add="<item>") puts one in the basket; its href opens the order page.
@@ -92,3 +94,10 @@ window.siteToast = (function () {
   var el = document.createElement('div'); el.className = 'sr-only'; el.setAttribute('role', 'status'); document.body.appendChild(el);
   return function (msg) { el.textContent = msg; document.dispatchEvent(new CustomEvent('site:added', { detail: msg })); };
 })();
+
+// ...and once the page has opened, every lazy picture is fetched in the background, so none is still downloading when
+// it scrolls in; the HTML keeps loading="lazy", so the first screen still loads first
+if (document.body.hasAttribute('data-load-ahead')) addEventListener('load', function () {
+  var go = function () { [].forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (i) { i.loading = 'eager'; }); };
+  if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 600);
+});

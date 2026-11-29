@@ -4201,6 +4201,16 @@
    "status": "built"
   },
   {
+   "id": "R3ao.5",
+   "rule": "REFERENCES.md names three saved sites of the site's own business category on a category line, and its inspo line says the industry or category searched",
+   "how": [
+    "ASK"
+   ],
+   "built_by": "build phase 2 (SKILL.md); scripts/inspo-local.mjs finds them; scripts/check-references.mjs refuses fewer than three",
+   "confirmed_by": "check-references",
+   "status": "built"
+  },
+  {
    "id": "R3ao.4",
    "rule": "No new site shares another site's head and body font pair, or its ground and ink colours",
    "how": [

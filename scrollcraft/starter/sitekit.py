@@ -36,6 +36,18 @@ KINDS = {
 }
 
 
+
+def new_site() -> bool:
+    """A build started on or after 29 Nov 2026 (its folder's first commit, or none yet). Such a site loads ahead of the
+    scroll (Tzvi, 29 Nov 2026: "As I scroll down things load it should be loaded before I get to it", then "Yes, new
+    sites only"): site.js reveals a section a third of a screen early and fetches every lazy picture once the page has
+    opened. A site made before keeps what it had, even when rebuilt. Run from the build folder, as gen/build.py is."""
+    import subprocess
+    try:
+        out = subprocess.run(['git', 'log', '--diff-filter=A', '--format=%ct', '--', '.'], capture_output=True, text=True, timeout=20).stdout.split()
+    except Exception:
+        return False
+    return not out or int(out[-1]) >= 1795910400  # 2026-11-29 00:00 UTC
 @dataclass
 class Contact:
     kind: str
@@ -78,10 +90,12 @@ class Site:
     year: int = 2026
     ld_type: str = 'LocalBusiness'  # schema.org kind for Google (Bakery, Store, FoodEstablishment...), 3x.8
     ld_extra: dict = field(default_factory=dict)  # more JSON-LD fields from the record (openingHours, makesOffer...)
+    load_ahead: bool | None = None  # None: on for sites started from 29 Nov 2026 only (see new_site)
     og_base: str = field(init=False, default='')
 
     def __post_init__(self):
         self.og_base = f'https://myisraelrental.com/pages/{self.slug}/assets/'
+        if self.load_ahead is None: self.load_ahead = new_site()
 
     def head(self, page: str, title: str, desc: str, og: str) -> str:
         t, d = escape(title), escape(desc)
@@ -100,7 +114,7 @@ class Site:
 <link href="https://fonts.googleapis.com/css2?{self.fonts}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 {self.ld(desc, og) if page == 'index' else ''}</head>
-<body class="no-js" data-page="{page}">
+<body class="no-js" data-page="{page}"{" data-load-ahead" if self.load_ahead else ""}>
 <a class="skip" href="#main">Skip to content</a>
 '''
 

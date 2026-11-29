@@ -16,6 +16,7 @@
  *   - mobbin: the searches and the kept sections (mobbin.com links)
  *   - 21st: the searches and the kept components (21st.dev links)
  *   - fingerprints: which looks and effects are taken by other sites
+ *   - category: three saved sites of the site's own business category, by name (rule 3ao.5; every category)
  *   - lapa / refero / fonts: Lapa Ninja pages, Refero Styles systems and Fontshare fonts by their links
  *       (rule 3ao.3; sites not published before 29 Nov 2026)
  *
@@ -29,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { siteMade } from './rule-dates.mjs';
+import { savedSites, category } from './inspo-local.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const INSPO = path.join(ROOT, 'docs', 'inspo');
@@ -75,7 +77,27 @@ export function checkReferences(dir) {
       else if (!site.test(v) && !(name === 'fonts' && /\bkeep|stay/i.test(v))) problems.push(`${name}: name ${what}`);
     }
   }
+  // rule 3ao.5 (Tzvi, 29 Nov 2026: "Any site should have it's inspo for building from similar business categories not
+  // just food sites"): a site names three saved sites of its own category (docs/inspo/by-look.tsv tags every saved
+  // picture with the categories it suits), and says which category its Inspo search filtered on
+  const kind = siteCategory(dir);
+  if (kind && (made == null || made >= Date.parse('2026-11-29'))) {
+    const v = line('category');
+    const have = v ? savedSites(kind).filter((n) => norm(n).length >= 4 && norm(v).includes(norm(n))) : [];
+    const how = `node scripts/inspo-local.mjs ${kind} <words>`;
+    if (v === null) problems.push(`category: no line naming three saved ${kind} sites (rule 3ao.5; ${how})`);
+    else if (have.length < 3) problems.push(`category: names ${have.length} saved ${kind} sites, three at least (rule 3ao.5; ${how})`);
+    if (line('inspo') && !/industry|category/i.test(line('inspo'))) problems.push('inspo: say which industry or category the Inspo search filtered on (rule 3ao.5)');
+  }
   return problems;
+}
+
+const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
+// a build's business category, from its page's <meta name="site-category">
+function siteCategory(dir) {
+  const html = path.join(dir, 'index.html');
+  const cat = fs.existsSync(html) ? (/<meta name="site-category" content="([^"]+)"/.exec(fs.readFileSync(html, 'utf8')) || [])[1] : '';
+  return cat ? category(cat) : null;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
