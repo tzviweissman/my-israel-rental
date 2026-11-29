@@ -11,6 +11,8 @@
  *            fields have the right type and autocomplete, so a phone fills them in
  *   LIVE     a basket count, and a form's errors, are in a live region, so a screen reader hears them change
  *   IMAGES   the opening picture loads first (not lazy); pictures far down load lazily; at most two font families
+ *            (plus one label font the page names in <meta name="label-font" content="<family>">, written down in its
+ *            BRAND.md, used only on labels of four words or fewer: Bawk Bawk's marker tape on its trays, 29 Nov 2026)
  *   SCALE    the words use one type scale: at most 10 text sizes on the page (power-design-web, 4 Nov 2026: our
  *            sites used 12 to 22, each heading and label sized on its own); aria-hidden display names do not count
  *   GIFT     one of the site's pages has the gift card section ([data-mir-gift], rules 3x.14); hidden is fine
@@ -65,6 +67,10 @@ for (const url of urls) {
     out.eager = imgs.filter((i) => i.getBoundingClientRect().top + scrollY > innerHeight * 2.5 && i.loading !== 'lazy').map((i) => (i.currentSrc || i.src).split('/').pop()).slice(0, 4);
     await document.fonts.ready;
     out.families = [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')))];
+    // one named label font is allowed, but only on short labels
+    out.labelFont = (document.querySelector('meta[name="label-font"]')?.content || '').trim();
+    out.labelLong = !out.labelFont ? [] : [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).fontFamily.split(',')[0].replace(/["']/g, '').trim() === out.labelFont
+      && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && e.textContent.trim().split(/\s+/).length > 4).map((e) => e.textContent.trim().slice(0, 40)).slice(0, 4);
     // SCALE: distinct text sizes of the words a visitor reads
     const sizes = new Map(), tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = tw.nextNode());) { const e = n.parentElement; if (!n.textContent.trim() || !e || !e.getClientRects().length || e.closest('[aria-hidden="true"], script, style, noscript')) continue; const z = Math.round(parseFloat(getComputedStyle(e).fontSize)); sizes.set(z, (sizes.get(z) || 0) + 1); }
@@ -106,6 +112,8 @@ for (const url of urls) {
   if (r.form && !r.liveRegion) why.push('LIVE   a form with no live region for its errors and its sent message (role="status" or aria-live)');
   if (r.lcpLazy) why.push(`IMAGES the opening picture ${r.lcpLazy} is lazy-loaded; it loads first (fetchpriority="high")`);
   if (r.eager.length) why.push(`IMAGES pictures far down the page load at once: ${r.eager.join(', ')} (loading="lazy")`);
+  if (r.labelLong.length) why.push(`IMAGES the label font ${r.labelFont} is on more than four words: ${r.labelLong.map((t) => `"${t}"`).join(', ')}`);
+  if (r.labelFont && !r.labelLong.length) r.families = r.families.filter((f) => f !== r.labelFont);
   if (r.families.length > 2) why.push(`IMAGES ${r.families.length} font families (${r.families.join(', ')}), two at most`);
   if (r.sizes.length > 10) why.push(`SCALE  ${r.sizes.length} text sizes (${r.sizes.join(', ')} px), 10 at most from one type scale (--t-1 to --t5 in starter/site.css)`);
   if (!r.title || r.title.length > 60) why.push(`SHARE  the title is ${r.title.length} characters ("${r.title}"), 1 to 60`);

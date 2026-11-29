@@ -315,6 +315,15 @@ Prices are read with `get_cost` at the time, never from memory.
     ends with "Not done yet", "For your call" and "How we can do better", after a shorter-version pass on every
     long line (§0b.10a), and it states the credits spent.
 
+## A layout idea, shown before it is built
+
+When a new layout for a section is put to Tzvi (a "How we can do better" point, a judge's want, his own question),
+show it beside what is there before asking. Mock it up in `gen/board/<idea>/index.html` with the site's own photos,
+colours and fonts; screenshot the live section and the mock-up at 1440x900 and 390x844; join them into one
+picture labelled NOW and IDEA (`gen/board/<idea>/side-by-side.jpg`) and send it. Under it, say what the mock-up
+shows that the build cannot keep as it is: soft photos, a font beyond BRAND.md, a fact still to confirm. It is
+free and takes minutes; Tzvi decided the Bawk Bawk tray counter from one such picture (29 Nov 2026).
+
 ## Fixing a fault on a site already live
 
 After the edit and the publish, run the check that found the fault again on the
