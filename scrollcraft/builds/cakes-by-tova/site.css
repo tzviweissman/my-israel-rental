@@ -1227,7 +1227,7 @@ section.chanukah .dpick button[aria-checked="false"]:hover { border-color: var(-
 .chat { margin: 0; max-width: 32rem; width: 100%; justify-self: end; border-radius: 22px; overflow: hidden; background: #EFE7DD;
   box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); }
 .chat-top { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); background: #3A3135; color: var(--ground); }
-.chat-av { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #FBF4EC; font: 400 1.4rem/1 var(--font-head); }
+.chat-av { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #FBF4EC; font: 400 1.3rem/1 var(--font-head); }
 .chat-top b { display: block; font-weight: 600; font-size: var(--t0); } .chat-top small { display: block; font-size: var(--t-1); color: #CFC2BD; }
 .chat-body { display: grid; gap: var(--s4); padding: var(--s5) var(--s4); }
 .chat .bubble { font-size: var(--t1); max-width: 92%; margin-left: auto; }
@@ -1432,6 +1432,7 @@ section.special { background: var(--ink); color: var(--ground); padding-block: v
 /* the judges' real-size close-ups, 26 Nov 2026: at 70% the shekel sign read as "a tiny boxed glyph" beside every price;
    it is 86% of the price (each price size lands on one the scale already uses), nearly level with the digits, so it reads as money */
 .sym { font-size: .86em; vertical-align: .04em; font-weight: 600; margin-right: .06em; }
+.sp-price .sym, .pr-pr .sym { font-size: min(.86em, 21px); }   /* beside a 26 px price: 21 px, one size of the type scale (check-web-basics, 29 Nov 2026) */
 /* review, 26 Nov 2026 (thirteenth look): at 320 wide the shop's featured "Add Chocolate Babka, ₪55" wrapped inside a pill
    too short for two lines; under 340 px it grows to hold both, its words centred */
 @media (max-width: 339px) { #st-add { display: block; height: auto; min-height: 54px; padding: 10px 1.2rem; line-height: 1.25; text-align: center; } }   /* plain text flow, so a line never breaks between the sign and its number (fourteenth look) */
@@ -1622,3 +1623,29 @@ section.chanukah .box .box-ph { display: block; width: 100%; height: min(34svh, 
 @media (min-width: 861px) and (max-height: 760px) { #film ~ section h2[id^="h-"] { position: relative; } #film ~ section h2[id^="h-"]::after { position: absolute; left: 0; top: 100%; margin-top: 2px; height: 9px; } }
 /* review, 28 Nov 2026: on a phone the cake-E touched the K and the S */
 @media (max-width: 560px) { .eo-slot { margin-inline: .07em; } }
+
+/* ── after the opening, the cake stays big (Tzvi, 29 Nov 2026, "do all 3": both judges marked the hero "small and
+   static" once the E had landed; Cake Truffle and Sonoma Bakery in compare.jpg run the cake large, past the frame,
+   under a much bigger headline). Laptops: the photo is framed 1.3x nearer (gen/near.py), so the cake
+   runs off the right edge and the board clears the words; the headline grows with it; the scroll drift is stronger.
+   Phones: the photo 1.25x about the cake, its strawberries off the edge. The E still lands exactly (home.js measures
+   the photo as drawn, scale included). ── */
+@media (min-width: 861px) {
+  /* (the 1.3x is in the photo itself: assets/hero-drama-near.webp, gen/near.py; a CSS scale made its box taller than the screen).
+     Held at 46% across, not right: on a squarer laptop (1440x900) holding it right cut its left and slid the board under the words */
+  .rack .pic img { object-position: 46% center; }
+  .rack .rk-words { max-width: min(46rem, 44vw); }
+  .rack .rk-words h1 { font-size: clamp(3.6rem, min(9vw, 15svh), 7.6rem); line-height: .94; max-width: 5.4em; padding-bottom: .2em; }   /* room for the icing under the bigger "your table" */
+}
+@media (max-width: 860px) {
+  .rack .pics { overflow: hidden; }
+  .rack .pic.on { scale: 1.25; transform-origin: 48% 45%; }
+  .rack .rk-words h1 { font-size: clamp(2.9rem, 14vw, 4.2rem); line-height: .98; }
+}
+@keyframes rk-drift2 { to { translate: 0 7%; scale: 1.12; } }   /* straight down: drifting left met the underline at 100-200 px of scroll (review, 29 Nov 2026) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .rack .pics { overflow: hidden; }
+    .rack .pic.on img { transform-origin: 70% 50%; animation: rk-drift2 linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+  }
+}

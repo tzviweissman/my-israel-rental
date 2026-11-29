@@ -70,10 +70,11 @@
     if (!e || !slot || !img) return;
     var rr = r.getBoundingClientRect(), ib = img.getBoundingClientRect(), tall = matchMedia('(max-aspect-ratio: 1/1)').matches;
     var f = e.getAttribute(tall ? 'data-tall' : 'data-wide').split(',').map(Number);
-    var iw = img.naturalWidth || (tall ? 1000 : 2400), ih = img.naturalHeight || (tall ? 942 : 1357);
-    // the picture as drawn: covered on a laptop (held to the right), contained on a phone
-    var cover = getComputedStyle(img).objectFit === 'cover', s = cover ? Math.max(ib.width / iw, ib.height / ih) : Math.min(ib.width / iw, ib.height / ih);
-    var dw = iw * s, dh = ih * s, ox = cover ? ib.width - dw : (ib.width - dw) / 2, oy = (ib.height - dh) / 2;
+    var iw = img.naturalWidth || (tall ? 1000 : 2068), ih = img.naturalHeight || (tall ? 942 : 1107);
+    // the picture as drawn: covered on a laptop, contained on a phone, placed where its object-position says
+    var cs = getComputedStyle(img), cover = cs.objectFit === 'cover', s = cover ? Math.max(ib.width / iw, ib.height / ih) : Math.min(ib.width / iw, ib.height / ih);
+    var pos = cs.objectPosition.split(' ').map(function (v) { return { left: 0, top: 0, center: .5, right: 1, bottom: 1 }[v] !== undefined ? { left: 0, top: 0, center: .5, right: 1, bottom: 1 }[v] : parseFloat(v) / 100; });
+    var dw = iw * s, dh = ih * s, ox = (ib.width - dw) * pos[0], oy = (ib.height - dh) * (pos[1] === undefined ? .5 : pos[1]);
     var x = ib.left - rr.left + ox + f[0] * dw, y = ib.top - rr.top + oy + f[1] * dh, w = f[2] * dw, h = f[3] * dh;
     e.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px';
     if (!r.classList.contains('open')) {

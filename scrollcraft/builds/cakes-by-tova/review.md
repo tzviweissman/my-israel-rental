@@ -11,6 +11,18 @@ the intro is small and static (a larger headline, the cake bigger or bleeding of
 the occasion picker's thumbnails are small beside its big photo; the shop and gift pages are even grids of equal cards;
 By special order's dark ground feels thin; the raspberry Chanukah band is the strongest screen and could lead more.
 
+## Judges, 29 Nov 2026 (the cake stays big after the opening: photo 1.3x past the right edge, headline up to 7.6rem,
+## stronger scroll drift): two fresh Sonnet judges, each given only judge/BRIEF.md (opening frames at exact page times)
+Judge 1: layout 3.5, light 3.5, colour 3.5, type 3.5, detail 3.5, motion 3.5, wow 3
+Remember: Cake letter E grows from the CAKES logo.
+Judge 2: layout 3.5, light 4, colour 4, type 3.5, detail 3.5, motion 3.5, wow 3.5
+Remember: Letter-E cake spells out the name, with a strawberry E.
+Both still remember the cake-E. Neither now calls the hero small; one still calls it still after the intro, the other "a
+conventional left-headline, right-cake split" (keep the E as an oversized letterform the headline tucks behind). What
+both name next: the occasion picker's thumbnails are tiny (make big tactile tiles, the photo changing with each); the
+pinned "Decorated for your celebration" photos swap flatly (depth, overlap, larger photos); the menu and shop cards are
+even grids (vary sizes, one full-bleed photo moment); the footer wordmark could carry the E-cake photo.
+
 ## Reviewer (docs/page-review-checklist.md; 1366x800, 1280x650, 1024x768, 900x800, 390x844)
 Fourth look (25 Nov 2026; #how and #menu-more, with the whole home page glanced at 1366x800, 1280x650, 1024x768, 900x800
 and 390x844): no sideways scroll anywhere. #how is three numbered steps in large type beside a chat window; at 1366x800
@@ -210,8 +222,22 @@ still there. 'See the menu' is the topmost control and opens the shop at 0.4, 1.
 and on the brown, and on the raspberry Chanukah ground they are lower than before (2.4 against 3.1) but still visible (scratchpad/review/n4/st-1366-*.png); no clipping or sideways scroll from them. Notes: the E's gaps at 561 to 860 px are narrow;
 the cream strokes are still pale.
 
+Twenty-second look (29 Nov 2026; the first screen after the opening at 1366x800, 1280x650, 1536x753, 1920x1080, 390x844,
+360x640, 320x640, and the opening slowed to a quarter): PASS. Text sits on the brown at every size (nearest: "table" about
+25 px from the board at 1366), no sideways scroll, the icing line clears the sub-line. The cake-E lands exactly (best match
+at 0 px shift and scale 1 against the photo after it fades, laptop and phone). Reduced motion shows photo and words at once.
+The drift never shows the ground past the photo's edge. Notes: the cut-out E is a touch softer than the photo under it
+(250 ms fade, reads as a slight sharpening); while scrolling 100 to 200 px the underline's end touched the board edge
+(builder: the drift now runs straight down, no leftward move); the 2400 px wide photo is about 1.5x soft on a retina laptop.
+(Builder, after this look: the ₪ and $ beside 26 px prices and the chat avatar letter set to 21 px, so the home page keeps
+ten text sizes with the bigger headline (check-web-basics).)
+(Builder, after this look: check-fits found the 1.3x CSS scale made the photo's box taller than the screen, so the same
+framing is now cropped into the photo itself (assets/hero-drama-near.webp, gen/near.py) and held at 46% across, which
+keeps the board clear of the words at 1440x900 too; the E's place comes from the crop (data-wide), and home.js reads
+object-position instead of assuming "right". Measured after: the E lands at 0 px shift at 1366x800, 1280x650 and
+390x844, 1 px at 1440x900; the judges saw the scaled version, which looks the same.)
 Verdict: PASS
-Rating: 3.04/5
+Rating: 3.12/5
 (Builder, after the eighth look: the phone basket bar keeps "View basket" on one line, the one note the reviewer left.)
 (Builder, 26 Nov 2026: check-build's check-built rebuilt the site in place after the fifteenth look; check-built confirms every file is what gen/build.py writes, so nothing changed since this PASS.)
 (Builder, 27 Nov 2026: after merging main, the pages differ from the nineteenth look only by one hidden, empty size picker (#sh-sizes) the new starter adds to the shop and gifts item sheets; nothing a visitor sees changed.)

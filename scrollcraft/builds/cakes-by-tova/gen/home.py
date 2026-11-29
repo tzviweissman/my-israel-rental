@@ -18,7 +18,7 @@ def pic(k, alt):
     """her letter cake, styled (gen/hero_dramatic.py, 21 Nov 2026, from the Cake Truffle reference): side-lit on a dark
     chocolate ground, the cake whole on the right, the words on the dark side; on a phone the cake on top, whole"""
     return (f'<picture class="pic on" data-k="{k}"><source media="(max-aspect-ratio: 1/1)" srcset="assets/hero-drama-tall.webp" width="1000" height="942">'
-            f'<img src="assets/hero-drama-wide.webp" alt="{escape(alt, True)}" width="2400" height="1350" fetchpriority="high"></picture>')
+            f'<img src="assets/hero-drama-near.webp" alt="{escape(alt, True)}" width="2068" height="1107" fetchpriority="high"></picture>')
 
 
 # the split opening (Tzvi's pick of three first screens, 23 Nov 2026: "B, split opening"; rules 3aj.2, 3al.7): her name
@@ -26,7 +26,7 @@ def pic(k, alt):
 # 28 Nov 2026 (Tzvi: "build 1 and 4"): the E of her name is her own letter cake (gen/cut_e.py), and as the name parts
 # it grows into its place in the photo; where it sits in each photo (left, top, width, height as fractions) was found by
 # matching the cut-out against hero-drama-wide/-tall.webp. A line of piped icing underlines her name, then the headline.
-E_WIDE, E_TALL = '0.5571,0.0987,0.2833,0.6949', '0.2640,0.1019,0.4680,0.6890'
+E_WIDE, E_TALL = '0.6521,-0.0054,0.3682,0.9541', '0.2640,0.1019,0.4680,0.6890'
 WAVE = 'M3 9 C 18 3, 30 3, 45 9 S 72 15, 87 9 S 114 3, 129 9 S 156 15, 171 9 S 198 3, 213 9 S 240 15, 255 9 S 282 3, 297 8'
 # one statement opens the site (rules 3ah.1, 20 Nov 2026): one headline naming her three offers, one line, one button,
 # one photo. The three trays with their big names were the judge's first reason for a 3 of 5.
