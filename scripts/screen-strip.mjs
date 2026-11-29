@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import { chromium } from 'playwright';
 
-const [url, out, maxArg] = process.argv.slice(2);
+const [url, out, maxArg] = process.argv.slice(2).filter((a) => a !== "--consent");
 if (!url || !out) { console.error('usage: node scripts/screen-strip.mjs <url> <out.jpg> [max screens]'); process.exit(2); }
 const MAX = Number(maxArg) || 16, W = 1280, H = 800, cols = 4, tw = 480, th = 300;
 // the preview server must answer before any browser starts (26 Nov 2026: a stopped server crashed three runs in ways
@@ -28,6 +28,36 @@ const settle = (ms) => p.evaluate((ms) => Promise.race([
   new Promise((r) => setTimeout(r, ms)),
 ]), ms).catch(() => {});
 await settle(8000);
+// --consent: decline a cookie or age wall before the first screen, the most private choice first (29 Nov 2026: 31 of 60
+// saved venue sites were cookie pop-ups over every screen). Never on our own sites, which have none.
+// run twice: some walls arrive seconds after load (Briogeo's cookie bar, 29 Nov 2026)
+const clearWalls = async () => {
+  for (const t of [/reject all/i, /^reject/i, /decline/i, /only (necessary|essential)/i, /necessary only/i, /deny/i, /^(ok|okay|got it|close|accept)$/i, /i am (over|21|18)|^yes$|enter/i]) {
+    for (const f of p.frames()) {
+      const b = f.getByRole('button', { name: t }).first();
+      if (await b.isVisible().catch(() => false)) { await b.click({ timeout: 2000 }).catch(() => {}); await p.waitForTimeout(800); break; }
+    }
+  }
+  // then a newsletter or discount box: Escape, then its own close button, only inside a dialog or a fixed box, so a
+  // page's menu is never pressed (29 Nov 2026: about a third of 741 saved shops were lost to such boxes)
+  await p.keyboard.press('Escape').catch(() => {});
+  await p.waitForTimeout(500);
+  const closed = await p.evaluate(() => {
+    const big = (e) => { const r = e.getBoundingClientRect(); return r.width * r.height > innerWidth * innerHeight * 0.08; };
+    const boxes = [...document.querySelectorAll('[role=dialog], [aria-modal=true], dialog[open], body *')].filter((e) => {
+      const s = getComputedStyle(e); return (e.matches('[role=dialog], [aria-modal=true], dialog[open]') || s.position === 'fixed') && s.display !== 'none' && s.visibility !== 'hidden' && big(e) && !e.matches('header, nav, header *, nav *');
+    });
+    const word = /^(×|✕|x|close|no,? thanks|no thank you|not now|maybe later|skip|dismiss)$/i;
+    let n = 0;
+    for (const box of boxes) {
+      const b = [...box.querySelectorAll('button, [role=button], a')].find((x) => word.test((x.getAttribute('aria-label') || x.innerText || x.title || '').trim()) || /close|dismiss/i.test(x.getAttribute('aria-label') || '') || /(^|[-_ ])close([-_ ]|$)/i.test(x.className?.baseVal ?? x.className ?? ''));
+      if (b) { b.click(); n++; }
+    }
+    return n;
+  }).catch(() => 0);
+  if (closed) await p.waitForTimeout(800);
+};
+if (process.argv.includes('--consent')) { await clearWalls(); await p.waitForTimeout(2500); await clearWalls(); }
 // walk down the page once as a visitor would, so every lazy photo is fetched and drawn before the screens are taken
 for (let y = 0, end = await p.evaluate(() => document.documentElement.scrollHeight); y < end; y += 400) { await p.evaluate((y) => window.scrollTo(0, y), y); await p.waitForTimeout(120); }
 await p.evaluate(() => window.scrollTo(0, 0));

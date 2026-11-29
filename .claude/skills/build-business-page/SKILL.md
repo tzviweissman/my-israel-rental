@@ -126,14 +126,20 @@ Prices are read with `get_cost` at the time, never from memory.
 2. **Study the kind of business (free).** Name the category (§3t). Read `docs/category-mistakes.md` first, the
    "every kind" part and the business's own (§3aj.3). Start our own inspo from `docs/inspo/by-look.md` (or
    `by-look.html`): the look families with their category, and the look words to reuse in REFERENCES.md.
+   `node scripts/unused-looks.mjs <category>` lists the looks our sites of this category have not used yet, each
+   with three real sites of the category in it: open them and keep two or three in REFERENCES.md, so the site starts
+   from a look we have not built before.
    Then `reference/playbooks.md`, `docs/inspo/`, Inspo,
-   Mobbin, 21st and Pinterest, then Lapa Ninja, Refero Styles and Fontshare (§3ao.3): one study a build (§3g.17,
+   Mobbin, 21st and Pinterest, then Lapa Ninja, Refero Styles and Fontshare (§3ao.3), and MotionSites' free previews of the category for how
+   an opening moves: one study a build (§3g.17,
    §3aa.7). Write REFERENCES.md: a line for every source, `Take:` and `Skip:` on each kept picture (§3aj.1), and `## Why they are a 5` from the two best
    sites of the kind, one of them a live site named by its address (§3ah.7, §3ag). Start the board with part A.
    **Gate:** `node scripts/check-references.mjs <build>` passes, and `node scripts/check-compared.mjs <build>` prints no
    NOFIVE line (its other lines wait for the judging).
 3. **Ideas in words, and the brand sheet (free).** One Fable subagent (see Models) writes the opening ideas,
-   the "Own:" idea, the film stories and the headlines into IDEAS.md; its brief includes
+   the "Own:" idea, the film stories, the headlines and the return hook (§3ap: what brings this business's
+   customers back, in its own products, e.g. a Rosh Hashana row of their real boxes from three weeks before; it
+   becomes CONCEPT.md's `- returns:` line) into IDEAS.md; its brief includes
    `node scripts/judge-lessons.mjs --top`, what our judges asked for most on past sites, and CONCEPT.md answers each
    with a `- lesson <id>:` line (§3aj.32). Run the one-sentence test on the words:
    "you land and ___ happens" must be about the business (§3n). When the product has a shape of its own (a letter or
@@ -144,7 +150,7 @@ Prices are read with `get_cost` at the time, never from memory.
    on a `- look:` line: one family from `docs/inspo/by-look.md` and the 3 to 5 look words most repeated among
    REFERENCES.md's kept pictures of it ("warm paper ground, thin serif, round plate photos"). The colours, fonts
    and image style below follow from those words. When another build of the same category already took that
-   family (`grep -H "^- look:" scrollcraft/builds/*/BRAND.md`), pick another family that suits the category, so
+   family (`node scripts/unused-looks.mjs <category>` shows which), pick another family that suits the category, so
    two bakeries do not come out alike. Run `node scripts/brand-pairs.mjs` and pick fonts and a ground and ink no
    other site has (§3ao.4; check-concept refuses a clash). Then: colours with their uses, two
    fonts, one radius, motion limits, the design bans taken from `docs/category-mistakes.md` (§3x.7), its
@@ -204,10 +210,12 @@ Prices are read with `get_cost` at the time, never from memory.
    (§0b.5); every object's source and end (rules 3h.18); how it really happens, from a real reference, and the key moment with
    its own clip (rules 3h.21); the Enough line (3aa.31); the scroll timeline, a line for each scene saying
    where in the scroll it starts and ends, what moves, and when its words come and go (§3ak); and the
-   question of how phones get the film (3aa.26). The grey-box page and the sketch sheet are part C of the board.
+   question of how phones get the film (3aa.26). Before any grey box is built, two fresh Sonnet judges read the written `## Body` with `judges.mjs --brief-plan` and the two top sites; every "To a 5" change goes into the plan, and the plan is judged again until both give 4.5 or more (Tzvi, 29 Nov 2026: "make it a 5 before we even build anything"). Grey boxes for photos are rough stand-ins in the photo's own colour and light (a blurred crop of the owner's photo, or a gradient of the brand colours), never flat grey, so light and colour can be judged. A plan's paper score leaves out light, so expect the built page to judge up to half a point lower until real photos exist (Boxed Israel, 29 Nov 2026: plan 4, built 3.5, light 3). So before the built grey-box page is first judged, make the one or two hero photos it hangs on (the first screen's product and the showpiece's), paid through `scripts/hf.py` with the price read first. Plan one oversized product per screen with a single light direction and a real cast shadow on its ground (from Kervan's product on its disc and Bramble's backlit bottle), never a flat cut-out pasted on a gradient. The grey-box page and the sketch sheet are part C of the board.
    The grey-box page uses the owner's real photos wherever they will be used, grey only for pictures still to be
    made, and its two judges get `node scripts/judge-lessons.mjs --brief-plan` (`## Page plan on paper`, §3aj.33); a
-   section that misses a lesson is redrawn before building.
+   section that misses a lesson is redrawn before building. Every moment the `- motion:` line names (the arrival,
+   the signature moving) goes to those judges as start, midpoint and end pictures (`node scripts/moment-frames.mjs` into `gen/board/moments/`, a
+   `Moments:` line, §3aj.35); one that reads as a widget, not an event, is redrawn before building.
    Two fresh judges score the grey-box page (told which part is the showpiece) before Tzvi sees it; under 4 is
    fixed and judged again (§3aj.10, `gen/board/judged.md`, its newest judging 4 or more). Every structure note (two things fighting for the eye, small or alike cards, an empty area, a hard cut, a showpiece too small) is fixed here, in grey boxes, and listed as `- fixed: <note>: <change>`; only finish notes wait for the pictures (3aj.16). Write CONCEPT.md's `- thread:` line: the signature idea and at least two places it comes back small, a divider, the steps line, a footer rule (3aj.15). A site whose order goes out on WhatsApp uses the kit's WhatsApp phone (`.waphone`, `waPhone(el).set(lines)`), never a lone bubble.
    **Gate, yes 2:** CONCEPT.md has `- page plan: Tzvi: "<his words>"` (§3aj.8). With a film, the brief quotes
@@ -270,7 +278,10 @@ Prices are read with `get_cost` at the time, never from memory.
    to the built page is lost at the next build (Burnt's sizes change was, 25 Nov 2026), serve it with
    `node scripts/serve-builds.mjs` (a server that cannot jump inside a video leaves the film on its first frame), then
    record the preview with the skill's `scripts/record.mjs` (with
-   `--expect "<business name>"`, so a wrong site on that port stops it) and look at its contact sheet. Render at the six sizes of §3p.6, both languages, reduced motion, phones as phones
+   `--expect "<business name>"`, so a wrong site on that port stops it; `--opening <seconds>` when the opening is an
+   event, so it plays at real speed) and look at its contact sheet. Record each size as its own background command,
+   never two chained: stopping a stuck one then stops only that run (Cakes by Tova, 29 Nov 2026: the chained laptop
+   take ran on and wrote the same files as the retry). Render at the six sizes of §3p.6, both languages, reduced motion, phones as phones
    (§3a). Run `node scripts/compare-sheet.mjs <build> <pic 1> <pic 2>` again, with the same two sites as
    `## Why they are a 5`, only if the page changed since phase 7, and bring REFERENCES.md's `## Compared` up to
    date (§3ag). Two Sonnet judges, each given only the brief `node scripts/judges.mjs --brief` prints
@@ -278,7 +289,7 @@ Prices are read with `get_cost` at the time, never from memory.
    Pinterest pictures and
    that did not build it score layout, light, colour, type, detail and motion from compare.jpg and the preview's
    contact sheet, one `Judge N:` line each in review.md; the median plus Tzvi's calibration is the `Rating:`, 4 or
-   more with no area under 3.5 (§3aj.4). A third Sonnet judge is given only the contact sheet record.mjs writes beside the video (`<name>-sheet.jpg`; wait for the recording to finish, never make one by hand) and the motion notes, never the stills, and adds its own `Judge 3:` line (26 Nov 2026: two judges on the same stills gave identical scores and notes). Before the next round, list every judge note from every round in review.md and plan one round that answers each note given twice; each fix to the first screen or a section under 3.5 is built as two or three versions and ranked side by side (`scripts/variants-sheet.mjs`, `judges.mjs --brief-variants`, 3aj.18), never one change judged alone; a version goes in only if its light and wow beat the page's last judged medians (3aj.30); a returning note changes that section's structure, not its styling (Clean Plus sat at 3.5 for five rounds, 24 to 26 Nov 2026), and a note on something Tzvi chose is asked of him first; two rounds in a row at the same Rating under 4 stop for his answer before a third (`- plateau:`, §3aj.29). After each section change run check-fits.mjs, check-speed.mjs and readable.mjs before judging again, readable at the six sizes of §3p.6 before comparing any screenshot by eye (Cakes by Tova, 29 Nov 2026: four rounds of screenshots missed the headline over the cake board at 1440x900, which readable caught at once). Then a Sonnet subagent that did not build the site uses it against
+   more with no area under 3.5 (§3aj.4). A third Sonnet judge is given only the contact sheet record.mjs writes beside the video (`<name>-sheet.jpg`; wait for the recording to finish, never make one by hand) and the motion notes, never the stills, and adds its own `Judge 3:` line (26 Nov 2026: two judges on the same stills gave identical scores and notes). Every judge also gets the burst sheets record.mjs writes (`<name>-burst-*.jpg`: six frames of the opening and of each `--stop`, a fraction of a second apart), so motion is seen, not only described (29 Nov 2026: Clean Plus's moving dot and live-filling phone fell between the contact sheet's frames and motion stayed at 3); put a `--stop` on each moving part. Before the next round, list every judge note from every round in review.md and plan one round that answers each note given twice; each fix to the first screen or a section under 3.5 is built as two or three versions and ranked side by side (`scripts/variants-sheet.mjs`, `judges.mjs --brief-variants`, 3aj.18), never one change judged alone; a version goes in only if its light and wow beat the page's last judged medians (3aj.30); a returning note changes that section's structure, not its styling (Clean Plus sat at 3.5 for five rounds, 24 to 26 Nov 2026), and a note on something Tzvi chose is asked of him first; two rounds in a row at the same Rating under 4 stop for his answer before a third (`- plateau:`, §3aj.29). After each section change run check-fits.mjs, check-speed.mjs and readable.mjs before judging again, readable at the six sizes of §3p.6 before comparing any screenshot by eye (Cakes by Tova, 29 Nov 2026: four rounds of screenshots missed the headline over the cake board at 1440x900, which readable caught at once). Then a Sonnet subagent that did not build the site uses it against
    `docs/page-review-checklist.md`; fix every FAIL, it looks again (§3r.2). Its brief lists CONCEPT.md's quoted
    yeses, FEEDBACK.md's done items and the every-site parts (three facts, full footer, menu): an item that only
    repeats one of those is "PASS (Tzvi chose: ...)", never FAIL (§3aj.13). Finish the wow-gate answers (§3n). Do not also run

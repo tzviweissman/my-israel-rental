@@ -127,14 +127,38 @@ function mergeOne(f, rev) {
   if (held && near.length) console.log(`${f}: taken as already here, edited again in this change:\n  ${near.map((l) => l.slice(0, 100) + '...').join('\n  ')}`);
   const from = held ? lf(theirs) : lf(base);
   const p = (n, s) => { const q = path.join(tmp, n); fs.writeFileSync(q, s); return q; };
-  const r = git(['merge-file', '-p', p('mine', mine), p('base', from), p('theirs', lf(theirs))]);
+  const r = git(['merge-file', '--diff3', '-p', p('mine', mine), p('base', from), p('theirs', lf(theirs))]);
   let out = r.stdout, bad = [];
-  out = out.replace(/<<<<<<< [^\n]*\n([\s\S]*?)=======\n([\s\S]*?)>>>>>>> [^\n]*\n/g, (m, a, b) => {
+  out = out.replace(/<<<<<<< [^\n]*\n([\s\S]*?)\|\|\|\|\|\|\| [^\n]*\n([\s\S]*?)=======\n([\s\S]*?)>>>>>>> [^\n]*\n/g, (m, a, o, b) => {
     const both = (a + b).split('\n').filter(Boolean);
     if (both.length && both.every(isContents)) return b;                   // a contents list: main's, rebuilt next
+    // both sides only added, at the same spot (two new sections, 29 Nov 2026): keep both, main's first
+    if (!o.trim()) return b + (b.endsWith('\n\n') || a.startsWith('\n') ? '' : '\n') + a;
     bad.push(a.split('\n')[0]); return m;
   });
   return { add, bad, out: out.replace(/\n/g, eol) };
+}
+// A new section whose number main already gave another new section takes the next free one, in every rules file
+// (29 Nov 2026: my "3ao. A reason to come back" met main's "3ao. From two design videos"; renamed 3ap by hand)
+{
+  const PG = 'docs/page-generation-rules.md';
+  const heads = (s) => [...(s ?? '').matchAll(/^## 3([a-z]+)\. (.*)$/gm)].map((m) => [m[1], m[2].trim()]);
+  const mineH = heads(lf(fs.readFileSync(path.join(ROOT, PG), 'utf8'))), theirsH = new Map(heads(show('origin/main', PG)));
+  const baseH = new Set(heads(show('HEAD', PG)).map(([k]) => k));
+  const num = (k) => [...k].reduce((n, c) => n * 26 + c.charCodeAt(0) - 96, 0);
+  const str = (n) => { let s = ''; while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(97 + r) + s; n = (n - r - 1) / 26; } return s; };
+  let top = Math.max(0, ...[...theirsH.keys(), ...mineH.map(([k]) => k)].map(num));
+  for (const [k, title] of mineH) {
+    if (baseH.has(k) || !theirsH.has(k) || theirsH.get(k) === title) continue;
+    const to = str(++top), re = new RegExp(`(?<![\\w.])(R?)3${k}\\.(?=[\\d ])`, 'g');
+    for (const f of [...new Set([...files, ...RULE_FILES])]) {
+      const q = path.join(ROOT, f); if (!fs.existsSync(q)) continue;
+      const s = fs.readFileSync(q, 'utf8'), t = s.replace(re, `$13${to}.`);
+      if (t !== s) fs.writeFileSync(q, t);
+    }
+    console.log(`section 3${k} is taken on main ("${theirsH.get(k)}"): yours is now 3${to}`);
+    if (!files.includes(PG)) files.push(PG);
+  }
 }
 // main's own new lines in each file, since this checkout's HEAD: none may go missing in the merge
 const mainAdded = {};
