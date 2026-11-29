@@ -21,7 +21,7 @@ def test_leap_day_and_holidays():
 def test_message_names_who_and_links():
     r = {"lang": "en", "occasion": "birthday", "occasion_date": "2027-12-03", "for_name": "Mom"}
     subject, line = message(r, "Boxed Israel", "https://x/o")
-    assert subject == "Mom's birthday is on 03.12" and line.endswith("https://x/o")
+    assert subject == "Mom's birthday is on 03.12" and "https://x/o" in line and line.endswith("(Reply STOP to stop)")
     r.update(occasion="pesach", for_name="Mom")
     assert "Mom" not in message(r, "B", "L")[1]
     r["lang"] = "he"
