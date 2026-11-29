@@ -54,6 +54,25 @@ const lf = (s) => s.replace(/\r\n/g, '\n');
 const show = (rev, f) => { const r = git(['show', `${rev}:${f}`]); return r.status === 0 ? r.stdout : null; };
 const isContents = (line) => /^- \d+: /.test(line);
 
+// A rule number main already gave to another rule is refused before anything is saved (29 Nov 2026: two sessions
+// both wrote rule 3aj.29 within the hour, and the second had to renumber every rules file by hand).
+{
+  git(['fetch', '-q', 'origin']);   // offline: main's copy is the last one fetched
+  const ids = (t) => new Map((t || '').split(/\r?\n/).map((l) => /^(R?[A-Za-z0-9]+(?:\.[0-9]+)+) \|/.exec(l)).filter(Boolean).map((m) => [m[1], m.input]));
+  const clash = [];
+  for (const f of ['docs/rules-checklist.md', 'docs/ad-rules-checklist.md']) {
+    if (!fs.existsSync(path.join(ROOT, f))) continue;
+    const here = ids(fs.readFileSync(path.join(ROOT, f), 'utf8')), head = ids(show('HEAD', f)), main = ids(show('origin/main', f));
+    for (const [id, line] of here) {
+      if (head.has(id) || !main.has(id) || lf(main.get(id)) === lf(line)) continue;
+      const pre = id.replace(/\d+$/, '');
+      const n = Math.max(...[...main.keys(), ...here.keys()].filter((k) => k.startsWith(pre) && /^\d+$/.test(k.slice(pre.length))).map((k) => Number(k.slice(pre.length))));
+      clash.push(`  ${id} (${f}): main already has "${main.get(id).slice(0, 90)}"; the next free number is ${pre}${n + 1}`);
+    }
+  }
+  if (clash.length) { console.error('Rule numbers taken on main since this copy was made; renumber these everywhere, then again:\n' + clash.join('\n')); process.exit(1); }
+}
+
 if (!onto) {
   run(process.execPath, [path.join(ROOT, 'scripts', 'check-rule-copies.mjs'), '--sync']);
   const changed = git(['diff', 'HEAD', '--name-only', '--', ...RULE_FILES]).stdout.split('\n').filter(Boolean);
