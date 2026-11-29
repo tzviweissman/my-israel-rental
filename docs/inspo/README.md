@@ -4,6 +4,9 @@ Effects and page ideas we have studied, each with a picture, what it does, how
 we would build it, and what kind of business it suits. Check here beside
 Inspo, Mobbin and 21st before designing any page (build skill, section 0), and, since 29 Nov 2026, Lapa Ninja,
 Refero Styles and Fontshare for sites (page rules 3ao.3) and Product Video Examples for moving ads (A29.5).
+MotionSites (motionsites.ai, Tzvi 29 Nov 2026) for moving openings and hero sections, browsed by its categories
+(Food & drink, Stores & fashion, Travel & hotels, Real estate, Health & wellness...): watch the free previews for how
+the opening moves; its prompts and code are paid, so buying a plan is Tzvi's call.
 Borrow how a site works, never its look; every idea still passes the page
 rules (docs/page-generation-rules.md).
 
@@ -11,6 +14,17 @@ rules (docs/page-generation-rules.md).
 by look family (warm editorial, dark studio, giant type...), with 3 to 5 words naming each look and the kinds
 of business it suits (rule 3t). Use its words in REFERENCES.md. New site pictures: add their lines to
 `by-look.tsv` and run `node scripts/build-inspo-by-look.mjs` (`--check` lists any not yet in it).
+
+**Collecting more sites** (29 Nov 2026: helpers guessed each site's look from memory and most guesses were wrong,
+so the second search for thin looks found mostly more of the common ones). A helper searching for sites:
+- names a site's look only from what the gallery itself shows: its style tags (Awwwards, Lapa, siteinspire,
+  onepagelove) or its screenshot, written as the tag, never from what the brand is known for;
+- searches by the gallery's own style tag for a missing look (e.g. a "brutalist" or "illustration" filter plus the
+  category word), not by brand names it remembers;
+- prefers small and local businesses over global brands, and says when a list leans on big brands;
+- photographs with `node scripts/screen-strip.mjs <url> <out.jpg> 8 --consent`, which declines cookie and age walls
+  and closes newsletter and discount boxes first; the look family is then set by a reviewer who sees only the
+  picture.
 
 | Date | Source | Notes |
 |---|---|---|

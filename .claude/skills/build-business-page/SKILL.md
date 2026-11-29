@@ -126,8 +126,12 @@ Prices are read with `get_cost` at the time, never from memory.
 2. **Study the kind of business (free).** Name the category (§3t). Read `docs/category-mistakes.md` first, the
    "every kind" part and the business's own (§3aj.3). Start our own inspo from `docs/inspo/by-look.md` (or
    `by-look.html`): the look families with their category, and the look words to reuse in REFERENCES.md.
+   `node scripts/unused-looks.mjs <category>` lists the looks our sites of this category have not used yet, each
+   with three real sites of the category in it: open them and keep two or three in REFERENCES.md, so the site starts
+   from a look we have not built before.
    Then `reference/playbooks.md`, `docs/inspo/`, Inspo,
-   Mobbin, 21st and Pinterest, then Lapa Ninja, Refero Styles and Fontshare (§3ao.3): one study a build (§3g.17,
+   Mobbin, 21st and Pinterest, then Lapa Ninja, Refero Styles and Fontshare (§3ao.3), and MotionSites' free previews of the category for how
+   an opening moves: one study a build (§3g.17,
    §3aa.7). Write REFERENCES.md: a line for every source, `Take:` and `Skip:` on each kept picture (§3aj.1), and `## Why they are a 5` from the two best
    sites of the kind, one of them a live site named by its address (§3ah.7, §3ag). Start the board with part A.
    **Gate:** `node scripts/check-references.mjs <build>` passes, and `node scripts/check-compared.mjs <build>` prints no
@@ -146,7 +150,7 @@ Prices are read with `get_cost` at the time, never from memory.
    on a `- look:` line: one family from `docs/inspo/by-look.md` and the 3 to 5 look words most repeated among
    REFERENCES.md's kept pictures of it ("warm paper ground, thin serif, round plate photos"). The colours, fonts
    and image style below follow from those words. When another build of the same category already took that
-   family (`grep -H "^- look:" scrollcraft/builds/*/BRAND.md`), pick another family that suits the category, so
+   family (`node scripts/unused-looks.mjs <category>` shows which), pick another family that suits the category, so
    two bakeries do not come out alike. Run `node scripts/brand-pairs.mjs` and pick fonts and a ground and ink no
    other site has (§3ao.4; check-concept refuses a clash). Then: colours with their uses, two
    fonts, one radius, motion limits, the design bans taken from `docs/category-mistakes.md` (§3x.7), its
