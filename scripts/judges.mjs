@@ -21,6 +21,7 @@
  * A build with an open item, or a done item whose proof file is missing, is not shown or published.
  *
  *   node scripts/judges.mjs --brief             prints the brief every judge is given, word for word
+ *   node scripts/judges.mjs --brief-plan        the brief for judging CONCEPT.md's ## Body before the grey boxes are built
  *   node scripts/judges.mjs --brief-variants    the brief for ranking versions of one screen (scripts/variants-sheet.mjs, 3aj.18)
  *   node scripts/judges.mjs --ad-brief          the brief for an ad's judges (ad rule A29.4; ad-blueprint.mjs reads their file)
  *   node scripts/judges.mjs --headline-brief    the brief for the judges who pick an ad's headline (A2.11 with A29.4)
@@ -57,9 +58,23 @@ Scale: 5 one of the most striking sites of its kind anywhere; 4 clearly professi
 references; 3 a decent but forgettable small-business site. Be strict; compare directly with the references.
 Answer with one line first, exactly:
 Judge: layout N, light N, colour N, type N, detail N, motion N, wow N
-then up to 5 short bullets: what would most make the site more striking, naming the screen.
+then up to 5 short bullets: what would most make the site more striking, naming the screen, and last one line
+"To a 5:" naming the one or two changes that would make it one of the most striking sites of its kind.
 Last, one line exactly: Remember: <what a visitor would tell a friend about the FIRST screen, in under ten words>,
 or "Remember: nothing" if nothing on it would be retold.`;
+// The plan judged before anything is built (Tzvi, 29 Nov 2026: "make it a 5 before we even build anything rather than
+// build judge and remake"): Boxed Israel's grey boxes went 3, 3.5, 3.5 on notes a reading of the plan would have found
+export const PLAN_BRIEF = `You are a design judge. You did not write this plan and have no stake in it.
+You are given a written plan for a site's home page (each section, its ground colour, the showpiece, the thread that
+runs through it, the motion with numbers) and the best sites of its kind. Nothing is built yet. Picture the page.
+Check: does every section have a different ground or shape from the one before; is the showpiece full-screen with no
+empty area; does the thread show in every section; is there a second big moment after the opening; is any card,
+label or picked item at risk of being cut off on a 390 px phone?
+Light and photography cannot be judged on paper: do not score them, and do not lower other areas for them.
+Answer with one line first, exactly:
+Plan: layout N, colour N, motion N, wow N
+then a list headed "To a 5:" of every change the plan needs to be one of the most striking sites of its kind,
+each naming its section and saying exactly what to build.`;
 // Versions of one screen side by side (rules 3aj.18, 27 Nov 2026): the judges rank them before one is chosen, so a
 // fix is chosen with everything that sits on it, never judged alone after the build
 export const VARIANTS_BRIEF = `You are a design judge. You did not build this site and have no stake in it.
@@ -209,6 +224,7 @@ export function feedbackProblems(dir) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
   if (process.argv[2] === '--brief') { console.log(JUDGE_BRIEF); process.exit(0); }
+  if (process.argv[2] === '--brief-plan') { console.log(PLAN_BRIEF); process.exit(0); }
   if (process.argv[2] === '--brief-variants') { console.log(VARIANTS_BRIEF); process.exit(0); }
   if (process.argv[2] === '--ad-brief') { console.log(AD_JUDGE_BRIEF); process.exit(0); }
   if (process.argv[2] === '--headline-brief') { console.log(AD_HEADLINE_BRIEF); process.exit(0); }
