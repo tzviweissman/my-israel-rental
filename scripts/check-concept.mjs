@@ -168,6 +168,13 @@ export function checkConcept(dir) {
     const jf = path.join(dir, 'gen', 'board', 'judged.md');
     if (!/^##\s*Calibration\b/im.test(fs.existsSync(jf) ? fs.readFileSync(jf, 'utf8') : '')) problems.push('Calibration: gen/board/judged.md has no "## Calibration" part: two fresh judges score the two top sites and our three first screens blind before fixing toward 4 (3aj.26)');
   }
+  if (!newer.has('R3aj.30')) {
+    // a version goes in only if it beats the page's own scores (rules 3aj.30, 29 Nov 2026)
+    const jf = path.join(dir, 'gen', 'board', 'judged.md');
+    const j = fs.existsSync(jf) ? fs.readFileSync(jf, 'utf8') : '';
+    const bad = [...j.matchAll(/^##\s*(Versions\b[^\n]*)\n([\s\S]*?)(?=^##\s|(?![\s\S]))/gim)].filter((m) => !/^\s*Beats page\s*:/im.test(m[2])).map((m) => m[1].trim());
+    if (bad.length) problems.push(`Versions: "${bad.join('", "')}" has no "Beats page: light N > N, wow N > N" or "Beats page: no" line under "Best:" (3aj.30)`);
+  }
   if (!newer.has('R3aj.28')) {
     // how phones get the film, asked with the first board (rules 3aj.28, 28 Nov 2026): film sites, once a screen is picked
     const bp = path.join(dir, 'BLUEPRINT.md');

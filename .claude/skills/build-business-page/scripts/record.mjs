@@ -214,7 +214,9 @@ writeFileSync(planFile, plan);
 execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-framerate', String(fps), '-i', join(dir, '%05d.jpg'),
   '-vf', `setpts=PTS/${SPEED},fps=${fps},scale=trunc(iw/2)*2:trunc(ih/2)*2`, '-c:v', 'libx264', '-crf', '18', '-preset', 'medium',
   '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', out]);
-const every = Math.max(1, Math.floor(n / 12));
+// The video has n / SPEED frames, not n: counting the drawn frames left the last four of twelve tiles black, and a
+// judge read them as "nothing happens" (Clean Plus, 28 Nov 2026).
+const every = Math.max(1, Math.floor(n / SPEED / 12));
 execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', out, '-vf', `select=not(mod(n\\,${every})),scale=-2:540,tile=6x2`,
   '-frames:v', '1', out.replace(/\.mp4$/i, '') + '-sheet.jpg']);
 // A copy small enough to send on WhatsApp (Cakes by Tova, 18 Nov 2026: crf 18 gave 19 MB for 57 s; crf 27 gave

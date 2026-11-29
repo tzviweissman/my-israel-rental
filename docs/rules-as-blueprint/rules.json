@@ -3766,9 +3766,31 @@
   {
    "id": "R3aj.29",
    "rule": "After two site rounds in a row at the same Rating under 4, Tzvi is asked before a third, with a - plateau: line",
-   "how": ["EYE"],
+   "how": [
+    "EYE"
+   ],
    "built_by": "Phase 9: judged.md - plateau: line and the question in the chat",
    "confirmed_by": "LOOK",
+   "status": "built"
+  },
+  {
+   "id": "R3aj.30",
+   "rule": "A version goes in only if its light and wow beat the page's last judged medians",
+   "how": [
+    "EYE"
+   ],
+   "built_by": "judges.mjs --brief-variants, Beats page: line in gen/board/judged.md",
+   "confirmed_by": "node scripts/check-concept.mjs <build> (Versions)",
+   "status": "built"
+  },
+  {
+   "id": "R3aj.31",
+   "rule": "A service business with no photos gets a photo plan with a person or a finished result first",
+   "how": [
+    "EYE"
+   ],
+   "built_by": "Phase 6: CONCEPT.md - photo plan: line",
+   "confirmed_by": "LOOK: CONCEPT.md - photo plan:",
    "status": "built"
   },
   {
@@ -4100,7 +4122,9 @@
   {
    "id": "R3ao.1",
    "rule": "When picked, one device of the business advances a step a section and its last step is the call to action",
-   "how": ["ASK"],
+   "how": [
+    "ASK"
+   ],
    "built_by": "CONCEPT.md treatments line (story to button: <device>); built by hand in the body sections",
    "confirmed_by": "LOOK",
    "status": "planned"
@@ -4108,7 +4132,9 @@
   {
    "id": "R3ao.2",
    "rule": "With a film, the key moment is three stills A, B and C on part D of the board, the pick tagged IN FILM",
-   "how": ["ASK"],
+   "how": [
+    "ASK"
+   ],
    "built_by": "build phase 6 (SKILL.md); gen/board part D",
    "confirmed_by": "LOOK",
    "status": "planned"
