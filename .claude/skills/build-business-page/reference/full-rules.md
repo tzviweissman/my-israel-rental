@@ -48,18 +48,18 @@ Sections (line each starts on; read with that offset):
 - 3603: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
 - 3678: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
 - 3762: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3803: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3815: 4. What is reported to the owner instead (content gaps)
-- 3824: 5. How to write
-- 3873: 5a. Lessons from the practice pages
-- 3904: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3953: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3970: 6. Playbooks for the most common businesses
-- 4097: 7. Choosing the three options (automatic page builder only)
-- 4121: 8. Photos, video and the tools
-- 4352: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4422: 9. The scroll sections: what the practice pages become
-- 4458: 10. Open decisions (need Tzvi)
+- 3813: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3825: 4. What is reported to the owner instead (content gaps)
+- 3834: 5. How to write
+- 3883: 5a. Lessons from the practice pages
+- 3914: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3963: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3980: 6. Playbooks for the most common businesses
+- 4107: 7. Choosing the three options (automatic page builder only)
+- 4131: 8. Photos, video and the tools
+- 4362: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4432: 9. The scroll sections: what the practice pages become
+- 4468: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3789,7 +3789,10 @@ static-ad-rules section 29 (a numbered picker, three rows of risk, a storyboard 
    their REFERENCES.md as it is. Beside Inspo, Mobbin, 21st and Pinterest, REFERENCES.md gets three more lines:
    - `- lapa:` [Lapa Ninja](https://www.lapa.ninja/), 7,000+ real landing pages, each one full-page screenshot, so
      the whole order of a page is seen at once. The line names the kept pages by their lapa.ninja links and what
-     order of sections was taken (3t, 3ad), or why none fits.
+     order of sections was taken (3t, 3ad), or why none fits. Lapa refuses downloads by script, so it is searched
+     in the browser, and each kept page is saved from the real site its entry links to, as one picture of the whole
+     page: `node scripts/screen-strip.mjs <live url> docs/inspo/lapa-<subject>-<date>/<name>.jpg 12`, with a README
+     naming the Lapa and live links, and a line per picture in `by-look.tsv`.
    - `- refero:` [Refero Styles](https://styles.refero.design/), 2,000+ design systems from real brands (colours,
      fonts, buttons). The line names the one or two systems looked at by their styles.refero.design links and what
      was taken for the brand sheet (BRAND.md), such as one system's fonts with another's colours. Borrow how it is
@@ -3799,6 +3802,13 @@ static-ad-rules section 29 (a numbered picker, three rows of risk, a storyboard 
      the design system's). Ben AI: the default AI font is "one of the fastest ways to spot an AI design".
    `node scripts/check-references.mjs` refuses a missing line and a line without its site's link. The moving-ad
    side of the same request is static-ad-rules A29.5 (Product Video Examples).
+4. **No two sites share a font pair or colours** (Tzvi, 29 Nov 2026: "Do all 3"). **When:** builds started on or
+   after 29 Nov 2026 (the build folder's first commit), checked at publish; older sites are listed, never changed.
+   `node scripts/brand-pairs.mjs` writes every site's head font, body font, ground and ink, read from its own CSS, to
+   `docs/inspo/brand-pairs.json`; read it at phase 3 before BRAND.md is written. `check-concept` refuses a new site
+   whose head and body fonts are both another site's, or whose ground and ink are both within 24 (RGB distance) of
+   another site's. Two cleaners on white with navy words read as one company; the business's own colours, taken
+   further, and a Fontshare or Refero pair (3ao.3) keep each one its own.
 
 ## 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
 

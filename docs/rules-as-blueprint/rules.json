@@ -4180,6 +4180,16 @@
    "status": "built"
   },
   {
+   "id": "R3ao.4",
+   "rule": "No new site shares another site's head and body font pair, or its ground and ink colours",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "scripts/brand-pairs.mjs (docs/inspo/brand-pairs.json), read at phase 3 before BRAND.md",
+   "confirmed_by": "check-concept runs brand-pairs",
+   "status": "built"
+  },
+  {
    "id": "R3e.26",
    "rule": "Controls answer in 300 ms or less, ease out, never from scale(0), no bounce, pressed buttons shrink to 0.97",
    "how": [

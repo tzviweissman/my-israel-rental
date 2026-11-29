@@ -138,6 +138,11 @@ function problems(name, upTo, finished) {
         const codes = new Set([...g.plan.matchAll(/\b([0-9a-f]{6})\b/gi)].map((x) => x[1].toLowerCase()).filter((c) => libraryCodes().has(c)));
         if (codes.size < 5) out.push(`stage ${s.n}, ${it.id}: name five library ads opened at full size by their codes (found ${codes.size} in docs/inspo/pinterest-ads-2026-11-02)`);
       }
+      // A29.5 (29 Nov 2026): two real product videos named by their productvideoexamples.com links.
+      if (it.id === 'A29.5' && !/^(?:n\/a|none fits):/i.test(g.plan)) {
+        const links = new Set([...g.plan.matchAll(/productvideoexamples\.com\/[^\s),;]+/gi)].map((x) => x[0].toLowerCase().replace(/\/$/, '')));
+        if (links.size < 2) out.push(`stage ${s.n}, ${it.id}: name two product videos by their productvideoexamples.com links (found ${links.size}), "none fits: <why>", or n/a: a still or a maker design`);
+      }
       // A9.9: a sheet beside same-subject posters that exists, five numbered answers, and any "no" says it was remade.
       if (KIND_RULES.has(it.id) && !/^n\/a:/i.test(g.plan)) {
         const sheet = [...g.plan.matchAll(/([\w./-]+\.(?:jpg|jpeg|png))/gi)].map((x) => x[1]).some((f) => fs.existsSync(path.resolve(ROOT, f)));

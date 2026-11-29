@@ -46,12 +46,12 @@ Sections (line each starts on; read with that offset):
 - 1451: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
 - 1473: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
 - 1496: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1508: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1515: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1523: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1556: 5a. Design and story (from rules 5a, 5b and 8)
-- 1586: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1609: 3a. (cont.) Look through it, fix it, then show it
+- 1513: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1520: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1528: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1561: 5a. Design and story (from rules 5a, 5b and 8)
+- 1591: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1614: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1504,6 +1504,11 @@ Full text: reference/full-rules.md section 3ao; notes and frames in docs/inspo/v
 3. Sites not published by 29 Nov 2026: REFERENCES.md also has `- lapa:` (kept pages by lapa.ninja links, the order
    of sections taken), `- refero:` (one or two design systems by styles.refero.design links, what went into
    BRAND.md) and `- fonts:` (the pair chosen or tried by fontshare.com links, or why the fonts stay). check-references.
+   Lapa pages are saved from the live site they link to: `node scripts/screen-strip.mjs <live url>
+   docs/inspo/lapa-<subject>-<date>/<name>.jpg 12`, tagged in by-look.tsv.
+4. Builds started from 29 Nov 2026: no head+body font pair, and no ground+ink pair (within 24), the same as another
+   site's. `node scripts/brand-pairs.mjs` lists all sites (docs/inspo/brand-pairs.json); read it before BRAND.md;
+   check-concept refuses a clash.
 
 ## 3ap. A reason to come back (Tzvi, 29 Nov 2026)
 

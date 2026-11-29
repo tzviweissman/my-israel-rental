@@ -35,6 +35,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { checkReferences } from './check-references.mjs';
+import { brandClashes } from './brand-pairs.mjs';
 import { checkIdeas } from './check-ideas.mjs';
 import { newerRules } from './rule-dates.mjs';
 import { judgeReview } from './judges.mjs';
@@ -52,6 +53,8 @@ export function checkConcept(dir) {
   const published = (() => { try { return Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'scrollcraft', 'published.json'), 'utf8'))).map((v) => v.folder); } catch { return []; } })();
   const older = published.includes(path.basename(path.resolve(dir))) && !fs.existsSync(path.join(dir, 'REFERENCES.md'));
   const problems = older ? [] : checkReferences(dir).map((p) => `References: ${p}`);
+  // no two sites share a font pair or colours (3ao.4, 29 Nov 2026; builds started from that day only)
+  problems.push(...brandClashes(dir).map((p) => `Brand pairs: ${p}`));
   // the ideas themselves, from that reading and unlike other sites' (Tzvi, 29 Oct 2026); every new build,
   // and any published one that already keeps an IDEAS.md
   if (!published.includes(path.basename(path.resolve(dir))) || fs.existsSync(path.join(dir, 'IDEAS.md'))) {

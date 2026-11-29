@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 192: 3. Sections and worlds
-- 336: 4. Photos and media
-- 367: 5. Prices and savings
-- 390: 6. Order and booking flow
-- 417: 7. Motion
-- 449: 8. Phone
-- 464: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 471: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 482: 9. Finish
-- 487: Retired
+- 337: 4. Photos and media
+- 368: 5. Prices and savings
+- 391: 6. Order and booking flow
+- 418: 7. Motion
+- 450: 8. Phone
+- 465: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 472: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 483: 9. Finish
+- 488: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -329,6 +329,7 @@ R3an.11 | When picked (treatments line), a small mark of the business appears on
 R3ao.1 | When picked (treatments line), one device of the business's own advances a step a section, every step real, and its last step is the call to action; after the film when there is one, the same on a phone | 3ao.1, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone, each step read against the listing; n/a: not picked (treatments)
 R3ao.2 | The film's key moment is three stills A, B and C on part D of the board, Tzvi's pick tagged IN FILM, the others kept; part D gives each clip its words on screen and its sound | 3ao.2 | LOOK: gen/board part D, the pick quoted; n/a for a site with no generated film when:film
 R3ao.3 | REFERENCES.md has a lapa: line (kept pages by lapa.ninja links), a refero: line (design systems by styles.refero.design links) and a fonts: line (fontshare.com links, or why the fonts stay) | 3ao.3 | script: check-references (concept runs it); sites published before 29 Nov 2026 keep their REFERENCES.md
+R3ao.4 | The head and body fonts, and the ground and ink colours, are not another site's pair (docs/inspo/brand-pairs.json) | 3ao.4 | script: brand-pairs (concept runs it); builds started before 29 Nov 2026 are not held to it
 R3u.8 | A tilted label over headings, if used, is this site's own shape from its world and in fingerprints.json, never another site's | 3u.8 | LOOK: its "label" in fingerprints.json differs from every other site's; n/a if none
 R3u.9 | Questions are rounded cards on `<details>`, "+" in an accent circle turning into "x", the answer opening smoothly inside the card | 3u.9 | LOOK: open two on a phone; n/a if no questions section
 R3u.10 | A business with two or more places has its list beside a map in the site's colours with numbered pins, the map held on a laptop and above the list on a phone | 3u.10 | LOOK; n/a with one place or none
