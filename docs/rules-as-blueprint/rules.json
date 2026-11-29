@@ -3753,6 +3753,14 @@
    "status": "built"
   },
   {
+   "id": "R3aj.29",
+   "rule": "After two site rounds in a row at the same Rating under 4, Tzvi is asked before a third, with a - plateau: line",
+   "how": ["EYE"],
+   "built_by": "Phase 9: judged.md - plateau: line and the question in the chat",
+   "confirmed_by": "LOOK",
+   "status": "built"
+  },
+  {
    "id": "R3aj.17",
    "rule": "Each first screen's photo on a plain ground is checked for a direction of light (ground spread); an EVEN one is re-lit or kept even with the reason",
    "how": [

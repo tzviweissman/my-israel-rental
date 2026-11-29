@@ -38,7 +38,10 @@ const differ = [];
 if (sync) spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'contents.mjs')], { cwd: ROOT, stdio: 'inherit' });
 const FULL = path.join(ROOT, 'docs', 'page-generation-rules.md'), FULL_COPY = path.join(PAIRS[0][0], 'reference', 'full-rules.md');
 if (fs.existsSync(FULL) && (!fs.existsSync(FULL_COPY) || text(FULL) !== text(FULL_COPY))) {
-  if (sync) { fs.copyFileSync(FULL, FULL_COPY); console.log(`synced ${FULL_COPY}`); }
+  // the same stale guard for the full rulebook: a worktree's old page-generation-rules.md overwrote the skill's
+  // full-rules.md and then ~/.claude's copy twice (Bawk Bawk, 28 Nov 2026)
+  if (sync && behind(FULL)) skipped.push(path.relative(ROOT, FULL));
+  else if (sync) { fs.copyFileSync(FULL, FULL_COPY); console.log(`synced ${FULL_COPY}`); }
   else differ.push(`${path.relative(ROOT, FULL_COPY)} differs from docs/page-generation-rules.md (its one home)`);
 }
 for (const [repo, home] of PAIRS) {

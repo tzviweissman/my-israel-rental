@@ -23,6 +23,9 @@
  *          background) and the page ground ends up a different hue
  * It also taps two choices 250 ms apart: the second must not be ignored and
  * must not flash. Exit 1 on any. Run from the repo (it uses its Playwright).
+ * A page with a problem is recorded a second time and only problems seen both times are reported: on a busy
+ * machine the recording drifts from the taps, and Bawk Bawk's builder failed three runs then passed two with no
+ * change to the site (28 Nov 2026). A problem seen once is printed as a note.
  */
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
@@ -46,7 +49,8 @@ function hue(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, 
   const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(h * 60 + 360) % 360, d / (1 - Math.abs(mx + mn - 1) || 1)]; }
 
 let bad = 0;
-for (const url of urls) {
+async function run(url) {
+  const out = [];
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'motion-'));
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, recordVideo: { dir, size: { width: W, height: H } } });
@@ -116,7 +120,7 @@ for (const url of urls) {
       if (sc > .25 && sg > .06 && dh > 40) found.push(`COLOUR tapping "${t.label}": the page ground is hue ${Math.round(hg)}, the choice is hue ${Math.round(hc)}`);
       if (sc > .25 && sg <= .06) found.push(`COLOUR tapping "${t.label}": the choice is a colour but the page ground stays grey or white`);
     }
-    for (const x of found) { bad += 1; console.log(`${x}  (${url})`); }
+    out.push(...found);
   }
   // two quick taps: the first choice showing for a moment is right; a frame that is between none of the
   // three states (before, the first choice, the second) is a blank or an old picture coming back
@@ -130,11 +134,22 @@ for (const url of urls) {
     if (still && !(first && first.flow)) console.log(`note: the two quick taps changed nothing on screen here, so there is no switch to judge  (${url})`);
     for (let k = fi(rapid.at) + 1; !still && k < fi(rapid.at + 2100); k++) {
       const f = fr[k];
-      if (!near(f, A, C) && !(B && (near(f, A, B) || near(f, B, C)))) { bad += 1; console.log(`FLASH two choices tapped 250 ms apart: a frame ${Math.round((k - fi(rapid.at)) / FPS * 1000)} ms in is between none of the states  (${url})`); break; }
+      if (!near(f, A, C) && !(B && (near(f, A, B) || near(f, B, C)))) { out.push(`FLASH two choices tapped 250 ms apart: a frame ${Math.round((k - fi(rapid.at)) / FPS * 1000)} ms in is between none of the states`); break; }
     }
   }
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(`${url}: ${taps.length} choices tapped${rapid ? ', and two in quick succession' : ''}`);
+  return out;
+}
+const kind = (x) => x.replace(/:.*/, '');  // 'JUMP tapping "Spicy"': the same problem on the same choice
+for (const url of urls) {
+  let found = await run(url);
+  if (found.length) {
+    const again = new Set((await run(url)).map(kind));
+    for (const x of found.filter((x) => !again.has(kind(x)))) console.log(`note: seen once, not on the second recording: ${x}  (${url})`);
+    found = found.filter((x) => again.has(kind(x)));
+  }
+  for (const x of found) { bad += 1; console.log(`${x}  (${url})`); }
 }
 if (bad) { console.error(`\n${bad} motion problem(s). A choice must change the page smoothly, with no blank or old frame, to its own colour.`); process.exit(1); }
 console.log('motion: every choice switches smoothly');
