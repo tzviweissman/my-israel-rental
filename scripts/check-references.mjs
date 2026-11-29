@@ -16,6 +16,8 @@
  *   - mobbin: the searches and the kept sections (mobbin.com links)
  *   - 21st: the searches and the kept components (21st.dev links)
  *   - fingerprints: which looks and effects are taken by other sites
+ *   - lapa / refero / fonts: Lapa Ninja pages, Refero Styles systems and Fontshare fonts by their links
+ *       (rule 3ao.3; sites not published before 29 Nov 2026)
  *
  * Each line says something real (at least 25 characters after the name).
  *
@@ -62,6 +64,17 @@ export function checkReferences(dir) {
   }
   if (line('mobbin') && !/mobbin\.com\//i.test(line('mobbin'))) problems.push('mobbin: name the kept sections with their mobbin.com links');
   if (line('21st') && !/21st\.dev\//i.test(line('21st'))) problems.push('21st: name the kept components with their 21st.dev links');
+  // rule 3ao.3 (Tzvi, 29 Nov 2026): Lapa Ninja, Refero Styles and Fontshare, for sites not published before it
+  if (made == null || made >= Date.parse('2026-11-29')) {
+    for (const [name, site, what] of [['lapa', /lapa\.ninja\//i, 'the kept pages with their lapa.ninja links'],
+      ['refero', /styles\.refero\.design\//i, 'the design systems looked at with their styles.refero.design links'],
+      ['fonts', /fontshare\.com\//i, 'the fonts chosen or tried with their fontshare.com links, or why the fonts stay']]) {
+      const v = line(name);
+      if (v === null) problems.push(`${name}: no line (rule 3ao.3)`);
+      else if (v.length < 25) problems.push(`${name}: say what was taken from it or why nothing fits`);
+      else if (!site.test(v) && !(name === 'fonts' && /\bkeep|stay/i.test(v))) problems.push(`${name}: name ${what}`);
+    }
+  }
   return problems;
 }
 

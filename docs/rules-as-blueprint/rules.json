@@ -4159,6 +4159,16 @@
    "status": "planned"
   },
   {
+   "id": "R3ao.3",
+   "rule": "REFERENCES.md has lapa, refero and fonts lines naming Lapa Ninja pages, Refero Styles systems and Fontshare fonts by their links",
+   "how": [
+    "ASK"
+   ],
+   "built_by": "build phase 2 (SKILL.md); scripts/check-references.mjs refuses a missing line or link",
+   "confirmed_by": "check-references",
+   "status": "built"
+  },
+  {
    "id": "R3e.26",
    "rule": "Controls answer in 300 ms or less, ease out, never from scale(0), no bounce, pressed buttons shrink to 0.97",
    "how": [

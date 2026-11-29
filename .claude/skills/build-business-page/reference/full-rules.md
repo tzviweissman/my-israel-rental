@@ -48,17 +48,17 @@ Sections (line each starts on; read with that offset):
 - 3595: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
 - 3670: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
 - 3754: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3780: 4. What is reported to the owner instead (content gaps)
-- 3789: 5. How to write
-- 3838: 5a. Lessons from the practice pages
-- 3869: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3918: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3935: 6. Playbooks for the most common businesses
-- 4062: 7. Choosing the three options (automatic page builder only)
-- 4086: 8. Photos, video and the tools
-- 4317: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4387: 9. The scroll sections: what the practice pages become
-- 4423: 10. Open decisions (need Tzvi)
+- 3795: 4. What is reported to the owner instead (content gaps)
+- 3804: 5. How to write
+- 3853: 5a. Lessons from the practice pages
+- 3884: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3933: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3950: 6. Playbooks for the most common businesses
+- 4077: 7. Choosing the three options (automatic page builder only)
+- 4101: 8. Photos, video and the tools
+- 4332: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4402: 9. The scroll sections: what the practice pages become
+- 4438: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3776,6 +3776,21 @@ static-ad-rules section 29 (a numbered picker, three rows of risk, a storyboard 
    stills, priced and made through `scripts/hf.py` like every paid still, not another film. The part D sheet also
    gives each clip its words on screen and `sound: silent`, as Ben's storyboard gives each beat its time, its spoken
    line, what moves and its sound.
+3. **Three more sources on every new site** (Tzvi, 29 Nov 2026: "Add the 4 you suggested"; Ben AI's sources).
+   **When:** the study at build phase 2, for every site not yet published on 29 Nov 2026; sites made before keep
+   their REFERENCES.md as it is. Beside Inspo, Mobbin, 21st and Pinterest, REFERENCES.md gets three more lines:
+   - `- lapa:` [Lapa Ninja](https://www.lapa.ninja/), 7,000+ real landing pages, each one full-page screenshot, so
+     the whole order of a page is seen at once. The line names the kept pages by their lapa.ninja links and what
+     order of sections was taken (3t, 3ad), or why none fits.
+   - `- refero:` [Refero Styles](https://styles.refero.design/), 2,000+ design systems from real brands (colours,
+     fonts, buttons). The line names the one or two systems looked at by their styles.refero.design links and what
+     was taken for the brand sheet (BRAND.md), such as one system's fonts with another's colours. Borrow how it is
+     built, never a brand's own look (the rule at the top of docs/inspo/README.md).
+   - `- fonts:` [Fontshare](https://www.fontshare.com/), free fonts for commercial use. The line names the font
+     pair chosen or tried by fontshare.com links, or why the site keeps the fonts it has (the business's own, or
+     the design system's). Ben AI: the default AI font is "one of the fastest ways to spot an AI design".
+   `node scripts/check-references.mjs` refuses a missing line and a line without its site's link. The moving-ad
+   side of the same request is static-ad-rules A29.5 (Product Video Examples).
 
 ## 4. What is reported to the owner instead (content gaps)
 

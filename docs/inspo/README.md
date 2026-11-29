@@ -2,7 +2,8 @@
 
 Effects and page ideas we have studied, each with a picture, what it does, how
 we would build it, and what kind of business it suits. Check here beside
-Inspo, Mobbin and 21st before designing any page (build skill, section 0).
+Inspo, Mobbin and 21st before designing any page (build skill, section 0), and, since 29 Nov 2026, Lapa Ninja,
+Refero Styles and Fontshare for sites (page rules 3ao.3) and Product Video Examples for moving ads (A29.5).
 Borrow how a site works, never its look; every idea still passes the page
 rules (docs/page-generation-rules.md).
 

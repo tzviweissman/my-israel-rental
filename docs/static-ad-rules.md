@@ -961,7 +961,13 @@ sheet lays out every beat as Ben's storyboard does: its number, its time (0:00 t
 spoken line; ours are the words on screen), what moves and what causes it (A10.12), and a `Sound:` line ("silent"
 is an answer: an ad needs no sound to be followed, A10.4). Each shot (A10.16 lists them; one for a single-shot ad)
 gets three options, A, B and C, each a still with one line, as Ben's film gives its Opening and its Hero three
-each; Tzvi's pick is tagged `IN AD` and the others stay on the sheet for reference.
+each; Tzvi's pick is tagged `IN AD` and the others stay on the sheet for reference. The A10.17 sentence ("and then") is the sheet's caption.
+
+**Real product videos before the storyboard (A29.5, Tzvi 29 Nov 2026: "Add the 4 you suggested").** Ben AI
+takes pacing from [Product Video Examples](https://productvideoexamples.com/), 100+ product videos filtered by
+industry, type and length. Before A29.3's sheet, two of the same kind of business are watched for what is on
+screen in the first second, how many shots there are (`scripts/video-frames.mjs` counts them when the file can be
+had) and when the product first appears. The answer names both links and what was taken, or why none fits.
 
 **Judges who did not make it (A29.4, Tzvi 28 Nov 2026: "Yes for ads").** Sites have been judged by fresh subagents
 since 22 Nov (page rules 3aj.4), and today's study said it again: "the agent that built a design is the worst judge
@@ -989,4 +995,4 @@ A9.7 Judge 1: 4.5
   - the bagel is a third of the width; make it the hero
 A9.7 Judge 2: 5
   - stops the scroll beside the 5s
-``` The A10.17 sentence ("and then") is the sheet's caption.
+```
