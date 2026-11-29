@@ -1,0 +1,18 @@
+[
+  {
+    "page": "index",
+    "title": "Home"
+  },
+  {
+    "page": "contact",
+    "title": "Contact"
+  },
+  {
+    "page": "gifts",
+    "title": "Send a gift to Israel"
+  },
+  {
+    "page": "shop",
+    "title": "Shop"
+  }
+]

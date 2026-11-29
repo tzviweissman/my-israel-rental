@@ -1,0 +1,1710 @@
+/* The STRUCTURE every designed site shares (page rules 3k), from
+   scrollcraft/starter. It sets how things work, not how the business looks:
+   every value marked CHANGE is the brand, chosen fresh for each business from
+   its own logo, photos and menu, and checked with
+   `node scripts/check-fingerprints.mjs <build>` so no two sites look alike.
+   Never start a look from another site's tokens. */
+:root {
+  /* CHANGE: the brand. Ground, surface, ink, soft text, the accent, the line. */
+  --ground: #FBF4EC; --surface: #F6E3E8; --ink: #2A2326; --soft: #6B5E62; --accent: #AE4A68; --accent-ink: #FFFFFF; --line: #EADBD3; --lav: #6B5499;   /* BRAND.md, from her card */
+  /* CHANGE: three faces at most, none the same as another site's heading face. */
+  --font-head: 'Young Serif', Georgia, serif; --font-body: 'Varela Round', system-ui, sans-serif;
+  /* CHANGE: one radius for images and buttons. */
+  --r: 18px;
+  /* one type scale and one spacing scale (rules 3x.13): every size on the site is one of these, nothing in between.
+     Ratio 1.25 from a 17 px body; the display steps grow with the screen. */
+  --t-1: .9375rem; --t0: 1.125rem; --t1: 1.3125rem; --t2: 1.625rem; --t3: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+  --t4: clamp(2.1rem, 1.5rem + 3vw, 3.25rem); --t5: clamp(2.6rem, 1.6rem + 5vw, 4.75rem);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  --gutter: clamp(18px, 4vw, 44px); --bar-h: 64px; --top-h: 68px; --out: cubic-bezier(.2, .7, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 var(--t0)/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--font-head); margin: 0; line-height: 1.04; }
+.wrap { max-width: 74rem; margin: 0 auto; padding-inline: var(--gutter); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+/* the first Tab stop (rules 3x.8): hidden until a keyboard reaches it */
+/* the skip link waits above the page, not off to the left: in Hebrew a page reaches left, and left: -999px made it
+   1,000px wide with the menu bar pushed off screen (shop test, 13 Nov 2026) */
+.skip { position: absolute; inset-inline-start: .6rem; top: .6rem; z-index: 100; padding: .6rem 1rem; background: var(--ink); color: var(--ground); border-radius: 6px; font-weight: 700; transform: translateY(-300%); }
+.skip:focus { transform: none; }
+[hidden] { display: none !important; }
+.sym { font-family: var(--font-body); font-weight: 500; font-size: .62em; margin-right: .08em; vertical-align: .18em; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* the one solid button and the outline one; every button reacts when pressed */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 54px; padding: 0 1.7rem; border-radius: 999px; border: 0;
+  background: var(--accent); color: var(--accent-ink); font: 600 var(--t0)/1 var(--font-body); text-decoration: none; cursor: pointer; transition: transform 160ms var(--out), filter 160ms; }
+.btn[aria-busy="true"] { opacity: .7; pointer-events: none; }
+/* built in (12 Nov 2026, rules as a blueprint): a hover and a press on every control, so no site ships without them;
+   the site's own button effect below adds to these, never removes them */
+.btn:hover, .btn:focus-visible { filter: brightness(1.08); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--accent) 70%, transparent); }
+.btn:active, .btn-line:active, .menu-btn:active, button:active { transform: scale(.97); }   /* pressed: a slight shrink (3e.16b, Emil Kowalski) */
+.btn-line:hover, .btn-line:focus-visible { background: var(--ink); color: var(--ground); }
+.menu-btn:hover { border-color: var(--ink); }
+.btn, .btn-line, .menu-btn { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .btn:active, .btn-line:active, .menu-btn:active, button:active { transform: none; } }
+/* CHANGE: the button's hover and press (effects.button in fingerprints.json),
+   found by a fresh 21st search for this business, never copied from the last
+   site. The starter used to hold a lift, press and travelling arrow here, and
+   every site built from it came out with the same button (rules 3p.4). */
+.btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.15rem; border-radius: 999px; border: 2px solid var(--ink);
+  color: var(--ink); font: 600 var(--t0)/1 var(--font-body); text-decoration: none; background: transparent; cursor: pointer; transition: background 160ms, color 160ms, transform 140ms; }
+/* CHANGE: the outline button's hover and press, chosen with the main one */
+
+/* the menu bar: the same on every page; on a phone the pages fold into Menu */
+.top { position: fixed; inset: 0 0 auto; z-index: 30; height: var(--top-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-inline: var(--gutter);
+  background: color-mix(in srgb, var(--ground) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color 240ms; }
+.top.solid { border-bottom-color: var(--line); }
+.mark { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); font: 700 var(--t0)/1 var(--font-head); }
+.mark img { width: 36px; height: auto; }
+.nav { display: flex; gap: .2rem; }
+.nav a { padding: .55rem .9rem; border-radius: 999px; color: var(--soft); font: 600 var(--t0)/1 var(--font-body); text-decoration: none; transition: color 160ms, background 160ms; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--ink); background: var(--surface); }
+.top-r { display: flex; align-items: center; gap: .6rem; }
+.count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: .45rem; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 800 var(--t-1)/1 var(--font-body); }
+.menu-btn { display: none; min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: 600 var(--t0)/1 var(--font-body); cursor: pointer; }
+@media (max-width: 800px) {
+  .menu-btn { display: inline-flex; align-items: center; }
+  .top .btn-line { display: none; }
+  .nav { position: fixed; inset: var(--top-h) 0 auto; flex-direction: column; gap: 0; padding: .4rem var(--gutter) 1.2rem; background: var(--ground); border-bottom: 1px solid var(--line);
+    transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity 200ms var(--out), transform 200ms var(--out), visibility 0s 200ms; }
+  .nav.shown { transform: none; opacity: 1; visibility: visible; transition: opacity 200ms var(--out), transform 200ms var(--out); }
+  .nav a { padding: 1rem .4rem; border-radius: 0; border-bottom: 1px solid var(--line); font-size: var(--t0); }
+}
+
+/* sections, reveals and inner page heads */
+section.sec { padding-block: clamp(2.5rem, 7svh, 5rem); }
+.sec h2 { font-size: var(--t4); }
+.sec .lede { color: var(--soft); font-size: var(--t0); max-width: 36rem; margin: .9rem 0 0; }
+/* CHANGE: how sections appear (effects.reveal). site.js adds .in to each .rev
+   as it comes into view; the look is chosen per site (fade up was on all nine
+   live pages, 20 Oct 2026). Write .rev and .rev.in below the marked line, and
+   keep .no-js .rev and reduced motion visible. */
+.no-js .rev { opacity: 1; transform: none; }
+.page-head { padding: calc(var(--top-h) + clamp(3rem, 8vw, 5rem)) 0 0; }
+.page-head h1 { font-size: var(--t5); }
+.page-head .lede { color: var(--soft); font-size: var(--t0); max-width: 38rem; margin: 1rem 0 0; }
+
+/* owner-filled places (3m): gallery and questions */
+.gal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.gal-grid[data-count="1"] { grid-template-columns: minmax(0, 46rem); }
+.gal-grid[data-count="2"], .gal-grid[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gal-ph { margin: 0; border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); }
+.gal-ph img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .gal-grid { grid-template-columns: 1fr 1fr; } }
+.faq-list { margin-top: clamp(1.5rem, 3vw, 2.2rem); max-width: 50rem; }
+.faq-q { border-top: 1px solid var(--line); } .faq-q:last-child { border-bottom: 1px solid var(--line); }
+.faq-q summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font: 600 var(--t0)/1.35 var(--font-body); }
+.faq-q summary::-webkit-details-marker { display: none; }
+.faq-q summary::after { content: '+'; color: var(--accent); font-size: var(--t1); line-height: 1; transition: transform 200ms var(--out); }
+.faq-q[open] summary::after { transform: rotate(45deg); }
+.faq-q p { margin: 0 0 1.2rem; color: var(--soft); }
+
+/* forms (order or book) */
+.form { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(1.5rem, 4vw, 3rem); margin-top: clamp(1.5rem, 3vw, 2.4rem); align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(1.2rem, 3vw, 1.7rem); }
+.card + .card { margin-top: 1.1rem; }
+label.f { display: block; font-weight: 600; font-size: var(--t0); margin: .9rem 0 .35rem; }
+.fld { width: 100%; min-height: 48px; padding: .7rem .9rem; border-radius: 12px; border: 1.5px solid var(--line); background: var(--ground); color: var(--ink); font: 400 var(--t0)/1.4 var(--font-body); }
+textarea.fld { min-height: 88px; resize: vertical; }
+.fld:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+.bad .fld { border-color: #B3261E; }
+.err { color: #A3221B; font-size: var(--t-1); margin: .3rem 0 0; min-height: 1.1em; }
+.sum { position: sticky; top: calc(var(--top-h) + 20px); }
+@media (max-width: 860px) { .form { grid-template-columns: 1fr; } .sum { position: static; } }
+
+/* the closing band, footer and phone bar */
+.close { padding-top: clamp(3.5rem, 8vw, 6rem); overflow: hidden; background: var(--ink); color: var(--ground); }
+.close .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.2rem; align-items: center; }
+.close h2 { font-size: var(--t4); }
+.close p { margin: .5rem 0 0; line-height: 1.8; opacity: .9; }
+.close p a { color: inherit; font-weight: 700; white-space: nowrap; }
+.giant { font: 700 min(11vw, 34svh)/1 var(--font-head); white-space: nowrap; text-align: center; margin: clamp(2rem, 5vw, 3rem) 0 0; padding-bottom: .08em; opacity: .9; }
+/* gift cards on the page (gift.js, rules 3x.14); restyle with the brand like any other section */
+.gift-form { display: grid; gap: var(--s5); max-width: 36rem; margin-top: var(--s5); }
+.gift-form fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+.gift-form legend { padding: 0; margin-bottom: var(--s3); font-weight: 700; }
+.gift-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: var(--s2); }
+.gift-tile { min-height: 64px; border: 1px solid var(--line); border-radius: var(--r); background: var(--ground); color: var(--ink); font: 700 var(--t1)/1.1 var(--font-body); cursor: pointer; }
+.gift-tile[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.gift-switch { display: inline-flex; justify-self: start; padding: var(--s1); border: 1px solid var(--line); border-radius: 999px; }
+.gift-switch button { min-height: 44px; padding: 0 var(--s4); border: 0; border-radius: 999px; background: transparent; color: var(--soft); font: 700 var(--t0)/1 var(--font-body); cursor: pointer; }
+.gift-switch button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+.gift-to { display: grid; gap: var(--s3); }
+.gift-to[hidden] { display: none; }
+.gift-field { display: grid; gap: var(--s1); }
+.gift-field[hidden] { display: none; }
+.gift-field label { font-weight: 700; }
+.gift-field input, .gift-field textarea { width: 100%; min-height: 48px; padding: var(--s3); border: 1px solid var(--line); border-radius: 8px; background: var(--ground); color: var(--ink); font: 400 var(--t0)/1.4 var(--font-body); }
+.gift-note, .gift-msg { margin: 0; color: var(--soft); font-size: var(--t-1); }
+.gift-msg:empty { display: none; }
+.gift-msg { color: var(--ink); font-weight: 700; }
+.gift-done { display: grid; gap: var(--s3); justify-items: start; max-width: 36rem; margin-top: var(--s5); }
+.gift-done h3, .gift-done p { margin: 0; }
+.gift-see { font-weight: 700; color: var(--ink); }
+.foot { background: var(--ink); color: var(--ground); opacity: .95; font-size: var(--t-1); text-align: center; padding: 1.1rem var(--gutter) calc(1.1rem + var(--pad-bar, 0px)); }
+.foot a { color: inherit; } .foot nav { margin-bottom: .55rem; font-weight: 600; } .foot nav a { margin: 0 .35rem; }
+/* the full footer (rules 3v.1): parts with a small heading, two to a row on a phone, then the base line */
+.foot.full { text-align: start; font-size: var(--t-1); padding: clamp(2.6rem, 6vw, 4rem) var(--gutter) calc(1.4rem + var(--pad-bar, 0px)); }
+.foot .fgrid { max-width: 74rem; margin: 0 auto; display: grid; grid-template-columns: 1.7fr repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); }
+.foot.full h4, .foot.full h2 { margin: 0 0 .9rem; font: 600 var(--t-1)/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+.foot.full nav { margin: 0; font-weight: 400; } .foot.full nav a { margin: 0 0 .55rem; }
+.foot .fgrid a, .foot .fgrid p { display: block; width: fit-content; margin: 0 0 .55rem; }
+.foot .fgrid a[href^="https://wa.me"], .foot .fgrid a[href^="tel:"] { white-space: nowrap; }
+.foot .fgrid a.fname { font: 700 var(--t2)/1 var(--font-head); margin-bottom: .9rem; }
+.foot .fbrand p { max-width: 30ch; opacity: .8; line-height: 1.55; }
+.foot .fgrid a.fcta { display: inline-flex; align-items: center; gap: .5rem; margin-top: .4rem; font-weight: 700; }
+.foot .fbase { max-width: 74rem; margin: clamp(2rem, 5vw, 3rem) auto 0; padding-top: 1.2rem; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; font-size: var(--t-1); opacity: .85; }
+@media (max-width: 760px) { .foot .fgrid { grid-template-columns: 1fr 1fr; } .foot .fbrand { grid-column: 1 / -1; } }
+.bar { position: fixed; inset: auto 0 0; z-index: 25; display: none; align-items: center; justify-content: space-between; gap: .8rem; height: calc(var(--bar-h) + env(safe-area-inset-bottom));
+  padding: 0 var(--gutter) env(safe-area-inset-bottom); background: var(--surface); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform 300ms var(--out); }
+.bar.on { transform: none; }
+/* a bar that is not showing is hidden for real, so nothing reads it behind the page (built in, 12 Nov 2026) */
+.bar:not(.on), .bar.off { visibility: hidden; }
+.bar .p { font-size: var(--t-1); line-height: 1.25; margin: 0; color: var(--soft); }
+.bar .p b { color: var(--ink); font: 700 var(--t1)/1 var(--font-head); display: block; }
+.bar .btn { min-height: 46px; padding: 0 1.2rem; }
+@media (max-width: 760px) { .bar { display: flex; } body { --pad-bar: var(--bar-h); } }
+@media (prefers-reduced-motion: reduce) { .rev, .rev.in { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important; } }
+
+/* ── BELOW HERE: this business only. Its opening, its signature moment, its
+   sections. Nothing here is copied from another site. ── */
+
+/* parts made to the rules (12 Nov 2026): facts and words over a photo */
+/* facts under the button (3v.14): every item carries its own dot, so a wrapped line never starts with one (3a.8) */
+.btn-facts { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); list-style: none; padding: 0; margin: var(--s4) 0 0; color: var(--ink); font-size: var(--t0); }
+.btn-facts li { position: relative; padding-left: 14px; white-space: nowrap; }   /* one text run, so a price's sign stays with its number */
+.btn-facts li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+/* words over a photo or film (5b.3): a tight shade only behind the words, kept clear of the button below; on a phone
+   the block is only as wide as its words, so the photo stays at least 60% clear (check-photo-clear) */
+.over { position: relative; z-index: 2; width: fit-content; max-width: min(34rem, 100%); }
+.over::before { content: ""; position: absolute; z-index: -1; inset: -14px -16px; border-radius: var(--r); background: color-mix(in srgb, var(--ground) 92%, transparent); pointer-events: none; }
+.over h1, .over h2 { margin-bottom: var(--s3); }
+.over .btn { margin-top: var(--s3); }
+@media (max-width: 860px) { .over::before { inset: -10px -12px; } .over .lede, .over .ln { display: none; } }
+
+/* the slides opening (sitekit.opening_slides, slides.js; 12 Nov 2026). Every placement here is a rule built in:
+   words on a tight shade at the left, kept off the film once it plays (3h.25); the big word per slide moves with its
+   slide, laptop only; the phone bar waits for the film's end; on a phone the end is the business's own photo whole. */
+.film.slides { position: relative; }
+.film.slides .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--ground); }
+.film.slides .track { position: absolute; inset: 0; will-change: transform; }
+.film.slides .slide { position: absolute; left: 0; right: 0; height: 100%; overflow: hidden; background: var(--ground); }
+.film.slides .slide video, .film.slides .slide img.still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film.slides .over { position: absolute; left: var(--gutter); top: 50%; transform: translateY(-40%); transition: opacity 420ms var(--out), transform 420ms var(--out); }
+.film.slides .over h1 { font-size: var(--t5); line-height: 1.02; }
+.film.slides .over .ln { font-size: var(--t1); margin: var(--s4) 0 var(--s5); max-width: 30rem; }
+.film.slides.c2 .w0 { opacity: 0; transform: translateY(-46%); pointer-events: none; }
+.film.slides .w-end { top: auto; bottom: 14svh; transform: none; opacity: 0; pointer-events: none; }
+.film.slides.at-end .w-end { opacity: 1; pointer-events: auto; }
+.film.slides.at-end .chap { opacity: 0; }   /* the closing card takes the last slide's place, never sits on its caption */
+.film.slides .w-end h2 { font-size: var(--t4); }
+.film.slides .chap { position: absolute; z-index: 2; left: var(--gutter); bottom: 9svh; margin: 0; padding: var(--s2) var(--s4); border-radius: var(--r); background: color-mix(in srgb, var(--ground) 90%, transparent); transition: opacity 360ms var(--out); }
+.film.slides .chap b { display: block; font: 600 var(--t3)/1 var(--font-head); color: var(--accent); }
+.film.slides .chap span { display: block; margin-top: var(--s1); font-size: var(--t-1); font-weight: 600; }
+.film.slides:not(.c2) .slide:first-child .chap { opacity: 0; }
+.film.slides .end-photo { display: none; }
+.bar.in-film { visibility: hidden; transform: translateY(110%); }
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .film.slides .over { top: calc(var(--top-h) + var(--s4)); transform: none; max-width: calc(100% - 2 * var(--gutter)); }
+  .film.slides .over h1 { font-size: clamp(1.6rem, 7.6vw, 2.4rem); }
+  .film.slides.c2 .w0 { transform: translateY(-8px); }
+  .film.slides .chap, .film.slides .over.w0, .film.slides .w-end { top: calc(50% + 2.6vw + 20px); bottom: auto; transform: none; }   /* the film at the top under the menu bar, the words on the ground under it (3aa.14, 3aa.16) */
+  .film.slides .w-end { top: calc(var(--top-h) + var(--s6)); bottom: auto; }
+  .film.slides .slide img.still, .film.slides .slide video { object-fit: contain; }   /* the whole film and the last photo on the page ground, never cut down (clipchain pads them; 3aa.14) */
+  .film.slides.on-last .w-end { opacity: 1; pointer-events: auto; }
+
+  .film.slides.at-end .end-photo { opacity: 1; }
+  .film.slides .end-photo img { width: calc(100% - 2 * var(--gutter)); height: auto; border-radius: var(--r); }
+}
+@media (max-width: 860px) and (max-height: 700px) { .film.slides .over h1 { font-size: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .film.slides .w0, .film.slides.c2 .w0 { opacity: 1 !important; transform: none !important; pointer-events: auto; }
+  .film.slides .chap, .film.slides .w-end { display: none; }
+  .film.slides .over { top: calc(var(--top-h) + var(--s5)); }
+}
+
+/* the shop (sitekit.shop_page, catalog.js, shop.js; 12 Nov 2026, tested on Gremier Coffee) */
+/* the price bold beside its size, the old price struck through */
+.pr-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .5rem; margin: .3rem 0 0; }
+.pr { font: 600 var(--t1)/1 var(--font-body); color: var(--ink); white-space: nowrap; }
+.pr-row s { color: var(--soft); font-size: var(--t0); }
+.pr-row .unit { color: var(--soft); font-size: var(--t0); }
+.hint { color: var(--soft); font-size: var(--t-1); line-height: 1.55; margin: var(--s3) 0 0; }
+
+/* product cards (sitekit.card): name, the price bold beside its size, Add; a stripe of the item's own colour grows on hover */
+.cards { list-style: none; padding: 0; margin: var(--s7) 0 0; display: grid; gap: var(--s6) var(--s5); }
+.cards.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pc { --stripe: var(--accent); position: relative; display: flex; flex-direction: column; min-width: 0; }
+.pc-a { display: block; flex: 1; text-decoration: none; color: var(--ink); }
+.pc-ph { display: block; position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r); background: var(--surface); }
+.pc-ph img { width: 100%; height: 100%; }
+.pc-ph::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--stripe); transform: scaleX(.18); transform-origin: left; transition: transform 380ms var(--out); }
+.pc-a:hover .pc-ph::after, .pc-a:focus-visible .pc-ph::after { transform: none; }
+.pc-t { display: block; margin-top: var(--s3); }
+.pc-t b { display: block; font: 600 var(--t0)/1.3 var(--font-body); }
+.pc .btn-sm { align-self: flex-start; margin-top: var(--s3); }
+@media (max-width: 1100px) { .cards.five { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cards.five, .cards.four { grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s3); } .pr { font-size: var(--t0); } }
+
+/* shop: chips, groups, the product sheet */
+.chips { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.chip { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border: 1.5px solid var(--line); background: var(--ground); color: var(--ink); border-radius: var(--r); font: 600 var(--t0)/1 var(--font-body); cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"], .chip:has(input:checked) { border-color: var(--ink); background: var(--ink); color: var(--ground); }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.filters { position: sticky; top: var(--top-h); z-index: 5; background: var(--ground); padding: var(--s3) 0; margin-top: var(--s6); border-bottom: 1px solid var(--line); }
+.filters .chips { margin: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.filters .chip { white-space: nowrap; flex: none; }
+.grp { margin-top: var(--s8); scroll-margin-top: calc(var(--top-h) + 80px); }
+.grp > h2 { font-size: var(--t3); border-bottom: 1px solid var(--line); padding-bottom: var(--s3); }
+.grp .cards { margin-top: var(--s5); }
+.sheet { width: min(64rem, 100vw - 2 * var(--gutter)); max-width: none; max-height: min(92svh, 52rem); padding: 0; border: 0; border-radius: var(--r); background: var(--ground); color: var(--ink); box-shadow: 0 3px 30px rgba(28, 20, 16, .2); overflow: auto; }
+.sheet::backdrop { background: rgba(28, 20, 16, .5); }
+.sheet[open] { animation: sheet-in 320ms var(--out); }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(16px); } }
+.sh-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: var(--s6); padding: var(--s6) var(--s6) 0; }
+.sh-ph { margin: 0; align-self: start; }
+.sh-ph img { width: 100%; height: auto; border-radius: var(--r); }
+.sh-close { position: absolute; top: var(--s3); right: var(--s3); width: 44px; height: 44px; border-radius: var(--r); border: 1.5px solid var(--line); background: var(--ground); color: var(--ink); font-size: var(--t1); cursor: pointer; z-index: 2; }
+.sh-close:hover { border-color: var(--ink); }
+.sheet h2 { font-size: var(--t3); padding-right: var(--s8); }
+.sheet .desc { color: var(--soft); margin: var(--s4) 0 0; }
+.buy { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-top: var(--s5); padding-block: var(--s4); background: var(--ground); border-top: 1px solid var(--line); }
+.step { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: var(--r); }
+.step button { width: 44px; height: 44px; border: 0; background: none; font-size: var(--t1); cursor: pointer; color: var(--ink); }
+.step output { min-width: 2ch; text-align: center; font-weight: 600; }
+.step.sm button { width: 40px; height: 40px; }
+.grab { display: none; }
+@media (max-width: 760px) {
+  .sheet { width: 100vw; max-height: 90svh; margin: auto 0 0; border-radius: var(--r) var(--r) 0 0; }
+  .sheet[open] { animation-name: sheet-up; }
+  .sh-in { grid-template-columns: 1fr; padding: var(--s5) var(--gutter) env(safe-area-inset-bottom); gap: var(--s4); }
+  .sh-ph img { max-height: 34svh; width: auto; margin: 0 auto; }
+  .grab { display: block; width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: var(--s2) auto 0; }
+}
+@keyframes sheet-up { from { transform: translateY(40%); } }
+
+/* the order, in three steps */
+.osteps { list-style: none; padding: 0; margin: 0 0 var(--s5); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
+.osteps button { border: 0; background: none; padding: var(--s2) 0; font: 600 var(--t0)/1.2 var(--font-body); color: var(--soft); cursor: default; border-bottom: 2px solid transparent; min-height: 40px; transition: color 100ms, border-color 100ms; }
+.osteps .is-now button { color: var(--ink); border-bottom-color: var(--accent); }
+.osteps .is-done button { color: var(--ink); cursor: pointer; }
+.blist, .sum ul { list-style: none; padding: 0; margin: var(--s4) 0 0; }
+.bl { display: flex; justify-content: space-between; gap: var(--s3); align-items: center; padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+.bl > span:first-child { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.bl-r { display: flex; align-items: center; gap: var(--s2); font-weight: 600; white-space: nowrap; }
+.rm { width: 40px; height: 40px; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: var(--r); background: var(--ground); color: var(--ink); cursor: pointer; }
+.rm:hover { border-color: var(--ink); }
+.sum h3 { font-size: var(--t2); }
+.sum ul li { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s1) 0; font-size: var(--t-1); }
+.total { display: flex; justify-content: space-between; margin: var(--s4) 0; padding-top: var(--s3); border-top: 1px solid var(--line); font: 600 var(--t1)/1 var(--font-body); }
+.sum .btn { width: 100%; }
+.sum .btn.idle { opacity: .8; }
+.back { margin-top: var(--s2); width: 100%; min-height: 44px; border: 1.5px solid var(--line); background: var(--ground); border-radius: var(--r); font: 600 var(--t0)/1 var(--font-body); cursor: pointer; color: var(--ink); }
+.note, .sent { color: var(--soft); font-size: var(--t-1); margin: var(--s3) 0 0; }
+.sent { color: var(--ink); font-weight: 600; }
+.keep { margin-top: var(--s3); }
+.ful { display: flex; gap: var(--s2); }
+.toast { position: fixed; left: 50%; bottom: calc(var(--pad-bar, 0px) + 20px); width: max-content; max-width: 92vw; z-index: 40; display: flex; gap: var(--s2); align-items: center; padding: var(--s3) var(--s5);
+  background: var(--ink); color: var(--ground); border-radius: var(--r); font-weight: 600; transform: translate(-50%, 140%); opacity: 0; transition: transform 300ms var(--out), opacity 300ms; pointer-events: none; }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+.toast .tk::before { content: "\2713"; }
+
+.addon { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s3) var(--s4); align-items: center; margin-top: var(--s5); padding: var(--s4); border: 1px dashed var(--line); border-radius: var(--r); background: var(--ground); }
+.addon img { width: 96px; height: 64px; border-radius: 8px; object-fit: cover; }
+.addon p { margin: 0; } .addon p b { display: block; }
+.addon-b { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s4); }
+.off { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--ink); color: var(--ground); font: 600 var(--t-1)/1.4 var(--font-body); }
+
+/* order steps answer when pointed at (3e.9) */
+.osteps button:hover { color: var(--ink); border-bottom-color: var(--line); }
+.osteps .is-now button:hover { border-bottom-color: var(--soft); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* review 12 Nov (rules 3s.27, same thing same place): every card name holds two lines, so prices and Add line up across a row */
+.pc-t b { min-height: 2.6em; }
+/* the top Add button wraps cleanly when it is long, the price kept with its sign */
+.st-top .btn-line { white-space: normal; height: auto; min-height: 44px; padding-block: var(--s2); text-align: left; line-height: 1.3; }
+.st-top .btn-line .sym { margin-left: .25em; }
+/* review 12 Nov: on a phone every price row holds two lines, so a struck price and its badge never push Add lower than the card beside it */
+@media (max-width: 560px) { .pc-t .pr-row { min-height: 3.2em; align-content: flex-start; } }
+
+/* lessons from past reviews (rules 3aa.25): a plain link in running text is in the site's ink, underlined, never the
+   browser's blue (Aaron, on tan); any element jumped to by a link stops clear of the fixed menu bar (Aaron's booking
+   steps scrolled under the header) */
+p a:not([class]), li a:not([class]) { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+[id] { scroll-margin-top: calc(var(--top-h) + 16px); }
+
+/* a window narrower than 16:10 (a small laptop, a browser not full screen) never crops the film's sides: the whole
+   film on the page's own ground (rules 3aa.14; Tzvi 12 Nov 2026: "its still zoomed in" on his laptop) */
+@media (min-width: 761px) and (max-aspect-ratio: 8/5) {
+  .film.slides .slide video, .film.slides .slide img.still { object-fit: contain; }
+  .film.slides .slide { background: var(--ground); }
+}
+
+.film.slides .slide.early .chap { opacity: 0; }   /* the word waits for its own scene (3aa.20) */
+
+/* ── The shop layout (shop research, 13 Nov 2026). shopkit.shop_page() writes #cat's size; shop.js keeps it right for
+   the live list. size-s: up to 6 products, big cards. size-m: 7 to 40, rows like the food apps (words, then the photo,
+   Add under the price). size-l: more than 40, two to a row, with search, sort and Show more. ── */
+.pc[hidden], .grp[hidden] { display: none; }
+.step button, .chip, .pc .btn-sm { touch-action: manipulation; }
+.pc-step { align-self: flex-start; margin-top: var(--s3); }
+.pc-step output { min-width: 2.4ch; }
+
+/* up to 6: one big card per row on a phone, three across on a laptop */
+.size-s .cards.four { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .size-s .cards.four { grid-template-columns: 1fr; gap: var(--s6); } .size-s .pc-t b { min-height: 0; } }
+
+/* 7 to 40: rows, the photo at the end, Add under the words */
+@media (max-width: 760px) {
+  .size-m .cards.four { grid-template-columns: 1fr; gap: 0; }
+  .size-m .pc { display: block; padding: var(--s4) 0; border-bottom: 1px solid var(--line); }
+  .size-m .pc-a { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: var(--s4); align-items: start; }
+  .size-m .pc-ph { grid-column: 2; grid-row: 1; aspect-ratio: 1; }
+  .size-m .pc-ph img { object-fit: cover; }
+  .size-m .pc-t { grid-column: 1; grid-row: 1; margin: 0; padding-bottom: 56px; }
+  .size-m .pc-t b, .size-m .pc-t .pr-row { min-height: 0; }
+  .size-m .pc > .btn-sm, .size-m .pc > .pc-step { position: absolute; inset-inline-start: 0; bottom: var(--s4); margin: 0; }
+  .size-m .pc-ph::after { display: none; }
+}
+
+/* the category row, its "All" button, and the kind you are in */
+.filters[hidden] { display: none; }
+.chip.is-on { border-color: var(--ink); background: var(--ink); color: var(--ground); }
+.chip-all { gap: var(--s2); }
+.kinds .sh-in { display: block; padding: var(--s6) var(--gutter) var(--s7); }
+.kinds-l { list-style: none; padding: 0; margin: var(--s5) 0 0; }
+.kinds-l button { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); width: 100%; min-height: 52px; padding: 0 var(--s2);
+  border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: 600 var(--t0)/1.3 var(--font-body); text-align: start; cursor: pointer; }
+.kinds-l button[aria-current] { color: var(--accent); }
+.kinds-l .n { color: var(--soft); font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* search (20 or more), sort and sold out (more than 40) */
+.shop-tools { display: grid; gap: var(--s3); margin-top: var(--s6); max-width: 40rem; }
+.shop-tools + .filters { margin-top: var(--s3); }
+.shop-q, .shop-sort { font-size: 16px; min-height: 48px; width: 100%; }   /* 16px: a phone does not zoom in on it */
+.tools-row { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
+.tools-row .shop-sort { width: auto; flex: 1 1 12rem; max-width: 20rem; }
+.no-res { margin: var(--s7) 0 0; font-size: var(--t1); }
+.no-res a { color: var(--accent); }
+.more { display: flex; margin: var(--s7) auto 0; }
+
+/* "Most ordered": one row you swipe */
+.cards.rail { display: flex; overflow-x: auto; gap: var(--s4); scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 2px; }
+.cards.rail .pc { flex: 0 0 min(46%, 15rem); scroll-snap-align: start; }
+.size-m .cards.rail .pc { display: flex; padding: 0; border: 0; }
+.size-m .cards.rail .pc-a { display: block; }
+.size-m .cards.rail .pc-ph { aspect-ratio: 3 / 2; }
+.size-m .cards.rail .pc-t { padding-bottom: 0; margin-top: var(--s3); }
+.size-m .cards.rail .pc > .btn-sm, .size-m .cards.rail .pc > .pc-step { position: static; margin-top: var(--s3); }
+
+/* an empty basket is one line; the steps come once something is in it */
+.o-empty { display: none; }
+body:not(.no-js) #order.is-empty .o-empty { display: block; font-size: var(--t1); color: var(--soft); }
+body:not(.no-js) #order.is-empty .osteps, body:not(.no-js) #order.is-empty .form { display: none; }
+
+/* ══ Cakes by Tova (CONCEPT.md, BRAND.md); kept in gen/tova.css and joined onto site.css by gen/build.py ══ */
+body { font-synthesis: weight; }
+main { overflow-x: clip; }   /* the side-slide reveal starts 28 px to the right: never a sideways scroll */
+.filters .chip:hover, .filters .chip:focus-visible { border-color: var(--accent); background: var(--surface); color: var(--ink); }
+h1, h2, h3 { font-weight: 400; letter-spacing: -.005em; }
+.sym { font-size: max(13px, .7em); }
+body a.lnk, body .lnk { color: var(--ink); text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+body a.lnk:hover { color: var(--lav); }
+.btn-sm { min-height: 44px; padding: 0 var(--s4); font-size: var(--t0); }
+/* CBT-B1: a row of small piped scallops rises along the button's lower rim when pointed at (from her piped borders) */
+.btn { position: relative; overflow: hidden; box-shadow: 0 3px 30px -12px color-mix(in srgb, var(--accent) 60%, transparent); }
+.btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; pointer-events: none;
+  background: radial-gradient(circle at 6px 8px, rgba(255, 255, 255, .55) 5px, transparent 5.5px) 0 0 / 12px 8px repeat-x; transition: transform 220ms var(--out); }
+.btn:hover::after, .btn:focus-visible::after { transform: translateY(-8px); }
+/* the touch: her card's charcoal ribbon with a notched end, for small labels and the basket count */
+.ribbon, .count { position: relative; display: inline-block; background: var(--ink); color: var(--ground); clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%); }
+.ribbon { padding: var(--s1) var(--s5) var(--s1) var(--s3); font-size: var(--t-1); margin: 0 0 var(--s4); border-radius: 3px 0 0 3px; }
+.count { border-radius: 3px 0 0 3px; padding: 0 12px 0 6px; }
+/* CBT-R1: a block slides a short way in from its own side, like a tray onto a shelf */
+.rev { opacity: 0; transform: translateX(28px); transition: opacity 520ms var(--out), transform 520ms var(--out); }
+.rev.in { opacity: 1; transform: none; }
+/* CBT-T1: a thin raspberry frame draws in round a product photo when pointed at; the photo never moves */
+.pc-ph { aspect-ratio: 3 / 4; }
+.pc-ph img { object-fit: cover; }
+.pc-ph::after { inset: 0; height: auto; background: none; border: 0 solid var(--accent); border-radius: var(--r); transform: none; transition: border-width 240ms var(--out); }
+.pc-a:hover .pc-ph::after, .pc-a:focus-visible .pc-ph::after { transform: none; border-width: 4px; }
+.sh-ph img { aspect-ratio: 3 / 4; object-fit: cover; }
+.sh-opts { margin-top: var(--s4); }
+.sh-opts .chip[aria-checked="true"] { border-color: var(--ink); background: var(--ink); color: var(--ground); }
+
+/* ── the rack (CBT-X1): the open tray's picture fills the screen (3h.1). 19 Nov 2026, beside the reference bakeries:
+   her re-lit photo sits whole at the right, extended on its plain cream cloth, and the words stand on that cloth with
+   no panel over the bake (3ag.4) ── */
+.rack { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: var(--ground); }
+.pics { position: absolute; inset: var(--top-h) 0 0; }
+.pic { position: absolute; inset: 0; display: block; opacity: 0; transform: translateX(4%); transition: opacity 520ms var(--out), transform 760ms var(--out); }
+.pic.on { opacity: 1; transform: none; z-index: 2; }
+.pic.was { opacity: 1; transform: none; z-index: 1; transition: none; }
+.pic img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.rack .wrap { position: relative; z-index: 3; width: 100%; padding-top: var(--top-h); }
+.rk-words { max-width: min(32rem, 34vw); }   /* on the plain oak, clear of her challah (styled opening, 20 Nov 2026) */
+.rk-words h1 { font-size: var(--t5); line-height: 1.02; animation: arrive 600ms var(--out) both; }
+.rk-line { font-size: var(--t1); line-height: 1.45; color: var(--ink); margin: var(--s4) 0 var(--s4); min-height: 2.9em; animation: arrive 600ms 150ms var(--out) both; }
+.rk-rack { display: grid; gap: 0; margin: 0 0 var(--s5); animation: arrive 600ms 300ms var(--out) both; }
+.rk-words .btn { animation: arrive 600ms 450ms var(--out) both; }
+.rk-words .btn-facts { animation: arrive 600ms 550ms var(--out) both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(14px); } }
+/* each menu's name is big words (3g.18); the open one in ink with its paper tag, the others soft until pointed at */
+.edge-h { margin: 0; font-size: var(--h); }
+.edge { display: block; width: 100%; min-height: 52px; padding: 0; border: 0; background: none; color: #3D3437; font: 400 var(--h)/1.15 var(--font-head); text-align: left; cursor: pointer;
+  transition: color 160ms, transform 300ms var(--out); }
+.edge:hover, .edge:focus-visible { color: var(--accent); transform: translateX(6px); }
+.tray.open .edge { color: var(--ink); }
+.tray.open .edge:hover, .tray.open .edge:focus-visible { color: var(--accent); }
+.tray.open .edge:active { color: var(--accent); transform: translateX(14px); }
+.tag { display: none; margin: var(--s1) 0 var(--s2) 10px; font: 600 var(--t0)/1.3 var(--font-body); color: var(--ink); }
+.tag .what { display: block; font-weight: 400; font-size: var(--t-1); color: var(--soft); }
+.tray.open .tag { display: block; animation: tag 450ms var(--out) both; }
+@keyframes tag { from { opacity: 0; transform: rotate(-4deg) translateY(-6px); } }
+@media (max-width: 860px) {
+  /* a phone: her challah above, then the one headline, its line and the button, all on the first screen (3ah.1) */
+  .rack { display: block; min-height: 0; padding-top: var(--top-h); }
+  .pics { position: relative; inset: auto; height: 56svh; overflow: hidden; }
+  .pic img { object-position: center top; }
+  .rack .wrap { position: static; padding-top: var(--s4); padding-bottom: var(--s5); }
+  .rk-words { max-width: none; }
+  .rk-words .ribbon { display: none; }
+  .rk-words .btn-facts { margin-top: var(--s3); }
+  .rk-words h1 { font-size: var(--t4); line-height: 1.05; animation: none; }
+  .rk-line { font-size: var(--t0); min-height: 0; margin: var(--s2) 0 var(--s3); }
+}
+/* a short phone: her photo whole above, the words under it */
+@media (max-width: 860px) and (max-height: 760px) {
+  .pics { height: calc(100svh - var(--top-h) - 250px); }
+  .pic img { object-fit: contain; object-position: center; }
+}
+@media (prefers-reduced-motion: reduce) { .rk-words h1, .rk-line, .rk-words .btn, .rk-words .btn-facts, .rk-rack, .tray.open .tag { animation: none; } .pic, .edge { transition: none; } }
+
+/* ── contact ── */
+.c-sec { padding-top: var(--s6); }
+.c-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s8); align-items: start; }
+.reach { list-style: none; padding: 0; margin: 0; }
+.reach li { padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+.reach b { display: block; font: 400 var(--t1)/1.2 var(--font-head); margin-bottom: var(--s1); }
+.reach p { margin: var(--s1) 0 0; color: var(--soft); }
+.c-ph { margin: 0; } .c-ph img { width: 100%; height: auto; border-radius: var(--r); }
+@media (max-width: 860px) { .c-grid { grid-template-columns: 1fr; gap: var(--s6); } }
+/* one solid action per screen (3b.3): the cards' Add is the outline button; the sheet's Add and Send stay solid */
+.pc .btn-sm { background: transparent; color: var(--ink); border: 2px solid var(--ink); box-shadow: none; }
+.pc .btn-sm:hover, .pc .btn-sm:focus-visible { background: var(--ink); color: var(--ground); filter: none; }
+.pc .btn-sm::after { display: none; }
+.st-top .btn-line { white-space: normal; text-align: left; min-height: 44px; padding-block: var(--s2); }
+/* the sheet's photo fits the dialog on a short laptop (review, 17 Nov) */
+.sh-ph img { max-height: min(62svh, 40rem); width: auto; max-width: 100%; margin-inline: auto; }
+@media (max-width: 860px) { .sh-ph img { max-height: 34svh; } }
+/* a short laptop: the opening's words stay on one screen beside the photo */
+@media (min-width: 861px) and (max-height: 800px) {
+  .rk-top .ribbon { display: none; }
+}
+@media (min-width: 861px) and (max-height: 720px) {
+  .edge-h, .edge { font-size: 2rem; } .edge { min-height: 44px; }
+  .rk-line { display: none; }
+  .rk-words h1 { margin-bottom: var(--s4); }
+  .tag .what { display: none; }
+  .rk-rack { margin-bottom: var(--s3); }
+}
+/* the birthday cake card shows her letter cake (p23), re-lit, at full size (20 Nov 2026): the one cake cut from her
+   small collage was 134 px wide and could not be shown big (3ah.2, 3ah.3) */
+
+/* on the photo's cloth the small words are ink, not the soft grey (readable, 19 Nov) */
+.rack .tag .what { color: var(--ink); }
+
+/* a shop opens on its products (rules 3ah.3, 20 Nov 2026): a one-line title and its line, then the cards, in the top half */
+body[data-page="shop"] .page-head, body[data-page="gifts"] .page-head { padding-top: calc(var(--top-h) + var(--s6)); }
+body[data-page="shop"] .page-head h1, body[data-page="gifts"] .page-head h1 { font-size: var(--t4); }
+body[data-page="shop"] #filters, body[data-page="gifts"] #filters { margin-top: var(--s4); }
+
+/* the judge, 20 Nov 2026 (3.5 of 5): the headline and its button carry the first screen; the shop's six bakes sit three
+   to a row with no row left half empty, names and prices big */
+.rk-words .btn { min-height: 56px; padding: 0 var(--s6); font-size: var(--t1); }
+@media (min-width: 861px) { body[data-page="shop"] .cards.four { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6) var(--s5); } }
+.pc-t b { font: 400 var(--t1)/1.25 var(--font-head); min-height: 0; }
+.pc-t .pr { font-size: var(--t1); font-weight: 700; }
+.pc .btn-sm { border-width: 2px; font-weight: 600; }
+
+/* the shop's featured product (shopkit featured=True, rules 3ah.3, 20 Nov 2026): the page opens as one big photo of the
+   popular item, as tall as the screen allows, beside the page title and the item's name, price, line and Add, as the
+   Baked Fresh reference opens its shop */
+.feat-head { padding-top: calc(var(--top-h) + var(--s4)); }
+.feat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s7); align-items: center; }
+.feat-ph { display: block; border-radius: var(--r); overflow: hidden; }
+.feat-ph img { display: block; height: calc(100svh - var(--top-h) - var(--s8)); max-height: 760px; width: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 500ms var(--out, ease); }
+.feat-ph:hover img { transform: scale(1.03); }
+.feat-t h1 { margin: 0; }
+.feat-i { margin-top: var(--s6); padding-top: var(--s5); border-top: 1px solid var(--line); }
+.feat-k { margin: 0 0 var(--s2); color: var(--soft); font-size: var(--t-1); letter-spacing: .04em; text-transform: uppercase; }
+.feat h2 { margin: 0; font-size: var(--t3); line-height: 1.1; }
+.feat .pr-row { font-size: var(--t1); margin: var(--s2) 0; }
+.feat-d { margin: 0 0 var(--s4); color: var(--soft); max-width: 30rem; }
+@media (max-width: 760px) {
+  .feat { grid-template-columns: 1fr; gap: var(--s4); }
+  .feat-ph { justify-self: center; }   /* the photo whole, never cropped to the phone's width (check-fits) */
+  .feat-ph img { height: 44svh; }
+}
+@media (prefers-reduced-motion: reduce) { .feat-ph img { transition: none; } }
+
+/* ── the opening, from the Cake Truffle reference (Tzvi, 21 Nov 2026: "Yes, use them"): her letter cake side-lit on a
+   dark chocolate ground; a headline with a feeling and the offers in the line under it (3ah.1); words in cream ── */
+.rack { background: #3B2722; }
+.rack .pic img { object-position: right center; }
+.rack .rk-words h1, .rack .btn-facts li { color: #FBF4EC; }
+.rack .rk-line { color: #EADBD3; font-size: var(--t1); max-width: 26rem; }
+.rack .ribbon, .rk-words .ribbon { color: #E9DFDA; }
+.rack .btn-facts li::before { background: #E9B9C6; }
+.rack .rk-words h1 { font-size: clamp(3rem, 2rem + 4.6vw, 5.6rem); line-height: .98; letter-spacing: -.015em; }
+@media (max-width: 860px) {
+  .pics { height: auto; }
+  .rack .pic { position: relative; inset: auto; transform: none; }   /* the photo keeps its height on a phone */
+  .rack .pic img { object-fit: contain; object-position: center; height: auto; aspect-ratio: 1000 / 942; }
+  .rack .rk-words h1 { font-size: var(--t5); }
+}
+@media (max-width: 860px) and (max-height: 760px) { .pics { height: auto; } }
+section.rack .rk-words .ribbon { color: #E9DFDA; }
+/* the wow (Tzvi, 21 Nov 2026: "maybe add a wow"): the cake waits in the dark and a soft side light sweeps across to
+   reveal it as the words arrive, once, about 1.8 s; still under reduced motion */
+.rack .pics::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: radial-gradient(ellipse 45% 70% at var(--lx, 72%) 50%, transparent 0 40%, rgba(20, 12, 10, .92) 75%);
+  animation: sweep 1800ms cubic-bezier(.22, 1, .36, 1) both; }
+@property --lx { syntax: '<percentage>'; inherits: false; initial-value: 72%; }
+@keyframes sweep { 0% { --lx: -20%; opacity: 1; } 70% { --lx: 72%; opacity: 1; } 100% { --lx: 72%; opacity: 0; } }
+@media (max-width: 860px) { .rack .pics::after { background: radial-gradient(ellipse 70% 55% at 50% var(--lx, 50%), transparent 0 40%, rgba(20, 12, 10, .92) 75%); } }
+@media (prefers-reduced-motion: reduce) { .rack .pics::after { display: none; } }
+
+/* ── the split opening (Tzvi, 23 Nov 2026: "B, split opening", of three first screens): her name fills the screen, splits
+   along a thin pink line and the halves open onto her cake (0.5 s wait, 1.1 s open); the words then arrive 70 ms apart.
+   It replaces the light sweep. Off under reduced motion: the cake and words show at once. ── */
+.rack .pics::after { display: none; }
+.rack .split { position: absolute; left: 0; right: 0; z-index: 4; background: #2A1B17; display: flex; justify-content: center; overflow: hidden;
+  transition: transform 1100ms cubic-bezier(.7, 0, .2, 1) 500ms, opacity 300ms ease-out 1500ms; }
+.rack .split span { font: 400 clamp(3rem, 10vw, 9rem)/1 var(--font-head); color: #FBF4EC; white-space: nowrap; }
+.rack .split.top { top: var(--top-h); height: calc(50% - var(--top-h) / 2); align-items: flex-end; border-bottom: 1px solid #E9B9C6; }
+.rack .split.top span { transform: translateY(50%); }
+.rack .split.bot { bottom: 0; height: calc(50% - var(--top-h) / 2); align-items: flex-start; }
+.rack .split.bot span { transform: translateY(-50%); }
+.rack.open .split.top { transform: translateY(-101%); opacity: 0; }
+.rack.open .split.bot { transform: translateY(101%); opacity: 0; }
+.rack .rk-words > * { animation: none; opacity: 0; transform: translateY(12px); transition: opacity 500ms ease-out, transform 500ms ease-out; }
+.rack.open .rk-words > * { opacity: 1; transform: none; }
+.rack.open .rk-words > :nth-child(1) { transition-delay: 1300ms; } .rack.open .rk-words > :nth-child(2) { transition-delay: 1370ms; }
+.rack.open .rk-words > :nth-child(3) { transition-delay: 1440ms; } .rack.open .rk-words > :nth-child(4) { transition-delay: 1510ms; }
+@media (max-width: 860px) {
+  .rack .split.top, .rack .split.bot { height: calc(50vw * .942); }
+  .rack .split.bot { top: calc(var(--top-h) + 50vw * .942); bottom: auto; }
+  .rack .split span { font-size: 13vw; }
+}
+@media (prefers-reduced-motion: reduce) { .rack .split { display: none; } .rack .rk-words > * { opacity: 1; transform: none; transition: none; } }
+.no-js .rack .split { display: none; } .no-js .rack .rk-words > * { opacity: 1; transform: none; }   /* no script: cake and words at once */
+
+/* (ported from the test copy to her site, 23 Nov 2026; the opening's own timing is the split opening's, above) */
+/* ── Motion pass (Emil Kowalski's skills, 21 Nov 2026): strong ease-out, short, staggered once, press feedback, hover only
+   where a pointer exists, gentler (opacity only) under reduced motion. See MOTION.md. ── */
+:root { --ease-out-s: cubic-bezier(.23, 1, .32, 1); --ease-drawer: cubic-bezier(.32, .72, 0, 1); }
+
+/* entrances: shorter and a smaller step than 520ms / 28px; the hero's five parts arrive as one wave, 70ms apart */
+.rev { transform: translateX(12px); transition: opacity 300ms var(--ease-out-s), transform 300ms var(--ease-out-s); }
+
+/* cards come in as a short wave, not together: the weekly flyer on scroll (home.js), the shop's cards on load */
+.flyer.mo-pre:not(.in) .fb { opacity: 0; transform: translateY(12px); }
+.flyer.mo-pre.in .fb { animation: card-in 300ms var(--ease-out-s) backwards; }
+.flyer.mo-pre.in .fb:nth-child(2) { animation-delay: 60ms; } .flyer.mo-pre.in .fb:nth-child(3) { animation-delay: 120ms; }
+.flyer.mo-pre.in .fb:nth-child(n+4) { animation-delay: 160ms; }
+.cards .pc { animation: card-in 280ms var(--ease-out-s) both; }
+.cards .pc:nth-child(2) { animation-delay: 35ms; } .cards .pc:nth-child(3) { animation-delay: 70ms; } .cards .pc:nth-child(4) { animation-delay: 105ms; }
+.cards .pc:nth-child(5) { animation-delay: 140ms; } .cards .pc:nth-child(n+6) { animation-delay: 170ms; }
+@keyframes card-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* occasion chooser: the photo eases in from a touch larger; the list rows and button arrive in a short wave (the panel
+   itself no longer moves, so there is one layer of entrance, not two) */
+.oc-ph { transform: scale(1.04); transition: opacity 280ms var(--ease-out-s), transform 300ms var(--ease-out-s); }
+.oc-ph.on { transform: none; }
+.oc-p { animation: none; }
+.oc-p .oc-l li { animation: ocin 240ms var(--ease-out-s) both; }
+.oc-p .oc-l li:nth-child(2) { animation-delay: 40ms; } .oc-p .oc-l li:nth-child(3) { animation-delay: 80ms; }
+.oc-p > .btn { animation: ocin 240ms 120ms var(--ease-out-s) both; }
+.oc-t { transition: color 160ms; }
+.oc-t:active img { transform: scale(.97); }
+.oc-t[aria-selected="true"] img { transform: translateY(-3px); }
+
+/* hover: only where there is a hover (a touch tap no longer leaves a card lifted); product photos ease in a little */
+@media (hover: hover) and (pointer: fine) {
+  .pc-ph img { transition: transform 260ms var(--ease-out-s); }
+  .pc-a:hover .pc-ph img { transform: scale(1.03); }
+}
+@media (hover: none) { .fb:hover { transform: none; box-shadow: none; } .fb:hover img.fb-cut { transform: none; } .oc-t:hover img { transform: none; } }
+.chip { transition: background-color 160ms, border-color 160ms, color 160ms, transform 140ms var(--ease-out-s); }
+.chip:active { transform: scale(.97); }
+.fb-a:active img.fb-ph { transform: scale(.985); }
+.fb-a img.fb-ph { transition: transform 200ms var(--ease-out-s); }
+
+/* the product sheet: a modal stays centred (it scales up from .96 with a fade, 240ms); a phone sheet slides up on the
+   drawer curve; the dark backdrop fades; it also eases out when closed where the browser can animate a dialog's exit */
+.sheet[open] { animation: sheet-in 240ms var(--ease-out-s); }
+@keyframes sheet-in { from { opacity: 0; transform: scale(.96) translateY(8px); } }
+.sheet[open]::backdrop { animation: back-in 240ms ease-out; }
+@keyframes back-in { from { opacity: 0; } }
+@media (max-width: 760px) { .sheet[open] { animation: sheet-up 300ms var(--ease-drawer); } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+.sh-close { transition: border-color 160ms, transform 140ms var(--ease-out-s); }
+.step button { transition: transform 120ms var(--ease-out-s); }
+
+/* Add: pressing it shrinks (global), and a confirmed add gives one short pop; the basket count pops when it changes */
+.btn-line.added, .btn.added { animation: added-pop 260ms var(--ease-out-s); }
+@keyframes added-pop { 0% { transform: scale(.97); } 55% { transform: scale(1.05); } 100% { transform: none; } }
+.tv-order.just .count { animation: count-pop 320ms var(--ease-out-s); }
+@keyframes count-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: none; } }
+.bar.just .p { animation: bar-in 220ms var(--ease-out-s); }
+@keyframes bar-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* reduced motion: keep the fades, drop the movement */
+@media (prefers-reduced-motion: reduce) {
+
+  @keyframes arrive-fade { from { opacity: 0; } }
+  .flyer.mo-pre:not(.in) .fb { transform: none; } .flyer.mo-pre.in .fb, .cards .pc, .oc-p .oc-l li, .oc-p > .btn, .bar.just .p { animation: arrive-fade 200ms both; }
+  .oc-ph, .oc-ph.on { transform: none; }
+  .sheet[open], .sheet[open]::backdrop { animation: arrive-fade 160ms both; }
+  .btn-line.added, .btn.added, .tv-order.just .count { animation: none; }
+  .pc-a:hover .pc-ph img, .fb-a:active img.fb-ph, .oc-t:active img, .chip:active { transform: none; }
+}
+
+
+/* prices stay calm (rules 3ak.4, 23 Nov 2026): the loose prints turn over to their price on a laptop only; on a phone the
+   price sits on the print's front and a tap does nothing */
+.pr-fp { display: none; }
+@media (max-width: 860px), (hover: none) {
+  .print.flip .pr-in { transform: none; }
+  .pr-fp { display: block; margin-top: 2px; font: 700 var(--t0)/1.2 var(--font-body); color: var(--ink); font-style: normal; }
+}
+/* keyboard (rules 3aj.7): prices in even-width digits; a focused control is never under the menu bar or the phone basket bar */
+.pr, .ptag, .ck-tag, .save, .fb-pr, .oc-l b, .pr-pr, .pr-fp, .total, #total, .bl-r, .ab-list span { font-variant-numeric: tabular-nums; }
+html { scroll-padding-top: calc(var(--top-h) + 16px); }
+@media (max-width: 860px) { html { scroll-padding-bottom: 96px; } }
+.ptag, .ptag small, .box .ptag * { font-variant-numeric: tabular-nums; }
+
+/* check fixes, 23 Nov 2026 */
+.rev { transform: translateY(12px); }   /* reveals rise, never shift sideways, so every heading keeps its line (check-site ALIGN) */
+.rev.in { transform: none; }
+.rack .rk-words > * { transition-duration: 300ms; }   /* the opening's button answers within 300 ms (3e.16b) */
+@media (hover: hover) { .oc-t:hover { color: var(--ground); } .oc-t:hover img { border-color: rgba(233, 185, 198, .7); } }
+@media (max-width: 860px), (hover: none) {
+  /* on a phone the print's name and price sit together under the photo, never over each other */
+  .prints .print { margin-bottom: 48px; }
+  .pr-l { bottom: auto; top: calc(100% + 6px); }
+  .pr-fp { position: absolute; left: 0; right: 0; top: calc(100% + 32px); text-align: center; }
+}
+@media (hover: hover) { .oc-t:hover span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #E9B9C6; } }
+@media (hover: hover) { .oc-t:hover img, .oc-t[aria-selected="true"]:hover img { transform: translateY(-5px); } }
+/* 7. the basket count is a plain round badge, not a notched ribbon (decorations: three at most, 3ai) */
+.count { clip-path: none; border-radius: 999px; padding: 0 7px; }
+/* 8. the delivery step's one choice is not shown as a choice; the note under the button does not repeat it */
+.ful:has(label:only-child) { display: none; }
+#send-note { display: none; }
+/* 2. the menu bar's button keeps one line when it says "Added ✓"; the count badge has room */
+.tv-order { white-space: nowrap; }
+@media (max-width: 560px) { .tv-order { padding-inline: 14px; font-size: var(--t-1); } }
+/* 5. the item sheet's photo has even space above and below */
+.sheet .sh-ph { margin: 0; padding-bottom: var(--s4); }
+/* 23 Nov 2026 (both judges: the name's halves "cropped at the top and bottom" at 1.2 s read as a glitch): the halves of
+   her name fade while the panels have barely begun to part, so only the plain panels and the pink line open onto the cake */
+.rack.open .split span { opacity: 0; transition: opacity 220ms ease-out 260ms; }   /* gone before the panels move at 500 ms */
+/* the panels open at once after the name fades, not from a slow start (a judge, 23 Nov 2026: "a thin slit and a large dark
+   void" at 1.2 to 1.5 s) */
+.rack .split { transition: transform 850ms cubic-bezier(.33, 0, .15, 1) 480ms, opacity 300ms ease-out 1250ms; }
+/* review, 23 Nov 2026: her name shows only once her font is in (body.fonts, set in each page's head script) */
+.rack .split span { visibility: hidden; } body.fonts .rack .split span { visibility: visible; }
+/* 25 Nov 2026 (both judges: the thin pink line and the strip opening across the screen read as glitches): her name no
+   longer splits. The dark ground and her name dissolve together onto the cake (which already settles in, .pic.on img), so
+   no frame shows a slit, a half name or a void. Words arrive as before, once the cake is clear. */
+.rack .split.top { border-bottom: 0; }
+.rack .split { transition: opacity 650ms ease-out 650ms; }
+.rack.open .split.top, .rack.open .split.bot { transform: none; opacity: 0; }
+.rack.open .split span { opacity: 0; transition: opacity 300ms ease-out 300ms; }   /* the name is gone before the cake shows through: no ghost over it */
+/* both judges, 25 Nov 2026: the name held the cake back too long ("a splash, not an event"); the name shows for a beat,
+   the cake is clear by about 1 s after load and the words follow at once */
+.rack .split { transition: opacity 550ms ease-out 380ms; }
+.rack.open .split span { transition: opacity 250ms ease-out 150ms; }
+.rack.open .rk-words > :nth-child(1) { transition-delay: 850ms; } .rack.open .rk-words > :nth-child(2) { transition-delay: 920ms; }
+.rack.open .rk-words > :nth-child(3) { transition-delay: 990ms; } .rack.open .rk-words > :nth-child(4) { transition-delay: 1060ms; }
+/* the dissolved panels no longer slide away, so they never take a tap or a pointer (25 Nov 2026: faded but still on top,
+   they covered "See the menu"; check-site STATE), and leave the page once faded */
+.rack .split { pointer-events: none; }
+.rack.open .split { visibility: hidden; transition: opacity 550ms ease-out 380ms, visibility 0s linear 930ms; }
+/* 25 Nov 2026 (Tzvi: "do 3 improvements"; all four judges: on a phone the lower half stayed an empty dark block until
+   the words arrived): on a phone her name sits over the cake from the first frame, on a light shade rather than a
+   solid panel, and the headline, line and button are there at once under the photo. Laptops keep the dissolve. */
+@media (max-width: 860px) {
+  .rack .split { background: rgba(42, 27, 23, .5); }
+  .rack .split span { text-shadow: 0 2px 18px rgba(20, 12, 10, .6); }
+  .rack .rk-words > *, .rack.open .rk-words > * { opacity: 1; transform: none; transition: none; }
+}
+/* ══ The body after the rack (rules 3ad, gen/body-ideas.md). 19 Nov 2026, beside the reference bakeries: every section
+   headline is one size (--h, with her ribbon label above it) except #abroad's (--t5, the one jump 3ad.3 asks for);
+   two grounds only, cream and her card's charcoal, taking turns (cream, cream, charcoal, cream, charcoal, cream). ══ */
+:root { --h: clamp(2rem, 1.5rem + 1.6vw, 2.75rem); }
+@media (max-height: 720px) and (min-width: 861px) { :root { --h: 2rem; } }
+section.sec h2 { font-size: var(--h); line-height: 1.08; }
+
+/* ── her menu bar: a cream shelf with a piped lower edge (3ad.2) ── */
+.tv-shelf { position: fixed; inset: 0 0 auto; z-index: 30; height: var(--top-h); display: flex; align-items: center; gap: var(--s5); padding-inline: var(--gutter);
+  background: linear-gradient(var(--ground), var(--ground)) top / 100% calc(100% - 9px) no-repeat; }
+/* the piped edge sits inside the bar's own height, so nothing reads as under it (readable, 17 Nov) */
+.tv-shelf::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; pointer-events: none;
+  background: radial-gradient(circle at 9px 0, var(--ground) 8px, transparent 8.5px) 0 0 / 18px 9px repeat-x; filter: drop-shadow(0 2px 1px rgba(42, 35, 38, .08)); }
+.tv-name { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; color: var(--ink); text-decoration: none; font: 400 var(--t1)/1 var(--font-head); }
+.tv-name img { width: 40px; height: 40px; border-radius: 50%; }
+.tv-pages { display: flex; gap: var(--s5); margin-inline: auto; }
+.tv-pages a { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; font: 400 var(--t0)/1 var(--font-head); }
+.tv-pages a::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 30px; height: 6px; transform: translateX(-50%) scaleX(0); transition: transform 200ms var(--out);
+  background: radial-gradient(circle at 3px 0, var(--accent) 3px, transparent 3.5px) 0 0 / 6px 6px repeat-x; }
+.tv-pages a:hover::after, .tv-pages a[aria-current="page"]::after { transform: translateX(-50%) scaleX(1); }
+/* outline, because the opening shows the solid Order (3b.3); her raspberry is its frame */
+.tv-order { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s5); border-radius: var(--r); border: 2px solid var(--accent); background: transparent; color: var(--ink); text-decoration: none; font: 600 var(--t0)/1 var(--font-body); }
+.tv-order:hover, .tv-order:focus-visible { background: var(--surface); }
+.tv-order .count { position: absolute; z-index: 2; top: -9px; right: -10px; margin: 0; min-width: 0; height: 20px; line-height: 20px; font-size: var(--t-1); }
+.tv-open { display: none; min-height: 44px; padding: 0 var(--s3); border: 0; background: none; color: var(--ink); font: 400 var(--t1)/1 var(--font-head); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (max-width: 860px) {
+  .tv-shelf { gap: var(--s3); }
+  .tv-name { font-size: var(--t0); }
+  .tv-name span { max-width: 9ch; line-height: 1.05; }
+  .tv-order { margin-left: auto; padding: 0 var(--s4); }
+  .tv-open { display: inline-flex; align-items: center; }
+  .tv-pages { position: fixed; inset: var(--top-h) 0 auto; flex-direction: column; gap: 0; margin: 0; padding: var(--s2) var(--gutter) var(--s5); background: var(--ground);
+    opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 160ms, transform 160ms, visibility 0s 160ms; }
+  .tv-pages::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 9px; background: radial-gradient(circle at 9px 0, var(--ground) 8px, transparent 8.5px) 0 0 / 18px 9px repeat-x; }
+  .tv-pages.shown { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms var(--out), transform 200ms var(--out); }
+  .tv-pages a { min-height: 56px; font-size: 1.625rem; border-bottom: 1px solid var(--line); }
+  .tv-pages a::after { left: 0; transform: none; width: 0; } .tv-pages a[aria-current="page"]::after { width: 30px; transform: none; }
+}
+
+/* ── #menu: her weekly bakes, each its own colour card led by its picture (3af.4, 3ah.2, 20 Nov 2026): the picture
+   spans the card, then the name and price, one line from her menu and Add. The flavours are chosen in the shop's sheet. ── */
+section.week { position: relative; padding-block: calc(var(--s8) + 96px) var(--s9); }
+.wk-head h2 { max-width: 36rem; }
+.wk-head .lede { max-width: 40rem; }
+.flyer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); margin-top: var(--s6); }
+.fb { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--c); border-radius: var(--r); color: var(--ink); overflow: hidden;
+  transition: transform 260ms var(--out), box-shadow 260ms var(--out); }
+.fb:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(42, 35, 38, .45); }
+.fb-a { display: grid; gap: var(--s2); padding-bottom: calc(var(--s4) + 52px); color: inherit; text-decoration: none; }
+.fb-a img { display: block; width: 100%; aspect-ratio: 5 / 4; height: auto; }
+.fb-a img.fb-cut { object-fit: contain; padding: var(--s4) var(--s4) 0; filter: drop-shadow(0 14px 14px rgba(42, 35, 38, .28)); transition: transform 360ms var(--out); }
+.fb:hover img.fb-cut { transform: translateY(-6px) scale(1.03); }
+.fb-a img.fb-ph { object-fit: cover; }
+/* the challah photo ends at its loaf: the cut-out fades there instead of stopping on a straight line (review, 19 Nov) */
+.fb img[src$="cut-830b8adb4622.webp"] { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.fb-t { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: var(--s3) var(--s5) 0; }
+.fb-t b { font: 400 var(--t2)/1.1 var(--font-head); }
+.fb-pr { font: 700 var(--t0)/1 var(--font-body); white-space: nowrap; }
+.fb-line { padding: 0 var(--s5); font-size: var(--t0); line-height: 1.4; }
+.fb-add { position: absolute; left: var(--s5); bottom: var(--s4); background: rgba(255, 255, 255, .7); }
+.fb.dark, .fb.dark .fb-pr, .fb.dark .fb-line { color: #FBF4EC; }
+.fb.dark .fb-add { background: rgba(255, 255, 255, .9); color: var(--ink); }
+@media (max-width: 860px) {
+  .flyer { grid-template-columns: 1fr; gap: var(--s5); }
+  section.week { padding-top: calc(var(--s8) + 64px); }
+}
+
+/* ── #occasion, the showpiece (3ah.5, from the Pinterest "Cake Truffle" design's choose-your-mood row): tap an
+   occasion and the photo, her three bakes for it and the button change. Charcoal, as her card's ribbon. Its photo hangs
+   96 px over the lower edge into the menu (3ae.1). ── */
+section.occasion { position: relative; z-index: 2; background: var(--ink); color: var(--ground); padding-block: var(--s9) 0; }
+.occasion .ribbon { background: var(--ground); color: var(--ink); }
+.occasion h2 { color: var(--ground); }
+.oc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s8); align-items: start; }
+.oc-w { padding-bottom: var(--s9); }
+.oc-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); margin: var(--s6) 0 var(--s5); }
+.oc-t { display: grid; justify-items: center; gap: var(--s2); padding: 0; border: 0; background: none; color: #E9DFDA; font: 400 var(--t0)/1.2 var(--font-body); cursor: pointer; text-align: center; }
+.oc-t img { width: 100%; max-width: 96px; aspect-ratio: 4 / 5; height: auto; object-fit: cover; border-radius: 999px 999px 14px 14px; border: 3px solid transparent;
+  opacity: .7; transition: opacity 240ms var(--out), border-color 240ms var(--out), transform 240ms var(--out); }
+.oc-t:hover img, .oc-t:focus-visible img { opacity: 1; transform: translateY(-3px); }
+.oc-t[aria-selected="true"] { color: var(--ground); }
+.oc-t[aria-selected="true"] img { opacity: 1; border-color: var(--accent); }
+.oc-l { list-style: none; margin: 0 0 var(--s5); padding: 0; }
+.oc-l a { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid rgba(251, 244, 236, .18); color: var(--ground); text-decoration: none; font-size: var(--t1); }
+.oc-l a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.oc-l b { font: 600 var(--t0)/1.6 var(--font-body); white-space: nowrap; }
+.oc-p { animation: ocin 320ms var(--out) both; }
+@keyframes ocin { from { opacity: 0; transform: translateY(8px); } }
+.oc-fig { position: relative; margin: 0 0 -96px; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
+.oc-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms var(--out); }
+.oc-ph.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .oc-p { animation: none; } .oc-ph { transition: none; } }
+@media (max-width: 860px) {
+  .oc-grid { grid-template-columns: 1fr; gap: var(--s5); }
+  .oc-w { padding-bottom: 0; }
+  .oc-tabs { gap: var(--s2); } .oc-t { font-size: var(--t-1); }
+  .oc-fig { aspect-ratio: 5 / 4; margin-bottom: -64px; }
+}
+
+/* ── #chanukah: fill a box of her doughnuts; her four cookies on one tray. Sized by the screen's height so the whole
+   section fits a 650 px laptop (check-fits) ── */
+section.chanukah { background: var(--ink); color: var(--ground); padding-block: var(--s8) var(--s5); }
+.chanukah h2, .chanukah .lede { color: var(--ground); } .chanukah .lede { color: #E9DFDA; }
+.chanukah .ribbon, .how .ribbon { background: var(--ground); color: var(--ink); }
+.chanukah .save { color: #E2D6D1; }
+.ch-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s6); align-items: end; }
+.ch-head .lede { margin: 0; }
+.ch-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s7); align-items: start; margin-top: var(--s4); }
+.dbox { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s4); }
+.dpick, .box { grid-column: 1 / -1; }
+.dpick { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+.dpick button { min-height: 44px; min-width: 44px; padding: 0 var(--s1); border: 0; background: none; color: #CFC2BD; font: 400 var(--t1)/1 var(--font-head); cursor: pointer;
+  text-decoration: underline 2px transparent; text-underline-offset: 8px; transition: color 160ms, text-decoration-color 160ms; }
+.dpick button:hover { color: #fff; }
+.dpick button[aria-checked="true"] { color: #fff; text-decoration-color: #E58FA8; }
+.dpick button[aria-checked="false"]:hover { text-decoration-color: #6B5E62; }
+.dpick button[aria-checked="true"]:hover { color: #F4C6D3; }
+.box { position: relative; margin-top: var(--s5); padding: var(--s6) var(--s4) var(--s4); background: #fff; border: 2px solid #EADBD3; border-radius: 6px;
+  box-shadow: 0 18px 30px -24px rgba(42, 35, 38, .5); }
+.box::before { content: ""; position: absolute; left: -2px; right: -2px; bottom: 100%; height: 18px; background: #fff; border: 2px solid #EADBD3; border-bottom: 0; border-radius: 6px 6px 0 0;
+  transform-origin: bottom; transform: perspective(300px) rotateX(48deg); }
+.lid { color: var(--ink); position: absolute; top: var(--s2); left: var(--s4); right: 7.5rem; margin: 0; font: 400 var(--t0)/1.2 var(--font-head); }
+.slots { display: grid; grid-template-columns: repeat(6, min(60px, 7.5svh)); gap: var(--s2); justify-content: start; }
+.dn { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 8px -4px rgba(42, 35, 38, .4); }
+.slots.go .dn { animation: drop 320ms var(--out) both; }
+.dbox[data-n="6"] .dn:nth-child(n+7) { display: none; }
+.dn:nth-child(2) { animation-delay: 30ms; } .dn:nth-child(3) { animation-delay: 60ms; } .dn:nth-child(4) { animation-delay: 90ms; }
+.dn:nth-child(5) { animation-delay: 120ms; } .dn:nth-child(6) { animation-delay: 150ms; } .dn:nth-child(n+7) { animation-delay: 180ms; }
+@keyframes drop { from { opacity: 0; transform: translateY(-18px); } }
+.ptag { position: absolute; right: var(--s4); top: -12px; padding: var(--s2) var(--s4); background: var(--ground); border: 1.5px solid var(--line); border-radius: 4px;
+  font: 700 var(--t1)/1 var(--font-body); color: var(--ink); transform-origin: top center; transform: rotate(4deg); }
+.ptag.swing { animation: swing 500ms var(--out); }
+  .ptag small { display: block; margin-top: 2px; font: 400 var(--t-1)/1 var(--font-body); color: var(--soft); }
+@keyframes swing { 0% { transform: rotate(-10deg); } 60% { transform: rotate(8deg); } 100% { transform: rotate(4deg); } }
+.save { margin: var(--s3) 0 0; color: var(--soft); font-size: var(--t0); }
+#d-add { margin-top: var(--s3); }
+.ck-tray { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: var(--r); overflow: hidden; background: #fff; box-shadow: 0 3px 30px -12px rgba(42, 35, 38, .3); }
+.ck { position: relative; margin: 0; }
+.ck img { display: block; width: 100%; height: min(25svh, 210px); object-fit: cover; }
+.ck figcaption { position: absolute; left: var(--s2); right: var(--s2); bottom: var(--s2); display: flex; justify-content: space-between; align-items: center; gap: var(--s2);
+  padding: var(--s1) var(--s1) var(--s1) var(--s3); background: #fff; border-radius: 10px; }
+.ck-tag { font-size: var(--t0); color: var(--soft); line-height: 1.25; } .ck-tag b { display: block; color: var(--ink); font-size: var(--t0); }
+.ck .btn-sm { min-width: 3.5rem; padding: 0 var(--s3); }
+@media (max-width: 860px) {
+  section.chanukah { padding-block: var(--s8); }
+  .ch-head { grid-template-columns: 1fr; gap: var(--s3); }
+  .ch-grid { grid-template-columns: 1fr; gap: var(--s7); }
+  .slots { grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .dpick button { font-size: var(--t0); }
+  .ck img { height: auto; aspect-ratio: 1; }
+  .lid { position: static; margin: 0 0 var(--s3); right: auto; padding-right: 6.5rem; min-height: 2.4em; }
+  .box { padding-top: var(--s4); }
+  .ck figcaption { position: static; flex-direction: column; align-items: flex-start; border-radius: 0; padding: var(--s3); }
+}
+@media (prefers-reduced-motion: reduce) { .dn, .ptag.swing { animation: none; } }
+
+/* ── #abroad: the one big headline (--t5, capped by the screen's height) and a collage of her photos at four sizes ── */
+section.abroad { background: var(--ground); padding-block: var(--s7); }
+.ab-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s7); align-items: center; }
+section.sec.abroad .ab-t h2 { font-size: min(var(--t5), 9.5svh); line-height: 1.02; }
+.ab-list { list-style: none; padding: 0; margin: var(--s5) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.ab-list li { padding-top: var(--s2); border-top: 1px solid var(--line); }
+.ab-list b { display: block; font: 400 var(--t0)/1.25 var(--font-head); }
+.ab-list span { color: var(--soft); font-size: var(--t0); }
+.ab-col { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--s4); height: min(68svh, 520px); }
+.ab-col .print { width: 100%; height: 100%; min-height: 0; }
+.ab-col .c1 { grid-row: 1 / 3; }
+@media (max-width: 860px) {
+  .ab-grid { grid-template-columns: 1fr; gap: var(--s6); }
+  section.sec.abroad .ab-t h2 { font-size: 2.6rem; }
+  .ab-list { grid-template-columns: 1fr; gap: var(--s3); }
+  .ab-col { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: var(--s5); } .ab-col .print { aspect-ratio: 3 / 4; height: auto; margin: 0; }
+  .ab-col .c1 { grid-row: auto; grid-column: 1 / -1; }
+}
+
+/* ── #how: the order as the WhatsApp message it becomes, on her card's charcoal ── */
+section.how { background: var(--ink); color: var(--ground); padding-block: var(--s9); }
+.how h2 { color: var(--ground); }
+.how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s8); align-items: center; }
+.how .ask { margin: var(--s5) 0 0; color: #E9DFDA; max-width: 30rem; }
+.how .lnk, .how a.lnk { color: var(--ground); }
+.how a.lnk:hover { color: #fff; }
+.bubble { position: relative; max-width: 26rem; padding: var(--s4) var(--s5); background: #DCF8C6; color: #111; border-radius: 14px 14px 4px 14px; font-size: var(--t0); line-height: 1.5; margin-left: auto; }
+.bubble::after { content: ""; position: absolute; right: -8px; bottom: 0; border: 8px solid transparent; border-left-color: #DCF8C6; border-bottom-color: #DCF8C6; }
+.bubble p { margin: 0 0 var(--s2); } .bubble p:last-child { margin: 0; }
+@media (max-width: 860px) { .how-grid { grid-template-columns: 1fr; gap: var(--s6); } .bubble { margin-left: 0; } }
+
+/* ── her card as the closing band (3ad.2): the charcoal ribbon edge to edge, her cupcake over it, the card's lines ── */
+.tv-card { background: var(--ground); padding: var(--s9) 0 var(--s8); overflow: hidden; }
+.tv-band { position: relative; color: var(--ground); }
+.tv-band::before { content: ""; position: absolute; inset: 0; background: var(--ink); clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 50%, 100% 100%, 0 100%); }
+.tv-band .wrap { position: relative; }
+.tv-band .wrap { display: flex; align-items: center; gap: var(--s6); min-height: 112px; }
+.tv-band h2 { font-size: var(--h); color: var(--ground); margin: 0; padding-block: var(--s4); }
+.tv-cup { flex: none; width: 160px; height: 160px; margin-block: -48px; border-radius: 50%; background: var(--ground); border: 6px solid var(--ground); position: relative; z-index: 1; }
+.tv-card { position: relative; } .tv-band { overflow: visible; } .tv-card .tv-cup { box-shadow: 0 6px 20px -8px rgba(42, 35, 38, .5); }
+.tv-under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s5); margin-top: var(--s7); padding-left: calc(160px + var(--s6) + var(--gutter)); }
+.tv-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); font-size: var(--t1); }
+.tv-lines b { display: inline-block; min-width: 6.5rem; font: 400 var(--t0)/1 var(--font-head); color: var(--soft); }
+.tv-lines a { color: var(--ink); }
+.tv-act .lnk, .how .lnk { display: inline-flex; align-items: center; min-height: 44px; }
+.tv-act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5); }
+@media (max-width: 860px) {
+  .tv-card { padding-top: var(--s9); }
+  .tv-band .wrap { flex-direction: column; align-items: center; text-align: center; gap: var(--s2); padding-bottom: var(--s4); }
+  .tv-band::before { clip-path: none; }
+  .tv-cup { width: 120px; height: 120px; margin: -60px 0 0; }
+  .tv-band h2 { font-size: 2.1rem; padding-top: 0; }
+  .tv-under { padding-left: var(--gutter); flex-direction: column; align-items: stretch; }
+  .tv-lines { font-size: var(--t0); }
+  .tv-act .btn { width: 100%; justify-content: center; }
+}
+
+
+/* #abroad: her photos laid loose like prints, her own words on each by hand; a tap turns one over (3af.3) */
+.prints .print { position: relative; padding: 8px 8px 34px; border: 0; background: #fff; border-radius: 4px; cursor: pointer; min-height: 0;
+  box-shadow: 0 12px 26px -14px rgba(42, 35, 38, .55); transform: rotate(var(--tilt)); transition: transform 300ms var(--out); perspective: 900px; }
+.prints .print:hover, .prints .print:focus-visible { transform: rotate(0deg) scale(1.03); z-index: 3; }
+.prints .c1 { --tilt: -3deg; } .prints .c2 { --tilt: 2.5deg; margin: 0 0 -14px -18px; } .prints .c3 { --tilt: -2deg; margin: -10px 0 0 10px; } 
+.pr-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 560ms var(--out); }
+.print.flip .pr-in { transform: rotateY(180deg); }
+.pr-f, .pr-b { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pr-f img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+.pr-l { position: absolute; left: 0; right: 0; bottom: -28px; font: italic 400 var(--t1)/1 var(--font-head); color: var(--ink); text-align: center; }
+/* the back of a print: her mark, the bake, its price large, how it travels, all on her blush (review, 19 Nov) */
+.pr-b { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--s3); padding: var(--s5) var(--s4);
+  background: var(--surface); border: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 2px; font: 400 var(--t0)/1.3 var(--font-body); color: var(--ink); text-align: center; }
+.pr-mark { width: 56px; height: 56px; border-radius: 50%; }
+.pr-pr { font: 700 var(--t2)/1 var(--font-body); }
+.pr-back { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.pr-b b { font: 400 var(--t2)/1.1 var(--font-head); } .pr-b > span { white-space: nowrap; } .pr-b small { font-size: var(--t-1); font-weight: 400; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .pr-in, .prints .print { transition: none; } }
+/* a small print's back, at every size: the bake and its price only; the big print keeps the full back (review, 19 Nov) */
+.print:not(.c1) .pr-mark, .print:not(.c1) .pr-b small:not(.pr-back) { display: none; }
+.print:not(.c1) .pr-b { gap: var(--s2); padding: var(--s3) var(--s2); overflow: hidden; }
+.print:not(.c1) .pr-b b, .print:not(.c1) .pr-pr { font-size: var(--t1); }
+.pr-b { overflow: hidden; }
+
+/* ── one screen a section (check-fits, 1280x650 up; 20 Nov 2026): the menu is two sections of three cards, each card's
+   picture capped by the screen's height; the occasion's photo is as tall as the screen allows ── */
+.fb-a img { max-height: max(130px, calc(100svh - 535px)); }
+section.week { padding-bottom: var(--s6); }
+section.week2 { padding-block: var(--s6) var(--s8); }
+section.week2 .flyer { margin-top: var(--s5); }
+.wk2-h { max-width: none; }
+section.week { padding-top: calc(var(--s6) + 96px); }
+.wk-head h2 { max-width: none; }
+/* Add sits on the picture's corner, so the card is its picture, name, price and line (3ah.2) */
+.fb-a { padding-bottom: var(--s4); }
+.fb-add { left: auto; right: var(--s3); top: var(--s3); bottom: auto; background: rgba(255, 255, 255, .92); color: var(--ink); }
+.wk-head .ribbon { margin-bottom: var(--s3); }
+.wk-head .lede { margin-top: var(--s2); }
+section.occasion { padding-top: var(--s7); }
+.oc-w { padding-bottom: var(--s7); }
+.oc-tabs { margin: var(--s4) 0 var(--s4); }
+.oc-t img { max-width: 84px; }
+.oc-l a { padding: var(--s2) 0; }
+.oc-fig { aspect-ratio: auto; height: min(640px, calc(100svh - var(--top-h) - var(--s7) + 40px)); }
+.oc-fig .oc-ph { object-position: center; }
+@media (max-width: 860px) {
+  .fb-a img { max-height: none; }
+  .oc-t { font-size: var(--t0); }
+  .oc-fig { height: auto; aspect-ratio: 5 / 4; }
+}
+/* the opening arrives: her challah settles into place as the words come in (3u.5) */
+.rack .pic.on img { animation: settle 1800ms var(--out) both; }
+@keyframes settle { from { transform: translateX(3%); opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .rack .pic.on img { animation: none; } }
+/* the second menu section is shorter than its neighbours, so the page's sections are not one height after another
+   (check-heights): its pictures are capped lower */
+section.week2 .fb-a img { aspect-ratio: 2 / 1; max-height: max(110px, calc(100svh - 560px)); object-fit: cover; }
+section.week2 { padding-bottom: var(--s6); }
+@media (max-width: 860px) { section.week2 .fb-a img { max-height: none; } }
+/* the box's choices are chips you can see are choices (the judge: "the tab list looks unfinished") */
+.dpick { gap: var(--s2); }
+.dpick button { padding: 0 var(--s4); border: 1.5px solid rgba(251, 244, 236, .3); border-radius: 999px; font: 400 var(--t0)/1 var(--font-body); color: #E9DFDA; text-decoration: none; }
+.dpick button[aria-checked="true"] { background: var(--ground); border-color: var(--ground); color: var(--ink); }
+@media (min-width: 861px) and (max-height: 700px) { section.occasion { padding-top: var(--s6); } .oc-w { padding-bottom: var(--s6); } }
+
+/* ── calmer (Tzvi, 20 Nov 2026: "calm the site"): a blind judge put her beside Sonoma and Bernice Bakery and found
+   "many different treatments side by side"; the winner uses big photos on one quiet ground. Kept: her photos, two grounds,
+   her cupcake mark, the colour of each bake (softened), the loose prints, the travelling doughnut. Gone: the scalloped
+   edges, the scallops under links and buttons, the ribbon labels (plain small labels now) and the notched band. ── */
+.tv-shelf::after, .tv-pages::after, .btn::after { display: none; }
+.tv-shelf { border-bottom: 1px solid var(--line); }
+.tv-pages a::after { height: 2px; bottom: 6px; background: var(--accent); }
+.ribbon { background: none; color: var(--soft); clip-path: none; border-radius: 0; padding: 0; font: 600 var(--t-1)/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+.occasion .ribbon, .chanukah .ribbon, .how .ribbon { background: none; color: #CFC2BD; }
+.tv-band::before { clip-path: none; }
+.fb { background: color-mix(in srgb, var(--c) 30%, var(--ground)); }
+.fb.dark, .fb.dark .fb-pr, .fb.dark .fb-line { color: var(--ink); }
+.prints .print { transform: rotate(calc(var(--tilt) * .5)); }
+/* the opening's small label on the light oak reads in ink (readable, 20 Nov 2026) */
+.rk-words .ribbon { color: var(--ink); }
+/* the two small prints stay 200 px or wider after the softer tilt (check-look SMALL) */
+@media (min-width: 861px) { .prints .print.c2, .prints .print.c3 { min-width: 214px; } }
+/* one curved edge (Cake Truffle): the occasion section ends on a soft curve, its photo breaking across it into the menu */
+section.occasion { border-radius: 0 0 50% 50% / 0 0 90px 90px; }
+@media (max-width: 860px) { section.occasion { border-radius: 0 0 50% 50% / 0 0 44px 44px; } }
+section.occasion .oc-l a b, .rack .btn-facts li { font-variant-numeric: tabular-nums; }
+section.chanukah .box .ptag, section.chanukah .box .ptag small, section.chanukah .ck-tag b { font-variant-numeric: tabular-nums; }
+
+/* review fixes, 23 Nov 2026 */
+/* 1. the chosen chip in the doughnut box reads in ink, the filling chips included */
+section.chanukah .dpick button[aria-checked="true"], section.chanukah .dpick button[aria-checked="true"]:hover { background: var(--ground); color: var(--ink); }
+/* 2 and 7. the price tag sits straight, beside the box title on a laptop and under it on a phone, never over it */
+section.chanukah .ptag { transform: none; animation: none; }
+@media (max-width: 860px) { section.chanukah .ptag { position: static; display: inline-block; margin: var(--s2) 0 0; } }
+/* 4. every print's back says the same: the mark and the delivery line only on a laptop, where all three have room;
+   on a phone the prints sit apart so the price under each never meets the next */
+.print .pr-b .pr-mark, .print .pr-b small:not(.pr-back) { display: none; }
+@media (max-width: 860px) { .ab-col { row-gap: calc(var(--s5) + 48px); } }
+
+/* second review, 23 Nov 2026 */
+/* 1. the weekly cards show each bake whole: the photo is fitted, never cropped, on the card's own colour */
+section.week .fb-a img.fb-ph { object-fit: cover; }   /* 23 Nov 2026: the 3:1 card pictures (gen/card_wide.py) keep the bake whole in the middle */
+/* 3. her logo sits inside the closing band, plain and smaller, not as a roundel across its edge */
+.tv-band .tv-cup { position: static; transform: none; width: 72px; height: 72px; margin: 0 var(--s4) 0 0; box-shadow: none; flex: none; }
+.tv-band .wrap { display: flex; align-items: center; }
+/* 4. on the contact page the band does not repeat the contact lines just above it */
+body[data-page="contact"] .tv-lines { display: none; }
+
+/* 23 Nov 2026: the chosen doughnut chip still answers the pointer (check-site STATE), with an underline, colours kept */
+section.chanukah .dpick button[aria-checked="true"]:hover { text-decoration: underline; text-decoration-color: var(--ink); text-underline-offset: 3px; }
+
+/* 23 Nov 2026 (Tzvi: "do all 4", after the judges asked for scale and a break from two rows of three cards): the second
+   menu is a bento, the Pie card one big close-up of her own pie's lattice (Sonoma Bakery's crumb close-up), Cookies and
+   Decorated cakes stacked beside it; every card still led by its photo, edge to edge (3ah.2) */
+.bento { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: var(--s5);
+  margin-top: var(--s5); height: clamp(330px, calc(100svh - 290px), 540px); }
+section.week2.bento-sec { padding-block: var(--s6); }
+@media (min-width: 861px) { section.week2.bento-sec .wk2-h { font-size: min(var(--h, var(--t4)), 7svh); } }
+.bento .fb { height: 100%; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+.bento .bn-big { grid-row: 1 / 3; }
+.bento .fb-a { height: 100%; grid-template-rows: minmax(0, 1fr) auto auto; padding-bottom: var(--s4); }
+section.week2 .bento .fb-a img, .bento .fb-a img { height: 100%; min-height: 0; max-height: none; aspect-ratio: auto; object-fit: cover; }
+.bento .bn-big .fb-t b { font-size: var(--t3); }
+@media (max-width: 860px) {
+  .bento { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; }
+  .bento .bn-big { grid-row: auto; }
+  section.week2 .bento .fb-a img, .bento .fb-a img { height: auto; aspect-ratio: 2 / 1; }
+  .bento .bn-big .fb-a img { aspect-ratio: 4 / 3; }
+}
+
+/* the one big type moment, like Bernice Bakery's oversized words: "Far away?" at about twice the other headlines */
+section.sec.abroad .ab-t h2 .ab-big { display: block; font-size: min(clamp(3.6rem, 2rem + 8vw, 8.5rem), 17svh); line-height: .92; letter-spacing: -.02em; color: var(--accent); }
+section.sec.abroad .ab-t h2 .ab-sub { display: block; margin-top: var(--s2); font-size: min(var(--t4), 6.5svh); line-height: 1.05; }
+@media (max-width: 860px) { section.sec.abroad .ab-t h2 .ab-big { font-size: clamp(3.4rem, 15vw, 5rem); } section.sec.abroad .ab-t h2 .ab-sub { font-size: 2rem; } }
+/* judges, 23 Nov 2026: "Far away?" on one line on a laptop, and the three gifts as even rows (name and price), not uneven columns */
+@media (min-width: 861px) {
+  section.sec.abroad .ab-t h2 .ab-big { white-space: nowrap; font-size: min(6.6vw, 7.5rem, 15svh); }
+  .ab-list { grid-template-columns: 1fr; gap: 0; }
+  .ab-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s4); align-items: baseline; padding-block: var(--s2); }
+}
+.ab-list small { grid-column: 1 / -1; display: block; color: var(--soft); font-size: var(--t0); line-height: 1.4; }
+.ab-list li > span { white-space: nowrap; }
+/* 23 Nov 2026: between phone and wide laptop the tall cookie-cake print got too narrow for its photo and cut the writing
+   at the sides; there it takes the full width, square (the cake sits mid-photo on its dark ground), the other two under it */
+@media (min-width: 861px) and (max-width: 1199px) {
+  .ab-col { height: auto; grid-template-rows: auto; }
+  .ab-col .c1 { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 1 / 1; height: auto; }
+  .ab-col .c2, .ab-col .c3 { aspect-ratio: 3 / 4; height: auto; margin: 0; }
+  .prints .print.c2, .prints .print.c3 { min-width: 0; }
+  .ab-col { min-width: 0; grid-template-columns: 1fr 1fr; }
+}
+.fb .fb-add:hover, .fb .fb-add:focus-visible { background: var(--ink); color: var(--ground); }   /* check-site STATE: the card Add answers the pointer */
+/* readable, 23 Nov 2026: the hand-written name under a print sits on the print's own white, never over the photo's edge */
+.prints .pr-f img { height: calc(100% - 8px); }   /* tilted, the name's box once reached the photo edge above it */
+.prints .print { padding-bottom: 40px; }   /* tilted, its box once reached the photo edge above it */
+/* check-fits at 1280x650: the big "Far away?" and the gift rows step down on short screens */
+@media (min-width: 861px) and (max-height: 700px) {
+  section.sec.abroad .ab-t h2 .ab-big { font-size: min(6.6vw, 12svh); }
+  .ab-list li { padding-block: 4px; }
+  section.abroad { padding-block: var(--s6); }
+}
+/* readable, 23 Nov 2026: the back of a print is hidden (not only turned away) until the print is turned, so nothing reads
+   its words over the photo; on turning back it hides half-way through the turn */
+.print .pr-b { visibility: hidden; transition: visibility 0s 280ms; }
+.print.flip .pr-b { visibility: visible; transition-delay: 0s; }
+/* review, 23 Nov 2026: on short laptop screens the two side cards gave their photos only a thin slice; there the photo
+   keeps the room and the one-line description waits for the shop sheet (name and price stay) */
+@media (min-width: 861px) and (max-height: 700px) {
+  .bento .fb:not(.bn-big) .fb-line { display: none; }
+  .bento .fb:not(.bn-big) .fb-t { padding-bottom: var(--s2); }
+  .bento { height: clamp(360px, calc(100svh - 250px), 540px); }
+}
+/* check-heights, 23 Nov 2026: the bento section is the short beat between the week menu and Chanukah (under 0.7 of a
+   screen at 1366x800), so three sections in a row are never one height; the side cards keep name and price, the line
+   is in each item's sheet */
+@media (min-width: 861px) {
+  .bento { height: clamp(330px, calc(100svh - 390px), 500px); }
+  .bento .fb:not(.bn-big) .fb-line { display: none; }
+  .bento .fb:not(.bn-big) .fb-t { padding-bottom: var(--s2); }
+}
+@media (min-width: 861px) { .bento .fb:not(.bn-big) .fb-a { grid-template-rows: minmax(0, 1fr) auto; } }   /* the photo takes the room the hidden line left */
+@media (min-width: 861px) { .bento .fb:not(.bn-big) .fb-a { padding-bottom: var(--s3); gap: 0; } }
+@media (min-width: 861px) and (max-height: 700px) { .bento { height: clamp(390px, calc(100svh - 230px), 420px); } section.week2.bento-sec { padding-block: var(--s5); } }
+
+/* 23 Nov 2026 (Tzvi: "do all 4"): Chanukah on her raspberry, the palette's one big colour moment (Bernice Bakery's
+   confident accent ground, rather than raspberry only on buttons). Text is her cream (4.9:1); the section's own
+   buttons turn ink so they still stand out */
+section.chanukah { background: var(--accent); }
+.chanukah .lede, .chanukah .save, section.chanukah .ribbon { color: var(--ground); }
+section.chanukah .btn { background: var(--ink); color: var(--ground); }
+section.chanukah .btn:hover, section.chanukah .btn:focus-visible { background: #000; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .6); }
+/* judges, 23 Nov 2026: on the raspberry the unchosen doughnut chips were faint thin outlines; cream words, a firmer edge */
+section.chanukah .dpick button[aria-checked="false"] { color: var(--ground); border: 1.5px solid rgba(251, 244, 236, .7); }
+section.chanukah .dpick button[aria-checked="false"]:hover { border-color: var(--ground); text-decoration: underline; text-underline-offset: 3px; }
+/* review, 23 Nov 2026: the box's price tag never covers its title (at 1024 "12 doughnuts, assorted flavours" lost its s) */
+@media (min-width: 861px) { section.chanukah .box .lid { white-space: nowrap; font-size: min(var(--t1), 1.55vw); } }
+@media (min-width: 861px) and (max-width: 1000px) { section.chanukah .box .lid { font-size: 14.5px; } section.chanukah .box .ptag { padding: 6px 10px; right: var(--s3); } }
+@media (min-width: 861px) and (max-width: 1100px) { section.chanukah .ptag { position: static; display: inline-block; margin: var(--s2) 0 0; } }   /* as on a phone: under the doughnuts, never over the title */
+@media (min-width: 861px) { .slots { grid-template-columns: repeat(6, minmax(0, min(60px, 7.5svh))); } }   /* the six always fit the box (900 px cut the sixth) */
+
+/* the sign-off: her name across the whole width on her raspberry (Bernice Bakery's footer, 24 Nov 2026) */
+.foot .tv-sign { margin: clamp(2rem, 5vw, 3.2rem) calc(-1 * var(--gutter)) 0; padding: .12em 0 .16em; background: var(--accent); color: var(--ground);
+  font: 400 min(13.2vw, 13.5rem)/.95 var(--font-head); letter-spacing: -.02em; text-align: center; white-space: nowrap; }
+.foot .tv-sign + .fbase { margin-top: 1.2rem; border-top: 0; }
+/* the price tag hangs over the box's right end, so the doughnuts stop before it (24 Nov 2026: it covered the sixth's top at 1366) */
+@media (min-width: 1101px) { section.chanukah .box .slots { padding-right: 9.8rem; } }
+@media (min-width: 861px) and (max-width: 1100px) { section.chanukah .box .lid { right: var(--s4); font-size: min(var(--t1), 2.1vw); } }   /* the tag sits below here, so the title takes the width */
+.foot a.tv-sign { display: block; text-decoration: none; } .foot a.tv-sign:hover { color: #fff; } .foot a.tv-sign:focus-visible { outline: 3px solid var(--ground); outline-offset: -6px; }
+/* from 1101 px the tag hangs inside the box's top right, not across its lid (24 Nov 2026: the lid's corner read as notched) */
+@media (min-width: 1101px) { section.chanukah .box .ptag { top: var(--s2); } }
+.box .pic-note { margin: var(--s2) 0 0; font: 400 var(--t-1)/1.3 var(--font-body); color: var(--soft); }
+@media (min-width: 861px) { .tv-card { padding-top: var(--s7); } }   /* 24 Nov 2026: the cream above the band read as an empty strip */
+
+/* Chanukah, 24 Nov 2026 (judges: label cards over the cookie photos, "about ₪5 each" wrapping; Sonoma Bakery shows the
+   bake whole with plain words under it): each cookie's name, price and Add sit under its photo, never over it */
+@media (min-width: 861px) {
+  .ck { display: grid; grid-template-rows: auto 1fr; }
+  .ck img { height: min(19svh, 170px); }
+  .ck figcaption { position: static; border-radius: 0; padding: var(--s3) var(--s3) var(--s3) var(--s4); align-items: center; }
+  .ck + .ck:nth-child(even) { border-left: 1px solid var(--line); }
+  .ck:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+/* each picker says what it chooses, on its own line, so the two read as two choices, not one heap of pills */
+.dpick .dp-l { flex-basis: 100%; margin: 0 0 2px; font: 600 var(--t-1)/1.6 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ground); opacity: .85; }
+.dpick + .dpick { margin-top: var(--s3); }
+@media (min-width: 861px) { .ck-tag { font-size: var(--t-1); } .ck-tag b { margin-bottom: 2px; } }   /* the per-piece line on one line under the name */
+@media (min-width: 861px) { section.chanukah .ck button.btn-sm { position: absolute; z-index: 2; right: var(--s3); top: var(--s3); background: rgba(255, 255, 255, .92); color: var(--ink); } }   /* Add on the photo's corner as on the menu cards, so the words take the width */
+
+/* the opening photo keeps moving as you leave it: a slow push-in and drift with the scroll, as Sonoma Bakery's full-bleed
+   photos do (24 Nov 2026, judges: "nothing moves after the opening"); laptops only, nothing pinned, the browser's own
+   scroll timeline (still where it is not supported), off under reduced motion */
+@keyframes rk-drift { to { translate: 0 5%; scale: 1.07; } }   /* translate and scale, so it adds to the opening's settle (transform) */
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .rack .pics { overflow: hidden; }
+    .rack .pic.on img { transform-origin: 60% 100%; animation: settle 1800ms var(--out) both, rk-drift linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100svh; }
+  }
+}
+@media (min-width: 861px) { section.chanukah .ck button.btn-sm:hover, section.chanukah .ck button.btn-sm:focus-visible { background: var(--ink); color: var(--ground); } }
+/* short laptop screens: the picker labels sit at the start of their row, and the cookie photos are a little lower, so the
+   section fits one screen (check-fits, 1280x650) */
+@media (min-width: 861px) and (max-height: 700px) {
+  .dpick .dp-l { flex-basis: auto; align-self: center; margin: 0 var(--s1) 0 0; min-width: 4.6em; }
+  .dpick + .dpick { margin-top: var(--s2); }
+  .ck img { height: 15svh; }
+  .ck figcaption { padding-block: var(--s2); }
+}
+
+/* 25 Nov 2026 (Tzvi: "do all 4"; both judges: Cookies and Decorated cakes "cropped thin beside the big Pies card"): three
+   equal tiles, each from her whole portrait photo and shown near square, like Sonoma Bakery's even product grid */
+.bento { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+.bento .fb-a img { object-position: 50% 55%; }
+@media (max-width: 860px) { .bento { grid-template-columns: 1fr; grid-template-rows: auto; } section.week2 .bento .fb-a img, .bento .fb-a img { aspect-ratio: 3 / 2; } }
+
+/* 25 Nov 2026 (Tzvi: "do all 4"; both judges: "How do I order" sparse, small type): Bernice Bakery's big order block,
+   three numbered steps at --t1 beside a whole chat window with her reply */
+.how-steps { list-style: none; margin: var(--s6) 0 0; padding: 0; counter-reset: st; display: grid; gap: var(--s4); }
+.how-steps li { counter-increment: st; display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); column-gap: var(--s4); align-items: baseline; }
+.how-steps li::before { content: counter(st); grid-row: 1 / 3; font: 400 var(--t4)/1 var(--font-head); color: var(--ground); opacity: .55; }
+.how-steps b { font: 400 var(--t2)/1.2 var(--font-head); color: var(--ground); }
+.how-steps span { font-size: var(--t1); line-height: 1.45; color: #E9DFDA; }
+.how .ask { font-size: var(--t0); }
+.chat { margin: 0; max-width: 32rem; width: 100%; justify-self: end; border-radius: 22px; overflow: hidden; background: #EFE7DD;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); }
+.chat-top { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); background: #3A3135; color: var(--ground); }
+.chat-av { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #FBF4EC; font: 400 1.3rem/1 var(--font-head); }
+.chat-top b { display: block; font-weight: 600; font-size: var(--t0); } .chat-top small { display: block; font-size: var(--t-1); color: #CFC2BD; }
+.chat-body { display: grid; gap: var(--s4); padding: var(--s5) var(--s4); }
+.chat .bubble { font-size: var(--t1); max-width: 92%; margin-left: auto; }
+.chat .bubble.in { margin-left: 0; margin-right: auto; background: #fff; border-radius: 14px 14px 14px 4px; }
+.chat .bubble.in::after { right: auto; left: -8px; border-left-color: transparent; border-right-color: #fff; border-bottom-color: #fff; }
+.chat figcaption { padding: 0 var(--s4) var(--s4); font-size: var(--t-1); color: #4A4044; }
+@media (max-width: 860px) { .chat { justify-self: stretch; } .chat .bubble { font-size: var(--t0); } .how-steps li { grid-template-columns: 2.4rem minmax(0, 1fr); } }
+@media (min-width: 861px) { .bento .fb-t b { font-size: min(var(--t2), 1.75vw); } }   /* one line at every laptop width, wrapping if a name is long (check-break-ui) */
+section.how { padding-block: var(--s8); }
+@media (min-width: 861px) and (max-height: 700px) { section.how { padding-block: var(--s6); } .how-steps { margin-top: var(--s4); gap: var(--s3); } .chat-body { padding-block: var(--s4); } }
+/* check-heights RUN, 25 Nov 2026: Chanukah, Far away and the order band came out one height; the order band takes the whole screen */
+@media (min-width: 861px) { section.how { min-height: calc(100svh - 72px); display: grid; align-content: center; } }
+/* review, 25 Nov 2026: between 861 and 1100 px "Decorated cakes" wrapped and shortened its photo; there each tile's price
+   sits under its name, so the three captions are one height */
+@media (min-width: 861px) and (max-width: 1100px) { .bento .fb-t { display: grid; grid-template-columns: 1fr; gap: 2px; } }
+
+/* ── Chanukah, 25 Nov 2026 (Tzvi: "do all 3"; both judges: small chips, a busy right half of four cookie photos): one big
+   doughnut box is the picture, as Sonoma Bakery shows one bake large at a time. Heading and choices on the left, the box
+   on the right, her four cookies as one quiet row of small cards under both. A phone reads heading, box, choices, cookies. ── */
+section.chanukah .ch-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-items: center; }
+section.chanukah .ch-side h2 { margin: var(--s2) 0 0; }
+section.chanukah .ch-side .lede { margin: var(--s3) 0 0; }
+section.chanukah .ch-main > .box { margin-top: var(--s4); }
+section.chanukah .ch-buy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-top: var(--s4); }
+section.chanukah .ch-buy #d-add, section.chanukah .ch-buy .save { margin: 0; }
+section.chanukah .ch-buy .save { flex: 1 1 14rem; font-size: var(--t0); }   /* 16 px: words people read (3ah.4) */
+section.chanukah .dpick button { min-height: 48px; font-size: var(--t1); padding: 0 var(--s4); }
+@media (min-width: 861px) {
+  section.chanukah .ch-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: auto auto; column-gap: var(--s7); row-gap: var(--s4); }
+  section.chanukah .ch-side { grid-column: 1; grid-row: 1; align-self: end; }
+  section.chanukah .ch-pick { grid-column: 1; grid-row: 2; align-self: start; }
+  section.chanukah .ch-main > .box { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-top: 18px; padding: var(--s7) var(--s5) var(--s5); }
+  section.chanukah .box .lid { font-size: var(--t2); top: var(--s3); left: var(--s5); }
+  section.chanukah .box .slots, section.chanukah .box .slots[class] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); padding-right: 0; }
+  section.chanukah .dbox[data-n="12"] .box .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  section.chanukah .box .slots .dn { max-height: min(21svh, 150px); width: auto; justify-self: center; }
+  section.chanukah .dbox[data-n="12"] .box .slots .dn { max-height: min(12svh, 96px); }
+  section.chanukah .box .ptag, section.chanukah .box .ptag[class] { position: absolute; top: var(--s3); right: var(--s5); margin: 0; font-size: var(--t2); }
+  section.chanukah .box .lid { right: 9rem; }
+}
+/* the cookies: one row of four small cards, photo beside name and price, Add at the end; two by two on a phone */
+section.chanukah .ck-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s6); background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+section.chanukah .ck-row .ck { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto; align-items: center; gap: 0 var(--s3); padding: var(--s2); background: #fff; border-radius: var(--r); border: 0; }
+section.chanukah .ck-row .ck img { width: 64px; height: 64px; aspect-ratio: 1; border-radius: calc(var(--r) * .6); }
+section.chanukah .ck-row .ck figcaption { position: static; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1); padding: 0; background: none; border-radius: 0; }
+section.chanukah .ck-row .ck button.btn-sm, section.chanukah .ck-row .ck button.btn-sm[class] { position: static; background: none; color: var(--ink); border: 1.5px solid var(--ink); min-height: 44px; }
+section.chanukah .ck-row .ck button.btn-sm:hover, section.chanukah .ck-row .ck button.btn-sm:focus-visible { background: var(--ink); color: var(--ground); }
+section.chanukah .ck-row .ck-tag { font-size: var(--t-1); } section.chanukah .ck-row .ck-tag b { font-size: var(--t0); }
+@media (min-width: 861px) {
+  section.chanukah .ck-row { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--s5); }
+  section.chanukah .ck-row .ck { grid-template-columns: 72px minmax(0, 1fr); }   /* Add under the words, so name and price keep the width (four in a row) */
+  section.chanukah .ck-row .ck img { width: 72px; height: 72px; }
+}
+@media (min-width: 861px) and (max-height: 700px) {
+  section.chanukah { padding-block: var(--s6) var(--s5); }
+  section.chanukah .ck-row .ck img { width: 56px; height: 56px; } section.chanukah .ck-row .ck { grid-template-columns: 56px minmax(0, 1fr); }
+}
+@media (min-width: 861px) { section.chanukah .ck-row .ck button.btn-sm, section.chanukah .ck-row .ck button.btn-sm[class] { margin-top: 2px; } }
+/* each doughnut cut a little inside its edge: large, the square crops showed a sliver of the next doughnut at the rim */
+section.chanukah .box .dn { clip-path: circle(46% at 50% 47%); box-shadow: none; filter: drop-shadow(0 4px 6px rgba(42, 35, 38, .3)); }
+/* a phone: the cookies are a list, photo, words, Add, so no name breaks into four lines */
+@media (max-width: 860px) {
+  section.chanukah .ck-row { grid-template-columns: 1fr; gap: var(--s2); }
+  section.chanukah .ck-row .ck { grid-template-columns: 64px minmax(0, 1fr) auto; }
+  section.chanukah .ck-row .ck figcaption { display: contents; }
+}
+/* check-fits, 25 Nov 2026: the block fits one laptop screen. The cookie cards keep name, price and Add on two lines
+   (name largest, price bold in ink, "a dozen" lighter: R3e.10), the picker labels sit at the start of their row, and
+   the heading's column is wider so it takes two lines */
+section.chanukah .ck-p { display: block; color: var(--soft); font-size: var(--t-1); } section.chanukah .ck-p strong { color: var(--ink); font-size: var(--t0); }
+@media (min-width: 861px) {
+  section.chanukah { padding-block: var(--s7) var(--s6); }
+  section.chanukah .ch-main { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  section.chanukah .ch-side h2 { font-size: min(var(--h), 7.2svh, 3.4vw); }
+  section.chanukah .ck-row .ck { grid-template-columns: 64px minmax(0, 1fr) auto; }
+  section.chanukah .ck-row .ck img { width: 64px; height: 64px; }
+  section.chanukah .ck-row .ck figcaption { display: contents; }
+  section.chanukah .ck-row .ck button.btn-sm { margin-top: 0; }
+  section.chanukah .dpick .dp-l { flex-basis: auto; align-self: center; margin: 0 var(--s1) 0 0; min-width: 4.6em; }
+  section.chanukah .dpick + .dpick { margin-top: var(--s2); }
+  section.chanukah .box .slots .dn { max-height: min(18svh, 150px); }
+}
+@media (min-width: 861px) and (max-height: 700px) { section.chanukah { padding-block: var(--s5) var(--s4); } section.chanukah .ck-row { margin-top: var(--s3); } section.chanukah .ch-buy { margin-top: var(--s3); } }
+/* check-text-fits, 25 Nov 2026: at 320 and 360 wide "Chanukah", "Shabbat" and "A birthday" ran past their tab; the four
+   tabs' names step down a size on the narrowest phones */
+@media (max-width: 400px) { .oc-tabs { gap: var(--s1); } .oc-t { font-size: var(--t-1); } }
+@media (max-width: 340px) { .oc-t { font-size: 12.5px; letter-spacing: -.01em; } }
+/* review, 25 Nov 2026 (FAIL 1): from 861 px the price tag covered the box's title ("12 doughnuts, assorted flavours").
+   The title takes the box's top line, the doughnuts sit under it and the tag under them, as on a phone */
+@media (min-width: 861px) {
+  section.chanukah .ch-main > .box { padding-top: var(--s5); }
+  section.chanukah .box .lid, section.chanukah .box .lid[class] { position: static; white-space: normal; margin: 0 0 var(--s3); font-size: min(var(--t2), 2.1vw); right: auto; padding: 0; min-height: 0; }
+  section.chanukah .box .ptag, section.chanukah .box .ptag[class] { position: static; display: inline-block; margin: var(--s3) 0 0; transform: none; }
+}
+/* check-look and check-five, 25 Nov 2026: every bake leads its card with its photo, edge to edge and 200 px or wider
+   (3ag.2, 3ah.2): the cookie row's four cards are photo on top, then name, price and Add */
+section.chanukah .ck-row .ck, section.chanukah .ck-row .ck[class] { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: var(--s2) var(--s3); padding: 0 0 var(--s3); overflow: hidden; align-items: center; }
+section.chanukah .ck-row .ck img, section.chanukah .ck-row .ck img[class] { grid-column: 1 / -1; width: 100%; height: min(15svh, 120px); aspect-ratio: auto; border-radius: 0; object-fit: cover; }
+section.chanukah .ck-row .ck figcaption, section.chanukah .ck-row .ck figcaption[class] { display: contents; }
+section.chanukah .ck-row .ck-tag { padding-left: var(--s3); }
+section.chanukah .ck-row .ck button.btn-sm, section.chanukah .ck-row .ck button.btn-sm[class] { margin: 0 var(--s3) 0 0; }
+@media (max-width: 860px) { section.chanukah .ck-row .ck img, section.chanukah .ck-row .ck img[class] { height: 140px; } }
+/* review, 25 Nov 2026 (FAIL 2): at 320 wide the footer's name block ran past the screen; one column there */
+@media (max-width: 359px) { .foot .fgrid { grid-template-columns: minmax(0, 1fr); } .foot .fgrid > * { min-width: 0; } }
+/* check-fits, 25 Nov 2026: with the title on its own line and photo-first cookie cards, the doughnuts and cookie photos
+   are capped a little lower by the screen's height, so the block still fits 1280x650 and 1536x753 */
+@media (min-width: 861px) { section.chanukah .box .slots .dn { max-height: min(14.5svh, 150px); } section.chanukah .ck-row .ck img, section.chanukah .ck-row .ck img[class] { height: min(13svh, 120px); } }
+@media (min-width: 861px) and (max-height: 800px) {
+  section.chanukah { padding-block: var(--s5) var(--s4); }
+  section.chanukah .ch-main { row-gap: var(--s3); }
+  section.chanukah .ck-row { margin-top: var(--s3); }
+  section.chanukah .ch-side .lede { margin-top: var(--s2); line-height: 1.45; }
+  section.chanukah .dpick button { min-height: 44px; }
+  section.chanukah .ch-buy { margin-top: var(--s3); }
+}
+@media (min-width: 861px) and (max-height: 700px) { section.chanukah { padding-block: var(--s4) var(--s3); } section.chanukah .dpick + .dpick { margin-top: var(--s1); } section.chanukah .ck-row .ck img, section.chanukah .ck-row .ck img[class] { height: 11svh; } }
+/* review, 25 Nov 2026: on a phone the basket bar's "View basket" wrapped onto two lines; it keeps one */
+#bar .btn { white-space: nowrap; flex: none; }
+/* 25 Nov 2026 (rules 3ah.9; four judges: "tiny footer links and contact details"): the footer's links and lines are 16 px
+   and full strength; only the copyright line stays small */
+.foot.full { font-size: var(--t0); opacity: 1; }
+.foot.full .fbrand p { opacity: .92; }
+.foot.full .fbase { font-size: var(--t-1); }
+/* review, 25 Nov 2026 (ninth look): at 16 px+ the footer's two phone columns ran past a 390 screen; its columns now
+   shrink and wrap, and under 440 px it is one column */
+@media (max-width: 760px) { .foot .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot .fgrid > * { min-width: 0; overflow-wrap: anywhere; } }
+@media (max-width: 440px) { .foot .fgrid { grid-template-columns: minmax(0, 1fr); } }
+.sent-qr { display: block; margin-top: var(--s4); } .sent-qr span { display: block; font-weight: 400; margin-bottom: var(--s2); }   /* rules 3am.6: laptop only, from shop.js */
+.sent-qr svg { width: 220px; height: 220px; background: #fff; padding: 8px; border-radius: 8px; }
+.sent-qr { display: block; margin-top: var(--s4); } .sent-qr span { display: block; font-weight: 400; margin-bottom: var(--s2); }   /* rules 3am.6: laptop only, from shop.js */
+.sent-qr svg { width: 220px; height: 220px; background: #fff; padding: 8px; border-radius: 8px; }
+/* 25 Nov 2026 (both judges: the gifts and contact pages opened on a title and empty cream; the business card scan read
+   amateur): an inner page opens on one of her photos beside its title; on a phone the photo sits under the words */
+.page-head.has-ph .ph-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s7); align-items: center; }
+.page-head.has-ph .ph-side { margin: 0; }
+.page-head.has-ph .ph-side img { display: block; width: 100%; height: min(52svh, 460px); object-fit: cover; border-radius: var(--r); box-shadow: 0 24px 50px -30px rgba(42, 35, 38, .55); }
+@media (max-width: 860px) { .page-head.has-ph .ph-grid { grid-template-columns: 1fr; gap: var(--s5); } .page-head.has-ph .ph-side img { height: min(38svh, 300px); } }
+/* the contact list, without the card beside it, reads in two columns on a laptop */
+.c-grid:not(:has(.c-ph)) { grid-template-columns: 1fr; }
+@media (min-width: 861px) { .c-grid:not(:has(.c-ph)) .reach { columns: 2; column-gap: var(--s8); } .c-grid .reach li { break-inside: avoid; } }
+
+/* ── #special, by special order (Tzvi, 26 Nov 2026: "Her photos, code only"; it replaces the rolling doughnut): her
+   words and price hold still on the left while her four decorated bakes come forward one at a time as you scroll, each
+   growing into focus as it reaches the middle of the screen (the browser's view timeline; still where unsupported and
+   under reduced motion). A phone swipes them sideways, one at a time. ── */
+section.special { background: var(--ink); color: var(--ground); padding-block: var(--s8); }
+.special h2, .special .sp-price b { color: var(--ground); }
+.special .lede { color: #E9DFDA; }
+.special .ribbon { background: none; color: #CFC2BD; }
+.sp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s8); align-items: start; }
+.sp-words { position: sticky; top: calc(var(--top-h) + 18svh); }
+.sp-price { margin: var(--s4) 0 var(--s5); font: 400 var(--t1)/1.2 var(--font-body); color: #E9DFDA; } .sp-price b { font: 700 var(--t2)/1 var(--font-body); }   /* one of the scale's sizes already used (check-web-basics SCALE) */
+.special .btn { background: var(--accent); color: var(--ground); }
+.special .btn:hover, .special .btn:focus-visible { background: #fff; color: var(--ink); }
+.sp-reel { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s8); justify-items: center; }
+.sp-reel figure { margin: 0; text-align: center; }
+.sp-reel img { display: block; height: min(62svh, 540px); width: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+.sp-reel figcaption { margin-top: var(--s3); font: 400 var(--t1)/1.2 var(--font-head); color: var(--ground); }
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sp-reel figure { animation: sp-come linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    @keyframes sp-come { 0% { scale: .84; opacity: .35; } 42%, 58% { scale: 1; opacity: 1; } 100% { scale: .9; opacity: .45; } }
+  }
+}
+@media (max-width: 860px) {
+  .sp-grid { grid-template-columns: 1fr; gap: var(--s6); }
+  .sp-words { position: static; }
+  .sp-reel { display: flex; gap: var(--s4); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--s2); justify-items: start; }
+  .sp-reel li { flex: 0 0 78%; scroll-snap-align: center; }
+  .sp-reel img { width: 100%; height: auto; }
+}
+/* check-fits, 26 Nov 2026: on a phone an inner page's photo keeps its own upright shape, centred, so the whole bake shows */
+@media (max-width: 860px) { .page-head.has-ph .ph-side img { width: auto; max-width: 100%; height: min(44svh, 380px); aspect-ratio: 3 / 4; margin-inline: auto; } }
+/* check-five SHOPTOP, 26 Nov 2026: the gifts page opens on pictures, a third of the first screen: her cookie cake larger and
+   the title band shorter, so the first row of gifts starts on the first screen */
+@media (min-width: 861px) {
+  body[data-page="gifts"] .page-head.has-ph { padding-top: calc(var(--top-h) + var(--s5)); }
+  body[data-page="gifts"] .page-head.has-ph .ph-side img { height: min(66svh, 600px); width: auto; aspect-ratio: 3 / 4; margin-left: auto; }
+}
+/* check-text-fits, 26 Nov 2026: at 320 wide the footer's big name ran 14 px past the screen */
+@media (max-width: 400px) { .foot .tv-sign { font-size: 11.6vw; letter-spacing: -.03em; } }
+/* two of her photos side by side on the gifts page, so pictures fill a third of the first screen (check-five SHOPTOP) */
+.page-head.has-ph .ph-side.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+@media (min-width: 861px) { body[data-page="gifts"] .page-head.has-ph .ph-side.two img { height: min(60svh, 520px); width: 100%; margin: 0; }
+  body[data-page="gifts"] .page-head.has-ph .ph-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } }
+@media (max-width: 860px) { .page-head.has-ph .ph-side.two img { width: 100%; height: auto; } }
+/* check-text-fits, 26 Nov 2026: the opening's big name on a 320 phone fits the screen */
+@media (max-width: 400px) { .rack .split span { font-size: 11.5vw; } }
+/* check-text-fits, 26 Nov 2026: at 320 wide the menu bar's name was squeezed to 54 px and ran past its edge; on the
+   smallest phones the mark is smaller, the name a size down and the bar's gaps tighter, so it reads on two lines inside */
+@media (max-width: 360px) {
+  .tv-shelf { gap: var(--s2); }
+  .tv-name { gap: 6px; font-size: var(--t-1); line-height: 1.1; min-width: 0; }
+  .tv-name img { width: 30px; height: 30px; }
+  .tv-order { padding-inline: 10px; }
+}
+@media (min-width: 861px) { body[data-page="gifts"] .page-head.has-ph .ph-side.two img { height: min(68svh, 580px); }
+  body[data-page="gifts"] .page-head.has-ph .ph-grid { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: var(--s6); } }
+/* review, 26 Nov 2026 (eleventh look): at 320 wide the phone order bar's two lines needed 79 px of its 64; under 340 px
+   its words are a size down, so both lines sit inside it */
+@media (max-width: 339px) { #bar .p { font-size: var(--t-1); line-height: 1.25; } #bar .btn { padding-inline: 12px; } }
+/* the judges' real-size close-ups, 26 Nov 2026: at 70% the shekel sign read as "a tiny boxed glyph" beside every price;
+   it is 86% of the price (each price size lands on one the scale already uses), nearly level with the digits, so it reads as money */
+.sym { font-size: .86em; vertical-align: .04em; font-weight: 600; margin-right: .06em; }
+.sp-price .sym, .pr-pr .sym { font-size: min(.86em, 21px); }   /* beside a 26 px price: 21 px, one size of the type scale (check-web-basics, 29 Nov 2026) */
+/* review, 26 Nov 2026 (thirteenth look): at 320 wide the shop's featured "Add Chocolate Babka, ₪55" wrapped inside a pill
+   too short for two lines; under 340 px it grows to hold both, its words centred */
+@media (max-width: 339px) { #st-add { display: block; height: auto; min-height: 54px; padding: 10px 1.2rem; line-height: 1.25; text-align: center; } }   /* plain text flow, so a line never breaks between the sign and its number (fourteenth look) */
+/* 26 Nov 2026 (Tzvi: "do all 3"; both judges: By special order was "mostly empty dark ground, one small photo at a time"):
+   her bakes fill the screen as CAKÉ's feature screens do, in two staggered columns across most of the width, two to a
+   screen, so the section is half as long; her words still hold beside them */
+@media (min-width: 861px) {
+  .sp-grid { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: var(--s7); }
+  .sp-reel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s5); align-items: start; }
+  .sp-reel li:nth-child(even) { margin-top: 26svh; }
+  .sp-reel img { width: 100%; height: auto; max-height: 72svh; aspect-ratio: 3 / 4; }
+  .sp-words { top: calc(var(--top-h) + 14svh); }
+  section.special { padding-block: var(--s7); }
+}
+/* 26 Nov 2026 (Tzvi: "do all 3"; judges: the cut-out doughnut circles "looked flat, pasted on"): the box shows her own
+   doughnut photo large, as Sonoma Bakery shows one bake big; the photo fades across when assorted is chosen */
+section.chanukah .box .box-ph { display: block; width: 100%; height: min(34svh, 300px); object-fit: cover; object-position: 50% 45%; border-radius: 4px; }
+.box-ph.in { animation: ph-in 260ms var(--ease-out-s, ease-out); }
+@keyframes ph-in { from { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .box-ph.in { animation: none; } }
+@media (max-width: 860px) { section.chanukah .box .box-ph { height: auto; aspect-ratio: 4 / 3; } }
+/* the photo keeps its own upright shape (3c.12: never cropped to the box): on a laptop it stands whole at the box's left,
+   the title, note and price beside it */
+@media (min-width: 861px) {
+  section.chanukah .ch-main > .box { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--s5); align-items: start; }
+  section.chanukah .box .box-ph { grid-column: 1; grid-row: 1 / span 3; width: auto; height: min(40svh, 340px); aspect-ratio: 3 / 4; object-fit: cover; }
+  section.chanukah .box .lid { grid-column: 2; grid-row: 1; }
+  section.chanukah .box .pic-note { grid-column: 2; grid-row: 2; margin: 0 0 var(--s2); }
+  section.chanukah .box .ptag, section.chanukah .box .ptag[class] { grid-column: 2; grid-row: 3; align-self: end; justify-self: start; }
+}
+@media (max-width: 860px) { section.chanukah .box .box-ph { width: min(100%, 300px); height: auto; aspect-ratio: 3 / 4; margin-inline: auto; } }
+/* ── the closing block (26 Nov 2026): her photo beside her line, contact lines at 16 px+, one big WhatsApp button, on her
+   chocolate ground; the old thin band and its stripe are gone ── */
+.tv-card.tv-close { background: var(--ink); color: var(--ground); padding: var(--s8) 0; }
+.tv-cl { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--s8); align-items: center; }
+.tv-cl-ph { margin: 0; } .tv-cl-ph img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; max-height: min(64svh, 560px); object-fit: cover; border-radius: var(--r); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+.tv-close .tv-cup { width: 64px; height: 64px; border-radius: 50%; margin: 0 0 var(--s4); box-shadow: none; position: static; transform: none; }
+.tv-close h2 { font-size: var(--h); color: var(--ground); margin: 0 0 var(--s5); }
+.tv-close .tv-lines { list-style: none; margin: 0 0 var(--s6); padding: 0; font-size: var(--t1); color: #E9DFDA; }
+.tv-close .tv-lines li { padding: var(--s2) 0; border-bottom: 1px solid rgba(251, 244, 236, .16); }
+.tv-close .tv-lines b { display: inline-block; min-width: 6.5em; color: var(--ground); font-weight: 600; }
+.tv-close .tv-lines a { color: var(--ground); }
+.tv-close .btn-big { min-height: 60px; padding-inline: var(--s7); font-size: var(--t1); background: var(--accent); color: var(--ground); }
+.tv-close .btn-big:hover, .tv-close .btn-big:focus-visible { background: #fff; color: var(--ink); }
+.tv-close .tv-act .lnk { color: var(--ground); }
+@media (max-width: 860px) {
+  .tv-card.tv-close { padding: var(--s7) 0; }
+  .tv-cl { grid-template-columns: 1fr; gap: var(--s5); }
+  .tv-cl-ph img { max-height: 46svh; width: auto; margin-inline: auto; }
+  .tv-close .tv-lines b { min-width: 5.5em; }
+  .tv-close .btn-big { width: 100%; justify-content: center; }
+}
+@media (max-width: 860px) {
+  .tv-close .tv-lines b { display: block; min-width: 0; font-size: var(--t0); margin-bottom: 2px; }
+  .tv-close .btn-big { font-size: var(--t0); text-align: center; line-height: 1.25; padding-block: var(--s3); }
+  .tv-close .tv-act { flex-direction: column; align-items: stretch; gap: var(--s3); } .tv-close .tv-act .lnk { justify-content: center; }
+}
+/* check-five CARDS, 26 Nov 2026 (3ah.2: a product leads with its photo, edge to edge): the box is as wide as her photo,
+   the photo across its top, whole (3c.12), the title, note and price under it */
+@media (min-width: 861px) {
+  section.chanukah .ch-main > .box, section.chanukah .ch-main > .box[class] { display: block; width: fit-content; justify-self: center; padding: 0 0 var(--s4); overflow: hidden; }
+  section.chanukah .box .box-ph, section.chanukah .box .box-ph[class] { width: auto; height: min(40svh, 340px); aspect-ratio: 3 / 4; border-radius: 4px 4px 0 0; margin: 0 0 var(--s3); }
+  section.chanukah .box .lid, section.chanukah .box .pic-note { padding-inline: var(--s4); max-width: calc(min(40svh, 340px) * .75); box-sizing: border-box; }
+  section.chanukah .box .ptag, section.chanukah .box .ptag[class] { margin: var(--s2) var(--s4) 0; }
+}
+/* the box leads with her photo, square (75% of her upright photo, 3c.12) across its whole width, then the title, note
+   and price; the box is as wide as the photo, so the section still fits short laptop screens */
+@media (min-width: 861px) {
+  section.chanukah .ch-main > .box, section.chanukah .ch-main > .box[class] { display: flex; flex-direction: column; width: min(36svh, 310px); padding: 0 0 var(--s4); }
+  section.chanukah .box .box-ph, section.chanukah .box .box-ph[class] { order: -1; width: 100%; height: auto; aspect-ratio: 1; object-position: 50% 50%; margin: 0; }
+  section.chanukah .box .lid, section.chanukah .box .lid[class] { padding: var(--s3) var(--s4) 0; max-width: none; font-size: var(--t1); }
+  section.chanukah .box .pic-note { padding: var(--s1) var(--s4) 0; max-width: none; font-size: var(--t0); }
+  section.chanukah .box .ptag, section.chanukah .box .ptag[class] { align-self: flex-start; margin: var(--s3) var(--s4) 0; }
+}
+/* the price sits beside the title, so the box is one line shorter and the section fits 1280x650 (check-fits) */
+@media (min-width: 861px) {
+  section.chanukah .ch-main > .box, section.chanukah .ch-main > .box[class] { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ph ph" "lid tag" "note note"; align-items: center; width: min(36svh, 310px); }
+  section.chanukah .box .box-ph, section.chanukah .box .box-ph[class] { grid-area: ph; }
+  section.chanukah .box .lid, section.chanukah .box .lid[class] { grid-area: lid; padding: var(--s3) var(--s2) 0 var(--s4); }
+  section.chanukah .box .ptag, section.chanukah .box .ptag[class] { grid-area: tag; margin: var(--s3) var(--s4) 0 0; padding: 6px 10px; }
+  section.chanukah .box .pic-note { grid-area: note; padding-top: var(--s2); }
+}
+@media (min-width: 861px) and (max-height: 800px) { section.chanukah .ch-main > .box, section.chanukah .ch-main > .box[class] { width: min(32svh, 300px); } }
+@media (min-width: 861px) and (max-height: 700px) { section.chanukah .ch-main > .box, section.chanukah .ch-main > .box[class] { width: min(30svh, 300px); padding-bottom: var(--s3); } section.chanukah .box .pic-note { line-height: 1.3; } }
+@media (min-width: 861px) and (max-height: 700px) { section.chanukah { padding-block: var(--s3); } }
+/* the tag is in the box's flow, never pinned over the title (an older rule pinned it; 26 Nov 2026) */
+@media (min-width: 861px) { section.chanukah .box .ptag, section.chanukah .box .ptag[class] { position: static; transform: none; } }
+/* short laptop screens (700 px high or less): her photo stands whole at the box's left and the words sit beside it, the
+   layout that fits 1280x650 (check-fits); taller screens lead with the photo across the box */
+@media (min-width: 861px) and (max-height: 700px) {
+  section.chanukah .ch-main > .box, section.chanukah .ch-main > .box[class] { width: auto; justify-self: stretch; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ph lid" "ph note" "ph tag"; column-gap: var(--s4); align-items: start; padding: var(--s4); }
+  section.chanukah .box .box-ph, section.chanukah .box .box-ph[class] { width: auto; height: min(42svh, 280px); aspect-ratio: 3 / 4; border-radius: 4px; }
+  section.chanukah .box .lid, section.chanukah .box .lid[class] { padding: 0; }
+  section.chanukah .box .pic-note { padding: var(--s2) 0 0; }
+  section.chanukah .box .ptag, section.chanukah .box .ptag[class] { margin: var(--s3) 0 0; align-self: end; justify-self: start; }
+}
+@media (min-width: 861px) and (min-height: 701px) { section.chanukah .ch-main > .box, section.chanukah .ch-main > .box[class] { width: min(41svh, 350px); } }   /* the title on one line beside its price */
+@media (min-width: 861px) and (max-height: 760px) {
+  section.chanukah .ch-main > .box, section.chanukah .ch-main > .box[class] { width: auto; justify-self: stretch; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ph lid" "ph note" "ph tag"; column-gap: var(--s4); align-items: start; padding: var(--s4); }
+  section.chanukah .box .box-ph, section.chanukah .box .box-ph[class] { width: auto; height: min(42svh, 300px); aspect-ratio: 3 / 4; border-radius: 4px; }
+  section.chanukah .box .lid, section.chanukah .box .lid[class] { padding: 0; }
+  section.chanukah .box .pic-note { padding: var(--s2) 0 0; }
+  section.chanukah .box .ptag, section.chanukah .box .ptag[class] { margin: var(--s3) 0 0; align-self: end; justify-self: start; }
+}
+/* review, 26 Nov 2026 (eighteenth look): from 861 to 999 px wide the side-by-side box left the title 82 px and clipped it;
+   there the box leads with its photo across the top, whatever the height */
+@media (min-width: 861px) and (max-width: 999px) {
+  section.chanukah .ch-main > .box, section.chanukah .ch-main > .box[class] { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ph ph" "lid tag" "note note"; align-items: center; justify-self: center; width: min(36svh, 280px); padding: 0 0 var(--s4); column-gap: 0; }
+  section.chanukah .box .box-ph, section.chanukah .box .box-ph[class] { width: 100%; height: auto; aspect-ratio: 1; border-radius: 4px 4px 0 0; }
+  section.chanukah .box .lid, section.chanukah .box .lid[class] { padding: var(--s3) var(--s2) 0 var(--s4); font-size: var(--t0); }
+  section.chanukah .box .pic-note { padding: var(--s2) var(--s4) 0; }
+  section.chanukah .box .ptag, section.chanukah .box .ptag[class] { margin: var(--s3) var(--s4) 0 0; align-self: center; }
+}
+@media (min-width: 861px) and (max-width: 999px) {
+  section.chanukah .ch-main > .box, section.chanukah .ch-main > .box[class] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ph" "lid" "tag" "note"; }
+  section.chanukah .box .lid, section.chanukah .box .lid[class] { padding: var(--s3) var(--s4) 0; }
+  section.chanukah .box .ptag, section.chanukah .box .ptag[class] { margin: var(--s2) var(--s4) 0; justify-self: start; }
+}
+
+/* ── the E is the cake (Tzvi, 28 Nov 2026: "build 1 and 4"; CONCEPT.md): her name, CAKES by Tova, on chocolate brown,
+   its E her own letter cake (gen/cut_e.py). It holds 0.7 s while a line of piped icing draws under it, then the other
+   letters part, the dark falls away and the cake-E grows into its exact place in the photo (home.js), where it hands
+   over to the photo. Replaces the split's panels. No script or reduced motion: the photo and words at once. ── */
+.rack .split { display: none; }
+.rack .pic.on img { animation: none; }   /* the photo holds still while the E lands on it (the scroll drift stays, below) */
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) { .rack .pic.on img { animation: rk-drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh; } }
+}
+.eo { position: absolute; inset: var(--top-h) 0 0; z-index: 4; background: #2A1B17; display: grid; place-items: center; pointer-events: none;
+  transition: opacity 500ms ease-out 450ms, visibility 0s linear 950ms; }
+.eo-name { position: relative; display: grid; justify-items: center; color: #FBF4EC; opacity: 0; transition: opacity 250ms ease-out; }
+.eo-w { font: 400 clamp(4.5rem, 14vw, 12rem)/1 var(--font-head); letter-spacing: .02em; white-space: nowrap; }
+.eo-w > span { display: inline-block; transition: transform 600ms cubic-bezier(.6, 0, .2, 1), opacity 350ms ease-out 150ms; }
+.eo-slot { width: calc(.94em * .721); height: .94em; vertical-align: -.1em; margin-inline: .02em; }   /* the cake-E's place: its shape, a little taller than a capital */
+.eo-by { font: 400 clamp(1.2rem, 2.6vw, 2.2rem)/1 var(--font-head); letter-spacing: .14em; color: #EADBD3; margin-top: .4em; transition: opacity 300ms ease-out; }
+.eo-pipe { display: block; width: 100%; height: 14px; margin-top: .25em; overflow: visible; }
+.eo-e { position: absolute; z-index: 5; max-width: none; transform-origin: 0 0; opacity: 0; pointer-events: none; filter: drop-shadow(0 10px 22px rgba(10, 6, 4, .45));
+  transition: transform 950ms cubic-bezier(.65, 0, .25, 1), filter 950ms ease-out, opacity 200ms ease-out; }
+.rack.ready .eo-name, .rack.ready .eo-e.placed { opacity: 1; }
+.rack.open .eo { opacity: 0; visibility: hidden; }
+.rack.open .eo-l { transform: translateX(-60%); opacity: 0; }
+.rack.open .eo-r { transform: translateX(60%); opacity: 0; }
+.rack.open .eo-by, .rack.open .eo-pipe { opacity: 0; transition: opacity 250ms ease-out; }
+.rack.open .eo-e, .rack.open .eo-e.placed { filter: none; opacity: 0; transition: transform 950ms cubic-bezier(.65, 0, .25, 1), filter 950ms ease-out, opacity 250ms ease-out 1000ms; }
+.rack .rk-words > :nth-child(1), .rack.open .rk-words > :nth-child(1) { transition-delay: 950ms; }
+.rack .rk-words > :nth-child(2), .rack.open .rk-words > :nth-child(2) { transition-delay: 1020ms; }
+.rack .rk-words > :nth-child(3), .rack.open .rk-words > :nth-child(3) { transition-delay: 1090ms; }
+.rack .rk-words > :nth-child(4), .rack.open .rk-words > :nth-child(4) { transition-delay: 1160ms; }   /* set before the open too, so the order holds from the first frame */
+@media (max-width: 860px) {
+  .eo { inset: var(--top-h) 0 auto; height: calc(100vw * .942); }   /* over the photo only; the words under it show at once */
+  .eo-w { font-size: 21vw; }
+  .eo-by { font-size: 6vw; }
+}
+@media (prefers-reduced-motion: reduce) { .eo, .eo-e { display: none; } }
+.no-js .eo, .no-js .eo-e { display: none; }
+
+/* ── the piped line (Tzvi, 28 Nov 2026: "build 1 and 4"): one stroke of her pink icing. It pipes under her name in the
+   opening, then under "your table", then under each heading down the page, and ends looping round "Message Tova on
+   WhatsApp". Drawn once as it comes into view (home.js); shown drawn without script or under reduced motion. ── */
+.pipe path { fill: none; stroke: #E9B9C6; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.rack .eo-pipe path { stroke-dashoffset: 1; transition: stroke-dashoffset 450ms ease-out 150ms; }
+.rack.ready .eo-pipe path { stroke-dashoffset: 0; }
+.pipe-u { position: relative; white-space: nowrap; }
+.pipe-u .pipe { position: absolute; left: 0; bottom: -.14em; width: 100%; height: .14em; overflow: visible; }
+.rack .rk-words h1 + .rk-line { margin-top: calc(var(--s4) + 14px); }   /* room for the icing under "your table" */
+.rack .pipe-u path { stroke-dashoffset: 1; transition: stroke-dashoffset 600ms ease-out 1400ms; }
+.rack.open .pipe-u path, .no-js .rack .pipe-u path { stroke-dashoffset: 0; }
+/* under each heading of the home page: a short stroke, the same size in the same place (3ad), drawn as it is reached */
+#film ~ section h2[id^="h-"]::after { content: ""; display: block; width: 7.5rem; height: 12px; margin-top: .3em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M3 6 C 13 1, 21 1, 31 6 S 49 11, 59 6 S 77 1, 87 6 S 105 11, 117 6' fill='none' stroke='%23E09AB0' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / 100% 100%;
+  clip-path: inset(0 0 0 0); transition: clip-path 700ms cubic-bezier(.4, 0, .2, 1); }
+#film ~ section h2[id^="h-"].pipe-pre::after { clip-path: inset(0 100% 0 0); }
+/* the last one: a loop of icing round her WhatsApp button */
+.tv-close .btn-big { position: relative; overflow: visible; }
+.tv-close .btn-big::before { content: ""; position: absolute; inset: -14px -18px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M18 8 C 70 2, 150 2, 188 12 C 202 22, 196 50, 160 55 C 110 60, 40 59, 14 50 C -2 42, 2 16, 30 8 L 46 6' fill='none' stroke='%23E9B9C6' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  clip-path: inset(0 0 0 0); transition: clip-path 900ms cubic-bezier(.4, 0, .2, 1) 200ms; }
+.tv-close .btn-big.pipe-pre::before { clip-path: inset(0 100% 0 0); }
+@media (prefers-reduced-motion: reduce) {
+  .rack .eo-pipe path, .rack .pipe-u path { stroke-dashoffset: 0; transition: none; }
+  #film ~ section h2[id^="h-"]::after, .tv-close .btn-big::before { transition: none; }
+}
+@media (max-width: 560px) { .tv-close .btn-big::before { inset: -10px -6px; } }   /* the loop stays inside the phone's gutter */
+/* the icing under each heading made three sections in a row alike in height (check-heights RUN at 1366x800): "From
+   abroad" sits a little tighter on laptops; on short laptops the stroke itself is slimmer, so "How do I order?" still
+   fits one screen (check-fits 1280x650) */
+@media (min-width: 861px) and (min-height: 701px) { section.abroad { padding-block: calc(var(--s7) - 16px); } }
+@media (min-width: 861px) and (max-height: 760px) { #film ~ section h2[id^="h-"] { position: relative; } #film ~ section h2[id^="h-"]::after { position: absolute; left: 0; top: 100%; margin-top: 2px; height: 9px; } }
+/* review, 28 Nov 2026: on a phone the cake-E touched the K and the S */
+@media (max-width: 560px) { .eo-slot { margin-inline: .07em; } }
+
+/* ── after the opening, the cake stays big (Tzvi, 29 Nov 2026, "do all 3": both judges marked the hero "small and
+   static" once the E had landed; Cake Truffle and Sonoma Bakery in compare.jpg run the cake large, past the frame,
+   under a much bigger headline). Laptops: the photo is framed 1.3x nearer (gen/near.py), so the cake
+   runs off the right edge and the board clears the words; the headline grows with it; the scroll drift is stronger.
+   Phones: the photo 1.25x about the cake, its strawberries off the edge. The E still lands exactly (home.js measures
+   the photo as drawn, scale included). ── */
+@media (min-width: 861px) {
+  /* (the 1.3x is in the photo itself: assets/hero-drama-near.webp, gen/near.py; a CSS scale made its box taller than the screen).
+     Held at 46% across, not right: on a squarer laptop (1440x900) holding it right cut its left and slid the board under the words */
+  .rack .pic img { object-position: 46% center; }
+  .rack .rk-words { max-width: min(46rem, 44vw); }
+  .rack .rk-words h1 { font-size: clamp(3.6rem, min(9vw, 15svh), 7.6rem); line-height: .94; max-width: 5.4em; padding-bottom: .2em; }   /* room for the icing under the bigger "your table" */
+}
+@media (max-width: 860px) {
+  .rack .pics { overflow: hidden; }
+  .rack .pic.on { scale: 1.25; transform-origin: 48% 45%; }
+  .rack .rk-words h1 { font-size: clamp(2.9rem, 14vw, 4.2rem); line-height: .98; }
+}
+@keyframes rk-drift2 { to { translate: 0 7%; scale: 1.12; } }   /* straight down: drifting left met the underline at 100-200 px of scroll (review, 29 Nov 2026) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .rack .pics { overflow: hidden; }
+    .rack .pic.on img { transform-origin: 70% 50%; animation: rk-drift2 linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+  }
+}
+
+/* ── What's the occasion?, the photos are the picker (29 Nov 2026, version B of two in gen/board/judged.md; judges: "four tiny thumbnails read as a plain tab widget, make the
+   picker big and tactile, the photo changing with each", from Cake Truffle's choose-your-mood row). ── */
+/* B: the photos are the picker: four tall panels side by side, the chosen one opens wide (3/4 of the row), the others
+   stay narrow strips of their photo with the name upright, a tap opens one */
+.occasion.ocb .oc-strips { display: flex; gap: 10px; background: none; box-shadow: none; overflow: visible; border-radius: 0; }
+.occasion.ocb .oc-strips .oc-t { position: relative; flex: 1 1 0; min-width: 0; display: block; padding: 0; border-radius: var(--r); overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); transition: flex-grow 300ms var(--out); }
+.occasion.ocb .oc-strips .oc-t[aria-selected="true"] { flex-grow: 5; }
+.occasion.ocb .oc-strips .oc-ph { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 1; transform: none; border: 0; border-radius: 0;
+  filter: brightness(.78) saturate(.92); transition: filter 300ms var(--out), transform 300ms var(--out); }
+.occasion.ocb .oc-strips .oc-t:hover .oc-ph, .occasion.ocb .oc-strips .oc-t:focus-visible .oc-ph { filter: brightness(.95); }
+.occasion.ocb .oc-strips .oc-t[aria-selected="true"] .oc-ph { filter: none; }
+/* the upright names read from the top, where the narrow panels are always in view (the open panel hangs into the menu) */
+.occasion.ocb .oc-strips .oc-t span { position: absolute; left: 50%; top: var(--s4); writing-mode: vertical-rl; transform: translateX(-50%); white-space: nowrap;
+  color: #FBF4EC; font: 400 var(--t1)/1 var(--font-head); text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
+.occasion.ocb .oc-strips .oc-t[aria-selected="true"] span { top: var(--s4); left: var(--s4); right: var(--s4); writing-mode: horizontal-tb; transform: none; font-size: var(--t4); line-height: 1; text-align: left;
+  white-space: normal; }
+.occasion.ocb .oc-strips .oc-t[aria-selected="true"]::after { content: ""; position: absolute; inset: 0 0 60%; background: linear-gradient(rgba(20, 12, 10, .7), transparent); pointer-events: none; }
+.occasion.ocb .oc-strips .oc-t span { z-index: 1; }
+/* judges (variants, 29 Nov 2026: "flat dark panel behind it", "side labels hard to read"): a warm pool of light behind
+   the panels, as the references' lit cake on a dark band, and a shade down each narrow panel behind its name */
+.occasion.ocb { background: radial-gradient(ellipse 48% 70% at 74% 42%, rgba(214, 140, 96, .30), transparent 70%), var(--ink); }
+.occasion.ocb .oc-strips .oc-t::before { content: ""; position: absolute; inset: 0 0 auto; height: 75%; z-index: 1; pointer-events: none;
+  background: linear-gradient(rgba(20, 12, 10, .88), rgba(20, 12, 10, .6) 55%, transparent); transition: opacity 300ms var(--out); }
+.occasion.ocb .oc-strips .oc-t[aria-selected="true"]::before { opacity: 0; }
+.occasion.ocb .oc-strips .oc-t[aria-selected="true"] { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 90px -10px rgba(233, 160, 110, .35); }
+.occasion.ocb .oc-strips .oc-t span { z-index: 2; }
+@media (min-width: 861px) { .occasion.ocb .oc-grid { column-gap: var(--s9); } }
+.occasion.ocb .oc-w .oc-p { margin-top: var(--s6); }
+/* only the open panel hangs over the section's edge into the menu; the narrow ones stop above the curve */
+@media (min-width: 861px) {
+  .occasion.ocb .oc-strips { align-items: flex-start; }
+  .occasion.ocb .oc-strips .oc-t { height: calc(100% - 150px); transition: flex-grow 300ms var(--out), height 300ms var(--out); }
+  .occasion.ocb .oc-strips .oc-t[aria-selected="true"] { height: 100%; }
+}
+@media (max-width: 860px) {
+  /* on a phone the panels come between the heading and her bakes, so the choice is made before the list */
+  .occasion.ocb .oc-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .occasion.ocb .oc-strips, .occasion.ocb .oc-p { align-self: stretch; width: 100%; }
+  .occasion.ocb .oc-w { display: contents; }
+  .occasion.ocb .oc-strips { order: 3; gap: 6px; height: 112vw; max-height: 520px; aspect-ratio: auto; margin: var(--s4) 0 0; }
+  .occasion.ocb .oc-p { order: 4; padding-bottom: var(--s7); }
+  .occasion.ocb .oc-strips .oc-t[aria-selected="true"] { flex-grow: 4; }
+  .occasion.ocb .oc-strips .oc-t span { font-size: var(--t0); top: var(--s3); }
+  .occasion.ocb .oc-strips .oc-t[aria-selected="true"] span { font-size: var(--t2); left: var(--s3); top: var(--s3); }
+  .occasion.ocb .oc-w .oc-p { margin-top: var(--s4); }
+}
+@media (prefers-reduced-motion: reduce) { .occasion.ocb .oc-strips .oc-t, .occasion.ocb .oc-strips .oc-ph { transition: none; } }
+/* review, 29 Nov 2026: at 320 px the narrow panels were 38 px, under a 44 px tap; and no underline on a hovered name */
+@media (max-width: 340px) { .occasion.ocb .oc-strips { gap: 4px; } .occasion.ocb .oc-strips .oc-t[aria-selected="true"] { flex-grow: 3; } }
+.occasion.ocb .oc-strips .oc-t span, .occasion.ocb .oc-strips .oc-t:hover span { text-decoration: none; }
+/* the open panel answers the pointer too (check-site STATE): its photo leans in a little */
+.occasion.ocb .oc-strips .oc-t:hover .oc-ph { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .occasion.ocb .oc-strips .oc-t:hover .oc-ph { transform: none; } }
+
+/* publish check, 29 Nov 2026: at 360px "Message Tova on WhatsApp" broke onto two lines; the narrowest phones get less
+   side padding so it stays one line */
+@media (max-width: 400px) { .btn-big, .tv-close .btn-big { padding-inline: var(--s3); } .pr-back { white-space: nowrap; } }

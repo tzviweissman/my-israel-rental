@@ -116,7 +116,12 @@ ${lp.stdout}${lp.stderr}`);
     const older = nr(ROOT, SRC);
     if (isNew && !older.has('R3aj.4')) {
       const j = fs.existsSync(review) ? judgeReview(fs.readFileSync(review, 'utf8')) : { why: 'no review.md' };
-      if (j.why) problems.push(`not judged 4 or more by two judges (rules 3aj.4): ${j.why}`);
+      // Tzvi can publish under 4 when the owner is happy (29 Nov 2026, Cakes by Tova at 3.19: "she likes it which is
+      // most important so push", then "Ok!" to this line): review.md carries `Tzvi approved: <date>, "<his words>"`,
+      // and the rating is printed as a note, not a problem
+      const ok = fs.existsSync(review) && /^Tzvi approved:\s*\d{1,2} \w+ \d{4},\s*".{8,}"/m.exec(fs.readFileSync(review, 'utf8'));
+      if (j.why && ok) console.log(`rating under 4, published on Tzvi's approval: ${ok[0]} (${j.why})`);
+      else if (j.why) problems.push(`not judged 4 or more by two judges (rules 3aj.4): ${j.why}`);
     } else if (isNew && fs.existsSync(path.join(SRC, 'compare.jpg')) && !(fs.existsSync(review) && /^Rating:\s*(4(\.5)?|5)\s*\/\s*5\b/m.test(fs.readFileSync(review, 'utf8'))))
       problems.push('not judged 4 or more: review.md has no "Rating: 4/5" or better from a judge that did not build the site (rules 3ah.7)');
     // Tzvi's corrections each proved fixed (rules 3aj.6)
@@ -396,6 +401,13 @@ fs.writeFileSync(listFile, `${JSON.stringify(list.sort(), null, 2)}\n`);
 // the commit check refuses a live page that differs from what this script wrote (hand edits go to the build)
 const { recordPublished } = await import('./live-hash.mjs');
 recordPublished(ROOT, slug, folder, OUT);
+// the products and photos this site is published beside, so it changes later only where its owner edits
+// (scripts/site-baseline.mjs, public/pages/mir-listings.js; 29 Nov 2026)
+{
+  const { spawnSync } = await import('node:child_process');
+  const b = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'site-baseline.mjs'), slug], { cwd: ROOT, encoding: 'utf8' });
+  console.log(b.status === 0 ? `baseline: ${b.stdout.trim()}` : `baseline not written (${(b.stderr || '').trim()}): run node scripts/site-baseline.mjs ${slug}`);
+}
 console.log(`published ${folder} as /business/${slug} (${files} files in frontend/public/pages/${slug}); pages: ${list.join(', ')}`);
 // The live work stream lists the websites we built (backend/data/work_log.json). A new site is dated by its first
 // commit, so it appears once committed and this has run again (16 Nov 2026).

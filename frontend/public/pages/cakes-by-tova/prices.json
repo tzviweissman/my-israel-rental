@@ -1,0 +1,94 @@
+{
+ "Challah": {
+  "was": 25,
+  "sym": "₪"
+ },
+ "Chocolate Babka": {
+  "was": 55,
+  "sym": "₪"
+ },
+ "Loaf Cake": {
+  "was": 55,
+  "sym": "₪"
+ },
+ "Cookies, a dozen": {
+  "was": 50,
+  "sym": "₪"
+ },
+ "Pie": {
+  "was": 60,
+  "sym": "₪"
+ },
+ "Decorated Cake, Cupcakes or Cake Pops": {
+  "was": 140,
+  "sym": "₪"
+ },
+ "Filled Doughnuts, one flavour": {
+  "was": 50,
+  "sym": "₪"
+ },
+ "Filled Doughnuts, assorted": {
+  "was": 55,
+  "sym": "₪"
+ },
+ "Linzer Cookies, a dozen": {
+  "was": 60,
+  "sym": "₪"
+ },
+ "Frosted Sugar Cookies, a dozen": {
+  "was": 50,
+  "sym": "₪"
+ },
+ "Chocolate Dipped Cookies, a dozen": {
+  "was": 45,
+  "sym": "₪"
+ },
+ "Sprinkle Sugar Cookies, a dozen": {
+  "was": 40,
+  "sym": "₪"
+ },
+ "Birthday Cake": {
+  "was": 35,
+  "sym": "$"
+ },
+ "Cupcakes": {
+  "was": 35,
+  "sym": "$"
+ },
+ "Cookie Cake": {
+  "was": 45,
+  "sym": "$"
+ },
+ "Cake Pops": {
+  "was": 35,
+  "sym": "$"
+ },
+ "Chocolate Box": {
+  "was": 22,
+  "sym": "$"
+ },
+ "Sweet Treat Box": {
+  "was": 18,
+  "sym": "$"
+ },
+ "Chocolate Covered Sweets Box": {
+  "was": 16,
+  "sym": "$"
+ },
+ "Chanukah Cookie Box": {
+  "was": 14,
+  "sym": "$"
+ },
+ "Chanukah Doughnut Box, one flavour": {
+  "was": 10,
+  "sym": "$"
+ },
+ "Chanukah Doughnut Box, assorted": {
+  "was": 12,
+  "sym": "$"
+ },
+ "Linzer Cookies Box": {
+  "was": 12,
+  "sym": "$"
+ }
+}
