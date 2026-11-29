@@ -305,7 +305,9 @@ Prices are read with `get_cost` at the time, never from memory.
     **Gate, yes 4:** his yes to publish, quoted in the report.
 11. **Publish, check it live, report (free).** `node scripts/publish-page.mjs <folder> <slug> --check` lists
     every problem. Then publish in the background (`run_in_background`), never in the foreground: re-recording
-    the preview passes 10 minutes on long sites (The Gift Boutique, 16 Nov 2026). Pushing is Tzvi's call; it
+    the preview passes 10 minutes on long sites (The Gift Boutique, 16 Nov 2026). Pushing is Tzvi's call; before asking him, `git fetch` and look for the change on
+    `origin/main` (`git log origin/main -S"<a line of it>" -- <file>`): another session may have pushed it already
+    (the recorder fix, 29 Nov 2026, was asked about after it had landed). Pushing it
     runs `check-push-rules` (.githooks/pre-push), so push a new rule together with the sites whose RULES.md
     answer it, then `node scripts/wait-deploy.mjs`. On live: `check-showcase-previews.mjs` and
     `check-business-pages` (§0b.12). The owner's video comes last, from the live page, at normal speed
