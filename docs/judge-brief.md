@@ -1,0 +1,15 @@
+{brief}
+
+This site: {about}. Your pictures are in {folder} (open every one with the Read tool):
+
+- `*-screens.jpg`: each page screen by screen at 1280x800, shown SHRUNK to about 37%. Dark grey areas marked "not the
+  page" are the sheet's own cuts, not the site. Text looks smaller here than it is.
+- `closeup-*-real-size.jpg`: pieces of reading text cropped at their REAL size on a 1366x800 laptop. Judge text size and
+  finish from these, not from the shrunk strips.
+- `compare.jpg`: the site beside two of the best sites of its kind.
+- `opening-1366x800.jpg` and `opening-390x844.jpg`: the first screen as it plays, eight separate frames, each labelled
+  in red with its time after the address is opened (the very first frame can be blank: the page has not painted yet).
+  The phone sheet is eight narrow phone screens side by side, not one wide banner. Judge motion from these and the
+  scroll frames.
+- `section-*.jpg`: single sections on a laptop and a phone, at real size.
+- `scroll-*.jpg`: frames of what moves while scrolling between two sections.
