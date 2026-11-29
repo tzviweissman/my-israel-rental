@@ -16,6 +16,7 @@
  *   - mobbin: the searches and the kept sections (mobbin.com links)
  *   - 21st: the searches and the kept components (21st.dev links)
  *   - fingerprints: which looks and effects are taken by other sites
+ *   - category: three sites from our saved folders of the site's industry, by name (rule 3ao.5; food sites now)
  *   - lapa / refero / fonts: Lapa Ninja pages, Refero Styles systems and Fontshare fonts by their links
  *       (rule 3ao.3; sites not published before 29 Nov 2026)
  *
@@ -29,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { siteMade } from './rule-dates.mjs';
+import { folders } from './inspo-local.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const INSPO = path.join(ROOT, 'docs', 'inspo');
@@ -75,7 +77,34 @@ export function checkReferences(dir) {
       else if (!site.test(v) && !(name === 'fonts' && /\bkeep|stay/i.test(v))) problems.push(`${name}: name ${what}`);
     }
   }
+  // rule 3ao.5 (Tzvi, 29 Nov 2026: "why didnt you look up more in the food industry?"): a site of an industry we have
+  // saved names three of that industry's own saved sites, and says which industry its Inspo search filtered on
+  const kind = industry(dir);
+  if (kind && (made == null || made >= Date.parse('2026-11-29'))) {
+    const v = line('category');
+    const have = savedSites(kind).filter((n) => v && norm(v).includes(n));
+    if (v === null) problems.push(`category: no line naming three ${kind} sites from our saved folders (rule 3ao.5; node scripts/inspo-local.mjs ${kind} <words>)`);
+    else if (have.length < 3) problems.push(`category: names ${have.length} of our saved ${kind} sites, three at least (rule 3ao.5; node scripts/inspo-local.mjs ${kind} <words>)`);
+    if (line('inspo') && !/industry/i.test(line('inspo'))) problems.push('inspo: say which industry the Inspo search filtered on (rule 3ao.5)');
+  }
   return problems;
+}
+
+const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
+// the industry of a build, from its page's site-category, when we have saved folders for it
+function industry(dir) {
+  const html = path.join(dir, 'index.html');
+  const cat = fs.existsSync(html) ? (/<meta name="site-category" content="([^"]+)"/.exec(fs.readFileSync(html, 'utf8')) || [])[1] || '' : '';
+  return /food|restaurant|cafe|bakery|catering/i.test(cat) ? 'food' : null;
+}
+// the sites studied in an industry's saved folders, by their picture names (pizza-amici-1-... is pizza-amici; a plain delice.webp is delice)
+export function savedSites(kind) {
+  const names = new Set();
+  for (const d of folders(kind)) for (const f of fs.readdirSync(d)) {
+    const m = /^([a-z0-9-]+?)-\d+-/i.exec(f) || (/^[a-z0-9]+\.(webp|jpg|png)$/i.test(f) ? [null, f.replace(/\.[a-z]+$/i, '')] : null);
+    if (m && norm(m[1]).length >= 4) names.add(norm(m[1]));
+  }
+  return [...names];
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {

@@ -48,18 +48,18 @@ Sections (line each starts on; read with that offset):
 - 3618: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
 - 3693: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
 - 3777: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3828: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3840: 4. What is reported to the owner instead (content gaps)
-- 3849: 5. How to write
-- 3898: 5a. Lessons from the practice pages
-- 3929: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3978: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3995: 6. Playbooks for the most common businesses
-- 4122: 7. Choosing the three options (automatic page builder only)
-- 4146: 8. Photos, video and the tools
-- 4377: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4447: 9. The scroll sections: what the practice pages become
-- 4483: 10. Open decisions (need Tzvi)
+- 3836: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3848: 4. What is reported to the owner instead (content gaps)
+- 3857: 5. How to write
+- 3906: 5a. Lessons from the practice pages
+- 3937: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3986: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4003: 6. Playbooks for the most common businesses
+- 4130: 7. Choosing the three options (automatic page builder only)
+- 4154: 8. Photos, video and the tools
+- 4385: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4455: 9. The scroll sections: what the practice pages become
+- 4491: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3824,6 +3824,14 @@ static-ad-rules section 29 (a numbered picker, three rows of risk, a storyboard 
    whose head and body fonts are both another site's, or whose ground and ink are both within 24 (RGB distance) of
    another site's. Two cleaners on white with navy words read as one company; the business's own colours, taken
    further, and a Fontshare or Refero pair (3ao.3) keep each one its own.
+5. **A site's own industry first** (Tzvi, 29 Nov 2026: "why didnt you look up more in the food industry?", after an
+   unfiltered Inspo search for Bawk Bawk brought back a calendar app and a podcast). **When:** phase 2, before any
+   idea, for a site whose page says an industry we have saved folders for (food now: `site-category` food, restaurant,
+   cafe, bakery or catering), not published before 29 Nov 2026. `node scripts/inspo-local.mjs food <words>` searches
+   only the food folders' notes (about 60 studied food sites) and gives each match's file and line; REFERENCES.md has
+   a `- category:` line naming at least three of those sites with what was taken from each, and its `- inspo:` line
+   says the industry the search filtered on (Inspo's own filter came back empty twice that day, so say so when it
+   does). Wider sources come after the industry's own. check-references (check-concept runs it).
 
 ## 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
 

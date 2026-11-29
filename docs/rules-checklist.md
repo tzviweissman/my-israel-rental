@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 192: 3. Sections and worlds
-- 338: 4. Photos and media
-- 369: 5. Prices and savings
-- 392: 6. Order and booking flow
-- 419: 7. Motion
-- 451: 8. Phone
-- 466: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 473: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 484: 9. Finish
-- 489: Retired
+- 339: 4. Photos and media
+- 370: 5. Prices and savings
+- 393: 6. Order and booking flow
+- 420: 7. Motion
+- 452: 8. Phone
+- 467: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 474: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 485: 9. Finish
+- 490: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -331,6 +331,7 @@ R3ao.1 | When picked (treatments line), one device of the business's own advance
 R3ao.2 | The film's key moment is three stills A, B and C on part D of the board, Tzvi's pick tagged IN FILM, the others kept; part D gives each clip its words on screen and its sound | 3ao.2 | LOOK: gen/board part D, the pick quoted; n/a for a site with no generated film when:film
 R3ao.3 | REFERENCES.md has a lapa: line (kept pages by lapa.ninja links), a refero: line (design systems by styles.refero.design links) and a fonts: line (fontshare.com links, or why the fonts stay) | 3ao.3 | script: check-references (concept runs it); sites published before 29 Nov 2026 keep their REFERENCES.md
 R3ao.4 | The head and body fonts, and the ground and ink colours, are not another site's pair (docs/inspo/brand-pairs.json) | 3ao.4 | script: brand-pairs (concept runs it); builds started before 29 Nov 2026 are not held to it
+R3ao.5 | A food site's REFERENCES.md names three food sites from our saved folders on a category: line, and its inspo: line says the industry searched | 3ao.5 | script: check-references (concept runs it); sites published before 29 Nov 2026 keep their REFERENCES.md
 R3u.8 | A tilted label over headings, if used, is this site's own shape from its world and in fingerprints.json, never another site's | 3u.8 | LOOK: its "label" in fingerprints.json differs from every other site's; n/a if none
 R3u.9 | Questions are rounded cards on `<details>`, "+" in an accent circle turning into "x", the answer opening smoothly inside the card | 3u.9 | LOOK: open two on a phone; n/a if no questions section
 R3u.10 | A business with two or more places has its list beside a map in the site's colours with numbered pins, the map held on a laptop and above the list on a phone | 3u.10 | LOOK; n/a with one place or none

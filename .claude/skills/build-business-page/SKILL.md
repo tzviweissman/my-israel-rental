@@ -128,7 +128,9 @@ Prices are read with `get_cost` at the time, never from memory.
    `by-look.html`): the look families with their category, and the look words to reuse in REFERENCES.md.
    `node scripts/unused-looks.mjs <category>` lists the looks our sites of this category have not used yet, each
    with three real sites of the category in it: open them and keep two or three in REFERENCES.md, so the site starts
-   from a look we have not built before.
+   from a look we have not built before. For an industry we have saved (food now), `node scripts/inspo-local.mjs food
+   <words>` searches only its folders: name three of its sites on REFERENCES.md's `- category:` line, and give every Inspo
+   search its industry filter, saying so on the `- inspo:` line (§3ao.5).
    Then `reference/playbooks.md`, `docs/inspo/`, Inspo,
    Mobbin, 21st and Pinterest, then Lapa Ninja, Refero Styles and Fontshare (§3ao.3), and MotionSites' free previews of the category for how
    an opening moves: one study a build (§3g.17,

@@ -4190,6 +4190,16 @@
    "status": "built"
   },
   {
+   "id": "R3ao.5",
+   "rule": "A food site's REFERENCES.md names three food sites from our saved folders on a category line, and its inspo line says the industry searched",
+   "how": [
+    "ASK"
+   ],
+   "built_by": "build phase 2 (SKILL.md); scripts/inspo-local.mjs finds them; scripts/check-references.mjs refuses fewer than three",
+   "confirmed_by": "check-references",
+   "status": "built"
+  },
+  {
    "id": "R3ao.4",
    "rule": "No new site shares another site's head and body font pair, or its ground and ink colours",
    "how": [
