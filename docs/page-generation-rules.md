@@ -43,22 +43,22 @@ Sections (line each starts on; read with that offset):
 - 2943: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 3027: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 3079: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3418: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3458: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3556: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3631: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3715: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3741: 4. What is reported to the owner instead (content gaps)
-- 3750: 5. How to write
-- 3799: 5a. Lessons from the practice pages
-- 3830: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3879: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3896: 6. Playbooks for the most common businesses
-- 4023: 7. Choosing the three options (automatic page builder only)
-- 4047: 8. Photos, video and the tools
-- 4278: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4348: 9. The scroll sections: what the practice pages become
-- 4384: 10. Open decisions (need Tzvi)
+- 3457: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3497: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3595: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3670: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3754: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3780: 4. What is reported to the owner instead (content gaps)
+- 3789: 5. How to write
+- 3838: 5a. Lessons from the practice pages
+- 3869: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3918: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3935: 6. Playbooks for the most common businesses
+- 4062: 7. Choosing the three options (automatic page builder only)
+- 4086: 8. Photos, video and the tools
+- 4317: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4387: 9. The scroll sections: what the practice pages become
+- 4423: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3414,6 +3414,45 @@ is asked of a site published before 22 Nov 2026.
    - Why: Clean Plus's judges called its photos "stock" in round after round, and its light stayed at 3 through every
      layout, because the opening was an empty room.
    - Checked by looking: CONCEPT.md `- photo plan:`.
+
+32. **The judges' playbook carries every site's notes to the next** (Tzvi, 29 Nov 2026: "let's be self improving and learn what makes websites great so each time we require less and less remakes").
+   - When: every site started from 29 Nov 2026, at phase 3 (the ideas) and at the end of phase 9; it sits beside
+     3aj.3 (the category's mistakes, read before the ideas), which it extends with what our own judges asked for.
+   - `node scripts/judge-lessons.mjs --top` prints the playbook's top lessons (docs/judge-lessons.md, ranked from every
+     judging of every site in docs/judge-notes.jsonl, the themes in docs/judge-themes.json). They go to the Fable ideas
+     writer with the brief, and CONCEPT.md gets one `- lesson <id>: <how this site answers it>` line for each, or
+     `n/a: <why>` for one that cannot apply.
+   - At the end of phase 9, `node scripts/judge-lessons.mjs --add <build>` logs the site's judgings and rewrites the
+     playbook; a note listed under "Not yet a theme" is filed under a theme or becomes one (its words in
+     docs/judge-themes.json). Commit the three docs files with the build.
+   - Why: on 29 Nov 2026 the 52 judgings of five sites showed each site stuck at 3.5 for 3 to 8 rounds on the same
+     notes (dim photos, a small signature, rows of cards, a crowded opening); styling changes never moved the score,
+     changes to the photos, the structure or the event did.
+   - Checked by `scripts/check-concept.mjs` (Lessons).
+
+33. **The whole page plan is judged on paper, with the real photos and the playbook** (Tzvi, 29 Nov 2026: "can we have the judges put in their opinion before things are built").
+   - When: phase 5, the grey-box page (3aj.10's page plan), every site started from 29 Nov 2026. It changes what that
+     page holds and what its judges are given; 3aj.10's gate (the newest judging 4 or more) still applies to it.
+   - The page plan uses the owner's real photos (re-lit, 3aj.19) wherever they will be used and grey only for pictures
+     still to be made, so the judges can see the notes grey boxes hide (a dim photo, a boxed product).
+   - Two fresh judges are given `node scripts/judge-lessons.mjs --brief-plan`: the usual brief, the playbook's top
+     lessons, and a request for one line per section naming the lessons it misses. Each section that misses one is
+     redrawn on paper and judged again before any of it is built.
+   - gen/board/judged.md holds it under `## Page plan on paper, <date>` with its `Judge N:` lines and `Rating:`.
+   - Why: Bawk Bawk's grey-box page passed, then the built site sat at 3.5 for four rounds on notes about its photos
+     and card rows that a page plan with the real photos would have shown.
+   - Checked by `scripts/check-concept.mjs` (Plan).
+
+34. **The judges' wants are shown beside each of Tzvi's choices** (Tzvi, 29 Nov 2026: "build based on their wants").
+   - When: every time the board asks Tzvi to pick (the three first screens of 3aj.2, the page plan of 3aj.8), every
+     site started from 29 Nov 2026. It extends 3aj.24 (a split is shown to him) to every pick.
+   - Beside each option the board shows its judged scores and the judges' notes, including what they would still change
+     in it later (a bigger headline, the product breaking its half), so he picks knowing or overrides them knowingly. A
+     later note against his pick is not reopened unless it is new.
+   - CONCEPT.md holds one `- judges want: <option>: <their notes>` line per first screen, written before his pick.
+   - Why: on three of four judged sites the judges later asked to change what Tzvi had picked, the opening each time
+     (Bawk Bawk, Clean Plus, Rendrly), and the build stopped to ask him after the site was made.
+   - Checked by `scripts/check-concept.mjs` (Wants), once his pick is quoted.
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
 
