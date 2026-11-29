@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import { chromium } from 'playwright';
 
-const [url, out, maxArg] = process.argv.slice(2);
+const [url, out, maxArg] = process.argv.slice(2).filter((a) => a !== "--consent");
 if (!url || !out) { console.error('usage: node scripts/screen-strip.mjs <url> <out.jpg> [max screens]'); process.exit(2); }
 const MAX = Number(maxArg) || 16, W = 1280, H = 800;
 // the preview server must answer before any browser starts (26 Nov 2026: a stopped server crashed three runs in ways
@@ -28,6 +28,16 @@ const settle = (ms) => p.evaluate((ms) => Promise.race([
   new Promise((r) => setTimeout(r, ms)),
 ]), ms).catch(() => {});
 await settle(8000);
+// --consent: decline a cookie or age wall before the first screen, the most private choice first (29 Nov 2026: 31 of 60
+// saved venue sites were cookie pop-ups over every screen). Never on our own sites, which have none.
+if (process.argv.includes('--consent')) {
+  for (const t of [/reject all/i, /^reject/i, /decline/i, /only (necessary|essential)/i, /necessary only/i, /deny/i, /^(ok|okay|got it|close|accept)$/i, /i am (over|21|18)|^yes$|enter/i]) {
+    for (const f of p.frames()) {
+      const b = f.getByRole('button', { name: t }).first();
+      if (await b.isVisible().catch(() => false)) { await b.click({ timeout: 2000 }).catch(() => {}); await p.waitForTimeout(800); break; }
+    }
+  }
+}
 // each screen starts where a section starts, just under the fixed menu bar, as a visitor stops there (20 Nov 2026: cut
 // at even steps, a judge read "headings clipped under the menu bar" that were only the sheet's cuts); a section taller
 // than the screen gets a further stop every screen. Too many stops: an even sample of them.

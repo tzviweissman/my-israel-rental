@@ -820,3 +820,546 @@ docs/inspo/awwwards-2026-11-27/motion/viv-opening.webp	EXCLUDE	opening frames (v
 docs/inspo/awwwards-2026-11-27/motion/viv-scroll.webp	EXCLUDE	scroll frames (video) of viv from the motion study; its look is tagged on its desktop sheet
 docs/inspo/videos-2026-11-28/ai-labs-three-mockups.jpg	EXCLUDE	frame from a design video (three AI mockups), not a real site
 docs/inspo/videos-2026-11-28/ben-ai-picker-storyboard-scroll-story.jpg	EXCLUDE	frames from a design video (picker, storyboard, his own page)
+docs/inspo/categories-2026-11-29/beauty/akiko-nails.webp	akiko-nails	playful-hand-drawn	lilac doodle blobs and squiggles, cream ground, serif logo, colourful pins and gift cards	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/antara-spa.webp	antara-spa	giant-type	huge letterspaced wordmark, olive green and mushroom flat colours, italic serif caps, arch shapes	beauty,place
+docs/inspo/categories-2026-11-29/beauty/arsova-salon.webp	arsova-salon	full-bleed-film	dark salon photo hero, gold buttons, serif headings, charcoal text panels	beauty,service
+docs/inspo/categories-2026-11-29/beauty/beauty-assembly-leeds.webp	beauty-assembly-leeds	quiet-minimal	blush white ground, round stamp logo, rounded buttons, soft portraits, slate footer	beauty
+docs/inspo/categories-2026-11-29/beauty/beauty-with-intuition.webp	beauty-with-intuition	warm-editorial	beige ground, thin serif headlines, monochrome eye photos, brown buttons, white cards	beauty
+docs/inspo/categories-2026-11-29/beauty/bridge-beauty.webp	bridge-beauty	warm-editorial	blush pink ground, light serif headings, sage green panels, script logo, cookie card	beauty
+docs/inspo/categories-2026-11-29/beauty/charlottetilbury.webp	charlottetilbury	soft-gradient	purple-magenta glow hero, gold product cluster, white page, thin serif section titles, red sale type	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/colourpop.webp	colourpop	bold-colour	hot pink and berry flat colour panels, glossy palette photos, script accent lettering	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/dedcool.webp	dedcool	full-bleed-film	pale grey ground, full-width lifestyle photo hero, barcode motif, rounded product cards	beauty,fashion-shop,food-shop
+docs/inspo/categories-2026-11-29/beauty/don-barber.webp	don-barber	giant-type	slate and cream blocks, tall condensed headings, huge marquee lines, outlined buttons	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/drdennisgross.webp	drdennisgross	quiet-minimal	white ground, orange top bar, thin light headlines, small product rows, many white sections	beauty,service
+docs/inspo/categories-2026-11-29/beauty/eigenhain.webp	eigenhain	quiet-minimal	white ground, small calm sans, amber bottle photos, black buttons, rounded product cards	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/fellowbarber.webp	fellowbarber	warm-editorial	sand ground, green product bottles, barbershop interior photo, small caps menu	beauty,service,place
+docs/inspo/categories-2026-11-29/beauty/fentybeauty.webp	fentybeauty	bold-colour	magenta full-screen hero, bold sans headline, pastel product pile, black cookie bar	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/functionofbeauty.webp	functionofbeauty	soft-gradient	mint header band, lilac pastel bottles, soft studio photos, thin serif headings	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/geologie.webp	geologie	dark-studio	dark lit hero with floating tubes, then white serif sections, comparison table, review grid	beauty,service
+docs/inspo/categories-2026-11-29/beauty/glossier.webp	glossier	giant-type	electric blue ground, huge cropped white wordmark, outline doodle bottles, round sticker badge	beauty,fashion-shop,events
+docs/inspo/categories-2026-11-29/beauty/glowrecipe.webp	glowrecipe	soft-gradient	pink pastel ground, italic serif headline, round pill buttons, product bundles on pink tiles, black outlined buttons	beauty,food-shop
+docs/inspo/categories-2026-11-29/beauty/goldust-spa.webp	goldust-spa	warm-editorial	cream and blush ground, pale italic serif, rounded warm photos, nude header bar	beauty,place
+docs/inspo/categories-2026-11-29/beauty/haeckels.webp	haeckels	warm-editorial	beige hero photo of bottles and driftwood, centred serif headline, black contact form below	beauty,place
+docs/inspo/categories-2026-11-29/beauty/herocosmetics.webp	herocosmetics	app-interface	white ground, lavender hero face photo, bright product cards in grid, video review row	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/heydayskincare.webp	heydayskincare	soft-gradient	pale blue and cream, wavy line path, polaroid face photos, yellow pill buttons, rounded type	beauty,service
+docs/inspo/categories-2026-11-29/beauty/hiatus-spa.webp	hiatus-spa	quiet-minimal	white and periwinkle blocks, light serif headings, outlined boxes, wide hero photo	beauty,place
+docs/inspo/categories-2026-11-29/beauty/hourglasscosmetics.webp	hourglasscosmetics	warm-editorial	blush beige hero, gold-toned product still life, cream product strip, black nav	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/il-colorista.webp	il-colorista	quiet-minimal	white ground, black label logo, coral squares and circles, news grid	beauty
+docs/inspo/categories-2026-11-29/beauty/iliabeauty.webp	iliabeauty	warm-editorial	blush paper ground, red hero block, thin light serif headings, tall product cards, quote band	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/kjaerweis.webp	kjaerweis	giant-type	huge white serif wordmark over dark photo, red accents, airy white product pages	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/kosas.webp	kosas	quiet-minimal	pale blue-grey product hero, large macro face photos, small sans type, beige panels	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/malinandgoetz.webp	malinandgoetz	bold-colour	full-width electric blue block, flat white bottle silhouettes, lowercase sans, white buttons, blue headings	beauty,fashion-shop,food-shop
+docs/inspo/categories-2026-11-29/beauty/marco-ambrosi.webp	marco-ambrosi	dark-studio	charcoal ground, hair photo hero, serif headings, peach pill buttons, before and after sliders	beauty
+docs/inspo/categories-2026-11-29/beauty/meritbeauty.webp	meritbeauty	quiet-minimal	white ground, red caps logo, italic serif section titles, one big product photo per screen	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/mount-sapo.webp	mount-sapo	quiet-minimal	white ground, rounded photo collage, lemon yellow hand lettering, tiny serif notes	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/mykitsch.webp	mykitsch	app-interface	white ground, peach hero, product card grid with price badges, review cards, black buttons	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/mytopicals.webp	mytopicals	giant-type	huge black wordmark over dark photo, pink and red product scenes, italic serif lines, grainy film	beauty,fashion-shop,events
+docs/inspo/categories-2026-11-29/beauty/naf-salon.webp	naf-salon	soft-gradient	pastel rainbow gradients, big black serif, blob-cropped photos, pill buttons	beauty,events
+docs/inspo/categories-2026-11-29/beauty/nailit-salon.webp	nailit-salon	quiet-minimal	white ground, pink top bar, script logo, big caps over portrait, pale pink bands	beauty
+docs/inspo/categories-2026-11-29/beauty/oam-skin.webp	oam-skin	bold-colour	deep red screens, black bands, yellow teal blue product tiles, spaced caps	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/olaplex.webp	olaplex	quiet-minimal	huge black wordmark, light grey ground, product photos in rows, red and black accents, bold sans	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/oliveandjune.webp	oliveandjune	bold-colour	pink promo bars, glitter tinsel hero, retro maroon script lettering, nail polish bottles	beauty,events
+docs/inspo/categories-2026-11-29/beauty/onskn.webp	onskn	warm-editorial	cream and terracotta ground, soft sans, amber product photos, giant cropped wordmark footer	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/paint-nail-bar.webp	paint-nail-bar	quiet-minimal	blush pink top, white ground, thin caps logo, script captions, balloon photo	beauty,events
+docs/inspo/categories-2026-11-29/beauty/patmcgrath.webp	patmcgrath	dark-studio	black ground, close face crops, metallic pencil macro, thin serif quote with signature	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/peachandlily.webp	peachandlily	bold-colour	coral top bar and footer, grey studio hero, coral product panels, thin serif headings	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/provenskincare.webp	provenskincare	warm-editorial	gold hero then cream and navy blocks, italic serif accent words, before after photos	beauty,service
+docs/inspo/categories-2026-11-29/beauty/rarebeauty.webp	rarebeauty	warm-editorial	blush cream ground, maroon hero panel, circle-cropped portraits, handwritten script labels	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/rendezvous-barbers.webp	rendezvous-barbers	bold-colour	vivid orange blocks, big black italic serif, black and white barber photos	beauty,service
+docs/inspo/categories-2026-11-29/beauty/rhodeskin.webp	rhodeskin	quiet-minimal	soft grey ground, rounded cards, lowercase soft sans, huge brown wordmark in footer	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/roseinc.webp	roseinc	quiet-minimal	white ground, grey product shelf hero, thin serif section titles, soft beige photos, small calm labels	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/shiko-beauty.webp	shiko-beauty	app-interface	white shop ground, product card grids, orange pills, sale popup on half the screens	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/soldejaneiro.webp	soldejaneiro	bold-colour	yellow bar, striped fabric hero, magenta blocks, condensed caps type, sunny skin photos	beauty,fashion-shop,events
+docs/inspo/categories-2026-11-29/beauty/starface.webp	starface	bold-colour	black ground, tiled flat blocks of green yellow pink blue, chunky rounded type, star stickers	beauty,fashion-shop,events
+docs/inspo/categories-2026-11-29/beauty/summerfridays.webp	summerfridays	warm-editorial	terracotta and white panels, product lineups on flat colour, small serif-free caps logo	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/susannekaufmann.webp	susannekaufmann	warm-editorial	blush cream ground, small serif nav, mountain photo beside giant black 25 percent type, thin rules	beauty,place,food-shop
+docs/inspo/categories-2026-11-29/beauty/switch-nails.webp	switch-nails	app-interface	white shop ground, bottle-green buttons, product card rows, serif accents, cookie bar	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/the-nail-saloon.webp	the-nail-saloon	warm-editorial	taupe ground, chunky vintage serif, brown pills, arched interior photos	beauty
+docs/inspo/categories-2026-11-29/beauty/thelashlounge.webp	thelashlounge	warm-editorial	blush white ground, plum bands, serif italic headline, close eye photos, before after slider	beauty,service
+docs/inspo/categories-2026-11-29/beauty/theordinary.webp	theordinary	soft-gradient	pastel pink-lilac gradient hero, tilted photo collage, white product shelves, clinical grid	beauty,service
+docs/inspo/categories-2026-11-29/beauty/theouai.webp	theouai	warm-editorial	cream ground, grey gradient hero with stacked bottles, giant white wordmark on dark footer	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/tomfordbeauty.webp	tomfordbeauty	dark-studio	black and gold lit gift boxes, glossy bottles, caps sans headlines, full-width scenes	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/tower28beauty.webp	tower28beauty	bold-colour	orange-red bands, sea-blue hero, pastel makeup tiles, huge white wavy wordmark footer	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/tropical-popical.webp	tropical-popical	bold-colour	hot pink and black, neon tropical collage, star-cut photo tiles	beauty,events
+docs/inspo/categories-2026-11-29/beauty/tweed-barbers.webp	tweed-barbers	dark-studio	black and grey ground, red crest logo, outlined grooming type, red buttons	beauty
+docs/inspo/categories-2026-11-29/beauty/venetian-nail-spa.webp	venetian-nail-spa	warm-editorial	cream ground, huge pale gold serif caps, rounded arch shapes, gold footer	beauty,place,events
+docs/inspo/categories-2026-11-29/beauty/vintnersdaughter.webp	vintnersdaughter	quiet-minimal	white ground, thin serif centred type, black bottles, cookie bar, calm botanical photos	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/waxcenter.webp	waxcenter	full-bleed-film	dark photo hero with huge white script headline, white sections, purple buttons, photo grid	beauty,service
+docs/inspo/categories-2026-11-29/beauty/westman-atelier.webp	westman-atelier	quiet-minimal	blush pink first screen, pastel lipstick photo, thin spaced caps, black nav bar, pastel tile grid	beauty,fashion-shop
+docs/inspo/categories-2026-11-29/beauty/wildflower-beauty.webp	wildflower-beauty	quiet-minimal	mint ground, arched flower photo, light sans with italic word, white popup	beauty
+docs/inspo/categories-2026-11-29/events/aclfestival.webp	aclfestival	bold-colour	dark green and cream grounds, orange blocks, condensed blue headlines, full-bleed crowd photos, sponsor logo grid	events,food-shop
+docs/inspo/categories-2026-11-29/events/amsterdam-dance-event.webp	amsterdam-dance-event	giant-type	acid yellow ground, huge black grotesque headline, white card carousel, club photo grid	events,fashion-shop
+docs/inspo/categories-2026-11-29/events/artbasel.webp	artbasel	quiet-minimal	white ground, photo hero with centred small type, thin sans, text cards, dark footer	events,place,fashion-shop
+docs/inspo/categories-2026-11-29/events/awakenings.webp	awakenings	dark-studio	near-black full-bleed club photo, outlined and solid white caps, hot pink button, white side list	events
+docs/inspo/categories-2026-11-29/events/boilerroom.webp	boilerroom	full-bleed-film	black ground, huge white bold wordmark over dark globe film, yellow button, strip of club photos	events,place
+docs/inspo/categories-2026-11-29/events/boomtownfair.webp	boomtownfair	bold-colour	full screens of pink, yellow, cyan and purple, chunky italic black headlines, video cards	events,food-shop
+docs/inspo/categories-2026-11-29/events/boutique-weddings-prague.webp	boutique-weddings-prague	warm-editorial	white ground, coral serif list headings, soft wedding photos, thin outline buttons	events,place
+docs/inspo/categories-2026-11-29/events/burningman.webp	burningman	dark-studio	black patterned ground, desert aerial photos, peach torn-paper panels, serif headings, countdown	events,place
+docs/inspo/categories-2026-11-29/events/campbestival.webp	campbestival	bold-colour	tomato red and slate blue grounds, yellow slab headlines, dotted rules, quote blocks, photo hero	events,rental
+docs/inspo/categories-2026-11-29/events/coachella.webp	coachella	warm-editorial	cream paper ground, green hand-drawn cactus and dotted trail, serif headline, lineup poster, dusk photos	events,place
+docs/inspo/categories-2026-11-29/events/colincowie.webp	colincowie	warm-editorial	grey and white ground, light serif caps, underlined olive links, firework video, Vogue press logos	events,beauty
+docs/inspo/categories-2026-11-29/events/configgma.webp	configgma	tech-data	black and white split, tiny mono labels, dashed ticket boxes, big sans numbers, speaker video tiles	events,service
+docs/inspo/categories-2026-11-29/events/cssday.webp	cssday	tech-data	pale grey ground, black blocky logo, code-style syntax text, green edge bar, monospace links	events,service
+docs/inspo/categories-2026-11-29/events/dekmantel.webp	dekmantel	giant-type	black and white, heavy condensed headlines, moody festival photos, release grid, cropped giant wordmark	events
+docs/inspo/categories-2026-11-29/events/design-bomb-festival.webp	design-bomb-festival	giant-type	black and cream grounds, huge italic black sans, lime and pink tags, round photo cutouts	events
+docs/inspo/categories-2026-11-29/events/documenta.webp	documenta	quiet-minimal	white ground, large light sans headings, mono dark countdown bar, poster colour tiles, event listings	events,place
+docs/inspo/categories-2026-11-29/events/edfringe.webp	edfringe	app-interface	navy and white sections, serif headlines, rounded photo cards, video carousel, pink support panel	events,place
+docs/inspo/categories-2026-11-29/events/elrow.webp	elrow	bold-colour	saturated purple, pink and yellow, rounded multicolour headlines, poster cards, aerial crowd video	events
+docs/inspo/categories-2026-11-29/events/endoftheroadfestival.webp	endoftheroadfestival	bold-colour	white nav, black western display type, hot pink quote band, big stage photo, orange footer strip	events
+docs/inspo/categories-2026-11-29/events/festival-dangerous-ideas.webp	festival-dangerous-ideas	dark-studio	black ground, tall orange-red condensed caps, speaker photos, orange sign-up box	events
+docs/inspo/categories-2026-11-29/events/fielddayfestivals.webp	fielddayfestivals	giant-type	neon green ground, huge black condensed FIELD DAY wordmark, yellow lineup names, grainy photos	events
+docs/inspo/categories-2026-11-29/events/glastonburyfestivals.webp	glastonburyfestivals	playful-hand-drawn	deep navy night ground, illustrated festival logo, flat colour news tiles, hand-printed poster lettering	events,food-shop
+docs/inspo/categories-2026-11-29/events/governorsballmusicfestival.webp	governorsballmusicfestival	bold-colour	black hero, pink, cyan and mint tiles, chunky violet headlines, round photo cutouts	events,fashion-shop
+docs/inspo/categories-2026-11-29/events/gravelle-du-parc.webp	gravelle-du-parc	bold-colour	lilac and forest green screens, cream cards, tilted stat tiles, round sans, photo collage	events,trainer
+docs/inspo/categories-2026-11-29/events/greenman.webp	greenman	playful-hand-drawn	scalloped wavy edges, coral ground, hand lettered caps, yellow bubbly button, dark video start	events,place
+docs/inspo/categories-2026-11-29/events/hayfestival.webp	hayfestival	quiet-minimal	white ground, teal labels and footer, small sans, aerial dusk photo, tidy image grid	events,place
+docs/inspo/categories-2026-11-29/events/imdd-days.webp	imdd-days	full-bleed-film	grey ground, fanned 3D photo cards, large white sans names, tiny schedule text	events
+docs/inspo/categories-2026-11-29/events/insomniac.webp	insomniac	app-interface	white page, poster card carousels, small black headings, cyan buttons, one dark hero poster	events
+docs/inspo/categories-2026-11-29/events/jovemeyer.webp	jovemeyer	quiet-minimal	white ground, coloured side bars, thin small type, arched portrait, soft lilac buttons	events,beauty,fashion-shop
+docs/inspo/categories-2026-11-29/events/kelvin-music-festival.webp	kelvin-music-festival	giant-type	cream ground, rainbow-gradient tall wordmark, heat-camera photos, dark sections, thin serif	events
+docs/inspo/categories-2026-11-29/events/kikk-festival.webp	kikk-festival	giant-type	white and black blocks, huge heavy sans headings, tiny caps labels, faint cropped letters	events,service
+docs/inspo/categories-2026-11-29/events/klangtherapie-festival.webp	klangtherapie-festival	soft-gradient	purple to red glow gradient, white round sans, tree illustration, dark cookie box	events
+docs/inspo/categories-2026-11-29/events/latitudefestival.webp	latitudefestival	warm-editorial	cream washed ground, chunky outlined black wordmark, soft sun photos, partner logo rows	events,place
+docs/inspo/categories-2026-11-29/events/le-borrel.webp	le-borrel	dark-studio	brown-black ground, glittering disco ball, gold serif, polaroid photos, ticket card	events,place
+docs/inspo/categories-2026-11-29/events/lightninginabottle.webp	lightninginabottle	dark-studio	black ground, thin white wordmark, neon cassette lineup stack, glowing night photos, three image tiles	events
+docs/inspo/categories-2026-11-29/events/lollapalooza.webp	lollapalooza	dark-studio	near-black ground, condensed white caps, teal and lilac tiles, collage cutout photos, logo grid	events,fashion-shop
+docs/inspo/categories-2026-11-29/events/madcoolfestival.webp	madcoolfestival	bold-colour	hot pink gradient poster, huge white 27 and lineup names, white card grid, black footer	events
+docs/inspo/categories-2026-11-29/events/mdnt-events.webp	mdnt-events	giant-type	black and white blocks, tight heavy sans, lime and purple words, circular text, grey photos	events,service
+docs/inspo/categories-2026-11-29/events/mindyweiss.webp	mindyweiss	quiet-minimal	white ground, thin high-contrast serif logo, peach hero photo, small serif text, soft ivory images	events,beauty
+docs/inspo/categories-2026-11-29/events/mirage-parties.webp	mirage-parties	dark-studio	deep violet-black ground, script title over lights, icon list, glowing photo cards, pop-up	events
+docs/inspo/categories-2026-11-29/events/mutek-montreal.webp	mutek-montreal	full-bleed-film	stage photo opening, white sans titles, huge ticker type, dark footer, small consent box	events
+docs/inspo/categories-2026-11-29/events/mwcbarcelona.webp	mwcbarcelona	soft-gradient	navy to magenta glow gradient, white headings, speaker portraits, rounded dark tiles, big stat numbers	events,service
+docs/inspo/categories-2026-11-29/events/mysteryland.webp	mysteryland	bold-colour	hot pink ground, glitchy white and yellow display type, neon forest video, round buttons	events
+docs/inspo/categories-2026-11-29/events/neonika-la.webp	neonika-la	dark-studio	black ground, hot pink neon outlines, white bold sans, glowing photo cards, huge pink logo	events,place
+docs/inspo/categories-2026-11-29/events/no-art-music.webp	no-art-music	tech-data	white ground, mono caps labels, crowd photo opening, globe map, product photo rows	events,fashion-shop
+docs/inspo/categories-2026-11-29/events/ome-duo-events.webp	ome-duo-events	dark-studio	near-black navy ground, thin violet lines, rounded photo cards, bold white sans	events
+docs/inspo/categories-2026-11-29/events/paradigm-festival.webp	paradigm-festival	soft-gradient	dark ground, orange purple lime 3D shapes, wavy line texture, wide light sans, two screens	events
+docs/inspo/categories-2026-11-29/events/party-fascinations.webp	party-fascinations	bold-colour	royal purple blocks, dark photo sections, serif headings, white service cards, balloon opening	events,service
+docs/inspo/categories-2026-11-29/events/prestonbailey.webp	prestonbailey	full-bleed-film	full-bleed lit floral ballroom photo, thin white caps nav, thin serif text, white sections, pale cards	events,beauty
+docs/inspo/categories-2026-11-29/events/primaverasound.webp	primaverasound	full-bleed-film	crowd photo hero with carousel arrows, white and grey sections, red news band, black archive band, mono labels	events,place
+docs/inspo/categories-2026-11-29/events/pycon-italia.webp	pycon-italia	playful-hand-drawn	flat vector landscape, snake mascot, coral yellow navy teal blocks, chunky sans	events,service
+docs/inspo/categories-2026-11-29/events/rendez-vous-franceclat.webp	rendez-vous-franceclat	soft-gradient	orange to pink glowing gradients, mono caps, thin ruled columns, white sections, grey photo	events,fashion-shop
+docs/inspo/categories-2026-11-29/events/rockenseine.webp	rockenseine	bold-colour	lilac gradient, deep purple blocks, coral and pink bands, bold white caps, framed retro logo	events,fashion-shop
+docs/inspo/categories-2026-11-29/events/sfoutsidelands.webp	sfoutsidelands	bold-colour	cream nav, green, navy and mustard blocks, chunky wobbly headlines, pink buttons	events,place
+docs/inspo/categories-2026-11-29/events/shambalafestival.webp	shambalafestival	bold-colour	purple, teal and cream blocks, swirl patterns, condensed caps, orange pill buttons	events,place
+docs/inspo/categories-2026-11-29/events/shapeshift-festival.webp	shapeshift-festival	tech-data	grey pixel ground, black blocks, mono bracket labels, yellow buttons, pixel wordmark	events
+docs/inspo/categories-2026-11-29/events/sitcon-2026.webp	sitcon-2026	dark-studio	charcoal and gold ground, thin line art, serif headings, gold ticket cards, cream section	events
+docs/inspo/categories-2026-11-29/events/slush.webp	slush	dark-studio	near-black ground, grey light caps headlines, green button, laser crowd photo, partner logo grid	events,service
+docs/inspo/categories-2026-11-29/events/smashingconf.webp	smashingconf	playful-hand-drawn	white ground, red cat mascot illustrations, pastel gradient cards, round avatars, purple newsletter band	events,trainer
+docs/inspo/categories-2026-11-29/events/sonar.webp	sonar	quiet-minimal	white ground, small black sans, framed hero photos, text lineup list, black buttons	events
+docs/inspo/categories-2026-11-29/events/spatial-festival.webp	spatial-festival	quiet-minimal	plain white and black screens, one large light sans, centred name lists, ruled timetable	events
+docs/inspo/categories-2026-11-29/events/superlocal-design.webp	superlocal-design	soft-gradient	grey to orange glow, dotted display type, pill nav, coin photo, cyan and amber blocks	events,fashion-shop
+docs/inspo/categories-2026-11-29/events/sxsw.webp	sxsw	bold-colour	orange hero, huge blue 3D wordmark, yellow green gradient sections, cartoon mascot, ticket cards	events,fashion-shop
+docs/inspo/categories-2026-11-29/events/tatiana-de-weber.webp	tatiana-de-weber	warm-editorial	dark floral photo opening, script and serif caps, white sections, small cookie card	events,place
+docs/inspo/categories-2026-11-29/events/ted.webp	ted	app-interface	white page, red accents, talk video card grids, small headlines, black footer	events,trainer
+docs/inspo/categories-2026-11-29/events/the-design-conference.webp	the-design-conference	dark-studio	charcoal ground, small grey sans, pill buttons, black and white speaker portraits	events,service
+docs/inspo/categories-2026-11-29/events/the-rechabite.webp	the-rechabite	playful-hand-drawn	black, blue, red, purple screens, quirky hand-drawn letters and mascots	events,place
+docs/inspo/categories-2026-11-29/events/tomorrowland.webp	tomorrowland	dark-studio	black ground, fireworks photo, small white text, dim photo tile rows, thin outline buttons	events
+docs/inspo/categories-2026-11-29/events/transmediale.webp	transmediale	soft-gradient	dark ground, glowing lilac rounded panels, white pill nav, orange cards, outlined circles	events,place
+docs/inspo/categories-2026-11-29/events/truckfestival.webp	truckfestival	playful-hand-drawn	mint, pink and mustard grounds, illustrated flowers and guitars, cassette lineup, red slab logo	events,food-shop
+docs/inspo/categories-2026-11-29/events/uroboros-collective.webp	uroboros-collective	bold-colour	lime and mint green organic shapes, thin serif titles, circular text, yellow nav strip	events
+docs/inspo/categories-2026-11-29/events/ux-india.webp	ux-india	dark-studio	black and cream sections, serif headings, orange accents, teal and yellow cards, portraits	events,service
+docs/inspo/categories-2026-11-29/events/vividsydney.webp	vividsydney	soft-gradient	deep blue and magenta glowing blur gradients, white light headings, night light photos, rounded tiles	events,place
+docs/inspo/categories-2026-11-29/events/websummit.webp	websummit	soft-gradient	dark purple glow hero, magenta and teal pills, grayscale logo grids, speaker portraits, teal gradient quotes	events,service
+docs/inspo/categories-2026-11-29/events/yes-dance-biennale.webp	yes-dance-biennale	full-bleed-film	dark stage photo opening, light italic sans, coral and cream blocks, narrow portrait strips	events
+docs/inspo/categories-2026-11-29/events/ynotfestival.webp	ynotfestival	bold-colour	magenta header bar, electric blue screens, band names on crowd photo, bold hand-cut lettering, lilac strip	events,food-shop
+docs/inspo/categories-2026-11-29/fashion-shop/aaksonline.webp	aaksonline	warm-editorial	full-screen split portraits, sand and terracotta blocks, thin sans caps, woven bag product cutouts	fashion-shop,place
+docs/inspo/categories-2026-11-29/fashion-shop/andwander.webp	andwander	quiet-minimal	white ground, vertical rotated headings, wide landscape photos, tiny sans labels, product carousel	fashion-shop,place
+docs/inspo/categories-2026-11-29/fashion-shop/areaware.webp	areaware	bold-colour	lime green ground, big black sans headline, glossy product photos, red sale tiles	fashion-shop,food-shop,events
+docs/inspo/categories-2026-11-29/fashion-shop/baggu.webp	baggu	bold-colour	yellow smiley stickers, giant black wordmark footer, photo triptych, marquee strip, playful bag grid	fashion-shop,food-shop,events
+docs/inspo/categories-2026-11-29/fashion-shop/bando.webp	bando	playful-hand-drawn	red ground, sticker-cut product collage, chunky retro lettering, pastel category tiles, gift guide	fashion-shop,events,food-shop
+docs/inspo/categories-2026-11-29/fashion-shop/baserange.webp	baserange	quiet-minimal	white ground, tiny sans, thin outlined buttons, soft photo, plain product rows	fashion-shop,beauty
+docs/inspo/categories-2026-11-29/fashion-shop/bigbudpress.webp	bigbudpress	bold-colour	navy and hot pink striped retro lettering, olive green store blocks, workwear grid	fashion-shop,food-shop,events
+docs/inspo/categories-2026-11-29/fashion-shop/block-shop.webp	block-shop	warm-editorial	cream ground, printed dresses and rugs, thin serif touches, soft product grid	fashion-shop,beauty,events
+docs/inspo/categories-2026-11-29/fashion-shop/bodenewyork.webp	bodenewyork	warm-editorial	white ground, hung garments on pine wood boards, vintage rodeo photos, tiny sans labels	fashion-shop,place
+docs/inspo/categories-2026-11-29/fashion-shop/brother-vellies.webp	brother-vellies	full-bleed-film	moody full-screen candlelit photo, small serif nav, sage green panels, clean product rows	fashion-shop,place,events
+docs/inspo/categories-2026-11-29/fashion-shop/cakeplussize.webp	cakeplussize	quiet-minimal	white ground, condensed bold black headings, plain centred text, teal photo tiles	fashion-shop,service
+docs/inspo/categories-2026-11-29/fashion-shop/catbirdnyc.webp	catbirdnyc	quiet-minimal	white ground, black script logo, tiny gold jewellery photos, thin serif headings	fashion-shop,beauty,events
+docs/inspo/categories-2026-11-29/fashion-shop/cav-empt.webp	cav-empt	dark-studio	black ground, floating product cutouts, dotted ripple circles, outlined nav words	fashion-shop,trainer,events
+docs/inspo/categories-2026-11-29/fashion-shop/christydawn.webp	christydawn	warm-editorial	large garden photo, serif type, cream ground, soft sage button, organic dresses	fashion-shop,beauty,place
+docs/inspo/categories-2026-11-29/fashion-shop/cieleathletics.webp	cieleathletics	full-bleed-film	motion-blur runner photo, grey olive ground, tiny sans labels, product carousels, mono tone	fashion-shop,trainer
+docs/inspo/categories-2026-11-29/fashion-shop/collinastrada.webp	collinastrada	quiet-minimal	white ground, flourished display wordmark, row of full-length models, no frames, sparse footer	fashion-shop
+docs/inspo/categories-2026-11-29/fashion-shop/completed-works.webp	completed-works	giant-type	off-white ground, huge black serif wordmark, tilted photos, scattered cutout jewellery	fashion-shop,beauty,events
+docs/inspo/categories-2026-11-29/fashion-shop/coperni.webp	coperni	full-bleed-film	full-width runway photo, then macro grayscale fingertip film, tiny sans nav	fashion-shop,beauty,place
+docs/inspo/categories-2026-11-29/fashion-shop/cultgaia.webp	cultgaia	quiet-minimal	olive silk hero, then white grid of gold accessories, condensed bold logo	fashion-shop,beauty,events
+docs/inspo/categories-2026-11-29/fashion-shop/cuyana.webp	cuyana	warm-editorial	cream and black banners, italic serif headings, tidy photo tiles, muted earth tones	fashion-shop,beauty,rental
+docs/inspo/categories-2026-11-29/fashion-shop/dusen-dusen.webp	dusen-dusen	playful-hand-drawn	teal and maroon stripes, scattered textile cutouts, pastel sticker note, chunky glyph logo	fashion-shop,events,food-shop
+docs/inspo/categories-2026-11-29/fashion-shop/eytys.webp	eytys	quiet-minimal	white and grey ground, split product photos, small sans captions, shoe grid with colour dots	fashion-shop
+docs/inspo/categories-2026-11-29/fashion-shop/gorjana.webp	gorjana	warm-editorial	cream ground, burgundy holiday hero, script italic headline, gold jewellery photos, round pop-up	fashion-shop,beauty,events
+docs/inspo/categories-2026-11-29/fashion-shop/heath-ceramics.webp	heath-ceramics	warm-editorial	blush cream ground, small serif headings, ceramics on plain white, workshop photo, thin rules	fashion-shop,food-shop,place
+docs/inspo/categories-2026-11-29/fashion-shop/heliot-emil.webp	heliot-emil	quiet-minimal	white ground, black puffer photos, tiny mono labels, wide empty space, sparse grid	fashion-shop,beauty,trainer
+docs/inspo/categories-2026-11-29/fashion-shop/hunza-g.webp	hunza-g	quiet-minimal	white ground, elegant serif logo, evenly spaced swimwear cutouts, giant footer wordmark	fashion-shop,beauty,rental
+docs/inspo/categories-2026-11-29/fashion-shop/janji-running.webp	janji-running	full-bleed-film	black and white mountain hero, pixel type sale, full-bleed trail photos, green band	fashion-shop,trainer,place
+docs/inspo/categories-2026-11-29/fashion-shop/kiko-kostadinov.webp	kiko-kostadinov	full-bleed-film	full-screen photo per screen, dotted grid, small floating pill menu	fashion-shop,events
+docs/inspo/categories-2026-11-29/fashion-shop/kotn-basics.webp	kotn-basics	bold-colour	deep green ground, mustard heavy sans headlines, clean model product cards	fashion-shop,service,rental
+docs/inspo/categories-2026-11-29/fashion-shop/lazyoaf.webp	lazyoaf	bold-colour	lime ticker strip, two saturated photo panels navy and crimson, rounded lime button, big light sans	fashion-shop
+docs/inspo/categories-2026-11-29/fashion-shop/lemaire.webp	lemaire	quiet-minimal	off-white ground, tiny spaced sans caps, one big soft photo, centred wordmark footer, wide margins	fashion-shop,beauty
+docs/inspo/categories-2026-11-29/fashion-shop/loewe.webp	loewe	quiet-minimal	white ground, saturated lilac stripes and colour-block photos, tiny captions, staggered product grid	fashion-shop,beauty
+docs/inspo/categories-2026-11-29/fashion-shop/ludovic-de-saint-sernin.webp	ludovic-de-saint-sernin	quiet-minimal	white ground, small sans labels, big fashion photos, plain product rows, red accents	fashion-shop,beauty,events
+docs/inspo/categories-2026-11-29/fashion-shop/margarethowell.webp	margarethowell	warm-editorial	white ground, left text menu, spaced caps serif logo, still-life photos on red and grey, quiet	fashion-shop,place
+docs/inspo/categories-2026-11-29/fashion-shop/marineserre.webp	marineserre	giant-type	lavender oversized headings over full-bleed nature photos, white ground, lilac pill buttons	fashion-shop,beauty
+docs/inspo/categories-2026-11-29/fashion-shop/mejuri.webp	mejuri	full-bleed-film	black countdown header, large peach portrait photo, white product strips, small caps labels	fashion-shop,beauty
+docs/inspo/categories-2026-11-29/fashion-shop/melula.webp	melula	soft-gradient	pastel blue yellow pink blocks, floating shoe and scarf photos, navy band, script wordmark	fashion-shop,events
+docs/inspo/categories-2026-11-29/fashion-shop/meundies.webp	meundies	bold-colour	neon aqua type on black sale banner, lime ticker, cream ground, product tiles on tan	fashion-shop
+docs/inspo/categories-2026-11-29/fashion-shop/mociun.webp	mociun	bold-colour	flat mustard and orange panels, green and red photo blocks, light serif, country pop-up	fashion-shop,beauty,place
+docs/inspo/categories-2026-11-29/fashion-shop/mowalola.webp	mowalola	full-bleed-film	red frame edge, macro earring photo, black stage with product cutouts, book spread	fashion-shop,events
+docs/inspo/categories-2026-11-29/fashion-shop/nooworks.webp	nooworks	playful-hand-drawn	cream ground, blobby black logo, bright pattern circles, pink banner, loud sticker graphics	fashion-shop,events,food-shop
+docs/inspo/categories-2026-11-29/fashion-shop/notjustpajama.webp	notjustpajama	warm-editorial	blush cream ground, red serif caps, store photo with red heart, soft pink tint, press logos	fashion-shop,beauty,events
+docs/inspo/categories-2026-11-29/fashion-shop/oliverbonas.webp	oliverbonas	bold-colour	green and mint tile blocks, quirky gift product photos, grey hiring band	fashion-shop,food-shop,events
+docs/inspo/categories-2026-11-29/fashion-shop/onlineceramics.webp	onlineceramics	quiet-minimal	white ground, teal thin headings, orange accent bar and buttons, potter portrait, plain product grid	fashion-shop,place
+docs/inspo/categories-2026-11-29/fashion-shop/ottolinger.webp	ottolinger	quiet-minimal	white ground, floating model cutouts, black sale banner, tiny nav	fashion-shop,beauty
+docs/inspo/categories-2026-11-29/fashion-shop/ourlegacy.webp	ourlegacy	full-bleed-film	full-screen cinematic photos, white caps over images, black giant footer wordmark, thin bar	fashion-shop
+docs/inspo/categories-2026-11-29/fashion-shop/outdoorvoices.webp	outdoorvoices	bold-colour	lilac panel with giant orange type, white ground, clean model grids, black pill buttons	fashion-shop,trainer
+docs/inspo/categories-2026-11-29/fashion-shop/outlier-nyc.webp	outlier-nyc	full-bleed-film	tv static opening, full-bleed fabric close-ups, heavy condensed type, black product panels	fashion-shop,trainer,service
+docs/inspo/categories-2026-11-29/fashion-shop/palaceskateboards.webp	palaceskateboards	full-bleed-film	rounded full-screen 3D store scene, floating pill nav, yellow label, tiny black footer links	fashion-shop,place
+docs/inspo/categories-2026-11-29/fashion-shop/pangaia.webp	pangaia	quiet-minimal	white ground, big bold sans, colour-backdrop model photos, blue cookie buttons, product rows	fashion-shop
+docs/inspo/categories-2026-11-29/fashion-shop/pleasures-now.webp	pleasures-now	dark-studio	black ground, moody cinematic photos, white product tiles, small corner pop-up	fashion-shop,events
+docs/inspo/categories-2026-11-29/fashion-shop/rombaut.webp	rombaut	quiet-minimal	pale grey ground, sculptural shoe photo, tidy product rows, tiny caps labels	fashion-shop,beauty,rental
+docs/inspo/categories-2026-11-29/fashion-shop/soulland.webp	soulland	quiet-minimal	white ground, big grotesk headlines, journal spec tables, candid photos, little colour	fashion-shop,place,events
+docs/inspo/categories-2026-11-29/fashion-shop/sporty-and-rich.webp	sporty-and-rich	quiet-minimal	white ground, thin serif logo, pale product cards, centred sign-up box	fashion-shop,trainer,beauty
+docs/inspo/categories-2026-11-29/fashion-shop/studionicholson.webp	studionicholson	quiet-minimal	white ground, small sans text, calm muted portraits, plain coat grid	fashion-shop,beauty,place
+docs/inspo/categories-2026-11-29/fashion-shop/stussy.webp	stussy	quiet-minimal	white ground, left tiny text menu, one framed film still, nothing else	fashion-shop
+docs/inspo/categories-2026-11-29/fashion-shop/susanalexandra.webp	susanalexandra	playful-hand-drawn	butter yellow ground, wavy pink header, bubbly hand-lettered type, sticker pets, jewelry collage	fashion-shop,events,beauty
+docs/inspo/categories-2026-11-29/fashion-shop/ten-thousand.webp	ten-thousand	full-bleed-film	full-bleed video hero, sale type, white product cards, huge sans paragraphs	fashion-shop,trainer,service
+docs/inspo/categories-2026-11-29/fashion-shop/thefrankieshop.webp	thefrankieshop	full-bleed-film	full-width model photos, tiny serif logo, grey dimmed overlay, slim cookie bar, product trio	fashion-shop
+docs/inspo/categories-2026-11-29/fashion-shop/toteme-studio.webp	toteme-studio	full-bleed-film	full-screen model photo, centred tiny wordmark, white gallery section, dark cookie panel	fashion-shop,beauty
+docs/inspo/categories-2026-11-29/fashion-shop/tracksmith.webp	tracksmith	warm-editorial	dark sunset runner film, italic serif headings, brown buttons, navy footer, journal cards	fashion-shop,trainer
+docs/inspo/categories-2026-11-29/fashion-shop/vollebak.webp	vollebak	bold-colour	pixel green swirl hero, lime yellow pink photo tiles, huge white Play type, space humour	fashion-shop,events
+docs/inspo/categories-2026-11-29/fashion-shop/wildflower-cases.webp	wildflower-cases	bold-colour	hot pink banner, bubble sale script, white product grid, selfie review tiles	fashion-shop,beauty,events
+docs/inspo/categories-2026-11-29/fashion-shop/yourparade.webp	yourparade	bold-colour	emerald green hero, family photo, round collection thumbnails, olive footer, friendly rounded type	fashion-shop,service
+docs/inspo/categories-2026-11-29/food-shop/alinearestaurant.webp	alinearestaurant	quiet-minimal	white and grey ground, thin serif type, plate photo opening, offset room photos, name labels	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/arabica.webp	arabica	full-bleed-film	full-screen mural video, small spaced caps logo centred, tiny nav, pastel painted shapes	food-shop,place,fashion-shop
+docs/inspo/categories-2026-11-29/food-shop/assembly-coffee.webp	assembly-coffee	dark-studio	black ground, italic serif lines, rust red blocks, moody coffee photos, small offer pop-up	food-shop,fashion-shop
+docs/inspo/categories-2026-11-29/food-shop/ballena-cabo.webp	ballena-cabo	full-bleed-film	full-screen restaurant photos, wide caps sans, coral panel, cream cards, huge wordmark footer	food-shop,place,events
+docs/inspo/categories-2026-11-29/food-shop/banh-mi-world.webp	banh-mi-world	bold-colour	orange ground, cream tile-pattern borders, chunky serif, hand-script accents, stamp badges	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/blacktap.webp	blacktap	full-bleed-film	black frame, big colourful mural photo, neon sign logo, white and black split tiles, burger photo	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/blankstreet.webp	blankstreet	full-bleed-film	dark moody full-bleed photography, small bold nav, warm brown ground, product tiles, green accents	food-shop,fashion-shop,beauty
+docs/inspo/categories-2026-11-29/food-shop/bloomnu.webp	bloomnu	bold-colour	pastel pink and green ground, retro pop-up window boxes, chunky green serif, product tubs	food-shop,beauty
+docs/inspo/categories-2026-11-29/food-shop/breadahead.webp	breadahead	warm-editorial	black opening with huge serif words, cream sections, deep green buttons, warm bakery photos	food-shop,events,place
+docs/inspo/categories-2026-11-29/food-shop/brets-chips.webp	brets-chips	bold-colour	sky photo, condensed outline type, orange and yellow bands, black sections, sticker cards	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/brightland.webp	brightland	warm-editorial	white ground, burgundy quote block, serif headlines, orange top bar, soft kitchen photography	food-shop,beauty
+docs/inspo/categories-2026-11-29/food-shop/choptsalad.webp	choptsalad	bold-colour	teal and brick red flat blocks, bold condensed caps, yellow buttons, round bowl photos	food-shop,service
+docs/inspo/categories-2026-11-29/food-shop/coava.webp	coava	warm-editorial	slab serif caps, brown and cream, full-bleed bean photo, red line-drawn product icons	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/coffee-roasting-man.webp	coffee-roasting-man	giant-type	pale ground, huge condensed black wordmark, line illustration, black product cards, gold accents	food-shop,service
+docs/inspo/categories-2026-11-29/food-shop/crav-burgers.webp	crav-burgers	bold-colour	red and yellow flat colour, giant cheese-wave type, sticker headlines, floating burger photos	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/dandelionchocolate.webp	dandelionchocolate	warm-editorial	warm tan hero, thin serif headings, cream ground, dark chapter band, small black pill buttons	food-shop,place,events
+docs/inspo/categories-2026-11-29/food-shop/deathwishcoffee.webp	deathwishcoffee	dark-studio	black ground, red accents, bold white caps, lit product bags on marble, skull badge	food-shop,fashion-shop
+docs/inspo/categories-2026-11-29/food-shop/diginn.webp	diginn	bold-colour	black nav, huge condensed caps, forest green blocks, big food photos, mint app panel	food-shop,service
+docs/inspo/categories-2026-11-29/food-shop/disfrutarbarcelona.webp	disfrutarbarcelona	warm-editorial	cream paper ground, three tall food photos, mixed serif and grotesque, black list rows, small cookie box	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/drinkag1.webp	drinkag1	app-interface	cream ground, product comparison cards, neon green buttons, athlete portraits, dark green footer	food-shop,trainer,beauty
+docs/inspo/categories-2026-11-29/food-shop/drinkpoppi.webp	drinkpoppi	bold-colour	hot pink, electric blue and orange tiles, sky and cloud opener, round lowercase type, smiley	food-shop,events,fashion-shop
+docs/inspo/categories-2026-11-29/food-shop/drinkwildwonder.webp	drinkwildwonder	bold-colour	purple, pink and navy flat blocks, wavy ribbon text band, pastel sky nav, can photos	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/dutchbros.webp	dutchbros	bold-colour	red holiday banner, deep blue tiles, yellow pill buttons, chunky hand-style caps	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/eatfishwife.webp	eatfishwife	playful-hand-drawn	cream ground, illustrated tin boxes, mustard pill buttons, green framed photos, comparison table	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/feel-reformed.webp	feel-reformed	quiet-minimal	white and grey ground, small sans, hand-held jar on blue, press logos, huge cropped wordmark	food-shop,fashion-shop,beauty
+docs/inspo/categories-2026-11-29/food-shop/foursigmatic.webp	foursigmatic	dark-studio	black ground with aurora glow, cream product cards, orange buttons, serif headings	food-shop,beauty
+docs/inspo/categories-2026-11-29/food-shop/ghostlifestyle.webp	ghostlifestyle	app-interface	black and white grid, product tubs, bold condensed caps, tile menu, hoodies shelf	food-shop,fashion-shop,trainer
+docs/inspo/categories-2026-11-29/food-shop/graza.webp	graza	playful-hand-drawn	blush ground, doodle olive characters, tall serif headline, lime green block, giant wordmark	food-shop,beauty
+docs/inspo/categories-2026-11-29/food-shop/haven-annecy.webp	haven-annecy	giant-type	pale pink ground, food photo inside huge letters, script lines, terracotta panel, thin outline sketch	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/innocentdrinks.webp	innocentdrinks	playful-hand-drawn	cream and sky blue grounds, hand-drawn green face logo, fruit photo collage, rounded handwritten type, torn paper edges	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/jenis.webp	jenis	bold-colour	teal and orange stripe boxes, white ground, orange buttons, script logo, bold sans caps	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/joejuice.webp	joejuice	dark-studio	charcoal ground, huge white bold uppercase headline, pink accent, product cards on grey, store photos	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/justsalad.webp	justsalad	bold-colour	cobalt blue and navy blocks, huge condensed wordmark, orange red green photo cards	food-shop,service
+docs/inspo/categories-2026-11-29/food-shop/le-bernardin.webp	le-bernardin	full-bleed-film	full-screen dining room photo, small light nav, slide dots, thin footer line	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/lemonperfect.webp	lemonperfect	bold-colour	yellow and blue flat bands, sunny beach photos, gradient bottle cards, bold condensed headline	food-shop,beauty,events
+docs/inspo/categories-2026-11-29/food-shop/madie-bakery.webp	madie-bakery	dark-studio	maroon ground, outline and solid caps headline, pink pill buttons, lit pastry photo	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/matcha-yama.webp	matcha-yama	quiet-minimal	white ground, orange hand lettering, tiny tins, scattered small photos, lots of empty space	food-shop,beauty
+docs/inspo/categories-2026-11-29/food-shop/middaysquares.webp	middaysquares	bold-colour	green and red flat colour, big bold serif and sans, pack photos on white, thin grid	food-shop
+docs/inspo/categories-2026-11-29/food-shop/milkbarstore.webp	milkbarstore	app-interface	peach and cream cards, black caps logo, bold sans headings, product grid, scrolling ticker	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/mugaritz.webp	mugaritz	bold-colour	flat yellow and aqua halves, huge red wordmark, cut-out dish photos, thin sans nav	food-shop,place,events
+docs/inspo/categories-2026-11-29/food-shop/netties-bees.webp	netties-bees	warm-editorial	cream ground, tall thin serif, italic gold accent, burgundy panel, honey photos	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/noma.webp	noma	warm-editorial	cream ground, light serif text, garden photo opening, muted red food photography	food-shop,place,events
+docs/inspo/categories-2026-11-29/food-shop/omsom.webp	omsom	bold-colour	saturated red and yellow food photo, yellow starburst sticker headline, lilac striped band	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/onibuscoffee.webp	onibuscoffee	quiet-minimal	pale warm white, tiny text, wide cinematic photos, thin lines, small coffee bag cards	food-shop,place,fashion-shop
+docs/inspo/categories-2026-11-29/food-shop/ottolenghi.webp	ottolenghi	warm-editorial	white ground, thin spaced wordmark, red accent, full-bleed restaurant photo, red ingredient tiles	food-shop,place,events
+docs/inspo/categories-2026-11-29/food-shop/patrickroger.webp	patrickroger	dark-studio	black ground, lit chocolate sphere, teal sweep, stacked caps logo, grey product shot	food-shop,fashion-shop,beauty
+docs/inspo/categories-2026-11-29/food-shop/poilane.webp	poilane	quiet-minimal	white ground, tall grotesque caps headings, bakery photos in grid, navy accent, small text	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/saltandstraw.webp	saltandstraw	playful-hand-drawn	red candy stripes, italic serif quote, tan ground, round scoop-shop photos, script accents	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/sightglasscoffee.webp	sightglasscoffee	dark-studio	dark latte photo opening, cream and charcoal sections, small mono caps, merch cards	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/soylent.webp	soylent	app-interface	white ground, coloured stripe band, product cards, line-art ingredient circles, black buttons	food-shop,trainer
+docs/inspo/categories-2026-11-29/food-shop/still-drinks.webp	still-drinks	quiet-minimal	warm grey ground, huge black wordmark, italic serif headings, single white can, dark ingredient section	food-shop,beauty
+docs/inspo/categories-2026-11-29/food-shop/sweetgreen.webp	sweetgreen	quiet-minimal	pale sand ground, large light sans headings, dark green pills, tall bowl photos	food-shop,service
+docs/inspo/categories-2026-11-29/food-shop/tab-kitchen-bakery.webp	tab-kitchen-bakery	warm-editorial	peach cream ground, mono body, script italic accents, olive and rust panels, ornament frames	food-shop,place,events
+docs/inspo/categories-2026-11-29/food-shop/takearecess.webp	takearecess	soft-gradient	sky blue to pink to yellow gradients, glass pill nav, script logo, soft can photos	food-shop,beauty,events
+docs/inspo/categories-2026-11-29/food-shop/tartinebakery.webp	tartinebakery	quiet-minimal	white ground, mono typewriter type, blurred baker opener, bread photo strip, orange button	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/tendergreens.webp	tendergreens	warm-editorial	cream ground, forest green pills, script headline, orange and green caps, comfort food photos	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/thunderbuns.webp	thunderbuns	bold-colour	near-black green ground, acid lime heavy type, zigzag edges, pink sticker buttons	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/timwendelboe.webp	timwendelboe	warm-editorial	blush pink ground, slab serif headings, misty hills opener, black coffee bags, dark green footer	food-shop,place
+docs/inspo/categories-2026-11-29/food-shop/vanleeuwenicecream.webp	vanleeuwenicecream	soft-gradient	pastel pink, tan, lilac blocks, black grid lines, scoop on arch shapes	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/vibe-bevvy.webp	vibe-bevvy	full-bleed-film	full-screen smiling photo, heavy cream serif headline, lilac ticker strip, yellow pill button	food-shop,events
+docs/inspo/categories-2026-11-29/food-shop/vosgeschocolate.webp	vosgeschocolate	bold-colour	purple tartan pattern tiles, serif headings, white ground, jewel product photos	food-shop,events,fashion-shop
+docs/inspo/categories-2026-11-29/place/airfield-la-caminera.webp	airfield-la-caminera	full-bleed-film	aerial landscape opening, thin serif italic lines, dark brown and cream blocks, jets photos	place,events
+docs/inspo/categories-2026-11-29/place/ars-electronica.webp	ars-electronica	app-interface	white and black tile grids of photos, small sans labels, hero film with robot, news strip	place,events,service
+docs/inspo/categories-2026-11-29/place/barbican.webp	barbican	bold-colour	orange header and footer bands, black hero, big white sans headline, coloured category tags	place,events,service
+docs/inspo/categories-2026-11-29/place/bay-area-discovery-museum.webp	bay-area-discovery-museum	bold-colour	teal and orange ground, rounded cards, chunky playful headline, ticket calendar block	place,events
+docs/inspo/categories-2026-11-29/place/bend-club.webp	bend-club	warm-editorial	cream ground, light serif headlines, dark green photo slides, thin ruled question rows	place,rental
+docs/inspo/categories-2026-11-29/place/casa-momo.webp	casa-momo	dark-studio	deep olive ground, cream serif wordmark, rounded interior photos, terracotta footer, huge cropped name	place,rental
+docs/inspo/categories-2026-11-29/place/citizenm.webp	citizenm	full-bleed-film	full-screen hotel lobby photo, red logo tile, white page below, light sans, rounded photo cards	place,rental,events
+docs/inspo/categories-2026-11-29/place/colorfactory.webp	colorfactory	bold-colour	stripes of pastel pink green yellow, bold black caps, smiley sticker popups, confetti photos	place,events,fashion-shop
+docs/inspo/categories-2026-11-29/place/cornwall-museum.webp	cornwall-museum	quiet-minimal	grey ground, serif intro, acid lime buttons, art tile collage, navy exhibition band	place,events
+docs/inspo/categories-2026-11-29/place/editionhotels.webp	editionhotels	dark-studio	black ground, huge thin serif wordmark over gem film, full-width night hotel photos, white serif panels, dark world map	place,rental,events
+docs/inspo/categories-2026-11-29/place/faith-ibiza.webp	faith-ibiza	warm-editorial	sand ground, arch window, script and condensed caps, slate blue blocks, polaroid photos	place,rental,events
+docs/inspo/categories-2026-11-29/place/fogoislandinn.webp	fogoislandinn	warm-editorial	cream ground, navy top bar, thin light sans headings, wide landscape photos, outline buttons	place,rental,food-shop
+docs/inspo/categories-2026-11-29/place/fotografiska.webp	fotografiska	bold-colour	white ground, tall condensed caps headings, flat red brown blue exhibition cards, star pattern	place,events,fashion-shop
+docs/inspo/categories-2026-11-29/place/foundrspace.webp	foundrspace	app-interface	white ground, serif headline, mint shapes, pricing cards, tilted photos	place,rental,service
+docs/inspo/categories-2026-11-29/place/freehandhotels.webp	freehandhotels	warm-editorial	cream ground, red condensed caps headings, mustard cards, vertical red book tab, collage photos	place,food-shop,events
+docs/inspo/categories-2026-11-29/place/hakkasan.webp	hakkasan	dark-studio	black ground, large light serif headings, lit food and interior photos, gold small links	place,food-shop,events
+docs/inspo/categories-2026-11-29/place/industriousoffice.webp	industriousoffice	warm-editorial	cream ground, light serif headings, rounded cards, deep green band, warm member photos	place,rental,service
+docs/inspo/categories-2026-11-29/place/kunsthal.webp	kunsthal	quiet-minimal	white ground, tall black condensed caps headings, art collage images, orange ticket button, arrows	place,events,fashion-shop
+docs/inspo/categories-2026-11-29/place/lanserhof.webp	lanserhof	full-bleed-film	dark landscape photo hero, light italic serif beside caps sans, calm split photo panels	place,beauty,rental
+docs/inspo/categories-2026-11-29/place/lasala-plaza-hotel.webp	lasala-plaza-hotel	dark-studio	black opening with line logo, sage strip, cream sections, fanned room photos, large cookie bar	place,rental
+docs/inspo/categories-2026-11-29/place/lissongallery.webp	lissongallery	full-bleed-film	full-screen empty gallery photo, small white serif caption, tiny nav, calm and spare	place,fashion-shop,events
+docs/inspo/categories-2026-11-29/place/livezoku.webp	livezoku	quiet-minimal	white ground, light spaced caps headings, peach and pale blue bands, thin outline buttons	place,rental,service
+docs/inspo/categories-2026-11-29/place/llum-coworking.webp	llum-coworking	bold-colour	whole screens of mustard yellow, charcoal blocks, bold sans, line icons, small consent box	place,service,rental
+docs/inspo/categories-2026-11-29/place/lockeliving.webp	lockeliving	quiet-minimal	deep green hero panel beside bed photo, white ground, black book button, rounded cards, red side tab	place,rental
+docs/inspo/categories-2026-11-29/place/lucerna-music-bar.webp	lucerna-music-bar	dark-studio	black ground, white nav bar, gig photo, program list rows, neon-lit venue photos	place,events
+docs/inspo/categories-2026-11-29/place/meowwolf.webp	meowwolf	playful-hand-drawn	purple and black ground, wavy blob edges, drip shapes, neon art, cartoon sticker details	place,events,fashion-shop
+docs/inspo/categories-2026-11-29/place/ministryofsound.webp	ministryofsound	dark-studio	black ground, loud caps ticker, yellow and orange event tiles, bright photo rows	place,events,fashion-shop
+docs/inspo/categories-2026-11-29/place/mun-rooftop-rome.webp	mun-rooftop-rome	dark-studio	indigo night ground, big moon, thin spaced caps, sage band, bright cocktail art cards	place,events
+docs/inspo/categories-2026-11-29/place/museumoficecream.webp	museumoficecream	bold-colour	flat pink red and maroon blocks, heavy white caps headlines, pill ticket button, playful photos	place,events,food-shop
+docs/inspo/categories-2026-11-29/place/museumofillusions.webp	museumofillusions	bold-colour	saturated cobalt blue screens, white rounded type, cyan buttons, dark stat cards, rounded photos	place,events,rental
+docs/inspo/categories-2026-11-29/place/museumofthefuture.webp	museumofthefuture	soft-gradient	brown film opening, soft grey rounded cards, lilac gradient bar, light airy sans type	place,events,beauty
+docs/inspo/categories-2026-11-29/place/old-street-records-bar.webp	old-street-records-bar	dark-studio	black ground, red neon line art, heavy condensed caps, yellow pill buttons, blue event posters	place,events
+docs/inspo/categories-2026-11-29/place/othership.webp	othership	full-bleed-film	blue-red sauna film hero, serif headline, lime top bar, mauve pill buttons, bordered cards on pale ground	place,events,beauty
+docs/inspo/categories-2026-11-29/place/pacegallery.webp	pacegallery	quiet-minimal	white ground, small sans text, boxed black wordmark, artwork thumbnails, wide spacing	place,fashion-shop,events
+docs/inspo/categories-2026-11-29/place/palazzo-sogni.webp	palazzo-sogni	warm-editorial	blush and powder blue grounds, script headings, thin serif, rich room photos, slate button	place,rental
+docs/inspo/categories-2026-11-29/place/payana-car-museum.webp	payana-car-museum	warm-editorial	parchment and white ground, thin serif caps, spotlit car on black, gold-brown buttons	place,events
+docs/inspo/categories-2026-11-29/place/pop-up-hotel.webp	pop-up-hotel	full-bleed-film	split full-screen event photos, handwritten overlay titles, serif italic, deep green panels	place,events,rental
+docs/inspo/categories-2026-11-29/place/puttshack.webp	puttshack	dark-studio	dark purple neon ground, thin serif wordmark, round photo crops, teal buttons, giant footer wordmark	place,events
+docs/inspo/categories-2026-11-29/place/relais-rossar.webp	relais-rossar	quiet-minimal	white ground, thin serif, soft garden photos, small booking bar, wide cookie bar at foot	place,rental
+docs/inspo/categories-2026-11-29/place/remedyplace.webp	remedyplace	dark-studio	black ground, wide-spaced thin caps nav, dark moody interiors, light serif headings, red hero	place,beauty,events
+docs/inspo/categories-2026-11-29/place/secondhome.webp	secondhome	bold-colour	cream ground with hot pink, orange, yellow and purple blocks, mono labels, lush plant photos	place,rental,events
+docs/inspo/categories-2026-11-29/place/serpentinegalleries.webp	serpentinegalleries	giant-type	tall black condensed caps wordmark and headings, white ground, teal block, collage photos	place,events,beauty
+docs/inspo/categories-2026-11-29/place/singita.webp	singita	warm-editorial	blush cream ground, light serif italics, terracotta buttons, wild landscape photos, soft panels	place,rental,events
+docs/inspo/categories-2026-11-29/place/sohohouse.webp	sohohouse	warm-editorial	cream ground, elegant serif headlines, centred calm text, black pill buttons, photo tile carousel	place,events,beauty
+docs/inspo/categories-2026-11-29/place/standardhotels.webp	standardhotels	full-bleed-film	full-screen night building photo, stacked condensed city names, red popup, tiny nav	place,events,rental
+docs/inspo/categories-2026-11-29/place/stay-veluwe.webp	stay-veluwe	playful-hand-drawn	painted forest illustration, orange fox, cobalt blue, bold slab caps, cream shop scene	place,rental
+docs/inspo/categories-2026-11-29/place/studenterkilden.webp	studenterkilden	quiet-minimal	white ground, light serif headings, small labels, timber house photos, huge black serif footer name	place,events
+docs/inspo/categories-2026-11-29/place/studio-museum-harlem.webp	studio-museum-harlem	dark-studio	pure black ground, huge white sans headings, framed art and gallery photos, ruled rows	place,events
+docs/inspo/categories-2026-11-29/place/teamlab.webp	teamlab	dark-studio	black ground, glowing colourful installation photos in tight grid, tiny white nav	place,events,fashion-shop
+docs/inspo/categories-2026-11-29/place/thehoxton.webp	thehoxton	warm-editorial	peach cream ground, rounded sans headlines, coral buttons, circular sticker badge, warm photos	place,rental,food-shop
+docs/inspo/categories-2026-11-29/place/treehotel.webp	treehotel	full-bleed-film	dark forest photo hero, white caps headline, black ground, orange buttons, stacked photo tiles	place,rental,events
+docs/inspo/categories-2026-11-29/place/velaa-private-island.webp	velaa-private-island	full-bleed-film	cloud video opening, thin serif white lines, navy then stone ground, tall island photos	place,rental
+docs/inspo/categories-2026-11-29/place/villa-aurelia.webp	villa-aurelia	warm-editorial	arched window opening, script serif, cream and cocoa grounds, rich photo cards, gold wordmark	place,rental,events
+docs/inspo/categories-2026-11-29/place/wandawega.webp	wandawega	full-bleed-film	aerial forest film opening, rust orange accents, mono type, circular photo crops, camp map	place,rental,events
+docs/inspo/categories-2026-11-29/place/wythehotel.webp	wythehotel	warm-editorial	blush cream ground, light serif headings, thin dotted rules, framed warm photos, dark brown panel	place,food-shop,events
+docs/inspo/categories-2026-11-29/place/yotel.webp	yotel	app-interface	booking bar over hotel photo, purple accents, rounded white cards, pale lilac ground, bold condensed headings	place,rental
+docs/inspo/categories-2026-11-29/place/zkm.webp	zkm	app-interface	pale grey ground, rounded white cards, big sans menu, yellow today blob, event listings	place,events,service
+docs/inspo/categories-2026-11-29/rental/air-concierge.webp	air-concierge	app-interface	white ground, teal blocks, black sections, family hero photo, feature rows	rental,service
+docs/inspo/categories-2026-11-29/rental/autocamp.webp	autocamp	warm-editorial	cream ground, dark brown blocks, light serif headings, yellow buttons, mono captions	rental,place,events
+docs/inspo/categories-2026-11-29/rental/black-bear-pm.webp	black-bear-pm	quiet-minimal	white ground, centred light type, dim photo hero, plain grid of house photos	rental,service
+docs/inspo/categories-2026-11-29/rental/blueground.webp	blueground	soft-gradient	lavender to white glow hero, soft rounded search bar, light sans headings, lifestyle photos	rental,service
+docs/inspo/categories-2026-11-29/rental/boxcar-apts.webp	boxcar-apts	bold-colour	olive and orange flat blocks, tilted photos, chunky brush type, stickers, big offer modal	rental,events,place
+docs/inspo/categories-2026-11-29/rental/cacao-hotel-antigua.webp	cacao-hotel-antigua	warm-editorial	white ground, small-caps serif headings, rounded suite cards, warm adobe photos, plant details	place,rental
+docs/inspo/categories-2026-11-29/rental/canal-rocks.webp	canal-rocks	quiet-minimal	blush white ground, thin spaced serif caps, wave logo, soft ocean photos	rental,place
+docs/inspo/categories-2026-11-29/rental/casa-momo.webp	casa-momo	dark-studio	near-black green ground, cream serif wordmark, rounded apartment photos, terracotta footer	rental,place
+docs/inspo/categories-2026-11-29/rental/casinanand.webp	casinanand	warm-editorial	beige paper ground, light italic serif headings, arch-cropped photos, navy night band	rental,place,beauty
+docs/inspo/categories-2026-11-29/rental/chalet-matthe.webp	chalet-matthe	quiet-minimal	white ground, elegant serif headlines, rounded overlapping chalet photos, taupe buttons, thin cookie panel	rental,place
+docs/inspo/categories-2026-11-29/rental/charme-holidays.webp	charme-holidays	quiet-minimal	white ground, tinted duotone photo tiles, mustard labels, small rounded type, sparse footer	rental,service
+docs/inspo/categories-2026-11-29/rental/cicada-lodge.webp	cicada-lodge	bold-colour	ochre and maroon colour blocks, dot-line motif, black header, photo hero	rental,place,events
+docs/inspo/categories-2026-11-29/rental/citizenm.webp	citizenm	full-bleed-film	full-screen hotel lobby photo, red logo tile, white page below, light sans, rounded photo cards	rental,place
+docs/inspo/categories-2026-11-29/rental/collective-retreats.webp	collective-retreats	warm-editorial	pale blush ground, light serif logo, dusty rose buttons, olive green footer, big photos	rental,place,events
+docs/inspo/categories-2026-11-29/rental/cozy-lake-cabin.webp	cozy-lake-cabin	warm-editorial	cream ground, light serif headlines, scattered tilted photos, word marquee, terracotta pill buttons	rental,place
+docs/inspo/categories-2026-11-29/rental/del-parco-hotel.webp	del-parco-hotel	dark-studio	charcoal grey ground, light sans caps, outlined buttons, faded photo bands	rental,place
+docs/inspo/categories-2026-11-29/rental/dome-retreats.webp	dome-retreats	soft-gradient	sunset gradient hero, frosted glass cards, cream blur panels, serif headings, forest green footer	rental,place,beauty
+docs/inspo/categories-2026-11-29/rental/eleven-experience.webp	eleven-experience	full-bleed-film	full-screen mountain photo and video, near-black navy panels, serif headings, tile carousels	rental,trainer,events
+docs/inspo/categories-2026-11-29/rental/evolve.webp	evolve	app-interface	teal beach hero, white ground, red buttons, destination cards, deep teal footer	rental,service
+docs/inspo/categories-2026-11-29/rental/fox-on-the-rocks.webp	fox-on-the-rocks	full-bleed-film	misty mountain film, thin serif logo, cream sections, deep green bars, cookie strip	rental,place
+docs/inspo/categories-2026-11-29/rental/grand-hotel-miramare.webp	grand-hotel-miramare	playful-hand-drawn	cream ground, red script lettering, cut-out collage photos, yellow block, wavy red pattern	rental,place,food-shop
+docs/inspo/categories-2026-11-29/rental/highmark-residential.webp	highmark-residential	app-interface	video hero with find-an-apartment search bar, steel blue and grey blocks, white sections, framed review cards	rental,service
+docs/inspo/categories-2026-11-29/rental/hotarutei.webp	hotarutei	quiet-minimal	white and grey ground, thin serif headings, framed photos, line-drawn maps, vertical Japanese text	rental,place,beauty
+docs/inspo/categories-2026-11-29/rental/hotel-aurelia-antalya.webp	hotel-aurelia-antalya	warm-editorial	cream and brown ground, flowing script headline, arched villa photos, serif body, big script wordmark	rental,place,events
+docs/inspo/categories-2026-11-29/rental/hotel-odisej.webp	hotel-odisej	full-bleed-film	one full-screen aerial bay photo, centred serif name, olive pill button, nothing else	rental,place
+docs/inspo/categories-2026-11-29/rental/hotel-sanders.webp	hotel-sanders	dark-studio	near-black and deep green ground, gold buttons, tight photo mosaic, thin serif logo	rental,place,food-shop
+docs/inspo/categories-2026-11-29/rental/inaterra-homes.webp	inaterra-homes	quiet-minimal	wood balcony hero, then white ground, bold sans caps headings, big jungle photos, brown footer	rental,place
+docs/inspo/categories-2026-11-29/rental/inspirato.webp	inspirato	quiet-minimal	white ground, light thin serif with italic word, overlapping collage photos, thin teal rules	rental,fashion-shop,beauty
+docs/inspo/categories-2026-11-29/rental/ishq-villas.webp	ishq-villas	warm-editorial	off-white ground, red serif headings, warm courtyard photos, tinted caption chips, award badge	rental,place
+docs/inspo/categories-2026-11-29/rental/kamezi-villas.webp	kamezi-villas	quiet-minimal	white ground, thin serif headings, tall inset photos, small caps menus, calm spacing	rental,place
+docs/inspo/categories-2026-11-29/rental/kasa.webp	kasa	app-interface	white and navy sections, serif headings, search bar, phone mockup, city photo cards	rental,service
+docs/inspo/categories-2026-11-29/rental/kereliott.webp	kereliott	giant-type	cream ground, huge dark wordmark filling width, scattered small photos with captions, tiny map	rental,place,fashion-shop
+docs/inspo/categories-2026-11-29/rental/kindling-home.webp	kindling-home	warm-editorial	taupe ground, cream script lettering, one framed couple photo, wildflower sketch, small caps nav	rental,beauty,place
+docs/inspo/categories-2026-11-29/rental/locke.webp	locke	app-interface	dark teal hero, pale grey sections, red side tab, city cards, bold sans headings	rental,place
+docs/inspo/categories-2026-11-29/rental/loire-valley-lodges.webp	loire-valley-lodges	full-bleed-film	dark forest treehouse photo, thin serif headline, gold square buttons, small consent box	rental,place
+docs/inspo/categories-2026-11-29/rental/luxury-simplified-retreats.webp	luxury-simplified-retreats	quiet-minimal	white ground, script and caps type, soft botanical sketches, rounded photo cards, black footer	rental,place
+docs/inspo/categories-2026-11-29/rental/misfit-homes.webp	misfit-homes	app-interface	white ground, teal logo, neon-lit night photos, search bar, listing cards	rental,events
+docs/inspo/categories-2026-11-29/rental/naka-lodge.webp	naka-lodge	warm-editorial	cream ground, italic serif titles, black opening, olive buttons, full photo bands	rental,place,events
+docs/inspo/categories-2026-11-29/rental/nesea-hydra.webp	nesea-hydra	full-bleed-film	single full-width bedroom photo, white bold caption, round pale buttons	rental
+docs/inspo/categories-2026-11-29/rental/nueve-residences.webp	nueve-residences	dark-studio	black ground, tall thin white caps menu, rounded photo column, green whatsapp pill	rental,place
+docs/inspo/categories-2026-11-29/rental/phos-villas.webp	phos-villas	full-bleed-film	seaside photo with floating moons, white serif headline, right dot menu	rental,place
+docs/inspo/categories-2026-11-29/rental/placemakr.webp	placemakr	soft-gradient	mint and aqua gradient hero, white cards, round search bar, rounded sans, line icons	rental,service
+docs/inspo/categories-2026-11-29/rental/praia-art-resort.webp	praia-art-resort	warm-editorial	blush paper ground, light serif caps, scattered small photos, rust rule lines, vertical labels	rental,place,food-shop
+docs/inspo/categories-2026-11-29/rental/proxy-properties.webp	proxy-properties	warm-editorial	sand and olive green blocks, light serif headings, coral pill buttons, map with pins	rental,service
+docs/inspo/categories-2026-11-29/rental/rent-nosara.webp	rent-nosara	warm-editorial	sage green and white bands, light serif spaced caps, surfer hero photo, slate buttons	rental,place,beauty
+docs/inspo/categories-2026-11-29/rental/rental12.webp	rental12	app-interface	beige ground, rounded white cards, gold button, listing grid with prices, navy footer	rental,service
+docs/inspo/categories-2026-11-29/rental/river-hostel-valencia.webp	river-hostel-valencia	bold-colour	cobalt blue and deep green flat screens, chunky rounded lime wordmark, tilted photo cards	rental,events,place
+docs/inspo/categories-2026-11-29/rental/secret-garden-stresa.webp	secret-garden-stresa	warm-editorial	cream paper ground, tall serif headings, dark garden hero, sage green band, gold button	rental,place,events
+docs/inspo/categories-2026-11-29/rental/stay-arran.webp	stay-arran	app-interface	slate blue header, lime buttons, cottage card grid, availability calendar chart	rental
+docs/inspo/categories-2026-11-29/rental/stayveluwe.webp	stayveluwe	playful-hand-drawn	painted fox and oak illustration, cobalt sky, giant percent numerals, cream shop panel	rental,place,events
+docs/inspo/categories-2026-11-29/rental/tailwaters-lodge.webp	tailwaters-lodge	warm-editorial	pale blush ground, serif headings, forest photos, small review cards, teal pill buttons	rental,place,trainer
+docs/inspo/categories-2026-11-29/rental/terreno-palma.webp	terreno-palma	bold-colour	olive and burgundy flat colour fields, giant red script wordmark, cookie card	rental,place
+docs/inspo/categories-2026-11-29/rental/the-hoxton.webp	the-hoxton	warm-editorial	peach cream ground, wide grotesque headings, coral buttons, round badge, photo cards	rental,place,events
+docs/inspo/categories-2026-11-29/rental/the-shippen.webp	the-shippen	warm-editorial	full-screen valley photo, white sections, script italic headings, small grey text, stone cottage photos	place,rental
+docs/inspo/categories-2026-11-29/rental/top-menorca.webp	top-menorca	warm-editorial	pale cream ground, thin serif caps labels, small photo cards, brick red buttons, dark footer	rental,place,service
+docs/inspo/categories-2026-11-29/rental/turquoise-house-scottsdale.webp	turquoise-house-scottsdale	quiet-minimal	white ground, teal icon panel, plain bullet lists, embedded videos, one hero photo	rental
+docs/inspo/categories-2026-11-29/rental/under-canvas.webp	under-canvas	app-interface	white ground, rust buttons, tent photo carousels, grey US map, teal footer	rental,trainer,events
+docs/inspo/categories-2026-11-29/rental/urban-furnished.webp	urban-furnished	app-interface	white ground, navy pills, city skyline hero, apartment photo cards, rounded search bar	rental,service
+docs/inspo/categories-2026-11-29/rental/vacasa.webp	vacasa	app-interface	navy search box on photo, white ground, blue US map, yellow button, link lists	rental,service
+docs/inspo/categories-2026-11-29/rental/villa-canopee.webp	villa-canopee	soft-gradient	sky blue ground, teal wave shapes, line pine trees, italic serif headings, dark pill button	rental,place
+docs/inspo/categories-2026-11-29/rental/villa-chiquita.webp	villa-chiquita	soft-gradient	pale pink wash ground, light serif caps, script headline, salmon booking bar, sunset hero	rental,place,beauty
+docs/inspo/categories-2026-11-29/rental/villa-lion-view.webp	villa-lion-view	quiet-minimal	white and light grey ground, thin serif headlines, black pill buttons, large crisp photos	rental,place
+docs/inspo/categories-2026-11-29/rental/wander.webp	wander	app-interface	dark hero then white listing rows, rounded photo cards, black section, small sans type	rental
+docs/inspo/categories-2026-11-29/rental/welcome-beyond.webp	welcome-beyond	app-interface	white ground, brown serif wordmark, yellow button, property cards, pink band	rental,place
+docs/inspo/categories-2026-11-29/rental/wonderful-stays.webp	wonderful-stays	app-interface	white directory, search bar, stay cards, collection tiles, map	rental,place
+docs/inspo/categories-2026-11-29/rental/yllas-villas.webp	yllas-villas	warm-editorial	cream ground with dark sections, large serif headline, aurora night hero, availability grid, pet icons	rental,place
+docs/inspo/categories-2026-11-29/rental/zoku.webp	zoku	quiet-minimal	white ground, peach and pale blue bands, thin spaced caps headings, line icons, coral buttons	rental,service,events
+docs/inspo/categories-2026-11-29/service/acacia-landscaping.webp	acacia-landscaping	quiet-minimal	off-white ground, side rail logo, light serif headlines, tiny spaced caps, garden photos	service,place
+docs/inspo/categories-2026-11-29/service/alicia-dubuis.webp	alicia-dubuis	quiet-minimal	white ground, tiny serif credits, full-bleed still life and portrait photos, no chrome	service,fashion-shop
+docs/inspo/categories-2026-11-29/service/alliance-moving.webp	alliance-moving	app-interface	white ground, teal and yellow buttons, quote form card, service tiles, faq list	service
+docs/inspo/categories-2026-11-29/service/alpine-guides-aoraki.webp	alpine-guides-aoraki	full-bleed-film	mountaineer photo hero, black bands, heavy grotesque headlines, counters, orange accent	service,trainer,events
+docs/inspo/categories-2026-11-29/service/anticimex.webp	anticimex	quiet-minimal	navy hero with caps headline, white ground, blue pill buttons, press list with arrows, navy footer	service
+docs/inspo/categories-2026-11-29/service/aptive-pest.webp	aptive-pest	soft-gradient	dark forest green ground, frosted rounded photo cards, sage panels, white pill buttons, forecast widget	service
+docs/inspo/categories-2026-11-29/service/arabica-orient.webp	arabica-orient	warm-editorial	cream ground, heavy rounded sans headlines, forest green blocks, desert photos, bordered cards	service,events
+docs/inspo/categories-2026-11-29/service/bench.webp	bench	app-interface	white ground, mint green buttons, pricing cards, calendar booking panel, navy footer	service
+docs/inspo/categories-2026-11-29/service/benj-haisch.webp	benj-haisch	full-bleed-film	full-screen mountain couple photo, script logo overlay, spaced serif menu, white gallery grid	events,service,place
+docs/inspo/categories-2026-11-29/service/berryclean.webp	berryclean	bold-colour	red bars and footer, teal wave hero with painted woman, white card grid, cartoon dog sticker	service
+docs/inspo/categories-2026-11-29/service/better-life-home.webp	better-life-home	app-interface	pink top bar, white ground, rainbow dot dividers, pink headings, video tiles	service
+docs/inspo/categories-2026-11-29/service/bollano-plumbers.webp	bollano-plumbers	playful-hand-drawn	pale periwinkle ground, flat plumber illustration, navy serif headings, red call pill	service
+docs/inspo/categories-2026-11-29/service/boutique-weddings-prague.webp	boutique-weddings-prague	warm-editorial	white ground, coral red serif headline list, italic accents, wedding photo grids	service,events
+docs/inspo/categories-2026-11-29/service/cedar-springs-landscapes.webp	cedar-springs-landscapes	full-bleed-film	dusk garden photos, thin sans lowercase headlines, charcoal side bars, plan drawing	service,place
+docs/inspo/categories-2026-11-29/service/cleaning-fairies-au.webp	cleaning-fairies-au	app-interface	plum magenta bar and footer, peach cards, product carousel, shop layout, round video frames	service,beauty
+docs/inspo/categories-2026-11-29/service/colin-cowie.webp	colin-cowie	quiet-minimal	white ground, thin serif nav, black video opener, grey bands, olive serif headings	events,service
+docs/inspo/categories-2026-11-29/service/college-hunks.webp	college-hunks	app-interface	white page, green and orange tags, condensed caps headings, service icon cards, truck photo	service
+docs/inspo/categories-2026-11-29/service/context-travel.webp	context-travel	warm-editorial	beige ground, serif headings, rounded photo cards, white review cards, green sale badge	service,place
+docs/inspo/categories-2026-11-29/service/corbin-gurkin.webp	corbin-gurkin	warm-editorial	grey-blue floral ground, white framed card, black and white wedding photo, script serif tagline, numbered steps	service,events,beauty
+docs/inspo/categories-2026-11-29/service/culinary-backstreets.webp	culinary-backstreets	app-interface	photo hero with search pill, white tour card grids, red dots, filter chips, city guides	service,place,food-shop
+docs/inspo/categories-2026-11-29/service/daymakers-moving.webp	daymakers-moving	bold-colour	yellow and royal blue blocks, black footer, condensed black type, estimate form	service
+docs/inspo/categories-2026-11-29/service/dcspaces.webp	dcspaces	warm-editorial	cream and sage ground, rounded white cards, geometric sans headings, dark green footer, cookie strip	service
+docs/inspo/categories-2026-11-29/service/decorilla.webp	decorilla	full-bleed-film	full-screen white living room photo, thin white serif headline, gold buttons, white page, pricing tiers	service,rental
+docs/inspo/categories-2026-11-29/service/devour-tours.webp	devour-tours	app-interface	white ground, red buttons, black promo bar, tour card carousel, brown footer	service,place
+docs/inspo/categories-2026-11-29/service/domestic-divas.webp	domestic-divas	soft-gradient	pale pink gradient panels, thin serif logo, white ground, soft stairs photo, small centred type	service,beauty
+docs/inspo/categories-2026-11-29/service/dust-queen.webp	dust-queen	quiet-minimal	white ground, thin teal small type, green pill buttons, lotus logo, light icon rows	service
+docs/inspo/categories-2026-11-29/service/eve-bcn-wine-tours.webp	eve-bcn-wine-tours	warm-editorial	cream ground, gold serif headings, dark green bars, italic intro text, tour cards	service,events,food-shop
+docs/inspo/categories-2026-11-29/service/garden-builders-london.webp	garden-builders-london	app-interface	white ground, olive green bands, tiled category photos, red buttons, cookie bar	service,place
+docs/inspo/categories-2026-11-29/service/gentle-giant.webp	gentle-giant	bold-colour	magenta header and footer, mustard bands, serif headings, circle city photos, red boot logo	service
+docs/inspo/categories-2026-11-29/service/greg-finck.webp	greg-finck	giant-type	off-white ground, huge condensed serif GREG and FINCK corners, scattered wedding photos, tiny italic captions	events,service,place
+docs/inspo/categories-2026-11-29/service/handy.webp	handy	app-interface	white ground, cyan promo bar, small service icon tiles, photo task cards, blue guarantee panel	service
+docs/inspo/categories-2026-11-29/service/handyman-on-purpose.webp	handyman-on-purpose	app-interface	navy and red, tool photo hero, split photo tile grid, white icon boxes, map band	service
+docs/inspo/categories-2026-11-29/service/heidi-caillier.webp	heidi-caillier	full-bleed-film	full-screen warm interior photo, thin spaced serif logo, tiny caps menu, linen curtains	service,rental,events
+docs/inspo/categories-2026-11-29/service/height-high-rise.webp	height-high-rise	dark-studio	deep green ground, big lime H logo, lime serif numbers 5 115 80, small text columns, work photos	service
+docs/inspo/categories-2026-11-29/service/herbn-living.webp	herbn-living	quiet-minimal	white ground, teal icon tiles, small orange italic line, hero family photo, thin teal rules	service,beauty
+docs/inspo/categories-2026-11-29/service/hoerr-schaudt.webp	hoerr-schaudt	full-bleed-film	misty full-screen landscape photo, thin white sans tagline bottom right, tiny wordmark top	service,place
+docs/inspo/categories-2026-11-29/service/hoskens-accountancy.webp	hoskens-accountancy	giant-type	huge cropped black letters on white, cobalt and yellow blocks, giant wordmark, cookie box	service
+docs/inspo/categories-2026-11-29/service/house-cleaning-sf.webp	house-cleaning-sf	app-interface	navy header and footer, dark hero with quote form, icon cards, orange buttons, blue area boxes	service
+docs/inspo/categories-2026-11-29/service/john-the-plumber.webp	john-the-plumber	bold-colour	royal blue and yellow screens, red wavy dividers, white rounded cards, bold sans, booking box	service
+docs/inspo/categories-2026-11-29/service/julie-cate.webp	julie-cate	quiet-minimal	white ground, tiny serif captions, single large film wedding photos, lots of space	service,events
+docs/inspo/categories-2026-11-29/service/kelly-wearstler.webp	kelly-wearstler	full-bleed-film	full-screen botanical vase photo, tiny serif nav, olive duotone panels, giant sans footer wordmark	service,place,fashion-shop
+docs/inspo/categories-2026-11-29/service/konkel-electrical.webp	konkel-electrical	dark-studio	black and brown glow ground, heavy white caps, amber buttons, floating product panels	service
+docs/inspo/categories-2026-11-29/service/kruze-consulting.webp	kruze-consulting	soft-gradient	pale blue gradient ground, navy headline, rounded blue buttons, icon columns, founder portrait cut out	service
+docs/inspo/categories-2026-11-29/service/kt-merry.webp	kt-merry	warm-editorial	full-screen table photo with thin giant wordmark, cream ground, charcoal bands, elegant serif, small caps menu	events,service,place
+docs/inspo/categories-2026-11-29/service/lawn-love.webp	lawn-love	bold-colour	lime green hero with mower man, green quote box, white icon sections, deep green footer with house art	service
+docs/inspo/categories-2026-11-29/service/maid2clean.webp	maid2clean	quiet-minimal	light grey ground, dark navy panel over kitchen photo, coral buttons, trust reviews	service
+docs/inspo/categories-2026-11-29/service/mammoth-plumbing.webp	mammoth-plumbing	bold-colour	deep green and yellow ground, chunky condensed caps headings, van and plumber cutout, wave dividers	service
+docs/inspo/categories-2026-11-29/service/mango-landscapes.webp	mango-landscapes	quiet-minimal	white ground, orange nav button and bar, dusk garden hero, masonry work photo grid, dark footer	service,place
+docs/inspo/categories-2026-11-29/service/master-choice-painters.webp	master-choice-painters	app-interface	royal blue hero with quote form, orange button, rounded blobs, icon cards	service
+docs/inspo/categories-2026-11-29/service/mcintosh-painters.webp	mcintosh-painters	quiet-minimal	white ground, teal diagonal band, spaced caps, thin rules, light grey panels	service
+docs/inspo/categories-2026-11-29/service/men-in-kilts.webp	men-in-kilts	full-bleed-film	team photo hero with white headline, green and orange accents, tartan stripe, black toolkit slider	service
+docs/inspo/categories-2026-11-29/service/metropolis-moving.webp	metropolis-moving	quiet-minimal	pale grey map ground, tall condensed navy headlines, white form card, yellow button	service
+docs/inspo/categories-2026-11-29/service/mindy-weiss.webp	mindy-weiss	warm-editorial	peach full-width photo, white ground, thin serif script logo, spaced small serif text, shop tiles	events,service
+docs/inspo/categories-2026-11-29/service/modern-garden-offices.webp	modern-garden-offices	quiet-minimal	white ground, cube logo, blue pill buttons, product photo cards, configurator screen	service,place
+docs/inspo/categories-2026-11-29/service/mollymaid-ca.webp	mollymaid-ca	soft-gradient	pale pink and white ground, navy bar and footer, serif headline, rounded photo, pink pill buttons	service,beauty
+docs/inspo/categories-2026-11-29/service/oneshotmove.webp	oneshotmove	app-interface	blue photo ground, white pricing cards, orange buttons, city name lists	service
+docs/inspo/categories-2026-11-29/service/paintzen.webp	paintzen	app-interface	navy nav, hero photo with two quote buttons, orange and blue buttons, service icon list, cream cards	service
+docs/inspo/categories-2026-11-29/service/perfect-power-wash.webp	perfect-power-wash	app-interface	royal blue bands, truck photo hero, white quote box, service photo trio, map block	service
+docs/inspo/categories-2026-11-29/service/pillmeier-garten.webp	pillmeier-garten	full-bleed-film	one sunlit grass macro photo, white tile logo, bold white headline	service,place
+docs/inspo/categories-2026-11-29/service/pilot.webp	pilot	bold-colour	deep purple ground, pink top bar, cyan and cream panels, yellow circle behind portraits, dashboard cards	service
+docs/inspo/categories-2026-11-29/service/planet-maids.webp	planet-maids	quiet-minimal	white ground, thin grey small type, green pill buttons, pricing table, long text lists	service
+docs/inspo/categories-2026-11-29/service/plomberie-5-etoiles.webp	plomberie-5-etoiles	app-interface	pale blue ground, mascot hero, blue and yellow buttons, review cards, faq list	service
+docs/inspo/categories-2026-11-29/service/red-dot-tours.webp	red-dot-tours	warm-editorial	cream ground, light serif headlines, giant ticker line, dusty rose card, travel photos	service,events,place
+docs/inspo/categories-2026-11-29/service/revelry-event-designers.webp	revelry-event-designers	full-bleed-film	full-screen floral chandelier photo, white page, black text boxes beside wide event photos, magazine strips	events,service,rental
+docs/inspo/categories-2026-11-29/service/sam-thies.webp	sam-thies	quiet-minimal	off-white ground, tiny typewriter labels, small film stills grid, sea film opening	service,events
+docs/inspo/categories-2026-11-29/service/semicreative.webp	semicreative	quiet-minimal	white ground, tiny sans labels, black square grid marks, large studio wordmark	service,place
+docs/inspo/categories-2026-11-29/service/south-beach-cleaning.webp	south-beach-cleaning	quiet-minimal	white ground, teal and lime small type, full-width towel photo hero, centred columns, one button	service,rental
+docs/inspo/categories-2026-11-29/service/synergy-maids.webp	synergy-maids	app-interface	white ground, green bold headline and pill button, photo collage card, dark how-it-works band, review cards	service
+docs/inspo/categories-2026-11-29/service/tatiana-de-weber.webp	tatiana-de-weber	full-bleed-film	party photo hero, thin serif caps, script lines, black bands, cookie panel	service,events
+docs/inspo/categories-2026-11-29/service/terremoto.webp	terremoto	quiet-minimal	pale grey ground, overlapping TERRE MOTO wordmark, tall stacked field photos, tiny black menu	service,place
+docs/inspo/categories-2026-11-29/service/truly-nolen.webp	truly-nolen	bold-colour	yellow and black ground, big bold sans headline, round discount badges, mascot logo, black bands	service
+docs/inspo/categories-2026-11-29/service/von-burg-garten.webp	von-burg-garten	full-bleed-film	dusk garden photo, black right menu column, small white sans links	service,place
+docs/inspo/categories-2026-11-29/service/walks-of-italy.webp	walks-of-italy	warm-editorial	maroon bars, white ground, serif headings with diamond rules, olive buttons, monument photo tiles	service,place
+docs/inspo/categories-2026-11-29/service/willxon-electric.webp	willxon-electric	quiet-minimal	split white panel and night photo, thin wide sans headings, teal rules and bands, outlined buttons	service
+docs/inspo/categories-2026-11-29/service/zach-of-all-trades.webp	zach-of-all-trades	app-interface	pale lavender ground, navy bands, bold caps sans, tile photo grid, rounded quote form	service
+docs/inspo/categories-2026-11-29/trainer/alchemyyogacenter.webp	alchemyyogacenter	quiet-minimal	white ground, tiny spaced caps nav, dark bamboo-hall photos, rust-orange buttons, wide whitespace	place,trainer
+docs/inspo/categories-2026-11-29/trainer/alexia-clark.webp	alexia-clark	dark-studio	charcoal ground, wide extended caps headings, pink accents, full-bleed athlete photos fading to white	trainer,fashion-shop
+docs/inspo/categories-2026-11-29/trainer/alpinecore.webp	alpinecore	warm-editorial	dark alpine hero, cream ground, light serif headlines, plum footer, outdoor photos	trainer,place,beauty
+docs/inspo/categories-2026-11-29/trainer/armourycoachingstudio.webp	armourycoachingstudio	full-bleed-film	dark gym photo hero with white sans headline, steel-blue buttons, video story cards, review lists	trainer,service
+docs/inspo/categories-2026-11-29/trainer/barbell-medicine.webp	barbell-medicine	app-interface	blue and white article cards, yellow buttons, podcast and forum blocks	trainer,service
+docs/inspo/categories-2026-11-29/trainer/bearwolftraining.webp	bearwolftraining	dark-studio	black and white gym photos, bold geometric caps, deep red flood panels, thin white rules, accordion list	trainer,service
+docs/inspo/categories-2026-11-29/trainer/bekindstudios.webp	bekindstudios	warm-editorial	beige ground, script wordmark, thin serif headings, dotted star pattern, rounded photo cards	trainer,beauty,place
+docs/inspo/categories-2026-11-29/trainer/blogilates.webp	blogilates	soft-gradient	pastel pink and lilac gradient bands, highlighter green headings, rounded photo cards	trainer,beauty,food-shop
+docs/inspo/categories-2026-11-29/trainer/bodylura.webp	bodylura	app-interface	pink top bar, group photo hero, script accent headline, purple review cards, phone mockups	trainer
+docs/inspo/categories-2026-11-29/trainer/canmorehotyoga.webp	canmorehotyoga	warm-editorial	arched photo frames, terracotta brown panels, soft serif headings, clay buttons, warm wood photos	trainer,place,beauty
+docs/inspo/categories-2026-11-29/trainer/carvestudio.webp	carvestudio	warm-editorial	cream and olive green blocks, spaced caps wordmark, soft grey sans text, tight crop photo hero	trainer,place
+docs/inspo/categories-2026-11-29/trainer/chloe-ting.webp	chloe-ting	app-interface	white ground, pastel gradient app promo, rounded program and recipe cards	trainer,service,food-shop
+docs/inspo/categories-2026-11-29/trainer/chris-temple-yoga.webp	chris-temple-yoga	playful-hand-drawn	white ground, overlapping outlined boxes, orange and yellow lines, mixed serif type, dot nav	trainer,beauty,events
+docs/inspo/categories-2026-11-29/trainer/coach-neal.webp	coach-neal	bold-colour	purple and peach angled panels, italic brush headings, dotted accents, teal checks	trainer,events,service
+docs/inspo/categories-2026-11-29/trainer/core-atelier-pilates.webp	core-atelier-pilates	warm-editorial	warm studio photo, blush and brown ground, serif italic headlines, giant footer wordmark	trainer,beauty,place
+docs/inspo/categories-2026-11-29/trainer/cosmic-kids.webp	cosmic-kids	playful-hand-drawn	white ground, bright blobs, rounded kid fonts, cartoon video cards, cookie box	trainer,events
+docs/inspo/categories-2026-11-29/trainer/cssfitness.webp	cssfitness	full-bleed-film	dark gym photo hero, wide spaced caps headline, bright green buttons, white content bands, transformation photos	trainer,service
+docs/inspo/categories-2026-11-29/trainer/danielrama.webp	danielrama	full-bleed-film	full-bleed beach rock photos, centered sans headline over image, white buttons, short page	trainer,place
+docs/inspo/categories-2026-11-29/trainer/des-climbing.webp	des-climbing	bold-colour	flat orange panels, light sans headlines, chalk hand photos, white splits, price figures	trainer,place,events
+docs/inspo/categories-2026-11-29/trainer/essor-fitness.webp	essor-fitness	app-interface	white ground, lime accents, rounded cards, portraits, review cards	trainer,service,beauty
+docs/inspo/categories-2026-11-29/trainer/exhalepilateslondon.webp	exhalepilateslondon	quiet-minimal	pale grey ground, thin spaced caps, navy panels, small rounded outline buttons, brushstroke illustrations	trainer,beauty
+docs/inspo/categories-2026-11-29/trainer/fitlab-enschede.webp	fitlab-enschede	quiet-minimal	pale grey ground, pixel display type, split photo panels, rounded pill nav	trainer,service
+docs/inspo/categories-2026-11-29/trainer/forgept.webp	forgept	app-interface	white and navy halves, teal gradient accents, bold sans headline, orbit diagram, phone screens	trainer,service
+docs/inspo/categories-2026-11-29/trainer/forh-sapporo.webp	forh-sapporo	soft-gradient	coral to peach gradient, white cutout people, round menu button, award badges	trainer,beauty,service
+docs/inspo/categories-2026-11-29/trainer/geminipilates.webp	geminipilates	warm-editorial	cream ground, light serif with italic words, arched photo tiles, sage green blocks, olive buttons	trainer,beauty,place
+docs/inspo/categories-2026-11-29/trainer/girls-gone-strong.webp	girls-gone-strong	app-interface	aqua and navy blocks, course cards, certificate photos, review wall	trainer,service
+docs/inspo/categories-2026-11-29/trainer/gleasons-gym.webp	gleasons-gym	bold-colour	black header, deep red panels, condensed headings, vintage boxing photos, yellow accents	trainer,place,events
+docs/inspo/categories-2026-11-29/trainer/gymnastic-bodies.webp	gymnastic-bodies	dark-studio	near-black ground, orange gradient buttons, condensed caps, body photos, icon row	trainer,service
+docs/inspo/categories-2026-11-29/trainer/heartspacebali.webp	heartspacebali	app-interface	magenta header, pink wash ground, serif headings, class timetable grid with Book buttons, WhatsApp bubble	trainer,place
+docs/inspo/categories-2026-11-29/trainer/hoboken-yogi.webp	hoboken-yogi	giant-type	white ground, huge thin navy serif words, portrait peeking in, retreat leader	trainer,beauty,events
+docs/inspo/categories-2026-11-29/trainer/hoffman-academy.webp	hoffman-academy	bold-colour	purple hero, family illustration, orange buttons, rounded colourful game tiles, white sections	trainer,events,service
+docs/inspo/categories-2026-11-29/trainer/jessicamanning.webp	jessicamanning	warm-editorial	peach cream ground, large rust serif headline, rounded corner photos, sage panels, thin sans labels	trainer,beauty
+docs/inspo/categories-2026-11-29/trainer/karimusamuels.webp	karimusamuels	warm-editorial	full-width movement photos, light serif caps headings, forest green band, cream panels, tiny cookie bar	trainer,events
+docs/inspo/categories-2026-11-29/trainer/kaylaitsines.webp	kaylaitsines	app-interface	white ground, hot pink buttons, athlete photo hero, phone mockups beside text, purple cookie bar	trainer
+docs/inspo/categories-2026-11-29/trainer/kefistudiopilates.webp	kefistudiopilates	warm-editorial	blush ground, tall light serif headlines, rounded photo cards, forest green panel, navy footer	trainer,place
+docs/inspo/categories-2026-11-29/trainer/kinkpilates.webp	kinkpilates	bold-colour	coral flood hero, condensed light caps, pink stripe pattern, red panels, sticker badges	trainer,beauty,events
+docs/inspo/categories-2026-11-29/trainer/la-huella.webp	la-huella	dark-studio	black ground, chunky yellow display letters, dark portrait video, yellow buttons	trainer,events,place
+docs/inspo/categories-2026-11-29/trainer/lattice-training.webp	lattice-training	dark-studio	black ground, orange accent headlines, phone app mockups, pricing cards, green sale bar	trainer,service
+docs/inspo/categories-2026-11-29/trainer/lifespanpilates.webp	lifespanpilates	dark-studio	black hero with spaced caps headline, raspberry buttons, blush panels, tall portrait cards	trainer
+docs/inspo/categories-2026-11-29/trainer/lilalolling.webp	lilalolling	warm-editorial	pale cream ground, light serif headings, dusty rose buttons, forest photos, pine silhouette footer	trainer,beauty
+docs/inspo/categories-2026-11-29/trainer/markfisherfitness.webp	markfisherfitness	bold-colour	magenta, purple and blue angled shapes, condensed caps headline, lime buttons, group photo	trainer,events
+docs/inspo/categories-2026-11-29/trainer/mattroberts.webp	mattroberts	dark-studio	black ground, large white serif headline, moody gym photo, glowing neon programme tiles, white band sections	trainer,service
+docs/inspo/categories-2026-11-29/trainer/mougins-en-danse.webp	mougins-en-danse	dark-studio	near-black ground, giant thin serif wordmark, ballet photos, blush notice panel	trainer,events,beauty
+docs/inspo/categories-2026-11-29/trainer/nativepilates.webp	nativepilates	warm-editorial	slate navy hero, script logo, cream collage photos, thin framed boxes, pink marquee strip	trainer,beauty,events
+docs/inspo/categories-2026-11-29/trainer/nerd-fitness.webp	nerd-fitness	app-interface	pale ground, red buttons, single-question quiz form, black stat band, press logos	trainer,service
+docs/inspo/categories-2026-11-29/trainer/oneldn.webp	oneldn	dark-studio	black ground, neon lime accents, bold caps, athlete in motion photo, lime strip banner	trainer,events
+docs/inspo/categories-2026-11-29/trainer/pageonepilates.webp	pageonepilates	warm-editorial	blush cream ground, oxblood bands, mixed italic serif headline, brick studio photos, light blue ticker	trainer,place
+docs/inspo/categories-2026-11-29/trainer/paigehathaway.webp	paigehathaway	quiet-minimal	pale blue-white ground, teal headings, athlete cutout photos, thin line icons, navy footer	trainer,fashion-shop
+docs/inspo/categories-2026-11-29/trainer/palmpilatesstudio.webp	palmpilatesstudio	quiet-minimal	white and pale grey ground, spaced serif caps, olive green bars, wavy line pattern, bright studio photos	trainer,place
+docs/inspo/categories-2026-11-29/trainer/panijoga.webp	panijoga	giant-type	giant white wordmark over photo, cream ground, brush-stroke body patterns, pale green strips, arched photo	trainer,place,beauty
+docs/inspo/categories-2026-11-29/trainer/papayawellness.webp	papayawellness	full-bleed-film	full-bleed surf and yoga photos, thin serif text, hairline grid tiles, white sections, black footer	trainer,place,events
+docs/inspo/categories-2026-11-29/trainer/pianote.webp	pianote	app-interface	navy ground, red buttons, deal cards, bold white caps, teacher cutouts	trainer,service,events
+docs/inspo/categories-2026-11-29/trainer/pilateson10th.webp	pilateson10th	bold-colour	blush pink ground, maroon rounded shapes, sans headlines, round-cornered photos, line icons	trainer,beauty
+docs/inspo/categories-2026-11-29/trainer/prescription.webp	prescription	warm-editorial	terracotta ground, italic serif headline, lime green buttons, rounded review cards, studio photo grid	trainer,place
+docs/inspo/categories-2026-11-29/trainer/provitanashville.webp	provitanashville	dark-studio	black and white gym photos, red angled bands, condensed caps headings, slanted dividers	trainer,service
+docs/inspo/categories-2026-11-29/trainer/ramayogainstitute.webp	ramayogainstitute	warm-editorial	tan and white ground, beach group photo, thin sans caps, rounded dark buttons, sale banner	trainer,events,place
+docs/inspo/categories-2026-11-29/trainer/reshape-fitness.webp	reshape-fitness	dark-studio	dark gym photo, gold accent type, side menu tiles, cookie strip	trainer,place
+docs/inspo/categories-2026-11-29/trainer/revolution-pt.webp	revolution-pt	bold-colour	bright blue waves, white ground, one big logo, street photo hero, chat bubble	trainer,service,place
+docs/inspo/categories-2026-11-29/trainer/rp-strength.webp	rp-strength	dark-studio	black ground, red buttons, moody gym photos, phone app mockups, bold italic caps	trainer,service
+docs/inspo/categories-2026-11-29/trainer/samadibali.webp	samadibali	full-bleed-film	full-width cafe photo slider, gold-sand footer, counter numbers, wide photo strips	trainer,food-shop,place
+docs/inspo/categories-2026-11-29/trainer/sandymorvillo.webp	sandymorvillo	full-bleed-film	black and white action photos, orange caps buttons and quotes, white ground, orange footer	trainer
+docs/inspo/categories-2026-11-29/trainer/scoutstudios.webp	scoutstudios	warm-editorial	cream ground, lowercase rounded sans, sticker-style offer card, forest green app band, brown footer	trainer,fashion-shop,place
+docs/inspo/categories-2026-11-29/trainer/soukstudio.webp	soukstudio	dark-studio	black ground, electric blue accents, huge twisted mantra lettering, dark photo hero, white review cards	trainer,events
+docs/inspo/categories-2026-11-29/trainer/steezy.webp	steezy	app-interface	white ground, black promo card, blue buttons, dance style tile grid, sticky bar	trainer,events,service
+docs/inspo/categories-2026-11-29/trainer/stephaniesnyder.webp	stephaniesnyder	full-bleed-film	slate grey ground, wide landscape yoga photos, thin spaced caps wordmark, circle you be you badge	trainer,beauty
+docs/inspo/categories-2026-11-29/trainer/stronger-by-science.webp	stronger-by-science	quiet-minimal	white ground, plain sans articles, blue band, dark photo cards, lots of space	trainer,service
+docs/inspo/categories-2026-11-29/trainer/the-class.webp	the-class	warm-editorial	warm beige ground, light serif headlines, soft dancer photo, small cards, calm	trainer,beauty,place
+docs/inspo/categories-2026-11-29/trainer/thehouseofsculpt.webp	thehouseofsculpt	warm-editorial	sand ground, white serif display words over photo, green and orange blocks, thin list rules, ticker	trainer,fashion-shop,beauty
+docs/inspo/categories-2026-11-29/trainer/threejewels.webp	threejewels	warm-editorial	peach ground, big tight white headline over photo, neon yellow smiley sticker, schedule rows, collage photos	trainer,events
+docs/inspo/categories-2026-11-29/trainer/tone-it-up.webp	tone-it-up	soft-gradient	peach coral and sage pastel blocks, script words, teal buttons, bright women photos	trainer,beauty,food-shop
+docs/inspo/categories-2026-11-29/trainer/tonygentilcore.webp	tonygentilcore	giant-type	condensed black caps headlines, huge red numbers, black and white gym photos, white and black bands	trainer,service
+docs/inspo/categories-2026-11-29/trainer/tropicstatepilates.webp	tropicstatepilates	bold-colour	pink and violet tinted hero, heavy caps pink headings, grey ground, mono photos, blue poster panel	trainer,beauty,events
+docs/inspo/categories-2026-11-29/trainer/udenpilates.webp	udenpilates	warm-editorial	cream ground, thin serif and light caps, studio photo grid, brown panels, outline buttons	trainer,place,beauty
+docs/inspo/categories-2026-11-29/trainer/yoga-with-adriene.webp	yoga-with-adriene	warm-editorial	cream ground, tall serif headlines, calm studio photos, small black buttons	trainer,beauty,service
+docs/inspo/categories-2026-11-29/trainer/yogamaya.webp	yogamaya	giant-type	cream ground, huge dark green serif menu words, concentric line swirls, ticker strip	trainer,events,beauty
+docs/inspo/categories-2026-11-29/trainer/yogaoffeast.webp	yogaoffeast	warm-editorial	terracotta and navy blocks, thin serif headings, white sections, bright studio photos	trainer,place

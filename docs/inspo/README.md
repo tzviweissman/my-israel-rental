@@ -14,6 +14,7 @@ of business it suits (rule 3t). Use its words in REFERENCES.md. New site picture
 
 | Date | Source | Notes |
 |---|---|---|
+| 29 Nov 2026 | 543 real business websites, 57 to 76 for each of our eight categories, in many looks, each as one picture of the whole page | [categories-2026-11-29/](categories-2026-11-29/README.md): every site tagged with its look family and words in by-look; the README lists each category's sites by look with their links |
 | 25 Nov 2026 | Eight YouTube videos: Blender camera blocking, skills vs agents, "make it better" x100, /dream memory, a tweaks panel, motion-graphics repos (two were already studied 22 Nov) | [videos-2026-11-25/](videos-2026-11-25/README.md): 13 ideas by theme, each marked covered or new, option or universal; proposals wait for Tzvi |
 | 20 Nov 2026 | /businesses before, 8 browse pages from Mobbin, and the re-cut preview | [directory-2026-11-20/](directory-2026-11-20/README.md): category bar, rows by category, subcategory chips for shops, one film per row |
 | 17 Nov 2026 | Our 8 sites screen by screen, against the anatomy study and 4 YouTube videos | [sameness-2026-11-17/](sameness-2026-11-17/README.md): why every site matched after the opening (starter menu bar, `.sec`, steps, closing band); became page rules 3ad |
