@@ -258,6 +258,8 @@ Prices are read with `get_cost` at the time, never from memory.
    change (a new layout, a scroll effect, anything touching the order flow), write back in two or three lines
    what you understood, then build; and build each section from its own reference picture, still first, motion
    second. Hold the built first screen to the mockup Tzvi picked with the repo's `visual-diff` skill. No grey picture is left on any page.
+   While building, after each round of changes run `node scripts/page-checks.mjs <url> <build>`: the seven quick checks, and it
+   prints only what newly fails since its last run, so the cause is what you just changed (29 Nov 2026).
    **Gate:** with `scripts/serve-builds.mjs` running, `node scripts/check-build.mjs scrollcraft/builds/<folder>`
    passes every line except `independent review`, `check-compared`, `check-rules` (its only `todo` lines are those of
    the clips, the judging, the report and the publish) and, with a film, the film checks. A real test order went

@@ -20,7 +20,7 @@ for (const url of urls) {
   // 1366x768, the most common laptop screens, while every check looked at 1440x900): scroll the whole page,
   // pinned scenes included, at short laptop heights and on a phone; two visible lines of different text may not
   // cover each other, unless something opaque sits between them ──
-  for (const [w, h] of [[1366, 768], [1280, 720], [1440, 900], [390, 844]]) {
+  for (const [w, h] of [[1366, 768], [1280, 720], [1440, 900], [390, 844], [1000, 700], [1180, 760]]) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1200);
     const hits = await page.evaluate(async () => {

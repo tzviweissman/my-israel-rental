@@ -7,7 +7,7 @@
  *
  *   node scripts/page-checks.mjs <url> <build-folder>
  *
- * Runs check-fits, readable, check-photo-clear, check-arrival and check-speed (the five that run in about a minute
+ * Runs check-fits, readable, check-overlap (also at 1000 and 1180 wide), check-cards-apart (no card on a card in a narrow window; not in check-build, so made sites are spared), check-photo-clear, check-arrival and check-speed (the seven that run in about a minute
  * and break most often); check-build still runs every check. The last result is kept in the temp folder (page-checks/<build>.json), never in the build, so it is never committed.
  */
 import { spawnSync } from 'node:child_process';
@@ -19,7 +19,7 @@ const [url, build] = process.argv.slice(2);
 if (!url || !build) { console.error('usage: node scripts/page-checks.mjs <url> <build-folder>'); process.exit(2); }
 const root = path.resolve(import.meta.dirname, '..'), file = path.join(os.tmpdir(), 'page-checks', path.basename(path.resolve(build)) + '.json');
 const CHECKS = { fits: 'scripts/check-fits.mjs', readable: '.claude/skills/build-business-page/scripts/readable.mjs',
-  'photo-clear': 'scripts/check-photo-clear.mjs', arrival: 'scripts/check-arrival.mjs', speed: 'scripts/check-speed.mjs' };
+  'overlap': 'scripts/check-overlap.mjs', 'cards-apart': 'scripts/check-cards-apart.mjs', 'photo-clear': 'scripts/check-photo-clear.mjs', arrival: 'scripts/check-arrival.mjs', speed: 'scripts/check-speed.mjs' };
 const bad = /^(TOO TALL|\S.*contrast|.*(?:FAIL|covered by|not in order|janky|\bslow\b))/i;
 
 const now = {};
