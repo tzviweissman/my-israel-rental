@@ -729,6 +729,9 @@ async def _tell_owner_texts_fail(row: dict[str, Any]) -> None:
                  tag="texts-failed", button=("Open Text notifications", f"{_frontend()}/dashboard?tab=text-notifications"))
 
 
+STOP_WORDS = {"stop", "עצור", "הסר", "הסרה", "די"}
+
+
 @router.post("/sms/in/{key}")
 async def sms_in(key: str, request: Request):
     """A customer answered one of our texts (only possible from the virtual
@@ -754,6 +757,10 @@ async def sms_in(key: str, request: Request):
                                          "label": last.get("label"), "at": datetime.now(UTC).isoformat()})
     except DuplicateKeyError:
         return {"ok": True}  # Cellact sent the same reply twice
+    if last.get("kind") == "occasion_reminder" and content.strip(" .!").lower() in STOP_WORDS:
+        # "Remind me next time" texts end "Reply STOP to stop" (occasion_reminders.py): stopped, nobody bothered.
+        await db.occasion_reminders.update_one({"_id": last.get("ref_id")}, {"$set": {"stopped": True}})
+        return {"ok": True}
     biz = await db.businesses.find_one({"_id": last["business_id"]}) or {}
     shown = "0" + sender[3:] if sender.startswith("972") else "+" + sender
     about = f" about {last['label']}" if last.get("label") else ""

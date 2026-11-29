@@ -1,0 +1,178 @@
+[
+ {
+  "site": "aaron-kaluszyner",
+  "head": "Suez One",
+  "body": "Alef",
+  "ground": "#F4ECDD",
+  "ink": "#24170D"
+ },
+ {
+  "site": "american-crust",
+  "head": "League Gothic",
+  "body": "Barlow",
+  "ground": "#FEF7E5",
+  "ink": "#111111"
+ },
+ {
+  "site": "bake-away",
+  "head": "Forum",
+  "body": "Work Sans",
+  "ground": "#241B1B",
+  "ink": "#F3EBDD"
+ },
+ {
+  "site": "blazin-boards",
+  "head": "Playfair Display",
+  "body": "Manrope",
+  "ground": "#FFFFFF",
+  "ink": "#2B1017"
+ },
+ {
+  "site": "bun-intended",
+  "head": "Cormorant Garamond",
+  "body": "Jost",
+  "ground": "#FBF5F0",
+  "ink": "#3A2216"
+ },
+ {
+  "site": "chicken-munch",
+  "head": "Anton",
+  "body": "Archivo",
+  "ground": "#0E0D0C",
+  "ink": "#FFFFFF"
+ },
+ {
+  "site": "clean-plus",
+  "head": "Plus Jakarta Sans",
+  "body": "Public Sans",
+  "ground": "#FFFFFF",
+  "ink": "#1B2137"
+ },
+ {
+  "site": "elisheva-nails",
+  "head": "Bodoni Moda",
+  "body": "Albert Sans",
+  "ground": "#FFF8F6",
+  "ink": "#3A2523"
+ },
+ {
+  "site": "finest-cut",
+  "head": "Secular One",
+  "body": "Rubik",
+  "ground": "#14110E",
+  "ink": "#FBF4E8"
+ },
+ {
+  "site": "gift-boutique",
+  "head": "Cinzel",
+  "body": "Jost",
+  "ink": "#1D1912"
+ },
+ {
+  "site": "gifted-israel",
+  "head": "David Libre",
+  "body": "Alef",
+  "ground": "#FFFFFF",
+  "ink": "#1F1B1A"
+ },
+ {
+  "site": "gremier-coffee",
+  "head": "Noto Serif",
+  "body": "IBM Plex Sans",
+  "ground": "#F6EEE3",
+  "ink": "#1C1410"
+ },
+ {
+  "site": "hadassah-prys",
+  "head": "Bellefair",
+  "body": "Assistant",
+  "ground": "#FFF9F8",
+  "ink": "#35121C"
+ },
+ {
+  "site": "kashermybnb",
+  "head": "Bricolage Grotesque",
+  "body": "Instrument Sans",
+  "ink": "#13202C"
+ },
+ {
+  "site": "krysp",
+  "head": "Nunito",
+  "body": "Mulish",
+  "ground": "#FBF1E6",
+  "ink": "#392615"
+ },
+ {
+  "site": "la-cholent",
+  "head": "Oswald",
+  "body": "Figtree",
+  "ink": "#F2EBDF"
+ },
+ {
+  "site": "ls-fruit-platter",
+  "head": "DM Serif Display",
+  "body": "Open Sans",
+  "ground": "#FFFBF3",
+  "ink": "#17261C"
+ },
+ {
+  "site": "michal-balloons",
+  "body": "Rubik",
+  "ink": "#24302C",
+  "head": "Rubik"
+ },
+ {
+  "site": "michal-simkin",
+  "head": "EB Garamond",
+  "body": "Manrope",
+  "ink": "#FFFFFF"
+ },
+ {
+  "site": "michal-yodaiken",
+  "head": "Big Shoulders Display",
+  "body": "DM Sans",
+  "ink": "#FFFFFF"
+ },
+ {
+  "site": "mn-jewelry",
+  "head": "Italiana",
+  "body": "Assistant",
+  "ground": "#121319",
+  "ink": "#F2EFE9"
+ },
+ {
+  "site": "noa-levi-home-styling",
+  "head": "Newsreader",
+  "body": "Hanken Grotesk",
+  "ground": "#F7F2EC",
+  "ink": "#26301F"
+ },
+ {
+  "site": "rbs-cleaning",
+  "head": "Fredoka",
+  "body": "Alef",
+  "ground": "#FFFFFF",
+  "ink": "#0D2241"
+ },
+ {
+  "site": "rs-modest-activewear",
+  "head": "Marcellus",
+  "body": "Hanken Grotesk",
+  "ground": "#F4ECE1",
+  "ink": "#171512"
+ },
+ {
+  "site": "the-brown-box",
+  "head": "Bona Nova",
+  "body": "Heebo",
+  "ground": "#FBF6EE",
+  "ink": "#3A2513"
+ },
+ {
+  "site": "whipped-cup",
+  "head": "Fraunces",
+  "body": "DM Sans",
+  "ground": "#FFF9F7",
+  "ink": "#2A140B"
+ }
+]

@@ -147,9 +147,9 @@ def message(r: dict[str, Any], business: str, link: str) -> tuple[str, str]:
     who = r.get("for_name")
     if he:
         about = f"{what} של {who}" if who and r["occasion"] in PERSONAL else what
-        return f"{about} ב־{d}", f"{business}: ביקשת שנזכיר לך, {about} ב־{d}. להזמין שוב? {link}"
+        return f"{about} ב־{d}", f"{business}: ביקשת שנזכיר לך, {about} ב־{d}. להזמין שוב? {link} (להפסקה השיבו עצור)"
     about = f"{who}'s {what}" if who and r["occasion"] in PERSONAL else what
-    return f"{about[:1].upper()}{about[1:]} is on {d}", f"{business}: you asked us to remind you, {about} is on {d}. Send one again? {link}"
+    return f"{about[:1].upper()}{about[1:]} is on {d}", f"{business}: you asked us to remind you, {about} is on {d}. Send one again? {link} (Reply STOP to stop)"
 
 
 async def _send(r: dict[str, Any]) -> bool:
@@ -168,7 +168,7 @@ async def _send(r: dict[str, Any]) -> bool:
     if r.get("email"):
         from utils import email as em
         stop_url = f"{_frontend_url()}/api/marketplace/occasion-reminders/{r['_id']}/stop"
-        body = line.replace(f" {link}", "")
+        body = line.split(f" {link}")[0]
         inner = (f'<h2 style="color:#222;font-size:22px;margin:0 0 8px;">{em._esc(subject)}</h2>'
                  f'<p style="color:#333;font-size:15px;line-height:1.7;margin:0 0 18px;">{em._esc(body)}</p>'
                  + em._button("להזמין שוב" if lang == "he" else "Order again", link)

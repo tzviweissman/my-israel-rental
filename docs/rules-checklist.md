@@ -5,16 +5,16 @@ Sections (line each starts on; read with that offset):
 - 26: How to use it
 - 76: 1. Facts and words
 - 107: 2. Opening
-- 191: 3. Sections and worlds
-- 336: 4. Photos and media
-- 367: 5. Prices and savings
-- 390: 6. Order and booking flow
-- 416: 7. Motion
-- 448: 8. Phone
-- 463: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 470: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 481: 9. Finish
-- 486: Retired
+- 192: 3. Sections and worlds
+- 338: 4. Photos and media
+- 369: 5. Prices and savings
+- 392: 6. Order and booking flow
+- 419: 7. Motion
+- 451: 8. Phone
+- 466: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 473: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 484: 9. Finish
+- 489: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -154,6 +154,7 @@ R3aa.35 | Every still of one scene from one base picture: the board, walnut and 
 R3aa.36 | Every hero object real and premium up close: clean surfaces, crisp edges, one hard light on the edges, real materials, detail at a maker's scale; a mark matches the tool that made it in design and size, the tool at its mark | 3aa.34 | LOOK: each hero object cropped close beside its inspo at the same size, the shot_seen line answering the six, a mark beside its tool; n/a with no product picture in the opening
 R3aa.37 | The hero object fills a third of its frame, or a product step gets its own close frame beside the wide one, planned as two frames | 3aa.33 | LOOK: the hero's share of each still, the brief's close and wide frames; n/a with no product picture in the opening
 R3aa.38 | Before any clip, Tzvi saw one sheet of the whole film as stills (each clip's start and end, laptop beside phone) and his yes is quoted in beats_seen | 3aa.35 | RUN: clipchain.py make (refuses without it); LOOK: the brief's beats_seen line; n/a with no film when:film
+R3aa.40 | The film brief's "Why remember it:" line names what a visitor would tell a friend, something only this business has (its product seen, its own moment or place), never a sentence that fits any business of the category | 3aa.37 | RUN: film-gate.mjs refuses a clip without the line; LOOK: the line against the product and the category; n/a with no film when:film
 R3aa.39 | Words over the film are live text in the page, or a step's word inside the middle 80% of the phone film; every word whole at 390x844 | 3aa.36 | LOOK: a 390x844 screenshot of each chapter; n/a with no film when:film
 R3ak.2 | Every scroll film has a scroll timeline: each chain.json step has a scroll line saying where in the scroll it starts and ends, what moves, and when its words come and go; no step's words show outside its scene | 3ak.2, 3aa.20 | LOOK: each step's scroll line against the opening at 20, 50 and 80 percent, laptop and phone; n/a with no film when:film
 R3bb.1 | A choice (3ai.2): any small touch used comes from 3bb's list or the site's own references, is not one the site built before it used, and shows only true facts; a touch that is there for looks is named on the "- treatments:" line and counts as one of the three; no number is asked; n/a when none is used | 3bb, 3ai | LOOK: CONCEPT.md treatments line and each touch on the site
@@ -329,6 +330,7 @@ R3an.11 | When picked (treatments line), a small mark of the business appears on
 R3ao.1 | When picked (treatments line), one device of the business's own advances a step a section, every step real, and its last step is the call to action; after the film when there is one, the same on a phone | 3ao.1, 3ai.2 | LOOK: scrolled slowly on a laptop and a phone, each step read against the listing; n/a: not picked (treatments)
 R3ao.2 | The film's key moment is three stills A, B and C on part D of the board, Tzvi's pick tagged IN FILM, the others kept; part D gives each clip its words on screen and its sound | 3ao.2 | LOOK: gen/board part D, the pick quoted; n/a for a site with no generated film when:film
 R3ao.3 | REFERENCES.md has a lapa: line (kept pages by lapa.ninja links), a refero: line (design systems by styles.refero.design links) and a fonts: line (fontshare.com links, or why the fonts stay) | 3ao.3 | script: check-references (concept runs it); sites published before 29 Nov 2026 keep their REFERENCES.md
+R3ao.4 | The head and body fonts, and the ground and ink colours, are not another site's pair (docs/inspo/brand-pairs.json) | 3ao.4 | script: brand-pairs (concept runs it); builds started before 29 Nov 2026 are not held to it
 R3u.8 | A tilted label over headings, if used, is this site's own shape from its world and in fingerprints.json, never another site's | 3u.8 | LOOK: its "label" in fingerprints.json differs from every other site's; n/a if none
 R3u.9 | Questions are rounded cards on `<details>`, "+" in an accent circle turning into "x", the answer opening smoothly inside the card | 3u.9 | LOOK: open two on a phone; n/a if no questions section
 R3u.10 | A business with two or more places has its list beside a map in the site's colours with numbered pins, the map held on a laptop and above the list on a phone | 3u.10 | LOOK; n/a with one place or none
@@ -407,6 +409,7 @@ R3e.9 | Buttons have a disabled state (rest, hover and pressed: R3s.1); fields h
 R3e.19 | Every flow has a visible end: a clear "Done" screen after ordering, lists that end, "Save and finish later" on long forms; progress shows only true numbers | 3e.19, 3e.20 | LOOK: finish a test order
 R3s.16 | Fewer choices first: a plain question ("How many people?") before a long list; the sensible option is chosen on purpose | 3s.16 | LOOK
 R3s.18 | Not available shows the nearest real alternative; every choice list has a way out ("None", "Other", "I'm not sure") | 3s.18 | LOOK
+R3ap.1 | CONCEPT.md's "- returns:" line names the one hook that brings this customer back (holiday box, refill date, next appointment, season, membership), and the body shows it in the business's own words and products, never a generic "come back soon" | 3ap.1 | LOOK: the returns line in CONCEPT.md and where the body shows it
 R3x.9 | A request-type business's form builds a plain summary beside it as the fields fill, sends that summary, and states no price or promise the record lacks | 3x.9 | LOOK: fill the form on laptop and phone; n/a for a shop with a basket
 R3x.10 | The prices or running total stay in view beside the order or booking form on a laptop, and a total line sits above the send button on a phone | 3x.10 | LOOK: fill the form on laptop and phone; n/a with no prices
 R3x.14 | The order page has the gift card section (SITE.gift_section, gift.js): hidden until the owner switches gift cards on, bought in place with no sign-in, and it shows only the owner's amounts, note and payment links | 3x.14 | script: check-web-basics (GIFT)

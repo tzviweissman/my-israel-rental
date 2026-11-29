@@ -859,6 +859,17 @@
    "status": "built"
   },
   {
+   "id": "R3aa.40",
+   "rule": "The film brief's \"Why remember it:\" line names what a visitor would tell a friend, something only this business has, never a sentence that fits any business of the category",
+   "how": [
+    "ASK",
+    "EYE"
+   ],
+   "built_by": "~/.claude/hooks/film-gate.mjs refuses a paid clip without the line",
+   "confirmed_by": "RUN: film-gate.mjs; LOOK: the line against the product and the category",
+   "status": "built"
+  },
+  {
    "id": "R3bb.1",
    "rule": "A choice (3ai.2): any small touch used is from 3bb or the references, counts toward the three when it is there for looks; no number is asked",
    "how": [
@@ -4180,6 +4191,16 @@
    "status": "built"
   },
   {
+   "id": "R3ao.4",
+   "rule": "No new site shares another site's head and body font pair, or its ground and ink colours",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "scripts/brand-pairs.mjs (docs/inspo/brand-pairs.json), read at phase 3 before BRAND.md",
+   "confirmed_by": "check-concept runs brand-pairs",
+   "status": "built"
+  },
+  {
    "id": "R3e.26",
    "rule": "Controls answer in 300 ms or less, ease out, never from scale(0), no bounce, pressed buttons shrink to 0.97",
    "how": [
@@ -4224,6 +4245,17 @@
    "confirmed_by": "LOOK + check-arrival",
    "gremier_retry": false,
    "status": "planned"
+  },
+  {
+   "id": "R3ap.1",
+   "rule": "CONCEPT.md's \"- returns:\" line names the one hook that brings this customer back, and the body shows it in the business's own words and products",
+   "how": [
+    "GEN",
+    "EYE"
+   ],
+   "built_by": "the platform's return tools (occasion_reminders.py, orders.reorder_path) need no build; the hook in the body is written per site",
+   "confirmed_by": "LOOK: the returns line in CONCEPT.md and where the body shows it",
+   "status": "built"
   }
  ]
 }
