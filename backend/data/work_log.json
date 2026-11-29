@@ -1,5 +1,11 @@
 [
  {
+  "kind": "site_built",
+  "business_id": "2fbc2cf8-f949-44d7-8890-b2d085590e10",
+  "at": "2026-11-29T21:49:50+02:00",
+  "ref": "cakes-by-tova"
+ },
+ {
   "kind": "ad_made",
   "business_id": "1d92c69d-89cb-42e7-b2bf-e1d076ed9e41",
   "at": "2026-11-23T09:05:17+02:00",

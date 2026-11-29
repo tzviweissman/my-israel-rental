@@ -503,6 +503,14 @@ function applyPrices(html, slug, live) {
   }).join('');
 }
 const EDITOR_STAMP = Date.now().toString(36);
+// site-baselines/<slug>.json (scripts/site-baseline.mjs), read once per server start (it changes only with a deploy)
+const baselines = new Map();
+function readBaseline(slug) {
+  if (!baselines.has(slug)) {
+    try { baselines.set(slug, JSON.parse(fs.readFileSync(path.join(__dirname, 'site-baselines', slug + '.json'), 'utf8'))); } catch { baselines.set(slug, null); }
+  }
+  return baselines.get(slug);
+}
 async function sendHandBuilt(req, res, slug, file) {
   const raw = fs.readFileSync(path.join(BUILD, 'pages', slug, file), 'utf8');
   const editor = /[?&]mir-edit=1(?:&|$)/.test(req.url || '');
@@ -512,6 +520,25 @@ async function sendHandBuilt(req, res, slug, file) {
   let html = applyPrices(applyEdits(raw, data && data.edits, editor, live), slug, data && data.prices);
   // An order form's code box (public/pages/mir-code.js), ahead of the page's own script that uses it.
   html = html.replace('<div id="mir-code"></div>', `<div id="mir-code"></div><script>window.MIR_PAUSED=${JSON.stringify(data && data.paused && data.paused.active ? data.paused : null).replace(/</g, '\\u003c')};</script><script src="/pages/mir-code.js?v=${EDITOR_STAMP}"></script>`);
+  // The listings switched on, each with its products: the site follows the dashboard's photos, a listing switched off
+  // takes its section and cards away, and a new listing (a holiday) gets a section (public/pages/mir-listings.js).
+  // Every site with a baseline (scripts/site-baseline.mjs: the products and photos it was published beside), so a site
+  // changes only where its owner changed something since; an approved site looks as approved until then (CLAUDE.md).
+  const baseline = !editor && data && Array.isArray(data.listings) && data.listings.length && readBaseline(slug);
+  if (baseline) {
+    const ls = data.listings.map((l) => ({ ...l, products: (data.products || []).filter((p) => p.gig_id === l.id) }));
+    const json = JSON.stringify({ listings: ls, baseline: baseline.products || {} }).replace(/</g, '\\u003c');
+    html = html.replace(/<\/body>/i, () => `<script id="mir-live-listings" type="application/json">${json}</script><script src="/pages/mir-listings.js?v=${EDITOR_STAMP}"></script></body>`);
+  }
+  // Orders paused in the dashboard ("Pause orders"): every page of the site says so and its Add buttons stop
+  // (public/pages/mir-paused.js; Tzvi, 29 Nov 2026, for Cakes by Tova's "close orders for the week").
+  if (!editor && data && data.paused && data.paused.active) {
+    html = html.replace(/<\/body>/i, () => `<script>window.MIR_PAUSED=${JSON.stringify(data.paused).replace(/</g, '\\u003c')};</script><script src="/pages/mir-paused.js?v=${EDITOR_STAMP}"></script></body>`);
+  }
+  // The owner's special deal while it runs (public/pages/mir-deal.js; dashboard WebsiteHelp.jsx; 29 Nov 2026).
+  if (!editor && data && data.deal && data.deal.title) {
+    html = html.replace(/<\/body>/i, () => `<script>window.MIR_DEAL=${JSON.stringify(data.deal).replace(/</g, '\\u003c')};</script><script src="/pages/mir-deal.js?v=${EDITOR_STAMP}"></script></body>`);
+  }
   // The listing's prices, for a page script that adds up an order (L.A. Cholent's order.html), so the total it sends is
   // the price set in the dashboard, not the one the page was built with. Before the page's own scripts.
   if (data && data.prices) html = html.replace(/<head>/i, `<head><script>window.MIR_PRICES=${JSON.stringify(data.prices).replace(/</g, '\\u003c')};</script>`);

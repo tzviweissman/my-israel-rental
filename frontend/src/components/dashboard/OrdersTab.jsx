@@ -163,7 +163,8 @@ export default function OrdersTab({ API, token, newOrders = 0, newByBusiness = n
   const [view, setView] = useState(() => {
     try { return localStorage.getItem('orders.view') === 'table' ? 'table' : 'cards'; } catch { return 'cards'; }
   });
-  const [panel, setPanel] = useState(null);           // 'staff' | 'import' | 'couriers' | null
+  // `?panel=pause` opens Pause orders straight away (the website help card, WebsiteHelp.jsx, 29 Nov 2026)
+  const [panel, setPanel] = useState(() => (new URLSearchParams(window.location.search).get('panel') === 'pause' ? 'pause' : null));   // 'staff' | 'import' | 'couriers' | null
   const [couriers, setCouriers] = useState([]);
   const [settings, setSettings] = useState({ cutoffs: [], pickup_windows: [], delivery_windows: [], delivery_fee: null, min_order: null, default_courier_user_id: null });
   const cutoffs = settings.cutoffs;

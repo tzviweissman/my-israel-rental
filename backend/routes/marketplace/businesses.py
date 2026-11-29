@@ -248,6 +248,20 @@ class Notice(BaseModel):
     ends_on: Optional[str] = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
 
 
+class SiteDeal(BaseModel):
+    """A special deal shown on the business's designed site (Tzvi, 29 Nov 2026: "allow them to advertise a special
+    deal on their site"). Words only, never a price of its own: the price a customer pays is the listing's, or one of
+    the business's own discount codes, so the deal can never promise what the order will not charge. Optional last
+    day, Israel time, inclusive; it disappears by itself after it (page_edits.py live_deal)."""
+    title: str = Field(..., min_length=1, max_length=60)
+    text: Optional[str] = Field(None, max_length=140)
+    ends_on: Optional[str] = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    # one of the business's products (the deal's button goes to it), or none for the shop
+    product_id: Optional[str] = Field(None, max_length=64)
+    # one of the business's discount codes, shown for the customer to use
+    code: Optional[str] = Field(None, max_length=40)
+
+
 # The four accents a business may choose (spec K1). NAMES only — the hex
 # values live in frontend/src/utils/businessAccent.js and nowhere else, so a
 # palette change is a code change and no business is left holding a colour
@@ -291,6 +305,8 @@ class BusinessPatch(BaseModel):
     brand_fonts: Optional[BrandFonts] = None
     # The notice bar; null removes it.
     notice: Optional[Notice] = None
+    # The designed site's special deal; null removes it.
+    deal: Optional[SiteDeal] = None
     # P1 — the owner's own payment links. Validated against a closed
     # allowlist in utils/payment_links: an arbitrary URL rendered as a
     # button on a page carrying our name is an open redirect.
@@ -411,6 +427,7 @@ def _public(
         "brand_color": doc.get("brand_color"),
         "brand_fonts": doc.get("brand_fonts") or {"heading": None, "body": None},
         "notice": doc.get("notice"),
+        "deal": doc.get("deal"),
         "payment_links": doc.get("payment_links") or [],
         "socials": doc.get("socials") or {},
         # The composition, exactly as stored. Not re-validated on the way
@@ -854,6 +871,15 @@ async def update_business(business_id: str, payload: BusinessPatch, user=Depends
         if n and n.starts_on and n.ends_on and n.ends_on < n.starts_on:
             raise HTTPException(status_code=422, detail="The notice ends before it starts")
         update["notice"] = {"text": n.text.strip(), "starts_on": n.starts_on, "ends_on": n.ends_on} if n and n.text.strip() else None
+    if "deal" in provided:
+        dl = payload.deal
+        if dl and dl.code:
+            # only a code the business really has, so the deal never names one the order form refuses
+            if not await db.discount_codes.find_one({"business_id": biz["_id"], "code": dl.code.strip().upper(), "deleted": {"$ne": True}, "active": {"$ne": False}}, {"_id": 1}):
+                raise HTTPException(status_code=422, detail="That discount code is not one of yours")
+        update["deal"] = ({"title": dl.title.strip(), "text": (dl.text or "").strip() or None, "ends_on": dl.ends_on,
+                           "product_id": dl.product_id or None, "code": (dl.code or "").strip().upper() or None}
+                          if dl and dl.title.strip() else None)
     if "by_appointment" in provided:
         update["by_appointment"] = bool(payload.by_appointment)
     if "shabbat_closing" in provided:

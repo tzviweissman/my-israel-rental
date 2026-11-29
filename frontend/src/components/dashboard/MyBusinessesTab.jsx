@@ -34,6 +34,7 @@ import ReviewBadgePanel from './ReviewBadgePanel';
 import { nextHoliday } from './AdMaker';
 import { businessPublicUrl } from '../../utils/businessHost';
 import { handBuiltList } from '../../utils/handBuiltPages';
+import WebsiteHelp from './WebsiteHelp';
 
 const MAX_ACTIVE = 5;
 
@@ -531,7 +532,9 @@ export default function MyBusinessesTab({ API, token }) {
                 >
                   <Palette size={13} /> {t('pageEditor.open', 'Edit your page')}
                 </button>
-                ) : (
+                ) : null}
+                {handBuilt.includes(b.slug) && <WebsiteHelp business={b} onListings={() => setOpenBiz(b)} API={API} auth={auth} onSaved={load} />}
+                {handBuilt.includes(b.slug) ? null : (
                 <button
                   type="button"
                   onClick={() => setDesignBiz(b)}

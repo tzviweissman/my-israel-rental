@@ -208,6 +208,22 @@ def live_notice(n: Any) -> dict[str, Any] | None:
     return {"text": n["text"]}
 
 
+def live_deal(deal: dict[str, Any] | None, products: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The special deal while it runs (businesses.py SiteDeal), with its product as it is now. A deal on a product
+    that was removed or sold out is not shown: its button would lead nowhere."""
+    if not deal or not deal.get("title"):
+        return None
+    if deal.get("ends_on") and _today_il() > deal["ends_on"]:
+        return None
+    out = {"title": deal["title"], "text": deal.get("text"), "ends_on": deal.get("ends_on"), "code": deal.get("code")}
+    if deal.get("product_id"):
+        p = next((x for x in products if x.get("id") == deal["product_id"]), None)
+        if not p or not p.get("in_stock"):
+            return None
+        out["product"] = {"id": p["id"], "name": p["name"], "price": p["price"], "currency": p["currency"], "image": p.get("image")}
+    return out
+
+
 def paused_notice(paused: dict[str, Any] | None) -> dict[str, Any] | None:
     """With orders paused and no notice of their own, every page of a designed site says so."""
     if not paused:
@@ -216,7 +232,8 @@ def paused_notice(paused: dict[str, Any] | None) -> dict[str, Any] | None:
         return {"text": paused["note"]}
     if paused.get("back_on"):
         back = date.fromisoformat(paused["back_on"])
-        return {"text": f"We are not taking orders until {back.day} {back.strftime('%B')}"}
+        # the day of the week too, as an owner says it ("not until Sunday"; 29 Nov 2026)
+        return {"text": f"We are not taking orders until {back.strftime('%A')}, {back.day} {back.strftime('%B')}"}
     return {"text": "We are not taking orders right now"}
 
 
@@ -330,7 +347,11 @@ async def get_page_edits(slug_or_id: str):
     # in which section, and whether it is in stock right now, all as the
     # business set it in the dashboard.
     products: list[dict[str, Any]] = []
-    async for g in db.marketplace_gigs.find({"business_id": biz["_id"], "status": "published"}, {"products": 1, "tiers": 1, "gig_type": 1}):
+    # the listings that are switched on, so a designed site shows a holiday's section only while its listing is on, and
+    # lays out a listing it was not built with (Tzvi, 29 Nov 2026, Cakes by Tova: "a holiday section that she can switch")
+    listings: list[dict[str, Any]] = []
+    async for g in db.marketplace_gigs.find({"business_id": biz["_id"], "status": "published"}, {"products": 1, "tiers": 1, "gig_type": 1, "title": 1, "images": 1}):
+        listings.append({"id": g["_id"], "title": (g.get("title") or "").strip(), "image": (g.get("images") or [None])[0], "store": g.get("gig_type") == "store"})
         if g.get("gig_type") == "store":
             for p in g.get("products") or []:
                 name = (p.get("name") or "").strip()
@@ -383,6 +404,7 @@ async def get_page_edits(slug_or_id: str):
         "updated_at": doc.get("updated_at"),
         "prices": prices,
         "products": products,
+        "listings": listings,
         # the products in the most real orders, for a designed shop's "Most ordered" row (empty: no row)
         "popular": await most_ordered(biz["_id"], products) if products else [],
         "gallery": doc.get("gallery") or [],
@@ -391,6 +413,8 @@ async def get_page_edits(slug_or_id: str):
         # set once in the dashboard, shown on the designed page (frontend/server.js)
         "hours": "By appointment only" if biz.get("by_appointment") and not biz.get("hours") else biz.get("hours"),
         "notice": live_notice(biz.get("notice")) or paused_notice(paused),
+        # the special deal on a designed site (public/pages/mir-deal.js); None while orders are paused
+        "deal": None if paused else live_deal(biz.get("deal"), products),
         # A designed site's order form stops taking orders (public/pages/mir-code.js).
         "paused": paused,
     }
