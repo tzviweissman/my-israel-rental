@@ -262,3 +262,5 @@ Rating: 3.19/5
 (Builder, after the eighth look: the phone basket bar keeps "View basket" on one line, the one note the reviewer left.)
 (Builder, 26 Nov 2026: check-build's check-built rebuilt the site in place after the fifteenth look; check-built confirms every file is what gen/build.py writes, so nothing changed since this PASS.)
 (Builder, 27 Nov 2026: after merging main, the pages differ from the nineteenth look only by one hidden, empty size picker (#sh-sizes) the new starter adds to the shop and gifts item sheets; nothing a visitor sees changed.)
+
+Tzvi approved: 29 Nov 2026, "she likes it which is most important so push"

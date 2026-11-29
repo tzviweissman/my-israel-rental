@@ -166,7 +166,7 @@ def build(CAT, BY, WA_D, ASK):
                 f'<span class="pr-in"><span class="pr-f"><img src="{src}" alt="{escape(alt, True)}" width="900" height="1200" loading="lazy" decoding="async">'
                 f'<span class="pr-l">{escape(label)}</span><span class="pr-fp">from {P(g["price"], "USD")}</span></span>'
                 f'<span class="pr-b"><img class="pr-mark" src="assets/mark.webp" alt="" width="40" height="40"><b>{escape(g["name"])}</b><span class="pr-pr">from {P(g["price"], "USD")}</span>'
-                f'<small>Hand delivered in Israel</small><small class="pr-back">Tap to turn it back</small></span></span></button>')
+                f'<small>Hand delivered in Israel</small><small class="pr-back">Tap to turn back</small></span></span></button>')
 
     abroad = f'''  <section class="sec abroad" id="abroad" aria-labelledby="h-ab">
     <div class="wrap ab-grid">

@@ -413,3 +413,5 @@ Re-checked 2026-11-28: re-checked every rule after the cake-E opening and the ic
 Re-checked 2026-11-29: 29 Nov 2026: the hero after the opening (photo 1.3x past the right edge, headline up to 7.6rem, stronger drift) and two price-sign sizes; every rule looked at again, answers unchanged
 
 Re-checked 2026-11-29: 29 Nov 2026: What's the occasion? is now four photo panels, the chosen one opening wide (gen/board/judged.md); every rule looked at again, answers unchanged
+
+Re-checked 2026-11-29: 29 Nov: publish-check fixes (button colour source, narrow-phone wraps)

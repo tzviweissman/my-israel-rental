@@ -91,7 +91,7 @@ def head_extra(html, home=False):
     if home:   # three kinds of offer (3g.18) and the button's colour from her own product (3g.19, BRAND.md)
         html = html.replace('<meta name="site-category" content="food-shop">', '<meta name="site-category" content="food-shop">\n'
                             '<meta name="offers" content="challah|doughnuts|gifts">\n'
-                            '<meta name="product-colour" content="#AE4A68" data-from="assets/cupcakes-pink.webp">', 1)
+                            '<meta name="product-colour" content="#AE4A68" data-from="assets/e-cake.webp">', 1)
     # review, 23 Nov 2026: the class that says "no script" left only at the end of the page, so the finished first screen
     # painted, then the opening snapped over it; it now leaves before anything paints. The name waits for her font
     # (Young Serif), up to 1.5 s, so it never jumps from a stand-in serif.

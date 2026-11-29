@@ -954,3 +954,7 @@ section.chanukah .box .box-ph { display: block; width: 100%; height: min(34svh, 
 /* the open panel answers the pointer too (check-site STATE): its photo leans in a little */
 .occasion.ocb .oc-strips .oc-t:hover .oc-ph { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) { .occasion.ocb .oc-strips .oc-t:hover .oc-ph { transform: none; } }
+
+/* publish check, 29 Nov 2026: at 360px "Message Tova on WhatsApp" broke onto two lines; the narrowest phones get less
+   side padding so it stays one line */
+@media (max-width: 400px) { .btn-big, .tv-close .btn-big { padding-inline: var(--s3); } .pr-back { white-space: nowrap; } }
