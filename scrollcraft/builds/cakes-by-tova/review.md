@@ -23,6 +23,17 @@ both name next: the occasion picker's thumbnails are tiny (make big tactile tile
 pinned "Decorated for your celebration" photos swap flatly (depth, overlap, larger photos); the menu and shop cards are
 even grids (vary sizes, one full-bleed photo moment); the footer wordmark could carry the E-cake photo.
 
+## Judges, 29 Nov 2026, second round (What's the occasion? as four photo panels, the chosen one opening wide): two fresh
+## Sonnet judges, each given only judge/BRIEF.md
+Judge 1: layout 3.5, light 3.5, colour 4, type 3.5, detail 3.5, motion 3.5, wow 3.5
+Remember: Cakes spelled out with a real iced cake as the E
+Judge 2: layout 3.5, light 4, colour 4, type 3.5, detail 3.5, motion 3.5, wow 3.5
+Remember: Her name's E is a real strawberry cake.
+Both call the occasion panels the most original layout on the site and want the open panel larger and more dramatic. Both
+still name: "Decorated for your celebration" swaps photos flatly on a flat dark ground (overlap, tilt, a warm light pool,
+parallax); the menu and shop are even card grids (scale variety, one featured item); the hero holds still after the E
+lands (a slow push-in or pointer reaction). Ideas: the WhatsApp chat typing itself, the "Far away?" prints tilting in.
+
 ## Reviewer (docs/page-review-checklist.md; 1366x800, 1280x650, 1024x768, 900x800, 390x844)
 Fourth look (25 Nov 2026; #how and #menu-more, with the whole home page glanced at 1366x800, 1280x650, 1024x768, 900x800
 and 390x844): no sideways scroll anywhere. #how is three numbered steps in large type beside a chat window; at 1366x800
@@ -236,8 +247,18 @@ framing is now cropped into the photo itself (assets/hero-drama-near.webp, gen/n
 keeps the board clear of the words at 1440x900 too; the E's place comes from the crop (data-wide), and home.js reads
 object-position instead of assuming "right". Measured after: the E lands at 0 px shift at 1366x800, 1280x650 and
 390x844, 1 px at 1440x900; the judges saw the scaled version, which looks the same.)
+Twenty-third look (29 Nov 2026; #occasion, the photos as the picker, at 1366x800, 1280x650, 1440x900, 1920x1080, 390x844,
+360x640, 320x640, touch, keyboard and reduced motion): FAIL 1: at 320x640 the three narrow panels were 38 px wide, under a
+44 px tap. Everything else passed: each panel opens the right occasion with its bakes, prices ($ for abroad) and button;
+no sideways scroll or errors; names fit inside their panels; arrows move and select, focus shows; a tap never zooms; the
+open panel hangs 96 px into the menu clear of its text and the narrow ones end above the curve. Notes: Home and End did
+nothing; a hovered name was underlined.
+(Builder, after this look: at 340 px and under the gap is 4 px and the open panel takes 3 parts, so the narrow ones are 45 px
+at 320; Home and End go to the first and last; no underline. Then for the site checks: the open panel's photo leans in 4%
+under the pointer (check-site STATE), the panels open in 300 ms (check-motion-feel), the open name uses --t4 (ten text
+sizes) and the shade behind the upright names is darker (readable).)
 Verdict: PASS
-Rating: 3.12/5
+Rating: 3.19/5
 (Builder, after the eighth look: the phone basket bar keeps "View basket" on one line, the one note the reviewer left.)
 (Builder, 26 Nov 2026: check-build's check-built rebuilt the site in place after the fifteenth look; check-built confirms every file is what gen/build.py writes, so nothing changed since this PASS.)
 (Builder, 27 Nov 2026: after merging main, the pages differ from the nineteenth look only by one hidden, empty size picker (#sh-sizes) the new starter adds to the shop and gifts item sheets; nothing a visitor sees changed.)

@@ -13,8 +13,9 @@
     t.tabIndex = i ? -1 : 0;
     t.addEventListener('click', function () { pick(t); });
     t.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-      e.preventDefault(); var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); pick(n);
+      // arrows move round the row, Home and End go to the first and last (review, 29 Nov 2026)
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null; if (j === null) return;
+      e.preventDefault(); var n = tabs[(j + tabs.length) % tabs.length]; n.focus(); pick(n);
     });
   });
   // the other photos load once the page has, so a tap never waits on one

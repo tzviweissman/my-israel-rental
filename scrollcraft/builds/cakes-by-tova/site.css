@@ -1649,3 +1649,58 @@ section.chanukah .box .box-ph { display: block; width: 100%; height: min(34svh, 
     .rack .pic.on img { transform-origin: 70% 50%; animation: rk-drift2 linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
   }
 }
+
+/* ── What's the occasion?, the photos are the picker (29 Nov 2026, version B of two in gen/board/judged.md; judges: "four tiny thumbnails read as a plain tab widget, make the
+   picker big and tactile, the photo changing with each", from Cake Truffle's choose-your-mood row). ── */
+/* B: the photos are the picker: four tall panels side by side, the chosen one opens wide (3/4 of the row), the others
+   stay narrow strips of their photo with the name upright, a tap opens one */
+.occasion.ocb .oc-strips { display: flex; gap: 10px; background: none; box-shadow: none; overflow: visible; border-radius: 0; }
+.occasion.ocb .oc-strips .oc-t { position: relative; flex: 1 1 0; min-width: 0; display: block; padding: 0; border-radius: var(--r); overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); transition: flex-grow 300ms var(--out); }
+.occasion.ocb .oc-strips .oc-t[aria-selected="true"] { flex-grow: 5; }
+.occasion.ocb .oc-strips .oc-ph { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 1; transform: none; border: 0; border-radius: 0;
+  filter: brightness(.78) saturate(.92); transition: filter 300ms var(--out), transform 300ms var(--out); }
+.occasion.ocb .oc-strips .oc-t:hover .oc-ph, .occasion.ocb .oc-strips .oc-t:focus-visible .oc-ph { filter: brightness(.95); }
+.occasion.ocb .oc-strips .oc-t[aria-selected="true"] .oc-ph { filter: none; }
+/* the upright names read from the top, where the narrow panels are always in view (the open panel hangs into the menu) */
+.occasion.ocb .oc-strips .oc-t span { position: absolute; left: 50%; top: var(--s4); writing-mode: vertical-rl; transform: translateX(-50%); white-space: nowrap;
+  color: #FBF4EC; font: 400 var(--t1)/1 var(--font-head); text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
+.occasion.ocb .oc-strips .oc-t[aria-selected="true"] span { top: var(--s4); left: var(--s4); right: var(--s4); writing-mode: horizontal-tb; transform: none; font-size: var(--t4); line-height: 1; text-align: left;
+  white-space: normal; }
+.occasion.ocb .oc-strips .oc-t[aria-selected="true"]::after { content: ""; position: absolute; inset: 0 0 60%; background: linear-gradient(rgba(20, 12, 10, .7), transparent); pointer-events: none; }
+.occasion.ocb .oc-strips .oc-t span { z-index: 1; }
+/* judges (variants, 29 Nov 2026: "flat dark panel behind it", "side labels hard to read"): a warm pool of light behind
+   the panels, as the references' lit cake on a dark band, and a shade down each narrow panel behind its name */
+.occasion.ocb { background: radial-gradient(ellipse 48% 70% at 74% 42%, rgba(214, 140, 96, .30), transparent 70%), var(--ink); }
+.occasion.ocb .oc-strips .oc-t::before { content: ""; position: absolute; inset: 0 0 auto; height: 75%; z-index: 1; pointer-events: none;
+  background: linear-gradient(rgba(20, 12, 10, .88), rgba(20, 12, 10, .6) 55%, transparent); transition: opacity 300ms var(--out); }
+.occasion.ocb .oc-strips .oc-t[aria-selected="true"]::before { opacity: 0; }
+.occasion.ocb .oc-strips .oc-t[aria-selected="true"] { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 90px -10px rgba(233, 160, 110, .35); }
+.occasion.ocb .oc-strips .oc-t span { z-index: 2; }
+@media (min-width: 861px) { .occasion.ocb .oc-grid { column-gap: var(--s9); } }
+.occasion.ocb .oc-w .oc-p { margin-top: var(--s6); }
+/* only the open panel hangs over the section's edge into the menu; the narrow ones stop above the curve */
+@media (min-width: 861px) {
+  .occasion.ocb .oc-strips { align-items: flex-start; }
+  .occasion.ocb .oc-strips .oc-t { height: calc(100% - 150px); transition: flex-grow 300ms var(--out), height 300ms var(--out); }
+  .occasion.ocb .oc-strips .oc-t[aria-selected="true"] { height: 100%; }
+}
+@media (max-width: 860px) {
+  /* on a phone the panels come between the heading and her bakes, so the choice is made before the list */
+  .occasion.ocb .oc-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .occasion.ocb .oc-strips, .occasion.ocb .oc-p { align-self: stretch; width: 100%; }
+  .occasion.ocb .oc-w { display: contents; }
+  .occasion.ocb .oc-strips { order: 3; gap: 6px; height: 112vw; max-height: 520px; aspect-ratio: auto; margin: var(--s4) 0 0; }
+  .occasion.ocb .oc-p { order: 4; padding-bottom: var(--s7); }
+  .occasion.ocb .oc-strips .oc-t[aria-selected="true"] { flex-grow: 4; }
+  .occasion.ocb .oc-strips .oc-t span { font-size: var(--t0); top: var(--s3); }
+  .occasion.ocb .oc-strips .oc-t[aria-selected="true"] span { font-size: var(--t2); left: var(--s3); top: var(--s3); }
+  .occasion.ocb .oc-w .oc-p { margin-top: var(--s4); }
+}
+@media (prefers-reduced-motion: reduce) { .occasion.ocb .oc-strips .oc-t, .occasion.ocb .oc-strips .oc-ph { transition: none; } }
+/* review, 29 Nov 2026: at 320 px the narrow panels were 38 px, under a 44 px tap; and no underline on a hovered name */
+@media (max-width: 340px) { .occasion.ocb .oc-strips { gap: 4px; } .occasion.ocb .oc-strips .oc-t[aria-selected="true"] { flex-grow: 3; } }
+.occasion.ocb .oc-strips .oc-t span, .occasion.ocb .oc-strips .oc-t:hover span { text-decoration: none; }
+/* the open panel answers the pointer too (check-site STATE): its photo leans in a little */
+.occasion.ocb .oc-strips .oc-t:hover .oc-ph { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .occasion.ocb .oc-strips .oc-t:hover .oc-ph { transform: none; } }

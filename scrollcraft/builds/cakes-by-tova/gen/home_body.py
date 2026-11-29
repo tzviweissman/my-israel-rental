@@ -93,20 +93,23 @@ def build(CAT, BY, WA_D, ASK):
         return (f'<div class="oc-p{" on" if i == 0 else ""}" id="oc-{k}" role="tabpanel" aria-labelledby="ot-{k}"{"" if i == 0 else " hidden"}>'
                 f'<ul class="oc-l">{rows}</ul><a class="btn" href="{href}">{escape(btn)}</a></div>')
 
-    tabs = ''.join(f'<button class="oc-t" id="ot-{k}" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" aria-controls="oc-{k}" data-k="{k}">'
-                   f'<img src="assets/{src}" alt="" width="96" height="96" loading="lazy" decoding="async"><span>{escape(label)}</span></button>'
-                   for i, (k, label, src, *_r) in enumerate(OCC))
-    photos = ''.join(f'<img class="oc-ph{" on" if i == 0 else ""}" data-k="{k}" src="assets/{src}" alt="{escape(alt, True)}" width="900" height="1200"'
-                     f'{" decoding=\"async\"" if i == 0 else " loading=\"lazy\" decoding=\"async\""}>' for i, (k, label, src, alt, *_r) in enumerate(OCC))
-    occasion = f'''  <section class="sec occasion" id="occasion" aria-labelledby="h-oc">
+    # 29 Nov 2026 (judges: "the four tiny thumbnails read as a plain tab widget"): the photos are the picker, four tall
+    # panels side by side, the chosen one opening wide; ranked over big tiles by four judges (gen/board/judged.md, 3aj.18)
+    strips = ''.join(f'<button class="oc-t" id="ot-{k}" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" aria-controls="oc-{k}" data-k="{k}">'
+                     f'<img class="oc-ph{" on" if i == 0 else ""}" data-k="{k}" src="assets/{src}" alt="{escape(alt, True)}" width="900" height="1200"'
+                     f'{" decoding=\"async\"" if i == 0 else " loading=\"lazy\" decoding=\"async\""}><span>{escape(label)}</span></button>'
+                     for i, (k, label, src, alt, *_r) in enumerate(OCC))
+    pick, fig = '', f'<div class="oc-fig oc-strips" role="tablist" aria-label="Choose an occasion">{strips}</div>'
+    ocv = 'b'
+    occasion = f'''  <section class="sec occasion oc{ocv}" id="occasion" aria-labelledby="h-oc">
     <div class="wrap oc-grid">
       <div class="oc-w">
         <p class="ribbon">For every table</p>
         <h2 id="h-oc">What's the occasion?</h2>
-        <div class="oc-tabs" role="tablist" aria-label="Choose an occasion">{tabs}</div>
+        {pick}
         {''.join(occ_panel(*o, i) for i, o in enumerate(OCC))}
       </div>
-      <figure class="oc-fig" data-cross>{photos}</figure>
+      {fig}
     </div>
   </section>
 '''
