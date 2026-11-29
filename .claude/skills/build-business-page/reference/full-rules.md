@@ -43,23 +43,23 @@ Sections (line each starts on; read with that offset):
 - 2951: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 3035: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 3087: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3477: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3517: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3615: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3690: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3774: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3825: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3837: 4. What is reported to the owner instead (content gaps)
-- 3846: 5. How to write
-- 3895: 5a. Lessons from the practice pages
-- 3926: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3975: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3992: 6. Playbooks for the most common businesses
-- 4119: 7. Choosing the three options (automatic page builder only)
-- 4143: 8. Photos, video and the tools
-- 4374: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4444: 9. The scroll sections: what the practice pages become
-- 4480: 10. Open decisions (need Tzvi)
+- 3478: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3518: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3616: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3691: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3775: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3826: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3838: 4. What is reported to the owner instead (content gaps)
+- 3847: 5. How to write
+- 3896: 5a. Lessons from the practice pages
+- 3927: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3976: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3993: 6. Playbooks for the most common businesses
+- 4120: 7. Choosing the three options (automatic page builder only)
+- 4144: 8. Photos, video and the tools
+- 4375: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4445: 9. The scroll sections: what the practice pages become
+- 4481: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3467,7 +3467,8 @@ is asked of a site published before 22 Nov 2026.
      `- motion:` line. It extends 3al.5 (start, midpoint and end of each scroll-tied effect) to every moment that line
      names: the opening's arrival, the signature moving, any timed event.
    - Each moment is drawn as its start, midpoint and end, in code, with the real photos (`gen/board/moments/`), the
-     same way record.mjs's burst sheets show the built site. The plan's judges get them beside the page plan and say
+     same way record.mjs's burst sheets show the built site: `node scripts/moment-frames.mjs <sketch url>
+     gen/board/moments/<name> --at 0,650,1300` holds the CSS motion at each time and writes the three side by side. The plan's judges get them beside the page plan and say
      whether each reads as an event or as a widget; a moment that reads as a widget is redrawn before it is built.
    - The newest `## Page plan on paper` part of gen/board/judged.md has a `Moments:` line naming the pictures.
    - Why: Clean Plus's plan card and map passed as still pictures, then were judged "a widget, not an event" for three

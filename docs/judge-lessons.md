@@ -13,12 +13,12 @@ The top 8 go to the ideas writer, the page-plan judges (`--brief-plan`) and CONC
    Raised in 19 judgings on 4 sites (bawk-bawk, rendrly, boxed-israel, clean-plus); when answered: +0.13 over 6.
 2. **signature-big**: The one idea only this business has (the map, the board, the platter, the ribbon) is built at least half the screen wide and given its own screen, never a small widget.
    Raised in 13 judgings on 2 sites (bawk-bawk, clean-plus); when answered: +0.01 over 5.
-3. **one-scene-opening**: The first screen is one scene: the words sit straight on the picture with no panels or stacked boxes, the headline is huge and overlaps the product, and one event shows in a still.
-   Raised in 10 judgings on 4 sites (bawk-bawk, rendrly, boxed-israel, clean-plus); when answered: +0.11 over 4.
-4. **type-scale**: The type scale is set before building: the headline at least twice the section headings, section headings in two sizes, prices and numbers as big type moments.
-   Raised in 8 judgings on 5 sites (bawk-bawk, cakes-by-tova, rendrly, boxed-israel, clean-plus); when answered: +0.02 over 6.
-5. **one-big-thing**: Each middle section is built around one oversized object or photo that bleeds off the edge or breaks its frame; never a row of equal cards or the same photo-beside-words template twice in a row (menus go in as a plain list).
-   Raised in 8 judgings on 4 sites (bawk-bawk, cakes-by-tova, rendrly, clean-plus); when answered: +0.03 over 5.
+3. **one-big-thing**: Each middle section is built around one oversized object or photo that bleeds off the edge or breaks its frame; never a row of equal cards or the same photo-beside-words template twice in a row (menus go in as a plain list).
+   Raised in 12 judgings on 4 sites (bawk-bawk, cakes-by-tova, rendrly, clean-plus); when answered: +0.03 over 5.
+4. **one-scene-opening**: The first screen is one scene: the words sit straight on the picture with no panels or stacked boxes, the headline is huge and overlaps the product, and one event shows in a still.
+   Raised in 11 judgings on 4 sites (bawk-bawk, rendrly, boxed-israel, clean-plus); when answered: +0.09 over 5.
+5. **type-scale**: The type scale is set before building: the headline at least twice the section headings, section headings in two sizes, prices and numbers as big type moments.
+   Raised in 9 judgings on 5 sites (bawk-bawk, cakes-by-tova, rendrly, boxed-israel, clean-plus); when answered: +0.02 over 7.
 6. **strong-close**: The page ends as strongly as it opens: a full-bleed photo pause before the end, a close as big as the opening, and no hard colour cut between sections.
    Raised in 6 judgings on 3 sites (bawk-bawk, rendrly, clean-plus); when answered: +0.06 over 4.
 7. **colour-blocks**: Colour comes in whole blocks and grounds taken from the product, not one accent on a pale ground.

@@ -1413,7 +1413,7 @@ Full text: reference/full-rules.md section 3aj. Not asked of a site published be
 34. Each option on the board shows the judges' notes beside it; `- judges want: <option>:` lines before Tzvi's pick
     (check-concept, Wants). (32 to 34: Tzvi, 29 Nov 2026, from 52 judgings of five sites.)
 35. Every moment the `- motion:` line names (arrival, signature moving) is drawn as start, midpoint and end pictures
-    in gen/board/moments/ and judged with the page plan on paper; `Moments:` line (check-concept). (Tzvi, 29 Nov 2026.)
+    in gen/board/moments/ (moment-frames.mjs) and judged with the page plan on paper; `Moments:` line (check-concept). (Tzvi, 29 Nov 2026.)
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
 

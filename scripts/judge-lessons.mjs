@@ -116,7 +116,18 @@ if (self) {
   const a = process.argv.slice(2);
   if (a[0] === '--add') {
     if (!a[1] || !fs.existsSync(a[1])) { console.error('usage: node scripts/judge-lessons.mjs --add <build-folder>'); process.exit(2); }
-    console.log(`${path.basename(path.resolve(a[1]))}: ${add(a[1])} judgings logged`);
+    const site = path.basename(path.resolve(a[1]));
+    console.log(`${site}: ${add(a[1])} judgings logged`);
+    // each of this site's note lines no theme recognises, so it is sorted the same day (Tzvi, 29 Nov 2026: Clean
+    // Plus's "widget" and "empty room" matched nothing until added by hand)
+    const th = themes(), lines = [...new Set(readLog().filter((r) => r.site === site)
+      .flatMap((r) => r.notes.replace(/\n(?![-*]\s|[A-Z])/g, ' ').split(/\n|(?<=[.!?])\s+(?=[A-Z])/))
+      .map((l) => l.replace(/^[-*\s]+/, '').trim())
+      // the builder's own lines (what changed, what the judges were given) are not judges' notes
+      .filter((l) => l.length > 40 && !/^(Remember|Rated|Decision|Two fresh|One fresh|Changed|Fixed|After|Judge \d+ saw|The first|A new|The opening)\b/i.test(l)
+        && !/credits?\)|\bfixed\b|pushed|not counted/i.test(l) && !th.some((t) => hits(t, l))))];
+    if (lines.length) console.log(`\n${lines.length} note lines match no theme: add their words to a theme in docs/judge-themes.json, or a new theme, then run again:\n`
+      + lines.slice(0, 25).map((l) => `- ${l.slice(0, 200)}`).join('\n') + (lines.length > 25 ? `\n(and ${lines.length - 25} more)` : ''));
   }
   if (a[0] === '--brief-plan') {
     console.log(`${JUDGE_BRIEF}

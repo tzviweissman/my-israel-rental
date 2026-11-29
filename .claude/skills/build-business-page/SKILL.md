@@ -210,7 +210,7 @@ Prices are read with `get_cost` at the time, never from memory.
    The grey-box page uses the owner's real photos wherever they will be used, grey only for pictures still to be
    made, and its two judges get `node scripts/judge-lessons.mjs --brief-plan` (`## Page plan on paper`, §3aj.33); a
    section that misses a lesson is redrawn before building. Every moment the `- motion:` line names (the arrival,
-   the signature moving) goes to those judges as start, midpoint and end pictures (`gen/board/moments/`, a
+   the signature moving) goes to those judges as start, midpoint and end pictures (`node scripts/moment-frames.mjs` into `gen/board/moments/`, a
    `Moments:` line, §3aj.35); one that reads as a widget, not an event, is redrawn before building.
    Two fresh judges score the grey-box page (told which part is the showpiece) before Tzvi sees it; under 4 is
    fixed and judged again (§3aj.10, `gen/board/judged.md`, its newest judging 4 or more). Every structure note (two things fighting for the eye, small or alike cards, an empty area, a hard cut, a showpiece too small) is fixed here, in grey boxes, and listed as `- fixed: <note>: <change>`; only finish notes wait for the pictures (3aj.16). Write CONCEPT.md's `- thread:` line: the signature idea and at least two places it comes back small, a divider, the steps line, a footer rule (3aj.15). A site whose order goes out on WhatsApp uses the kit's WhatsApp phone (`.waphone`, `waPhone(el).set(lines)`), never a lone bubble.
