@@ -25,9 +25,13 @@ for (const c of commits) {
   let tree;
   try { tree = git(['merge-tree', '--write-tree', `--merge-base=${c}^`, base, c]); }
   catch (e) { console.log(`CONFLICT putting ${c} on main:\n${e.stdout}`); process.exit(1); }
+  // a commit whose change main already has would land empty (twice on 29 Nov 2026, after a refused commit)
+  if (tree.split('\n')[0] === git(['rev-parse', `${base}^{tree}`])) { console.log(`${c} changes nothing main does not already have: skipped`); continue; }
   base = git(['commit-tree', tree.split('\n')[0], '-p', base], git(['log', '-1', '--format=%B', c]));
   console.log(`${c} -> ${base.slice(0, 8)}`);
 }
+
+if (base === start) { console.log('Nothing new to push: main already has every change. Did the commit go through?'); process.exit(1); }
 
 const dir = mkdtempSync(join(tmpdir(), 'push-onto-main-'));
 const changed = git(['diff', '--name-only', '--diff-filter=AM', start, base]).split('\n').filter(Boolean);
