@@ -58,6 +58,8 @@ Scale: 5 one of the most striking sites of its kind anywhere; 4 clearly professi
 references; 3 a decent but forgettable small-business site. Be strict; compare directly with the references.
 Answer with one line first, exactly:
 Judge: layout N, light N, colour N, type N, detail N, motion N, wow N
+then one line "Alike: <the two sections that look most alike, and why>" (a page that repeats one shot or layout is
+never above 3.5 for layout or wow),
 then up to 5 short bullets: what would most make the site more striking, naming the screen, and last one line
 "To a 5:" naming the one or two changes that would make it one of the most striking sites of its kind.
 Last, one line exactly: Remember: <what a visitor would tell a friend about the FIRST screen, in under ten words>,
