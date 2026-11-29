@@ -30,36 +30,36 @@ Sections (line each starts on; read with that offset):
 - 2035: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
 - 2119: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
 - 2236: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 2330: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 2355: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 2395: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 2688: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
-- 2715: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
-- 2783: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
-- 2800: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2846: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
-- 2869: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2902: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2951: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 3035: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 3087: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3478: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3518: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3616: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3691: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3775: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3826: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3838: 4. What is reported to the owner instead (content gaps)
-- 3847: 5. How to write
-- 3896: 5a. Lessons from the practice pages
-- 3927: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3976: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3993: 6. Playbooks for the most common businesses
-- 4120: 7. Choosing the three options (automatic page builder only)
-- 4144: 8. Photos, video and the tools
-- 4375: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4445: 9. The scroll sections: what the practice pages become
-- 4481: 10. Open decisions (need Tzvi)
+- 2332: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 2357: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 2397: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 2690: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
+- 2717: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
+- 2785: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
+- 2802: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
+- 2848: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
+- 2871: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2904: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2953: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 3037: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 3089: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3480: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3520: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3618: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3693: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3777: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3828: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3840: 4. What is reported to the owner instead (content gaps)
+- 3849: 5. How to write
+- 3898: 5a. Lessons from the practice pages
+- 3929: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3978: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3995: 6. Playbooks for the most common businesses
+- 4122: 7. Choosing the three options (automatic page builder only)
+- 4146: 8. Photos, video and the tools
+- 4377: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4447: 9. The scroll sections: what the practice pages become
+- 4483: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2246,9 +2246,11 @@ picks from by what the business has. Items 5 and 6 are occasional touches. Item 
    the same as the item in the film and tiles. Two buttons turn it too. It loads after the page, and with
    no script or reduced motion it is their photo. The dots are 44 px to tap. ("Turn it over. Look
    closer.", video 3.)
-2. **Numbers that count.** A real number from the record (pieces in a box, years, minutes to deliver)
-   may count up once when it is reached, ending on the exact figure; the figure is in the page's text, so
-   with no script or reduced motion it simply shows. Never a number we made up or rounded. (Video 3.)
+2. **Numbers that count.** A real number the business wants to impress with (five-star ratings, clients
+   served, years, pieces in a box, minutes to deliver) may count up once when it is reached, ending on the
+   exact figure; the figure is in the page's text, so with no script or reduced motion it simply shows.
+   Never a number we made up or rounded, and never a price, least of all one on the high side: a price
+   does not count up (Tzvi, 29 Nov 2026, Clean Plus). (Video 3.)
 3. **Tabs that change one panel in place.** For sizes or packages, tabs change the picture, price and
    facts in one panel that does not move (3s.27). (Video 3.)
 4. **Choices side by side.** Where the owner has two or more sizes or packages, each is a card with its

@@ -133,7 +133,9 @@ if (self) {
     console.log(`${JUDGE_BRIEF}
 
 This is a PLAN, judged before the site is built: each section is a rough layout with the owner's real photos where they
-will be used (grey only for pictures still to be made). Score it as if it were built as drawn. Our past judges asked for
+will be used (grey only for pictures still to be made). Score it as if it were built as drawn. A moment that moves is
+given as three pictures side by side, its start, its midpoint and its end (scripts/moment-frames.mjs): judge the motion from
+those, and say so if a moment has no such picture, because then it cannot be judged. Our past judges asked for
 these most often; after your bullets, add one line per section: "<section>: misses <lesson ids>" or "<section>: ok".
 ${top().map((t) => `- ${t.id}: ${t.rule}`).join('\n')}`);
   } else if (a[0] === '--top') {
