@@ -43,23 +43,23 @@ Sections (line each starts on; read with that offset):
 - 2951: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 3035: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 3087: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3465: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3505: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3603: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3678: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3762: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3813: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3825: 4. What is reported to the owner instead (content gaps)
-- 3834: 5. How to write
-- 3883: 5a. Lessons from the practice pages
-- 3914: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3963: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3980: 6. Playbooks for the most common businesses
-- 4107: 7. Choosing the three options (automatic page builder only)
-- 4131: 8. Photos, video and the tools
-- 4362: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4432: 9. The scroll sections: what the practice pages become
-- 4468: 10. Open decisions (need Tzvi)
+- 3477: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3517: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3615: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3690: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3774: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3825: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3837: 4. What is reported to the owner instead (content gaps)
+- 3846: 5. How to write
+- 3895: 5a. Lessons from the practice pages
+- 3926: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3975: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3992: 6. Playbooks for the most common businesses
+- 4119: 7. Choosing the three options (automatic page builder only)
+- 4143: 8. Photos, video and the tools
+- 4374: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4444: 9. The scroll sections: what the practice pages become
+- 4480: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3461,6 +3461,18 @@ is asked of a site published before 22 Nov 2026.
    - Why: on three of four judged sites the judges later asked to change what Tzvi had picked, the opening each time
      (Bawk Bawk, Clean Plus, Rendrly), and the build stopped to ask him after the site was made.
    - Checked by `scripts/check-concept.mjs` (Wants), once his pick is quoted.
+
+35. **Every planned moment is judged on paper as three pictures** (Tzvi, 29 Nov 2026: "Yes add them", after Clean Plus's round 3).
+   - When: phase 5, with 3aj.33's page plan on paper, every site started from 29 Nov 2026 whose CONCEPT.md has a
+     `- motion:` line. It extends 3al.5 (start, midpoint and end of each scroll-tied effect) to every moment that line
+     names: the opening's arrival, the signature moving, any timed event.
+   - Each moment is drawn as its start, midpoint and end, in code, with the real photos (`gen/board/moments/`), the
+     same way record.mjs's burst sheets show the built site. The plan's judges get them beside the page plan and say
+     whether each reads as an event or as a widget; a moment that reads as a widget is redrawn before it is built.
+   - The newest `## Page plan on paper` part of gen/board/judged.md has a `Moments:` line naming the pictures.
+   - Why: Clean Plus's plan card and map passed as still pictures, then were judged "a widget, not an event" for three
+     built rounds; the motion was only judged once it was built, and its rounds were spent finding that out.
+   - Checked by `scripts/check-concept.mjs` (Moments).
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
 

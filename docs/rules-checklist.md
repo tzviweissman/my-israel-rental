@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 192: 3. Sections and worlds
-- 337: 4. Photos and media
-- 368: 5. Prices and savings
-- 391: 6. Order and booking flow
-- 418: 7. Motion
-- 450: 8. Phone
-- 465: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 472: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 483: 9. Finish
-- 488: Retired
+- 338: 4. Photos and media
+- 369: 5. Prices and savings
+- 392: 6. Order and booking flow
+- 419: 7. Motion
+- 451: 8. Phone
+- 466: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 473: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 484: 9. Finish
+- 489: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -299,6 +299,7 @@ R3aj.31 | A service business with no photos of its own had a photo plan whose fi
 R3aj.32 | The playbook's top lessons went to the ideas writer, CONCEPT.md answers each with a - lesson <id>: line, and the site's judgings were logged with judge-lessons.mjs --add | 3aj.32 | script: `node scripts/check-concept.mjs <build>` (Lessons)
 R3aj.33 | The page plan, with the owner's real photos, was judged on paper by two fresh judges given judge-lessons.mjs --brief-plan before it was built | 3aj.33 | script: `node scripts/check-concept.mjs <build>` (Plan)
 R3aj.34 | Each option shown to Tzvi carried the judges' notes beside it, in - judges want: lines written before his pick | 3aj.34 | script: `node scripts/check-concept.mjs <build>` (Wants)
+R3aj.35 | Every moment the - motion: line names was drawn as start, midpoint and end pictures and judged with the page plan on paper | 3aj.35 | script: `node scripts/check-concept.mjs <build>` (Moments)
 R3ak.1 | A choice (3ai.2): when picked, live art drawn in code behind the words is seeded from the business's name, uses only the site's colours, bends round the pointer on mouse devices only, has fewer lines on a phone, holds still under reduced motion, is aria-hidden and is never on the product photo, prices or order form; n/a when not picked | 3ak.1, 3ai | LOOK: laptop and phone, reduced motion on, plus script: readable for the words over it
 R3al.1 | Each clip's end still (made first: R3aa.27) names in its prompt the room for the words; a clip where only light, smoke or steam moves says "static locked-off camera, nothing moves except the light" | 3al.1 | LOOK: each clip's end still and its prompt in the brief; n/a with no film when:film
 R3al.2 | The scroll film lands softly: the playback rate eases down onto a sharp resting frame with no motion blur, never a hard stop or a pause that reads as a freeze | 3al.2 | LOOK: the opening scrolled to its end, laptop and phone, the frame it holds; n/a with no film when:film

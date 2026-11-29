@@ -3824,6 +3824,16 @@
    "status": "built"
   },
   {
+   "id": "R3aj.35",
+   "rule": "Every planned moment is drawn as start, midpoint and end pictures and judged with the page plan on paper",
+   "how": [
+    "EYE"
+   ],
+   "built_by": "Phase 5: gen/board/moments/, Moments: line in gen/board/judged.md",
+   "confirmed_by": "node scripts/check-concept.mjs <build> (Moments)",
+   "status": "built"
+  },
+  {
    "id": "R3aj.17",
    "rule": "Each first screen's photo on a plain ground is checked for a direction of light (ground spread); an EVEN one is re-lit or kept even with the reason",
    "how": [

@@ -41,17 +41,17 @@ Sections (line each starts on; read with that offset):
 - 1301: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
 - 1317: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
 - 1331: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1416: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1429: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1451: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1473: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1496: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1513: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1520: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1528: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1561: 5a. Design and story (from rules 5a, 5b and 8)
-- 1591: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1614: 3a. (cont.) Look through it, fix it, then show it
+- 1418: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1431: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1453: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1475: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1498: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1515: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1522: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1530: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1563: 5a. Design and story (from rules 5a, 5b and 8)
+- 1593: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1616: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1412,6 +1412,8 @@ Full text: reference/full-rules.md section 3aj. Not asked of a site published be
     a lesson is redrawn before building (`## Page plan on paper`, check-concept, Plan).
 34. Each option on the board shows the judges' notes beside it; `- judges want: <option>:` lines before Tzvi's pick
     (check-concept, Wants). (32 to 34: Tzvi, 29 Nov 2026, from 52 judgings of five sites.)
+35. Every moment the `- motion:` line names (arrival, signature moving) is drawn as start, midpoint and end pictures
+    in gen/board/moments/ and judged with the page plan on paper; `Moments:` line (check-concept). (Tzvi, 29 Nov 2026.)
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
 

@@ -215,6 +215,14 @@ export function checkConcept(dir) {
     const plan = [...jt.matchAll(/^##\s*Page plan on paper\b[^\n]*\n([\s\S]*?)(?=^##\s|(?![\s\S]))/gim)].map((m) => m[1]);
     if (!plan.length) problems.push('Plan: gen/board/judged.md has no "## Page plan on paper, <date>" part: two fresh judges given judge-lessons.mjs --brief-plan score the page plan, the owner\'s real photos in it, before it is built (3aj.33)');
     else if ((plan[plan.length - 1].match(/^\s*[-*]?\s*Judge\s*\d*\s*:/gim) || []).length < 2) problems.push('Plan: the newest "## Page plan on paper" part has fewer than two "Judge N:" lines (3aj.33)');
+    // each moment of the - motion: line went to those judges as start, midpoint and end pictures (3aj.35)
+    else if (!newer.has('R3aj.35') && /^\s*[-*]\s*motion\s*:/im.test(s)) {
+      const m = /^\s*[-*]?\s*Moments\s*:(.*)$/im.exec(plan[plan.length - 1]);
+      const files = m ? m[1].split(/[\s,;]+/).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)) : [];
+      const gone = files.filter((f) => !fs.existsSync(path.join(dir, f)));
+      if (files.length < 3) problems.push('Moments: the newest "## Page plan on paper" part has no "Moments: <start> <midpoint> <end> ..." line: every moment the - motion: line names (the opening\'s arrival, the signature moving) is drawn as three pictures and given to the plan\'s judges (3aj.35)');
+      else if (gone.length) problems.push(`Moments: ${gone.join(', ')} not found in the build folder (3aj.35)`);
+    }
   }
   if (!before && !newer.has('R3aj.34') && /^\s*[-*]\s*first screens\s*:.*["“][^"”]+["”]/im.test(s)) {
     // Tzvi picks knowing what the judges would still change in each option
