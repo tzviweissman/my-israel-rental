@@ -6605,6 +6605,7 @@ const en = {
         deal: 'Advertise a special deal',
         dealHow: 'A card on your site with your deal, until the day you choose.',
         dealOn: 'On your site now: {{title}}',
+        dealEnded: 'Its last day has passed, so it is off your site: {{title}}',
         dealBtn: 'Add a deal',
         dealEdit: 'Change the deal',
         dealClose: 'Close',
