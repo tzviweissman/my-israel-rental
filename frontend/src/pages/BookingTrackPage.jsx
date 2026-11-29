@@ -19,6 +19,7 @@ import AddToCalendar from '../components/bookings/AddToCalendar';
 import PayLinks from '../components/forms/PayLinks';
 import { money } from '../utils/currency';
 import WhatsAppAboutThis from '../components/marketplace/WhatsAppAboutThis';
+import RemindNextYear from '../components/forms/RemindNextYear';
 
 const REFRESH_MS = 30_000;
 
@@ -159,6 +160,7 @@ export default function BookingTrackPage() {
 
         <ChangeBooking token={token} data={data} onChanged={load} />
 
+        {['accepted', 'completed'].includes(data.status) && <RemindNextYear kind="booking" token={token} />}
         {reviewsOn && data.status === 'completed' && (
           <section className="mt-4 rounded-2xl border bg-white p-4 text-center" style={{ borderColor: 'var(--brand-border)' }} data-testid="booking-track-review">
             <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>{t('bookingTrack.reviewAsk', 'How did it go?')}</p>

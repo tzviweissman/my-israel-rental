@@ -7011,6 +7011,20 @@ const he = {
         until: "להזמין עד {{d}}",
       },
       // "Order again" (17 Oct 2026).
+      // "Remind me next time" (29 Nov 2026, occasion_reminders.py).
+      remindNext: {
+        formBody: "לא חובה. זה לכבוד יום שחוזר כל שנה? שבוע לפני הפעם הבאה נשלח לך הודעה אחת להזמין שוב.",
+        holidaySoon: "{{name}} ב־{{date}}.",
+        holidaySend: "לשלוח משהו",
+        title: "להזכיר לי בפעם הבאה",
+        body: "לכבוד מה זה היה? שבוע לפני שזה מגיע שוב, נשלח לך הודעה אחת להזמין שוב.",
+        day: "התאריך",
+        who: "למי זה (לא חובה)",
+        save: "להזכיר לי",
+        saved: "נקבע. נזכיר לך שבוע לפני {{date}}.",
+        failed: "זה לא נשמר. אפשר לנסות שוב.",
+        o: { birthday: "יום הולדת", anniversary: "יום נישואין", other: "יום אחר", rosh_hashana: "ראש השנה", chanukah: "חנוכה", purim: "פורים", pesach: "פסח", shavuot: "שבועות", sukkot: "סוכות" },
+      },
       reorder: {
         button: "להזמין שוב",
       },

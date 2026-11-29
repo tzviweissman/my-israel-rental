@@ -20,6 +20,7 @@ import ShabbatClosedBar from '../components/marketplace/ShabbatClosedBar';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { parseItems } from '../utils/storeBasket';
 import BirthdayInput, { birthdayOrNull } from '../components/forms/BirthdayInput';
+import RemindNextYear from '../components/forms/RemindNextYear';
 import RestockNotify from '../components/forms/RestockNotify';
 import GoesWith from '../components/forms/GoesWith';
 
@@ -92,6 +93,7 @@ export default function OrderPage() {
   const [phone, setPhone] = useState(user?.whatsapp_number || user?.phone || '');
   const [email, setEmail] = useState(user?.email || '');
   const [birthday, setBirthday] = useState('');
+  const [remind, setRemind] = useState(null);
   // ?table=5 from a table's QR code (backend tables.py): an order for now,
   // served at the table, no phone or date asked.
   const tableParam = parseInt(params.get('table') || '', 10);
@@ -318,6 +320,7 @@ export default function OrderPage() {
         answers,
         discount_code: code && !(freeCode && fulfilment !== 'delivery') ? code.code : null,
         birthday: data.business.birthday_on ? birthdayOrNull(birthday) : null,
+        remind: table ? null : remind,
         lang: lang === 'he' ? 'he' : 'en',
       };
       const { data: res } = await axios.post(`${API}/marketplace/order-form/${gigId}/orders`, body, token ? { headers: { Authorization: `Bearer ${token}` } } : {});
@@ -669,6 +672,7 @@ export default function OrderPage() {
           {data.business.birthday_on && (
             <BirthdayInput value={birthday} onChange={setBirthday} businessName={bizName} testid="order-birthday" />
           )}
+          {!table && <RemindNextYear onChange={setRemind} />}
           <div>
             <label className={label} style={labelStyle} htmlFor="order-notes">{t('orders.notes', 'Notes')} · {t('orders.optional', 'optional')}</label>
             <input id="order-notes" value={notes} onChange={(e) => setNotes(e.target.value)} dir="auto" className={input} style={inputStyle} placeholder={t('orders.notesPh', '"No nuts", "leave with the neighbour"')} aria-describedby="order-notes-hint" data-testid="order-notes" />

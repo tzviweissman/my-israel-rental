@@ -29,6 +29,7 @@ from utils.page_upgrade import has_page_upgrade
 from .shabbat import public_view as shabbat_public_view
 from utils.rate_limit import check_rate
 from routes.deps import db, logger, optional_user, verify_token
+from routes.marketplace.occasion_reminders import holiday_soon
 from utils.bg_tasks import spawn
 from utils import highlights as hl
 from utils.translate import detect_lang, translate_marketing
@@ -1193,6 +1194,9 @@ async def public_business(
         # Gift cards on sale: the page shows a Gift cards button (gift_cards.py).
         "gift_cards_on": bool((biz.get("gift_card_settings") or {}).get("on")),
         "categories": biz.get("categories") or [],
+        # Food, gift and flower businesses: the next holiday within three weeks, for the
+        # "send one for Chanukah" line (occasion_reminders.holiday_soon). Automatic, nothing to set up.
+        "holiday_soon": holiday_soon() if food else None,
         "areas": biz.get("areas") or [],
         "serves_nationwide": bool(biz.get("serves_nationwide")),
         # M5 — verification belongs to the BUSINESS. Verifying that

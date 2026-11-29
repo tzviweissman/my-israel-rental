@@ -335,6 +335,9 @@ async def startup_tasks() -> None:
     # "Time to book again" (appointment_extras.py).
     from routes.marketplace.appointment_extras import rebook_loop
     asyncio.create_task(rebook_loop())
+    # "Remind me next year" for an occasion (occasion_reminders.py).
+    from routes.marketplace.occasion_reminders import occasion_reminders_loop
+    asyncio.create_task(occasion_reminders_loop())
     # Day-before reminders for tours and workshops (sessions.py).
     from routes.marketplace.sessions import session_reminders_loop
     asyncio.create_task(session_reminders_loop())

@@ -22,6 +22,7 @@ import { Loader2, ClipboardList, Bike, Store as StoreIcon, Clock, MapPin, Truck,
 import { API } from '../lib/apiBase';
 import { money } from '../utils/currency';
 import ReferralCard from '../components/forms/ReferralCard';
+import RemindNextYear from '../components/forms/RemindNextYear';
 import WhatsAppAboutThis from '../components/marketplace/WhatsAppAboutThis';
 import OrderSteps from '../components/orders/OrderSteps';
 import OrderJourney from '../components/orders/OrderJourney';
@@ -218,6 +219,8 @@ export default function OrderTrackPage() {
             <RotateCcw size={15} aria-hidden="true" /> {t('reorder.button', 'Order again')}
           </a>
         )}
+
+        {!data.table && !['cancelled', 'failed'].includes(data.status) && <RemindNextYear kind="order" token={token} />}
 
         {reviewsOn && data.status === 'done' && (
           <section className="mt-4 rounded-2xl border bg-white p-4 text-center" style={{ borderColor: 'var(--brand-border)' }} data-testid="track-review">
