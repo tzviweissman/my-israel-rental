@@ -35,11 +35,12 @@ for (const [w, h] of sizes) {
   for (let i = 0; i <= stops; i++) {
     await p.evaluate((y) => scrollTo(0, y), stops ? Math.round((max * i) / stops) : 0);
     await p.waitForTimeout(700);
-    // let entrance animations and fades finish first (up to 3 s, endless loops ignored): measuring mid fade-in called
+    // let entrance animations and fades finish first (up to 6 s, endless loops ignored; 3 s caught the last names of
+    // Clean Plus's map mid-reveal, a 5 s stagger, as white on the pale map, 29 Nov 2026): measuring mid fade-in called
     // Chicken Munch's MUNCH letters, its Kosher sticker and its menu lines faint when they were not (26 Oct 2026)
     await p.evaluate(() => Promise.race([
       Promise.all(document.getAnimations().filter((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming?.().endTime)).map((a) => a.finished.catch(() => {}))),
-      new Promise((r) => setTimeout(r, 3000)),
+      new Promise((r) => setTimeout(r, 6000)),
     ]));
     // one look at every line: its size, colour and the worst pixels behind it
     const measure = async () => {
@@ -105,9 +106,13 @@ for (const [w, h] of sizes) {
     });
     if (!items.length) return { items, res: [] };
     await p.addStyleTag({ content: '* { color: transparent !important; text-shadow: none !important; caret-color: transparent !important; } svg text { fill: transparent !important; }' });
+    // SVG text is hidden inline too: a page's own stronger rule (Clean Plus's lit map name, `.jmap text.sl.here { fill:
+    // gold !important }`) beat the sheet, so the name stayed in the background picture and measured 1.1:1 against itself
+    await p.evaluate(() => document.querySelectorAll('svg text, svg tspan').forEach((t) => { t.dataset.rdFill = t.style.getPropertyValue('fill') + '|' + t.style.getPropertyPriority('fill'); t.style.setProperty('fill', 'transparent', 'important'); t.style.setProperty('stroke', 'transparent', 'important'); }));
     await p.waitForTimeout(150);
     const bg = (await p.screenshot()).toString('base64');
     await p.evaluate(() => document.querySelectorAll('style').forEach((s) => { if (s.textContent.includes('color: transparent !important')) s.remove(); }));
+    await p.evaluate(() => document.querySelectorAll('[data-rd-fill]').forEach((t) => { const [v, pr] = t.dataset.rdFill.split('|'); t.style.removeProperty('stroke'); if (v) t.style.setProperty('fill', v, pr); else t.style.removeProperty('fill'); delete t.dataset.rdFill; }));
     // contrast of each line against the worst pixels behind it, worked out in the page
     const res = await p.evaluate(async ({ bg, items }) => {
       const img = new Image(); img.src = 'data:image/png;base64,' + bg; await img.decode();
