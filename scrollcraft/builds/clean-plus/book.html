@@ -13,7 +13,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700;800&text=%E2%82%AA&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="no-js" data-page="book">
@@ -38,6 +37,7 @@
         <div class="card ostep" data-s="1">
           <h2>Your plan</h2>
           <div id="w-kind"><p class="f" id="kind-l">What kind of clean?</p><div class="opts" role="radiogroup" aria-labelledby="kind-l"><label class="opt"><input type="radio" name="kind" value="regular"><span class="box">Regular visits</span></label><label class="opt"><input type="radio" name="kind" value="deep"><span class="box">Deep cleaning</span></label><label class="opt"><input type="radio" name="kind" value="once"><span class="box">One-time cleaning</span></label><label class="opt"><input type="radio" name="kind" value="other"><span class="box">Something else</span></label></div><p class="err" id="e-kind"></p></div>
+          <div id="w-len" class="keep"><p class="f" id="len-l">How long?</p><div class="opts" role="radiogroup" aria-labelledby="len-l"><label class="opt"><input type="radio" name="len" value="4"><span class="box">4 hours, <span class="sym">₪</span>325</span></label><label class="opt"><input type="radio" name="len" value="2"><span class="box">2 hours, we send the price on WhatsApp</span></label></div></div>
           <div id="w-often" class="keep"><p class="f" id="often-l">How often?</p><div class="opts" role="radiogroup" aria-labelledby="often-l"><label class="opt"><input type="radio" name="often" value="week"><span class="box">Every week</span></label><label class="opt"><input type="radio" name="often" value="2weeks"><span class="box">Every two weeks</span></label></div><p class="err" id="e-often"></p></div>
           <div id="w-extra"><p class="f" id="extra-l">Anything to add? (optional)</p><div class="opts" role="group" aria-labelledby="extra-l"><label class="opt"><input type="checkbox" name="extra" value="same"><span class="box">The same cleaner each visit</span></label><label class="opt"><input type="checkbox" name="extra" value="sup"><span class="box">Bring equipment and supplies</span></label></div></div>
         </div>
@@ -45,7 +45,7 @@
           <h2>When and where</h2>
           <div id="w-wday" class="keep"><p class="f" id="wday-l">Which day of the week?</p><div class="opts" role="radiogroup" aria-labelledby="wday-l"><label class="opt"><input type="radio" name="wday" value="sun"><span class="box">Sunday</span></label><label class="opt"><input type="radio" name="wday" value="mon"><span class="box">Monday</span></label><label class="opt"><input type="radio" name="wday" value="tue"><span class="box">Tuesday</span></label><label class="opt"><input type="radio" name="wday" value="wed"><span class="box">Wednesday</span></label><label class="opt"><input type="radio" name="wday" value="thu"><span class="box">Thursday</span></label><label class="opt"><input type="radio" name="wday" value="fri"><span class="box">Friday</span></label><label class="opt"><input type="radio" name="wday" value="any"><span class="box">Any day</span></label></div><p class="err" id="e-wday"></p></div>
           <div id="w-day"><label class="f" for="day" id="day-l">The first day you would like</label><input class="fld" id="day" name="day" type="date"><p class="err" id="e-day"></p></div>
-          <div id="w-part"><p class="f" id="part-l">Start time (the visit is 4 hours)</p><div class="opts" role="radiogroup" aria-labelledby="part-l"><label class="opt"><input type="radio" name="part" value="09:00"><span class="box">9:00</span></label><label class="opt"><input type="radio" name="part" value="10:30"><span class="box">10:30</span></label><label class="opt"><input type="radio" name="part" value="12:00"><span class="box">12:00</span></label></div><p class="err" id="e-part"></p></div>
+          <div id="w-part"><p class="f" id="part-l">Start time<span class="only-reg"> (the visit is <span id="len-h">4 hours</span>)</span></p><div class="opts" role="radiogroup" aria-labelledby="part-l"><label class="opt"><input type="radio" name="part" value="09:00"><span class="box">9:00</span></label><label class="opt"><input type="radio" name="part" value="10:30"><span class="box">10:30</span></label><label class="opt"><input type="radio" name="part" value="12:00"><span class="box">12:00</span></label><label class="opt"><input type="radio" name="part" value="13:30"><span class="box">13:30</span></label><label class="opt"><input type="radio" name="part" value="15:00"><span class="box">15:00</span></label></div><p class="err" id="e-part"></p></div>
           <div id="w-where"><label class="f" for="where">Your neighbourhood in Jerusalem</label><input class="fld" id="where" name="where" type="text" autocomplete="address-level3" maxlength="80" placeholder="For example Baka, Katamon, Ramot"><p class="err" id="e-where"></p></div>
         </div>
         <div class="card ostep" data-s="3" hidden>
@@ -62,7 +62,7 @@
         <ul class="lines" id="sum-lines"></ul>
         <p class="total" id="total-line">Weekly, 4 hours <b><span class="sym">₪</span>325 a visit</b></p>
         <p class="status" id="status" role="status" aria-live="polite"></p>
-        <button class="btn" id="send" type="submit"><span id="send-l">Continue to when and where</span></button>
+        <button class="btn" id="send" type="submit"><span id="send-l">Next: when and where</span></button>
         <button class="back" id="back" type="button" hidden>Back</button>
         <p class="note" id="send-note">Nothing to pay on this page.</p>
       </aside>
@@ -136,23 +136,27 @@
   if (location.search) history.replaceState(null, '', location.pathname);
   // the sensible choices made on purpose (3s.16): every week for regular visits, any time of day
   if (!pick('often')) set('often', 'week');
+  set('len', qs.get('len') === '2' ? '2' : '4');
   set('part', '09:00');
 
   var TAKEN = {};
   fetch(API + '/marketplace/gigs/' + GIG + '/taken-slots').then(function (r) { return r.ok ? r.json() : {}; }).then(function (t) { TAKEN = t || {}; drawTaken(); }).catch(function () {});
   function drawTaken() {
     var gone = TAKEN[v('day')] || [];
-    [].forEach.call(document.querySelectorAll('input[name=part]'), function (i) { var off = gone.indexOf(i.value) >= 0; i.disabled = off; i.closest('.opt').classList.toggle('gone', off); if (off && i.checked) i.checked = false; });
+    var four = !(regular() && pick('len') === '2'), late = ['13:30', '15:00'];
+    [].forEach.call(document.querySelectorAll('input[name=part]'), function (i) { i.closest('.opt').hidden = four && late.indexOf(i.value) >= 0; if (i.closest('.opt').hidden && i.checked) i.checked = false; });
+    [].forEach.call(document.querySelectorAll('input[name=part]'), function (i) { if (i.closest('.opt').hidden) return; var off = gone.indexOf(i.value) >= 0; i.disabled = off; i.closest('.opt').classList.toggle('gone', off); if (off && i.checked) i.checked = false; });
   }
   $('day').addEventListener('change', drawTaken);
   function regular() { return pick('kind') === 'regular'; }
-  function weeklyPriced() { return regular() && pick('often') === 'week'; }
+  function hours() { return regular() && pick('len') === '2' ? '2 hours' : '4 hours'; }
+  function weeklyPriced() { return regular() && pick('often') === 'week' && pick('len') !== '2'; }
   function sentence() {
     var k = pick('kind'); if (!k) return '';
     var s, wd = pick('wday'), day = v('day');
     if (k === 'regular') {
       var o = pick('often') === '2weeks' ? 'Every other ' : 'Every ';
-      s = wd && wd !== 'any' ? o + NAMES[wd] + ', 4 hours' : (pick('often') === '2weeks' ? 'Every two weeks' : 'Every week') + ', 4 hours, any day that suits you';
+      s = wd && wd !== 'any' ? o + NAMES[wd] + ', ' + hours() : (pick('often') === '2weeks' ? 'Every two weeks' : 'Every week') + ', ' + hours() + ', any day that suits you';
       if (step > 1 && day) s += ', starting ' + nice(day);
     } else {
       s = k === 'deep' ? 'A deep clean' : k === 'once' ? 'A one-time clean' : 'A clean';
@@ -172,13 +176,15 @@
   }
   function update() {
     $('w-often').classList.toggle('on', regular());
+    $('w-len').classList.toggle('on', regular());
+    $('len-h').textContent = hours(); drawTaken();
     $('w-wday').classList.toggle('on', regular());
     $('day-l').textContent = regular() ? 'Starting from' : 'The day you would like';
     $('para').textContent = sentence() || 'Choose the kind of clean, and your plan is written here.';
     $('sum-lines').innerHTML = lines().map(function (l) { return '<li></li>'; }).join('');
     [].forEach.call($('sum-lines').children, function (li, i) { li.textContent = lines()[i]; });
     $('total-line').innerHTML = weeklyPriced() || !pick('kind') ? 'Weekly, 4 hours <b>₪' + PRICE + ' a visit</b>' : 'Your price <b>sent on WhatsApp</b>';
-    $('send-l').textContent = step === 1 ? 'Continue to when and where' : step === 2 ? 'Continue to your details' : (weeklyPriced() ? 'Send my plan, ₪' + PRICE + ' a visit' : 'Send my plan');
+    $('send-l').textContent = step === 1 ? 'Next: when and where' : step === 2 ? 'Continue to your details' : (weeklyPriced() ? 'Send my plan, ₪' + PRICE + ' a visit' : 'Send my plan');
     $('send-note').textContent = step === 3 ? 'Opens WhatsApp with your plan written out. Nothing to pay on this page.' : 'Nothing to pay on this page.';
     $('back').hidden = step === 1;
   }

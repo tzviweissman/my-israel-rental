@@ -14,13 +14,14 @@
   --r: 18px;
   /* one type scale and one spacing scale (rules 3x.13): every size on the site is one of these, nothing in between.
      Ratio 1.25 from a 17 px body; the display steps grow with the screen. */
-  --t-1: .875rem; --t0: 1.0625rem; --t1: 1.3125rem; --t2: 1.625rem; --t3: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+  --t-1: .9375rem; --t0: 1.125rem; --t1: 1.3125rem; --t2: 1.625rem; --t3: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
   --t4: clamp(2.1rem, 1.5rem + 3vw, 3.25rem); --t5: clamp(2.6rem, 1.6rem + 5vw, 4.75rem);
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
   --gutter: clamp(18px, 4vw, 44px); --bar-h: 64px; --top-h: 68px; --out: cubic-bezier(.2, .7, .2, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: clip; } body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; scroll-padding-bottom: 96px; }   /* a focused control never hides under the menu bar or the phone bar (rules 3aj.7, check-keyboard OBSCURED) */
+body { font-variant-numeric: tabular-nums; }   /* prices line up (rules 3aj.7, DIGITS) */
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 var(--t0)/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; }
 h1, h2, h3 { font-family: var(--font-head); margin: 0; line-height: 1.04; }
@@ -42,7 +43,7 @@ h1, h2, h3 { font-family: var(--font-head); margin: 0; line-height: 1.04; }
 /* built in (12 Nov 2026, rules as a blueprint): a hover and a press on every control, so no site ships without them;
    the site's own button effect below adds to these, never removes them */
 .btn:hover, .btn:focus-visible { filter: brightness(1.08); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--accent) 70%, transparent); }
-.btn:active, .btn-line:active, .menu-btn:active, button:active { transform: translateY(2px); }
+.btn:active, .btn-line:active, .menu-btn:active, button:active { transform: scale(.97); }   /* pressed: a slight shrink (3e.16b, Emil Kowalski) */
 .btn-line:hover, .btn-line:focus-visible { background: var(--ink); color: var(--ground); }
 .menu-btn:hover { border-color: var(--ink); }
 .btn, .btn-line, .menu-btn { min-height: 44px; }
@@ -200,7 +201,7 @@ a { color: var(--accent-deep); }
 .open-ph { position: absolute; inset: 0 0 auto 0; height: calc(100vh - var(--top-h)); height: calc(100svh - var(--top-h)); overflow: hidden; }
 .open-ph img, .open-ph picture { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* a soft white edge shade behind the words only (rules 5b.3, 3z.4) */
-.open-ph::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 58%; background: linear-gradient(90deg, rgba(255,255,255,.88), rgba(255,255,255,.6) 55%, rgba(255,255,255,0)); pointer-events: none; }
+.open-ph::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 66%; background: linear-gradient(90deg, rgba(255,255,255,.9), rgba(255,255,255,.72) 62%, rgba(255,255,255,0)); pointer-events: none; }
 .open-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); column-gap: var(--s8); }
 .hero { grid-column: 1; min-height: calc(100vh - var(--top-h)); min-height: calc(100svh - var(--top-h)); display: flex; flex-direction: column; justify-content: center; padding: var(--s5) 0; }
 .hero h1 { font-size: var(--t5); line-height: 1.02; margin: 0; }
@@ -234,15 +235,15 @@ a { color: var(--accent-deep); }
 .day:hover:not(:disabled) { border-color: var(--accent); background: var(--surface); }
 .day:active:not(:disabled) { transform: scale(.97); }
 .day:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
-.day.past { cursor: default; background: #F6F7FA; color: #6B7183; border-style: dashed; }
+.day.past { cursor: default; background: #F6F7FA; color: #5A6073; border-style: dashed; }
 .visit { position: absolute; left: 3px; right: 3px; bottom: 3px; height: 26px; border-radius: 7px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font: 700 var(--t-1)/1 var(--font-body); font-size: .75rem; letter-spacing: -.01em; white-space: nowrap; overflow: visible; transition: transform 320ms var(--out), opacity 220ms var(--out); }
 .board.live .visit { opacity: 0; transform: translateY(-14px) scale(.9); }
 .board.live .visit.in { opacity: 1; transform: none; }
 .board.live .visit.off { opacity: 0; transform: translateY(-10px); }
 /* the booked mark (touch, CP-X2): the flyer's gold sparkle in its job */
-.booked { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; background: var(--gold); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); transform: scale(0); transition: transform 260ms var(--out) 180ms; }
+.booked { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; background: var(--gold); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); transform: scale(.9); opacity: 0; transition: transform 260ms var(--out) 180ms, opacity 200ms var(--out) 180ms; }
 .visit .booked { top: -5px; right: -4px; }
-.visit.in .booked, .no-js .booked { transform: scale(1); }
+.visit.in .booked, .no-js .booked { transform: scale(1); opacity: 1; }
 .hint { margin: var(--s2) 0 var(--s4); color: var(--soft); font-size: var(--t-1); }
 .sentence { margin: 0; padding-top: var(--s4); border-top: 1px solid var(--line); font-size: var(--t1); line-height: 1.35; font-weight: 600; min-height: 2.7em; }
 .sentence b, .sentence .sym { font-family: var(--font-head); font-weight: 800; }
@@ -294,7 +295,7 @@ section.sec.picks { padding-block: var(--s9) var(--s10); }
   /* phone: the tall room, whole (9:16); the words sit on its plain floor, the lower 40%, on a soft white shade; the
      facts hang just under the picture */
   .open-ph { aspect-ratio: 9 / 16; height: min(177.78vw, calc(100svh - var(--top-h))); width: auto; margin-inline: auto; }
-  .open-ph::after { display: block; inset: auto 0 0 0; width: auto; height: 44%; background: linear-gradient(0deg, rgba(255,255,255,.92), rgba(255,255,255,.78) 65%, rgba(255,255,255,0)); }
+  .open-ph::after { display: block; inset: auto 0 0 0; width: auto; height: 50%; background: linear-gradient(0deg, rgba(255,255,255,.92), rgba(255,255,255,.82) 70%, rgba(255,255,255,0)); }
   .hero { position: relative; z-index: 1; margin-top: calc(min(177.78vw, 100svh - var(--top-h)) * -.37); padding: 0; }
   .hero .kick { display: none; }
   .hero h1 { font-size: clamp(2.1rem, 1.2rem + 4.4vw, 2.6rem); }
@@ -308,7 +309,7 @@ section.sec.picks { padding-block: var(--s9) var(--s10); }
   .pills { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pill { padding: 0 var(--s1); font-size: .8125rem; letter-spacing: -.01em; }
   .day { min-height: 52px; }
-  .visit { font-size: .6875rem; height: 24px; }
+  .visit { height: 24px; }
   .pick-plan { padding: var(--s4); }
   .pick-plan .btn { width: 100%; justify-content: center; }
 }
@@ -412,8 +413,8 @@ body:not(.no-js) .board-col { animation: arr 600ms var(--out) 1000ms both; }
   .board { padding: var(--s4); }
   .pills { margin: var(--s3) 0; }
   .day { min-height: 42px; }
-  .visit { height: 20px; font-size: .6875rem; }
-  .day .dn { top: 4px; left: 6px; }
+  .visit { height: 18px; }
+  .day .dn { top: 3px; left: 6px; }
   .hint { display: none; }
   .sentence { padding-top: var(--s3); margin-top: var(--s3); font-size: var(--t0); min-height: 0; }
   .board .btn { margin-top: var(--s3); }
@@ -448,3 +449,833 @@ section.sec.cost { padding-top: calc(var(--s8) + 30px); }
 .cost-grid .steps { padding-top: 0 !important; }
 
 .opt.gone .box { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
+
+/* 23 Nov 2026, rules added after the site first went live (Tzvi: "use the new rules for clean plus"):
+   words people read are 16 px at a laptop (3ah.4); prices in even-width digits and focus never under the
+   phone's order bar (3aj.7); the board's small plan words stay readable on the narrowest phones (readable). */
+body { font-variant-numeric: tabular-nums; }
+html { scroll-padding-bottom: calc(var(--bar-h, 64px) + 16px); }
+@media (min-width: 861px) {
+  .kick, .hint, .o p, .sum .note, .month, .gift-note, .gift-msg { font-size: 1rem; }
+}
+/* the visit label is 12 px everywhere (readable); on the narrowest phones the board writes the short word */
+/* phones: the steps sit under the price card, so they get room from it instead of touching it */
+@media (max-width: 860px) { .cost-grid .steps { padding-top: var(--s7) !important; } }
+/* phones: the headline's first line sits where the white wash thins over the sofa; a soft white glow keeps it readable (readable, 23 Nov 2026) */
+@media (max-width: 600px) and (max-aspect-ratio: 1/1) { .hero h1 { text-shadow: 0 0 14px rgba(255,255,255,.95), 0 0 28px rgba(255,255,255,.8); } }
+.visit { font-size: .8125rem; }
+/* a visit's word shows once its block has landed, so it is never white on a half-faded block */
+.board.live .visit .vl { opacity: 0; transition: opacity 140ms var(--out) 300ms; }
+.board.live .visit.in .vl { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .board.live .visit .vl { transition: none; } }
+
+/* 23 Nov 2026 (Tzvi: "Yes"): the plan line is the plan as it arrives on WhatsApp, a sent message from you to Clean
+   Plus (Homeaglow's booking card shows exactly what you get). It still hangs over the price section's edge (3z.1). */
+.pick-plan.wa { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s3) var(--s6); }
+.wa-to { grid-column: 1 / -1; margin: 0; display: flex; align-items: center; gap: var(--s2); font-size: var(--t-1); color: var(--soft); }
+.wa-to b { color: var(--ink); font-family: var(--font-head); }
+.wa-to span:last-child::before { content: '· '; }
+.wa-av { width: 28px; height: 28px; border-radius: 50%; background: var(--surface); color: var(--accent); display: grid; place-items: center; }
+.wa-av svg { width: 16px; height: 16px; }
+.wa-bub { position: relative; justify-self: start; max-width: 40rem; background: #D9FDD3; color: var(--ink); border-radius: 14px 14px 4px 14px; padding: var(--s3) var(--s4); box-shadow: 0 1px 1px rgba(27,33,55,.12); }
+.wa-bub p, .wa-bub .lines { margin: 0; transition: opacity 160ms var(--out); }
+.wa-hi { font-size: 1rem; color: var(--soft); }
+.wa-bub .sentence { font-size: var(--t0); }
+.wa-bub .lines { padding-left: 0; list-style: none; font-size: var(--t-1); }
+.wa-bub .lines:empty { display: none; }
+.wa-dots { position: absolute; left: var(--s4); top: 50%; display: flex; gap: 5px; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity 120ms; }
+.wa-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--soft); animation: wadot 900ms infinite ease-in-out; }
+.wa-dots i:nth-child(2) { animation-delay: 150ms; } .wa-dots i:nth-child(3) { animation-delay: 300ms; }
+@keyframes wadot { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-3px); opacity: 1; } }
+.wa-bub.typing p, .wa-bub.typing .lines { opacity: 0; }
+.wa-bub.typing .wa-dots { opacity: 1; }
+@media (max-width: 560px) { .pick-plan.wa { grid-template-columns: minmax(0, 1fr); } .wa-bub { max-width: none; } }
+
+/* the pictures (23 Nov 2026, Tzvi: "you can generate cleaning pics"): one tall, two square, the words in the gap;
+   sizes differ so no three alike sit in a row (BRAND.md) */
+section.sec.pics { padding-block: var(--s9); }
+.pics-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: var(--s5); align-items: end; }
+.pic { margin: 0; border-radius: var(--r); overflow: hidden; }
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pic-k { grid-row: 1 / 3; align-self: stretch; min-height: 100%; }
+.pic-b, .pic-t { aspect-ratio: 1; }
+.pics-words { grid-column: 2 / 4; align-self: center; padding-bottom: var(--s4); }
+.pics-words h2 { font-size: var(--t4); margin: 0 0 var(--s3); }
+.pics-words .em { color: var(--accent); }
+.pics-words p { margin: 0; color: var(--soft); font-size: var(--t1); max-width: 28em; }
+@media (min-width: 901px) { .pics-grid { min-height: min(600px, calc(100svh - 300px)); } }  /* taller than its neighbours (check-heights) */
+@media (max-width: 860px) {
+  section.sec.pics { padding-block: var(--s8); }
+  .pics-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3); }
+  .pics-words { grid-column: 1 / -1; grid-row: 1; padding: 0 0 var(--s3); }
+  .pic-k { grid-column: 1 / -1; grid-row: 2; aspect-ratio: 4 / 3; }
+  .pic-k img { object-position: 50% 62%; }
+  .pic-b, .pic-t { grid-row: 3; }
+}
+@media (min-width: 901px) and (max-height: 760px) { section.sec.pics { padding-block: var(--s7); } }
+
+/* the Jerusalem line in the close band (23 Nov 2026): the city's real boundary, drawn once in 1.6 s as the band comes
+   into view; the Old City dot lands after it and sends one slow ring out. Decoration, behind nothing that is read. */
+.close { position: relative; padding-bottom: clamp(3.5rem, 8vw, 6rem); }
+.close .wrap { position: relative; z-index: 1; }
+.close .area { margin: 0 0 var(--s3); font-size: var(--t-1); letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark); opacity: 1; }
+.jmap { position: absolute; right: max(var(--gutter), calc((100vw - 1200px) / 2 - 40px)); top: 50%; height: min(78%, 300px); width: auto; transform: translateY(-50%); z-index: 0; overflow: visible; }
+.jmap path { fill: rgba(143, 174, 255, .06); stroke: var(--on-dark); stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.jmap circle { fill: var(--on-dark); }
+.jmap .ring { fill: none; stroke: var(--on-dark); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.jmap.wait path { stroke-dashoffset: 1; fill-opacity: 0; }
+.jmap.wait circle:not(.ring) { opacity: 0; }
+.jmap.in path { stroke-dashoffset: 0; fill-opacity: 1; transition: stroke-dashoffset 1600ms var(--out), fill-opacity 600ms var(--out) 1200ms; }
+.jmap.in circle:not(.ring) { opacity: 1; transition: opacity 300ms var(--out) 1500ms; }
+.jmap.in .ring { animation: jring 1400ms var(--out) 1700ms 1 both; }
+@keyframes jring { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(5); } }
+/* the button moves left of the map on laptops; on phones the map sits faint behind the words' right side */
+@media (min-width: 861px) { .close .wrap { padding-right: calc(min(78%, 300px) * .75 + var(--s7)); } }
+@media (max-width: 860px) { .jmap { top: auto; bottom: var(--s5); transform: none; height: 112px; right: var(--gutter); } }
+/* short laptops: the chat's name row goes and the pictures narrow, so each section still fits one screen (check-fits) */
+@media (min-width: 901px) and (max-height: 760px) { .wa-to { display: none; } .pics-grid { max-width: 940px; margin-inline: auto; } }
+
+/* ===== 23 Nov 2026, the five look changes (Tzvi: "build all five", after the judges scored light 2.75 and wow 3) ===== */
+/* 5. one warm accent: the flyer's gold is the buttons and the price, with navy words on it (7:1) */
+:root { --gold-deep: #D48C22; --navy: #10183A; }
+.btn, .close .btn { background: var(--gold); color: var(--ink); box-shadow: 0 10px 24px -10px rgba(184, 116, 26, .7); }
+.btn:hover, .btn:focus-visible, .close .btn:hover { background: var(--gold-deep); color: var(--ink); }
+.pcard .btn { background: var(--gold); color: var(--ink); }
+.pcard .btn:hover { background: var(--gold-deep); }
+
+/* 1. the warm opening: the sunlit room, the words on a navy shade from the left, the headline's last words gold */
+.open-ph::after { width: 64%; background: linear-gradient(90deg, rgba(16, 24, 58, .8), rgba(16, 24, 58, .5) 55%, rgba(16, 24, 58, 0)); }
+.hero .kick { color: #FFD9A0; }
+.hero h1 { color: #fff; }
+.hero h1 .em { color: var(--gold); }
+.hero .sub, .btn-facts { color: #F2F4FF; }
+.btn-facts li::before { background: var(--gold); }
+.board { box-shadow: 0 40px 80px -30px rgba(10, 14, 40, .75), 0 0 0 1px rgba(255, 255, 255, .5); }
+@media (max-width: 900px) {
+  /* small tablet: the room on top, the words under it on navy */
+  .open { background: var(--navy); }
+  .hero { color: #fff; }
+}
+@media (max-width: 600px) and (max-aspect-ratio: 1/1) {
+  .open-ph::after { background: linear-gradient(0deg, rgba(16, 24, 58, .94), rgba(16, 24, 58, .8) 62%, rgba(16, 24, 58, 0)); }
+  .hero h1 { text-shadow: none; }
+  .board-col { padding-bottom: var(--s6); }
+}
+
+/* 3. the options: three widths, two with a picture, the rest each their own colour */
+@media (min-width: 901px) {
+  .otiles { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .o-weekly { grid-column: span 5; } .o-same { grid-column: span 4; } .o-pro { grid-column: span 3; }
+  .o-sup { grid-column: span 4; } .o-deep { grid-column: span 5; } .o-once { grid-column: span 3; }
+}
+.o { position: relative; overflow: hidden; transition: transform 300ms var(--out), box-shadow 300ms var(--out); }
+.o:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -18px rgba(16, 24, 58, .45); }
+.o-same { background: var(--navy); color: #fff; }
+.o-same p { color: #C9D4FF; }
+.o-same .oi { background: var(--gold); color: var(--ink); }
+.o-sup { background: #FCEBD2; }
+.o-pro { background: #DCE6FF; border: 0; }
+.o-once { background: #fff; border: 1px solid var(--line); }
+.o-photo { color: #fff; justify-content: flex-end; min-height: 11rem; }
+.o-photo .o-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 700ms var(--out); }
+.o-deep .o-bg { object-position: 50% 70%; }
+.o-photo::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(16, 24, 58, .25), rgba(16, 24, 58, .88) 70%); }
+.o-photo > :not(.o-bg) { position: relative; z-index: 1; }
+.o-photo p { color: #E6EBFF; }
+.o-photo .oi { position: relative; background: #fff; color: var(--ink); }
+.o-photo:hover .o-bg { transform: scale(1.05); }
+@media (min-width: 901px) { .o-photo .oi { position: absolute; z-index: 1; } }
+@media (prefers-reduced-motion: reduce) { .o, .o-photo .o-bg { transition: none; } .o:hover { transform: none; } }
+
+/* 3. the price card made big: the number in gold, a warm glow in its corner */
+.pcard { position: relative; overflow: hidden; background: linear-gradient(150deg, #1D2A66, var(--navy)); box-shadow: 0 40px 70px -30px rgba(16, 24, 58, .75); border-radius: 28px; }
+.pcard::after { content: ''; position: absolute; width: 340px; height: 340px; right: -120px; top: -120px; border-radius: 50%; background: radial-gradient(rgba(232, 160, 58, .4), transparent 65%); pointer-events: none; }
+.pcard > * { position: relative; z-index: 1; }
+.pcard .big { font-size: clamp(4.5rem, 3rem + 6vw, 8rem); line-height: .9; color: var(--gold); letter-spacing: -.04em; }
+.pcard .big .sym { font-size: .45em; vertical-align: .9em; margin-right: .06em; }
+
+/* 4. the pictures: a big headline, then three pictures in a staggered strip running off the right edge */
+section.sec.pics { padding-block: var(--s8); overflow: hidden; }
+.pics-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s3) var(--s7); margin-bottom: var(--s6); }
+.pics-head h2 { font-size: clamp(3rem, 1rem + 7vw, 8.5rem); line-height: .95; letter-spacing: -.04em; margin: 0; }
+.pics-head .em { color: var(--accent); }
+.pics-head p { margin: 0; max-width: 24em; color: var(--soft); font-size: var(--t1); }
+.pics-strip { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: var(--s4); align-items: start; padding-left: max(var(--gutter), calc((100vw - 1200px) / 2)); margin-right: -8vw; }
+.pics-strip .pic { border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(16, 24, 58, .5); aspect-ratio: auto; }
+.pics-strip .pic-k { height: min(520px, calc(100svh - 300px)); }
+.pics-strip .pic-b { height: min(440px, calc(100svh - 360px)); margin-top: min(70px, 6svh); }
+.pics-strip .pic-t { height: min(480px, calc(100svh - 330px)); margin-top: min(24px, 2svh); }
+@media (max-width: 860px) {
+  .pics-strip { grid-template-columns: 1.4fr 1fr; margin-right: -24vw; gap: var(--s3); }
+  .pics-strip .pic-k { height: 300px; } .pics-strip .pic-b { height: 250px; margin-top: 40px; } .pics-strip .pic-t { display: none; }
+}
+
+/* 2. Jerusalem as the signature: the outline fills half the band, draws itself, then the whole city lights up and glows */
+.close { min-height: clamp(26rem, 62svh, 36rem); display: flex; align-items: center; background: radial-gradient(70% 90% at 78% 50%, #1E2B6B 0%, var(--navy) 62%); }
+.close > .wrap { width: 100%; }
+.jmap { height: min(86%, 30rem); right: max(var(--gutter), calc((100vw - 1200px) / 2)); filter: drop-shadow(0 0 10px rgba(143, 174, 255, .55)); }
+.jmap path { stroke-width: 2; fill: rgba(143, 174, 255, .3); }
+.jmap circle { fill: var(--gold); }
+.jmap text { fill: #FFD9A0; font: 700 10px var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+.jmap.wait text { opacity: 0; }
+.jmap.in text { opacity: 1; transition: opacity 400ms var(--out) 2200ms; }
+.jmap.in path { transition: stroke-dashoffset 1600ms var(--out), fill-opacity 1000ms var(--out) 1400ms; }
+.jmap.in { animation: jglow 3200ms ease-in-out 2400ms infinite alternate; }
+@keyframes jglow { from { filter: drop-shadow(0 0 10px rgba(143, 174, 255, .55)); } to { filter: drop-shadow(0 0 22px rgba(232, 160, 58, .6)); } }
+@media (min-width: 861px) { .close .wrap { padding-right: calc(min(86%, 30rem) * .7 + var(--s7)); } }
+@media (max-width: 860px) {
+  .close { flex-direction: column; align-items: stretch; padding-bottom: var(--s7); }
+  .jmap { position: relative; display: block; right: auto; bottom: auto; height: 240px; margin: var(--s5) auto 0; }
+}
+@media (prefers-reduced-motion: reduce) { .jmap.in { animation: none; } .jmap.in path, .jmap.in text { transition: none; } }
+
+/* fixes from the checks (23 Nov 2026): the words keep 4.5:1 over the sunlit wall (readable); the pictures section is
+   exactly one screen on laptops, a tall block among middling ones (check-fits, check-heights); the map's label stays
+   12 px on phones */
+.open-ph::after { width: 70%; background: linear-gradient(90deg, rgba(16, 24, 58, .9), rgba(16, 24, 58, .82) 45%, rgba(16, 24, 58, .4) 68%, rgba(16, 24, 58, 0)); }
+@media (min-width: 901px) { .open-ph::before { content: ''; position: absolute; inset: auto 0 0 0; height: 40%; z-index: 1; background: linear-gradient(0deg, rgba(16, 24, 58, .55), rgba(16, 24, 58, 0)); pointer-events: none; } }
+@media (min-width: 861px) {
+  section.sec.pics { display: flex; flex-direction: column; height: calc(100svh - var(--top-h)); max-height: 980px; padding-block: var(--s6); box-sizing: border-box; }
+  .pics-head { margin-bottom: var(--s5); }
+  .pics-head h2 { font-size: clamp(3rem, 1rem + 5vw, 6.5rem); }
+  .pics-strip { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .pics-strip .pic-k { height: 100%; }
+  .pics-strip .pic-b { height: 82%; margin-top: 6svh; }
+  .pics-strip .pic-t { height: 92%; margin-top: 2svh; }
+}
+@media (max-width: 860px) { .jmap text { font-size: 20px; } }
+@media (max-width: 600px) and (max-aspect-ratio: 1/1) {
+  .open-ph::after { height: 62%; background: linear-gradient(0deg, rgba(16, 24, 58, .95), rgba(16, 24, 58, .9) 72%, rgba(16, 24, 58, 0)); }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .pcard .big { font-size: clamp(3.5rem, 2rem + 5vw, 5.5rem); }
+  .pcard { padding: var(--s6); }
+  .o-photo { min-height: 0; }
+  section.sec.cost { padding-bottom: var(--s6); }
+}
+/* the close band stays a short band (under 0.6 screen) so the page mixes sizes (check-heights); the map's glow is
+   still, never animated: an animated shadow costs every frame on a phone (check-speed) */
+.close { min-height: clamp(22rem, 52svh, 32rem); box-sizing: border-box; }
+.jmap.in { animation: none; }
+@media (max-width: 860px) { .jmap { filter: none; } .jmap path { stroke-width: 2.4; } }
+@media (max-width: 900px) { .board { box-shadow: 0 18px 40px -20px rgba(10, 14, 40, .6); } .pcard, .pics-strip .pic { box-shadow: none; } }
+/* review, 23 Nov 2026: the 4 hours belong to the weekly visit only, so the start-time label says them only then */
+.only-reg { display: none; }
+.req:has(input[name=kind][value=regular]:checked) .only-reg { display: inline; }
+/* review: on phones the shade and the photo are the full width, so no lighter box shows */
+@media (max-width: 600px) and (max-aspect-ratio: 1/1) {
+  .open-ph { width: 100%; }
+  .open-ph::after { width: 100%; }
+}
+/* review: the tile photos lighter, the shade only under the words, the hand and the basin in view */
+.o-photo::after { background: linear-gradient(180deg, rgba(16, 24, 58, 0) 30%, rgba(16, 24, 58, .85) 85%); }
+.o-weekly .o-bg { object-position: 50% 30%; }
+.o-deep .o-bg { object-position: 50% 45%; }
+/* the shekel sign in the font loaded for it (Noto Sans, only that glyph): some laptops' system face shows a box
+   (judges, 23 Nov 2026) */
+.sym { font-family: 'Noto Sans', system-ui, 'Segoe UI', Arial, sans-serif; }
+/* readable: the tile words keep 4.5:1, so the shade reaches up behind the title */
+.o-photo::after { background: linear-gradient(180deg, rgba(16, 24, 58, .2) 0%, rgba(16, 24, 58, .9) 52%); }
+
+/* lift to 4 (24 Nov 2026, Tzvi: "Yes, lift the rest"): the opening photo kept, only brighter under its shade; the tiles
+   in two tones (navy and white) instead of four; the photo strip crisper, deeper and labelled; a gold edge on the footer */
+.open-ph img { filter: brightness(1.14) saturate(1.12) contrast(1.04); }
+.o-sup, .o-pro { background: #fff; border: 1px solid var(--line); }
+.o-sup .oi, .o-pro .oi, .o-once .oi { background: var(--navy); color: #fff; }
+.pics-strip .pic { position: relative; overflow: hidden; box-shadow: 0 2px 0 rgba(255, 255, 255, .6) inset, 0 50px 80px -40px rgba(16, 24, 58, .6), 0 12px 24px -12px rgba(16, 24, 58, .3); }
+.pics-strip .pic img { filter: contrast(1.08) saturate(1.1); }
+.pics-strip .pic-b { z-index: 1; margin-left: calc(-1 * var(--s6)); outline: 8px solid #fff; }
+.pics-strip figcaption { position: absolute; left: var(--s3); bottom: var(--s3); padding: .35em .9em; border-radius: 999px; background: rgba(16, 24, 58, .94); color: #fff; font-weight: 600; font-size: var(--t-1, .875rem); letter-spacing: .01em; }
+.foot { border-top: 4px solid var(--gold); }
+@media (max-width: 900px) { .pics-strip .pic-b { margin-left: 0; outline-width: 5px; } }
+
+/* second lift (24 Nov 2026, the judges after the first): the city outline large and running off the right edge, the
+   steps on numbered navy badges joined by a line, the white tiles warmed by a soft gold light in their corner */
+@media (min-width: 861px) {
+  .close { position: relative; overflow: hidden; }
+  .jmap { height: 150%; right: -4vw; opacity: .95; }
+  .close .wrap { position: relative; z-index: 1; }
+}
+.plain li { position: relative; }
+.plain li::before { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--navy); color: var(--gold); font-size: var(--t1); box-shadow: 0 10px 20px -10px rgba(16, 24, 58, .7); position: relative; z-index: 1; }
+.plain li:not(:last-child)::after { content: ''; position: absolute; left: 1.3rem; top: 2.6rem; bottom: calc(-1 * var(--s5)); width: 2px; background: linear-gradient(var(--navy), rgba(16, 24, 58, .15)); }
+.o-sup, .o-pro, .o-once { background: radial-gradient(120% 90% at 100% 0%, rgba(232, 160, 58, .16), rgba(232, 160, 58, 0) 60%), #fff; }
+/* the shekel sign as part of the body face (24 Nov 2026, check-web-basics: two font families at most): Noto Sans's
+   one glyph, saved in assets, declared as 'Public Sans' for U+20AA only */
+@font-face { font-family: 'Public Sans'; src: url(assets/shekel-400.woff2) format('woff2'); font-weight: 400; unicode-range: U+20AA; font-display: swap; }
+@font-face { font-family: 'Public Sans'; src: url(assets/shekel-700.woff2) format('woff2'); font-weight: 500 700; unicode-range: U+20AA; font-display: swap; }
+@font-face { font-family: 'Public Sans'; src: url(assets/shekel-800.woff2) format('woff2'); font-weight: 800 900; unicode-range: U+20AA; font-display: swap; }
+.sym { font-family: 'Public Sans', system-ui, 'Segoe UI', Arial, sans-serif; }
+
+/* tiles rebuilt (24 Nov 2026, Tzvi: "do all 4"; both judges twice: photo tiles muddy, pale tiles empty). Three big
+   photo tiles, bright, the words on white beneath (as the "Come home to clean" row, the part both judges liked best);
+   the three every-visit tiles a slim row under them */
+.otiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+.otiles .o { grid-column: auto / span 1 !important; grid-row: auto !important; }
+.otiles .o-weekly { order: 1; } .otiles .o-deep { order: 2; } .otiles .o-once { order: 3; }
+.otiles .o-same { order: 4; } .otiles .o-pro { order: 5; } .otiles .o-sup { order: 6; }
+.otiles .o-photo { color: var(--ink); background: #fff; justify-content: flex-start; padding: 0 0 var(--s4); min-height: 0;
+  border-radius: 22px; overflow: hidden; box-shadow: 0 2px 0 rgba(255,255,255,.6) inset, 0 40px 70px -40px rgba(16,24,58,.5), 0 10px 22px -12px rgba(16,24,58,.25); }
+.otiles .o-photo::after { display: none; }
+.otiles .o-photo .o-bg { position: relative; inset: auto; display: block; width: 100%; height: 13rem; object-fit: cover;
+  filter: brightness(1.06) saturate(1.1) contrast(1.05); margin-bottom: var(--s3); }
+.otiles .o-weekly .o-bg { object-position: 50% 55%; }
+.otiles .o-photo > :not(.o-bg) { margin-inline: var(--s4); }
+.otiles .o-photo p { color: var(--soft); }
+.otiles .o-photo .oi { position: absolute; top: var(--s3); left: var(--s3); margin: 0; background: #fff; color: var(--navy); box-shadow: 0 6px 14px -6px rgba(16,24,58,.5); }
+.otiles .o-photo h3 { color: var(--ink); }
+.otiles .o-same, .otiles .o-pro, .otiles .o-sup { background: #fff; border: 1px solid var(--line); flex-direction: row; flex-wrap: wrap;
+  align-items: center; gap: var(--s2) var(--s3); padding: var(--s4); min-height: 0; }
+.otiles .o-same h3, .otiles .o-pro h3, .otiles .o-sup h3 { margin: 0; flex: 1; }
+.otiles .o-same p, .otiles .o-pro p, .otiles .o-sup p { flex-basis: 100%; margin: 0; }
+@media (max-width: 900px) { .otiles { grid-template-columns: 1fr; } .otiles .o-photo .o-bg { height: 11rem; } }
+@media (prefers-reduced-motion: no-preference) { .otiles .o-photo:hover .o-bg { transform: scale(1.04); } }
+.otiles .o-same, .otiles .o-pro, .otiles .o-sup { color: var(--ink); background: #fff !important; }
+.otiles .o-same .oi, .otiles .o-pro .oi, .otiles .o-sup .oi { position: static !important; flex: none; margin: 0; width: 2.4rem; height: 2.4rem; background: var(--navy); color: #fff; }
+.otiles .o-same h3, .otiles .o-pro h3, .otiles .o-sup h3 { color: var(--ink); font-size: var(--t1, 1.15rem); }
+section .otiles li.o-same p, section .otiles li.o-pro p, section .otiles li.o-sup p { color: var(--soft); }
+.otiles .o-same > *, .otiles .o-pro > *, .otiles .o-sup > * { position: static; }
+.otiles .o-same, .otiles .o-pro, .otiles .o-sup { align-content: flex-start; }
+
+/* the map as the close's moment (24 Nov 2026, Tzvi: "do all 4"; judges twice: small, at the edge). It fills the
+   right half; after the city lights up, a visit route runs from the Old City round the city, stop by stop */
+@media (min-width: 861px) {
+  .jmap { height: 100%; right: max(var(--gutter), calc((100vw - 1200px) / 2 + 20px)); top: 50%; transform: translateY(-50%); }
+}
+.jmap .route { fill: none !important; stroke: var(--gold); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; opacity: .9; }
+.jmap .stop { fill: #fff !important; opacity: 0; }
+.jmap.in .route { stroke-dashoffset: 0; transition: stroke-dashoffset 2400ms cubic-bezier(.45,0,.2,1) 2300ms; }
+.jmap.in .stop { opacity: 1; transition: opacity 300ms var(--out) calc(2500ms + var(--d) * 420ms); }
+@media (prefers-reduced-motion: reduce) { .jmap .route { stroke-dashoffset: 0; } .jmap .stop { opacity: 1; } .jmap.in .route, .jmap.in .stop { transition: none; } }
+/* fits and speed after the structure round (24 Nov 2026): the photo tiles shorter so the section fits a laptop screen;
+   the map's endless glow (a drop-shadow repainted every frame) only on laptops with a mouse */
+@media (min-width: 901px) { .otiles .o-photo .o-bg { height: min(10rem, 17svh); } section.sec.picks { padding-block: var(--s7) 0; } .pick .lede { margin-bottom: var(--s4); } }
+.jmap.in { animation: none; }
+@media (hover: hover) and (min-width: 1100px) and (prefers-reduced-motion: no-preference) { .jmap.in { animation: jglow 3200ms ease-in-out 4800ms 1 alternate both; } }
+@media (min-width: 901px) and (max-height: 800px) {
+  .otiles .o-photo .o-bg { height: 12svh; margin-bottom: var(--s2); }
+  .otiles { gap: var(--s3); } .otiles .o-same, .otiles .o-pro, .otiles .o-sup { padding: var(--s3); }
+  .pick h2 { font-size: clamp(2rem, 5.5svh, 3rem); }
+}
+/* phones: no filters on the tile and room pictures (each filtered picture is repainted as it scrolls) */
+@media (max-width: 900px) { .otiles .o-photo .o-bg, .pics-strip .pic img, .open-ph img { filter: none; } }
+@media (min-width: 901px) and (max-height: 800px) { .otiles .o-photo .o-bg { height: 10svh; } }
+
+/* the opening lit (24 Nov 2026, Tzvi: "yes" to lifting the shade and a bigger board; four judges: murky room, the
+   board the smallest thing on screen). Laptops: the shade only behind the words and gone by the middle, no bottom
+   shade, the room at full sun; the board larger, leaning out over the photo's lower edge */
+@media (min-width: 901px) {
+  .open-ph::after { width: 52%; background: linear-gradient(90deg, rgba(16, 24, 58, .86), rgba(16, 24, 58, .7) 55%, rgba(16, 24, 58, 0)); }
+  .open-ph::before { display: none; }
+  .open-ph img { filter: brightness(1.2) saturate(1.15) contrast(1.03); }
+  .open-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); }
+  .board-col { align-self: end; margin-bottom: calc(-1 * var(--s8)); position: relative; z-index: 3; }
+  .board { padding: var(--s6); box-shadow: 0 60px 110px -40px rgba(10, 14, 40, .8), 0 0 0 1px rgba(255,255,255,.6), 0 0 80px rgba(255, 214, 150, .35); }
+  .board .day { min-height: 54px; }
+  .open { overflow: visible; }
+  section.sec.picks { padding-top: calc(var(--s7) + var(--s8)); }
+}
+/* phones: the shade only as tall as the words need (page rules 5b.3, at most 40% of the picture) */
+@media (max-width: 900px) { .open-ph::after { background: linear-gradient(0deg, rgba(16, 24, 58, .94), rgba(16, 24, 58, .82) 55%, rgba(16, 24, 58, 0) 80%); } }
+@media (min-width: 901px) { .open-ph img { filter: brightness(1.16) saturate(1.04) contrast(1.03); } }
+
+/* the price as a full-width band (24 Nov 2026, Tzvi: "do all 3"; judges: the strongest moment, boxed in). The whole
+   section is the navy of the card, lit warm from the corner; the price runs large and counts up once as it arrives;
+   the three steps sit on the band in white, joined by their line */
+section.sec.cost { background: radial-gradient(90% 120% at 0% 0%, rgba(232, 160, 58, .22), rgba(232, 160, 58, 0) 55%), var(--ink); color: #fff; padding-block: var(--s9) !important; }
+.cost-grid { align-items: center; }
+.cost-grid .pcard { background: none; padding: 0; box-shadow: none; }
+.pcard .big { font-size: clamp(5rem, 11vw, 9.5rem); line-height: .9; letter-spacing: -.03em; }
+.cost .steps h2, .cost .plain b { color: #fff; }
+.cost .plain span { color: #C9D2F2; }
+.cost .plain li:not(:last-child)::after { background: linear-gradient(var(--gold), rgba(232, 160, 58, .15)); }
+.cost .plain li::before { background: var(--gold); color: var(--ink); }
+@media (max-width: 860px) { section.sec.cost { padding-block: var(--s8) !important; } }
+.cost-grid .pcard::before, .cost-grid .pcard::after { display: none !important; } .cost-grid .pcard { overflow: visible; border-radius: 0; }
+@media (min-width: 901px) and (max-height: 800px) {
+  .board-col { margin-bottom: calc(-1 * var(--s5)); }
+  section.sec.picks { padding-top: calc(var(--s5) + var(--s5)); }
+  .otiles .o-photo .o-bg { height: 9svh; }
+  .otiles .o-photo h3, .otiles .o h3 { font-size: 1.05rem; }
+  .otiles .o p { font-size: .875rem; }
+  .pick { row-gap: var(--s3); }
+}
+/* the words over the brighter room keep their contrast: the shade deeper behind them, still gone by the middle */
+@media (min-width: 901px) { .open-ph::after { width: 56%; background: linear-gradient(90deg, rgba(16, 24, 58, .94), rgba(16, 24, 58, .88) 58%, rgba(16, 24, 58, 0)); } }
+.pick .lede { color: #3F475C; }
+.jmap text { fill: #FFE2B8; }
+@media (max-width: 860px) { .jmap text { fill: #fff; font-weight: 800; } .jmap path { fill: rgba(143, 174, 255, .18); } }
+
+/* 25 Nov 2026 (Tzvi: "yes and do all 3"): the room stays sunlit; the words sit on a frosted navy panel, not a shade over half the photo */
+@media (min-width: 901px) {
+  .open-ph::after { display: none; }
+  .open-ph img { filter: brightness(1.12) saturate(1.05); }
+  .hero { justify-content: center; }
+  .hero > * { position: relative; z-index: 1; }
+  .hero { position: relative; align-self: center; min-height: 0; margin: var(--s6) 0; padding: var(--s7) var(--s7) var(--s6); border-radius: 28px;
+    background: rgba(16, 24, 58, .8); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+    box-shadow: 0 30px 70px -30px rgba(16, 24, 58, .6), inset 0 1px 0 rgba(255, 255, 255, .14); }
+}
+/* the three that were a slim row are now ticks on the board */
+.board .perks { list-style: none; margin: var(--s3) 0 0; padding: var(--s3) 0 0; border-top: 1px solid rgba(16, 24, 58, .1); display: grid; gap: 8px; }
+.board .perk { display: flex; align-items: center; gap: 10px; font-size: .95rem; font-weight: 600; color: var(--ink); }
+.board .perk .pk { width: 20px; height: 20px; border-radius: 50%; flex: none; background: var(--gold, #E8A13A); position: relative; }
+.board .perk .pk::after { content: ''; position: absolute; left: 7px; top: 4px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.board .perk .toggle { all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.board .perk .toggle:focus-visible { outline: 2px solid var(--accent, #167AB8); outline-offset: 3px; border-radius: 6px; }
+.board .perk .tk { width: 20px; height: 20px; border-radius: 6px; flex: none; border: 2px solid rgba(16, 24, 58, .35); background: #fff; position: relative; }
+.board .perk .toggle[aria-pressed="true"] .tk { background: var(--ink); border-color: var(--ink); }
+.board .perk .toggle[aria-pressed="true"] .tk::after { content: ''; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+@media (min-width: 901px) and (max-height: 800px) {
+  .hero { margin: var(--s4) 0; padding: var(--s5) var(--s6) var(--s5); }
+  .board .perks { margin-top: 8px; padding-top: 8px; gap: 2px; }
+  .board .perk { font-size: .85rem; }
+  .board .perk .toggle { min-height: 26px; }
+  .board .hint { display: none; }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  .board-col { padding: 6px 0; }
+  .board { padding: 18px 22px; }
+  .board .day { min-height: 38px; }
+  .board .sentence { margin: 6px 0; }
+}
+@media (min-width: 901px) { .open-grid { min-height: calc(100vh - var(--top-h)); min-height: calc(100svh - var(--top-h)); align-items: center; } }
+@media (min-width: 901px) and (max-height: 700px) {
+  .board .day { min-height: 46px; }
+  .board .perk:first-child { display: none; }
+  .board-top { margin-bottom: 4px; }
+}
+.pick .lede { color: #2F3647; }
+
+/* 26 Nov 2026, the owner's note: 2-hour visits too. A small switch above the calendar */
+.board .lens { display: inline-flex; gap: 4px; margin: 10px 0 0; padding: 3px; border-radius: 999px; background: rgba(16, 24, 58, .06); }
+.board .len { border: 0; background: none; font: 600 .85rem/1 var(--font-body); color: #3F475C; padding: 7px 14px; border-radius: 999px; cursor: pointer; min-height: 32px; }
+.board .len[aria-checked="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(16, 24, 58, .18); }
+.board .len:focus-visible { outline: 2px solid var(--accent, #167AB8); outline-offset: 2px; }
+@media (min-width: 901px) and (max-height: 700px) { .board .lens { margin-top: 4px; } .board .len { min-height: 26px; padding: 4px 12px; } }
+
+/* the map's route is the close's moment: a bold gold line, each neighbourhood lit and named as the line reaches it */
+.jmap .route { stroke-width: 2.8; opacity: 1; filter: drop-shadow(0 0 4px rgba(232, 161, 58, .8)); }
+.jmap .stop { stroke: var(--gold); stroke-width: 2; }
+.jmap .sl { font: 800 9.5px var(--font-body); letter-spacing: .04em; text-transform: none; fill: #fff; opacity: 0; paint-order: stroke; stroke: rgba(16, 24, 58, .85); stroke-width: 3px; }
+.jmap.in .stop { transition: opacity 300ms var(--out) calc(2300ms + (var(--d) + 1) * 440ms); }
+.jmap.in .sl { opacity: 1; transition: opacity 400ms var(--out) calc(2400ms + (var(--d) + 1) * 440ms); }
+@media (prefers-reduced-motion: reduce) { .jmap .sl { opacity: 1; } .jmap.in .sl { transition: none; } }
+@media (max-width: 860px) { .jmap .sl { font-size: 15px; } }
+
+/* a ticked option flies into the plan it joins */
+.fly { position: fixed; z-index: 60; pointer-events: none; padding: 6px 12px; border-radius: 999px; background: var(--gold, #E8A13A); color: var(--ink); font: 700 .85rem/1.2 var(--font-body); white-space: nowrap; box-shadow: 0 8px 24px -8px rgba(16, 24, 58, .5); transition: transform 650ms cubic-bezier(.5, 0, .2, 1), opacity 200ms linear 520ms; }
+.wa-bub.got, .board .lines.got { animation: got 500ms var(--out); }
+@keyframes got { 40% { transform: scale(1.03); box-shadow: 0 0 0 6px rgba(232, 161, 58, .35); } }
+@media (max-width: 860px) { .jmap .sl { font-size: 22px; stroke-width: 6px; } .jmap .sl[text-anchor="end"] { text-anchor: start; } }
+@media (max-width: 860px) { .jmap .sl { display: none; } }
+
+/* 26 Nov 2026 (Tzvi: "do all 3"; all three judges: the map is the moment to remember): the close is the map's screen.
+   Words centred above, the city large in the middle, the route the thing the eye lands on */
+@media (min-width: 861px) {
+  .close { min-height: calc(100svh - var(--top-h)); flex-direction: column; justify-content: center; align-items: center; gap: var(--s4); padding: var(--s6) 0;
+    background: radial-gradient(60% 70% at 50% 62%, #24357F 0%, #17214F 55%, var(--navy) 100%); }
+  .close > .wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s4); padding-right: var(--gutter) !important; }
+  .close h2 { max-width: 22ch; margin-inline: auto; }
+  .close .jmap { position: relative; inset: auto; right: auto; top: auto; transform: none; height: min(54svh, 34rem); width: auto; margin: 0 auto; display: block; }
+  .jmap .sl { font-size: 11px; }
+  .jmap .route { stroke-width: 3.2; }
+  .jmap .stop { r: 4.6; }
+}
+@media (min-width: 861px) and (max-height: 800px) {
+  .close { gap: var(--s3); padding: var(--s4) 0; }
+  .close h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+  .close .jmap { height: min(46svh, 30rem); }
+}
+@media (min-width: 901px) and (max-height: 780px) { .board .day { min-height: 46px; } .board .hint { display: none; } }
+@media (min-width: 861px) and (max-height: 800px) { .jmap .sl { font-size: 14px; } .jmap text:not(.sl) { font-size: 13px; } }
+@media (min-width: 861px) { .jmap text:not(.sl) { font-size: 12px; } }
+/* names on their own navy tags, one size on every laptop */
+.jmap .tag { fill: rgba(12, 18, 46, .92) !important; stroke: none !important; opacity: 0; }
+.jmap .tag.ot { opacity: 1; }
+.jmap.in .tag:not(.ot) { opacity: 1; transition: opacity 400ms var(--out) calc(2400ms + (var(--d) + 1) * 440ms); }
+@media (prefers-reduced-motion: reduce) { .jmap .tag { opacity: 1; } }
+@media (min-width: 861px) { .jmap .sl, .jmap text { font-size: 11px !important; stroke: none !important; } }
+@media (max-width: 860px) { .jmap .tag:not(.ot) { display: none; } }
+/* short laptops: words at the left, the map the full height at the right, so it stays big */
+@media (min-width: 861px) and (max-height: 800px) {
+  .close { flex-direction: row; justify-content: center; gap: var(--s7); }
+  .close > .wrap { width: auto; flex: 0 1 30rem; align-items: flex-start; text-align: left; margin: 0; }
+  .close h2 { margin-inline: 0; }
+  .close .jmap { height: min(84svh, 40rem); margin: 0; flex: none; }
+}
+
+/* ===== 26 Nov 2026, one planned round for every note the judges gave twice (Tzvi: "yes and do all 3") ===== */
+/* 1. Opening: no word panel; the room bright, a soft light-falloff behind the words only (no edges), the board the one object */
+@media (min-width: 901px) {
+  .hero { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; border-radius: 0; }
+  .open-ph::after { display: block !important; inset: 0 !important; width: auto !important; height: auto !important;
+    background: radial-gradient(ellipse 46% 64% at 22% 54%, rgba(12, 18, 46, .8) 0%, rgba(12, 18, 46, .55) 50%, rgba(12, 18, 46, 0) 100%) !important; }
+  .open-ph img { filter: brightness(1.24) saturate(1.08) contrast(1.02) !important; }
+  .hero h1 { font-size: clamp(3.2rem, 5.4vw, 5.4rem); text-shadow: 0 2px 30px rgba(12, 18, 46, .45); }
+  .hero .sub, .hero .facts li { text-shadow: 0 1px 12px rgba(12, 18, 46, .6); }
+  .board { box-shadow: 0 50px 90px -30px rgba(12, 18, 46, .7), 0 0 0 1px rgba(255, 255, 255, .6), 0 0 80px -10px rgba(255, 200, 120, .45); }
+}
+@media (min-width: 901px) and (max-height: 800px) { .hero h1 { font-size: clamp(2.6rem, 4.6vw, 4rem); } }
+
+/* 2. Pick what fits: three wide photo cards at the left, the WhatsApp message as a phone at the right */
+@media (min-width: 901px) {
+  .pick { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: "h p" "l p" "t p"; column-gap: var(--s7); align-items: start; }
+  .pick > h2 { grid-area: h; } .pick > .lede { grid-area: l; } .pick > .otiles { grid-area: t; } .pick > .pick-plan { grid-area: p; }
+  .pick .otiles { grid-template-columns: 1fr !important; gap: var(--s3); }
+  .otiles li.o-photo { display: grid; grid-template-columns: 40% 1fr; grid-template-rows: auto auto 1fr; column-gap: var(--s4); padding: 0 !important; min-height: 0; overflow: hidden; }
+  .otiles li.o-photo .o-bg { grid-column: 1; grid-row: 1 / span 3; height: 100% !important; min-height: 9rem; margin: 0 !important; }
+  .otiles li.o-photo > :not(.o-bg):not(.oi) { grid-column: 2; margin: 0 var(--s4) 0 0 !important; }
+  .otiles li.o-photo h3 { margin-top: var(--s4) !important; font-size: 1.3rem; }
+  .otiles li.o-photo .toggle { align-self: end; justify-self: start; margin-bottom: var(--s4) !important; }
+  .pick-plan.wa { display: flex !important; flex-direction: column; gap: 0; align-self: stretch; margin: 0 !important; padding: 0 0 var(--s5) !important;
+    border: 10px solid #10183A; border-radius: 40px; background: #EDE6DC; overflow: hidden; min-height: 100%;
+    box-shadow: 0 50px 90px -40px rgba(16, 24, 58, .6); }
+  .pick-plan .wa-to { margin: 0; padding: 18px 20px; background: #fff; border-bottom: 1px solid rgba(16, 24, 58, .08); }
+  .pick-plan .wa-bub { margin: var(--s5) var(--s4) 0 auto; max-width: calc(100% - 2 * var(--s4)); font-size: 1.05rem; }
+  .pick-plan .wa-bub .sentence { font-size: 1.1rem; }
+  .pick-plan #pick-go { margin: auto var(--s4) 0; justify-content: center; }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  .otiles li.o-photo .o-bg { min-height: 7rem; }
+  .otiles li.o-photo h3 { margin-top: var(--s3) !important; font-size: 1.1rem; }
+  .otiles li.o-photo p { font-size: .9rem; }
+}
+
+/* 3. The price band no longer cuts hard into white: its foot curves into a warm ground, and the photos sit inside the page */
+@media (min-width: 901px) {
+  section.sec.cost { border-radius: 0 0 50% 50% / 0 0 80px 80px; position: relative; z-index: 1; }
+  .cost .steps ol li b { font-size: 1.3rem; }
+  .cost .steps ol li span { font-size: 1.02rem; }
+}
+section.sec.pics { background: linear-gradient(180deg, #F5EEE3 0%, #FBF8F3 55%, #fff 100%); }
+@media (min-width: 901px) { section.sec.pics { margin-top: -80px; padding-top: calc(var(--s8) + 80px); } }
+.pics-strip { max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; overflow: visible; }
+
+/* the map gets room before the footer */
+@media (min-width: 861px) { .close { padding-bottom: var(--s7); } }
+@media (min-width: 901px) {
+  .otiles li.o-photo { height: 9rem; grid-template-rows: auto 1fr auto; }
+  .otiles li.o-photo .o-bg { min-height: 0 !important; }
+  .otiles li.o-photo h3 { margin-top: var(--s3) !important; margin-bottom: 4px !important; }
+  .otiles li.o-photo p { font-size: .95rem; line-height: 1.4; }
+  .otiles li.o-photo .toggle { margin-bottom: var(--s3) !important; }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  .otiles li.o-photo { height: 7.4rem; }
+  .pick .lede { display: none; }
+  .otiles li.o-photo h3 { margin-top: var(--s2) !important; }
+  .otiles li.o-photo .toggle { margin-bottom: var(--s2) !important; }
+}
+@media (min-width: 901px) {
+  .otiles li.o-photo { grid-template-rows: auto auto auto; align-content: center; row-gap: 6px; }
+  .pick-plan .wa-to { align-self: stretch; display: flex; align-items: center; gap: 8px; width: auto; }
+  .pick-plan .wa-bub { margin-top: auto !important; margin-bottom: var(--s4) !important; }
+  .pick-plan #pick-go { margin-top: 0 !important; align-self: stretch; }
+  .pick-plan.wa { background: #EDE6DC radial-gradient(rgba(16, 24, 58, .06) 1px, transparent 1.4px) 0 0 / 18px 18px; }
+}
+@media (min-width: 901px) {
+  .otiles li.o-photo { height: 10rem; padding-block: var(--s3) !important; }
+  .otiles li.o-photo .o-bg { margin-block: calc(-1 * var(--s3)) !important; height: calc(100% + 2 * var(--s3)) !important; }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  .otiles li.o-photo { height: 8rem; padding-block: var(--s2) !important; }
+  .otiles li.o-photo .o-bg { margin-block: calc(-1 * var(--s2)) !important; height: calc(100% + 2 * var(--s2)) !important; }
+}
+@media (min-width: 901px) {
+  .open-ph::after { background: radial-gradient(ellipse 52% 78% at 22% 54%, rgba(12, 18, 46, .88) 0%, rgba(12, 18, 46, .7) 48%, rgba(12, 18, 46, 0) 100%) !important; }
+  .hero h1 .em { color: #FFC86E; }
+}
+
+/* 26 Nov 2026 (Tzvi: "yes generate the daylight room photo"): the room is now photographed in clear daylight
+   (assets/room-day-*.webp, gen/day.py); no brightening filter, the soft shade behind the words only */
+.open-ph img { filter: none !important; }
+/* laptops: the daylight room stays light; dark words on a soft white falloff, not white words on a navy shade */
+@media (min-width: 901px) {
+  .open-ph::after { background: radial-gradient(ellipse 50% 74% at 22% 54%, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .74) 50%, rgba(255, 255, 255, 0) 100%) !important; }
+  body section.open .hero, body section.open .hero h1, body section.open .hero .sub { color: var(--ink); text-shadow: none !important; }
+  body section.open .hero .kick { color: #8A520C; }
+  body section.open .hero h1 .em { color: #A8650F; }
+  .hero .facts li::before { background: #C47A16 !important; }
+}
+@media (min-width: 901px) { body section.open .hero .btn-facts li { color: var(--ink); text-shadow: none !important; } .hero .btn-facts li::before { background: #C47A16 !important; color: #C47A16 !important; } }
+@media (min-width: 901px) { body section.open .hero .kick { color: #6E4108; } body section.open .hero h1 .em { color: #93570C; } }
+@media (min-width: 861px) and (max-height: 800px) { .close .jmap { height: min(76svh, 38rem); } }
+
+/* 28 Nov 2026, chosen from three versions side by side (rules 3aj.18, gen/board/judged.md): the words on their own navy
+   card (B, both judges), the room left as bright as A's, only the floor a touch deeper; the card lines up with the board */
+@media (min-width: 901px) {
+  .open-ph::after { background: none !important; }
+  .open-ph::before { content: ''; display: block !important; position: absolute; inset: 0; height: auto; width: auto; z-index: 1; pointer-events: none;
+    background: linear-gradient(0deg, rgba(70, 40, 12, .16), rgba(0,0,0,0) 30%); }
+  .open-ph img { filter: contrast(1.04) !important; }
+  .open-grid { align-items: stretch !important; align-content: center; grid-template-rows: auto; padding-block: var(--s4); }
+  body section.open .hero { background: linear-gradient(160deg, #1B2760 0%, #121A45 70%) !important; border-radius: 32px; padding: var(--s7) var(--s7) var(--s6) !important;
+    margin: 0 !important; justify-content: center; align-self: stretch; min-height: 0;
+    box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 40px 80px -30px rgba(16, 24, 58, .6), 0 12px 24px -12px rgba(16, 24, 58, .35) !important; }
+  .board-col { align-self: stretch; margin: 0; }
+  body section.open .hero, body section.open .hero h1, body section.open .hero .sub, body section.open .hero .btn-facts li { color: #fff; }
+  body section.open .hero .kick { color: #FFD9A0; }
+  body section.open .hero h1 .em { color: #FFC86E; }
+  .hero .btn-facts li::before { background: #FFC86E !important; }
+}
+
+/* 28 Nov 2026 (judges, every round: the map is the moment; make it bigger, brighter, with something moving):
+   the map fills the close's right half, the city glows, and a cleaner's dot drives the gold route once it has drawn */
+.jmap .van { opacity: 0; transition: opacity 400ms var(--out); }
+.jmap.go .van { opacity: 1; }
+.jmap .van .van-dot { fill: #fff !important; stroke: var(--gold); stroke-width: 2.5; }
+.jmap .van .van-halo { fill: rgba(255, 200, 110, .35) !important; animation: vhalo 1600ms ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes vhalo { 50% { transform: scale(1.6); opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .jmap .van { display: none; } }
+@media (min-width: 861px) {
+  .close { background: radial-gradient(55% 80% at 70% 50%, #2A3C8C 0%, #18235A 55%, var(--navy) 100%); }
+  .jmap path:not(.route) { fill: rgba(143, 174, 255, .38); stroke: #C9D6FF; }
+  .close .jmap { height: min(84svh, 44rem) !important; filter: drop-shadow(0 0 24px rgba(143, 174, 255, .45)); }
+  .jmap .sl { font-size: 11px; }
+}
+@media (min-width: 861px) {
+  .close { flex-direction: row; justify-content: center; gap: var(--s7); }
+  .close > .wrap { width: auto; flex: 0 1 30rem; align-items: flex-start; text-align: left; margin: 0; }
+  .close h2 { margin-inline: 0; }
+  .close .jmap { margin: 0; flex: none; }
+}
+
+/* 28 Nov 2026 (judges, three rounds: the option cards small and alike, the phone mostly empty): the heading runs the
+   full width, the cards grow (photo 46%, bigger titles), and the chat is set on the room as its wallpaper, so the
+   phone reads as a real WhatsApp chat with the plan arriving on it */
+@media (min-width: 901px) {
+  .pick { grid-template-areas: "h h" "l l" "t p"; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .pick > h2 { max-width: none; }
+  .pick > .lede { max-width: 40rem; }
+  .otiles li.o-photo { height: 11.5rem; grid-template-columns: 46% 1fr; border-radius: 22px; box-shadow: 0 24px 50px -30px rgba(16, 24, 58, .45); }
+  .otiles li.o-photo h3 { font-size: 1.5rem !important; }
+  .pick-plan.wa { background: linear-gradient(180deg, rgba(237, 230, 220, .15), rgba(237, 230, 220, .55) 70%, rgba(237, 230, 220, .9)), url(assets/room-day-tall.webp) center 30% / cover !important; }
+  .pick-plan .wa-bub { box-shadow: 0 10px 30px -12px rgba(16, 24, 58, .45); }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  .otiles li.o-photo { height: 8.6rem; }
+  .otiles li.o-photo h3 { font-size: 1.25rem !important; }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  .open-grid { padding-block: 6px !important; }
+  body section.open .hero { padding: var(--s5) var(--s6) !important; }
+  .close { padding-block: var(--s4) !important; }
+  .close .jmap { height: min(78svh, 38rem) !important; }
+}
+.jmap .tag { fill: #0E1640 !important; fill-opacity: 1 !important; }
+/* the navy card arrives with its words, never as an empty box first (judge 3, 28 Nov 2026) */
+@media (min-width: 901px) { body:not(.no-js) section.open .hero { animation: arr 600ms var(--out) 100ms both; } }
+@media (prefers-reduced-motion: reduce) { body:not(.no-js) section.open .hero { animation: none; } }
+
+/* 29 Nov 2026 (judges, every round: "a navy slab over a stock room"; rules 3aj.30): one bright photo across the whole
+   screen, a person making the bed in low sun; the words sit in ink on its plain wall, the plan floats at the right */
+@media (min-width: 901px) {
+  .open-ph::before { background: linear-gradient(0deg, rgba(70, 40, 12, .10), rgba(0,0,0,0) 22%) !important; }
+  .open-ph img { object-position: 100% 50%; filter: none !important; }
+  .open-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); column-gap: var(--s6); }
+  body section.open .hero { background: none !important; box-shadow: none !important; border-radius: 0; padding: 0 !important; max-width: 34rem; animation: none !important; }
+  body section.open .hero, body section.open .hero h1, body section.open .hero .sub, body section.open .hero .btn-facts li { color: var(--ink); }
+  body section.open .hero .kick { color: #6E4108; }
+  body section.open .hero h1 .em { color: var(--accent-deep); }
+  .hero .btn-facts li::before { background: var(--gold) !important; }
+  .board-col { align-self: center; box-shadow: 0 40px 80px -30px rgba(40, 24, 6, .45), 0 12px 24px -12px rgba(40, 24, 6, .25); border-radius: 24px; }
+}
+@media (min-width: 901px) and (max-height: 800px) { .open-grid { padding-block: 0; } .board-col .hint { display: none; } .board-col .day { min-height: 44px; } }
+/* the plain wall measured FLAT (depth 19.8 against 28.9): the sun's own falloff, deeper at the far wall and the floor */
+@media (min-width: 901px) {
+  .open-ph::before { background: linear-gradient(0deg, rgba(70, 40, 12, .24), rgba(0,0,0,0) 30%), radial-gradient(70% 90% at 62% 40%, rgba(0,0,0,0) 40%, rgba(80, 48, 14, .30) 100%) !important; }
+  .open-ph img { filter: contrast(1.15) saturate(1.05) !important; }
+}
+@media (min-width: 901px) {
+  body section.open .hero .kick { color: #3F2504; }
+  .open-ph::before { background: linear-gradient(0deg, rgba(70, 40, 12, .22), rgba(0,0,0,0) 30%), radial-gradient(70% 90% at 55% 40%, rgba(0,0,0,0) 40%, rgba(80, 48, 14, .34) 100%) !important; }
+}
+
+/* 29 Nov 2026, round 3 (Tzvi: "do 3"; judges: "a template", "headline at poster scale", "the plan card a moment, not a
+   widget", "build the close around the map"). On laptops the photo is there from the first frame and settles in, the
+   headline is poster-sized, and the plan card rises out of the photo with a slight tilt, then its visits land one by one */
+@keyframes settle { from { transform: scale(1.06); filter: brightness(.9) contrast(1.15) saturate(1.05); } to { transform: none; filter: contrast(1.15) saturate(1.05); } }
+@keyframes rise { from { opacity: 0; transform: translateY(110px) rotate(3deg) scale(.94); } 55% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes land { from { opacity: 0; transform: translateY(-10px) scale(.6); } to { opacity: 1; transform: none; } }
+@media (min-width: 901px) {
+  body:not(.no-js) .open-ph { animation: none; }
+  body:not(.no-js) .open-ph img { animation: settle 1600ms var(--out) both; }
+  body section.open .hero { max-width: 40rem; }
+  body section.open .hero h1 { font-size: clamp(4.2rem, 6.3vw, 7.6rem); line-height: .9; letter-spacing: -.035em; margin-bottom: var(--s4); }
+  body:not(.no-js) .board-col { animation: rise 1300ms cubic-bezier(.16, 1, .3, 1) 900ms both; transform-origin: 50% 100%; }
+  body:not(.no-js) .board-col .day > .visit { animation: land 420ms cubic-bezier(.2, 1.4, .4, 1) 1700ms both; }
+  body:not(.no-js) .board-col .day[data-w="1"] > .visit { animation-delay: 1850ms; }
+  body:not(.no-js) .board-col .day[data-w="2"] > .visit { animation-delay: 2000ms; }
+  body:not(.no-js) .board-col .day[data-w="3"] > .visit { animation-delay: 2150ms; }
+}
+@media (min-width: 901px) and (max-height: 800px) { body section.open .hero h1 { font-size: clamp(3.6rem, 5.4vw, 5.6rem); } }
+@media (prefers-reduced-motion: reduce) { body:not(.no-js) .open-ph img, body:not(.no-js) .board-col, body:not(.no-js) .board-col .visit { animation: none !important; } }
+/* the dot's trail and the stop it has reached */
+.jmap .trail circle { fill: #FFD9A0; pointer-events: none; }
+.jmap .trail { opacity: 0; transition: opacity 400ms var(--out); }
+.jmap.go .trail { opacity: 1; }
+.jmap rect.tag.here { stroke: var(--gold); stroke-width: 2; }
+.jmap text.sl.here { fill: #FFC86E !important; }
+@media (prefers-reduced-motion: reduce) { .jmap .trail { display: none; } }
+/* the map leads the ending on laptops: it fills the screen's height */
+@media (min-width: 861px) {
+  .close { min-height: calc(100svh - var(--top-h)); }
+  .close .jmap { height: min(calc(100svh - var(--top-h) - 7.5rem), 52rem) !important; }
+}
+/* "your way." stays readable while it fades in over the bright wall on a wide screen (readable, 1920x1080) */
+@media (min-width: 901px) { body section.open .hero h1 .em { color: #1A3A9C; } }
+
+/* 29 Nov 2026, round 4 (Tzvi: "do all 3"; all three judges of round 3: the middle is a flat white card list, make the
+   WhatsApp phone big and overlapping, the message the hero, and carry the golden glow through instead of white blocks) */
+section.sec.picks { background: radial-gradient(55% 70% at 80% 50%, rgba(232, 160, 58, .32), rgba(232, 160, 58, 0) 70%), linear-gradient(180deg, #EFE0C6 0%, #F6ECDD 55%, #F8F0E4 100%); }
+section.sec.pics { background: radial-gradient(50% 60% at 15% 70%, rgba(232, 160, 58, .22), rgba(232, 160, 58, 0) 70%), linear-gradient(180deg, #F6ECDD 0%, #F1E3CC 100%); }
+.otiles li.o-photo { box-shadow: 0 24px 44px -26px rgba(60, 36, 8, .45); }
+@media (min-width: 901px) {
+  .pick { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) !important; column-gap: 0 !important; }
+  .otiles li.o-photo > :not(.o-bg):not(.oi) { margin-right: 6.5rem !important; }
+  .pick > .pick-plan.wa { position: relative; z-index: 3; margin-left: -5rem !important; min-height: min(72svh, 44rem); border-radius: 40px;
+    box-shadow: 0 60px 100px -36px rgba(60, 36, 8, .55), 0 16px 32px -16px rgba(60, 36, 8, .3); }
+  .pick-plan .wa-bub { padding: var(--s4) var(--s5); border-radius: 22px 22px 6px 22px; box-shadow: 0 14px 30px -14px rgba(16, 60, 20, .35); }
+  .pick-plan .wa-bub .wa-hi { font-size: 1.15rem; }
+  .pick-plan .wa-bub .sentence { font-size: clamp(1.45rem, 2vw, 1.85rem); line-height: 1.25; letter-spacing: -.01em; }
+  .pick-plan .wa-bub .lines { font-size: 1.05rem; }
+  .pick h2 { font-size: clamp(2.6rem, 3.6vw, 3.8rem) !important; letter-spacing: -.03em; line-height: 1; }
+}
+@media (min-width: 901px) and (max-height: 800px) { .pick > .pick-plan.wa { min-height: 0; } .pick-plan .wa-bub .sentence { font-size: 1.4rem; } }
+@media (min-width: 901px) {
+  .pick > .pick-plan.wa { grid-row: 1 / span 3; align-self: start; }
+  .pick > h2 { margin-bottom: var(--s3) !important; }
+}
+@media (min-width: 901px) {
+  .pick > h2 { padding-right: 6.5rem; }
+  .pick > .lede { display: none !important; }
+  /* "Come home to clean": one big photo, the other two stacked beside it (one-big-thing) */
+  .pics-strip { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) !important; grid-template-rows: auto auto !important; gap: var(--s4) !important; align-items: stretch !important; }
+  .pics-strip .pic-k { grid-column: 1; grid-row: 1 / 3; height: min(560px, calc(100svh - 330px)) !important; }
+  .pics-strip .pic-b, .pics-strip .pic-t { grid-column: 2; height: auto !important; margin-top: 0 !important; margin-left: calc(-1 * var(--s7)) !important; z-index: 1; outline: 8px solid #F4E7D3 !important; }
+  .pics-strip .pic-b { grid-row: 1; } .pics-strip .pic-t { grid-row: 2; display: block !important; }
+}
+@media (min-width: 901px) {
+  .pick > h2 { grid-column: 1 !important; padding-right: 6.5rem; }
+  section.sec.pics .pics-strip { width: auto !important; max-width: 1200px !important; margin-inline: auto !important; flex: none !important; height: auto !important; }
+  .pics-strip .pic-k { height: min(520px, calc(100svh - 380px)) !important; }
+}
+@media (min-width: 901px) {
+  .pics-strip .pic-b, .pics-strip .pic-t { aspect-ratio: auto !important; height: calc((min(520px, calc(100svh - 380px)) - var(--s4)) / 2) !important; }
+  .pics-strip .pic-k img { object-position: 60% 75%; }
+}
+@media (min-width: 901px) {
+  section.sec.pics .pics-strip { width: 100% !important; --kh: min(460px, calc(100svh - 430px)); }
+  .pics-strip .pic-k { height: var(--kh) !important; }
+  .pics-strip .pic-b, .pics-strip .pic-t { height: calc((var(--kh) - var(--s4)) / 2) !important; }
+}
+/* each name's navy tag is drawn before its name fades in, never a white name on the pale map mid-fade (readable, 29 Nov 2026) */
+.jmap.in .tag:not(.ot) { transition: opacity 300ms var(--out) calc(2150ms + (var(--d) + 1) * 440ms); }
+
+/* 29 Nov 2026, round 5 (judges: "type the message live", "a wipe instead of a collage"; Ruben Stom's panel wipe,
+   docs/inspo/videos-ruben-stom-2026-11-22/MJojygFwGjA-panel-rises-wipes-over-image-labels-up.png) */
+.wa-bub .ty::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.12em;
+  background: currentColor; animation: cp-caret 700ms steps(1) infinite; }
+@keyframes cp-caret { 50% { opacity: 0; } }
+/* --k goes 0 to 1 as the photo scrolls up (board.js); without script or with reduced motion there is no .wipe */
+.pic-k.wipe { position: relative; }
+.pic-k.wipe img { clip-path: inset(0 calc((1 - var(--k, 1)) * 100%) 0 0); }
+.pic-k.wipe::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--k, 1) * 100% - 9%); width: 18%; z-index: 2;
+  pointer-events: none; opacity: min(1, calc((1 - var(--k, 1)) * 14));
+  background: linear-gradient(90deg, rgba(255,246,226,0), rgba(255,246,226,.9) 55%, rgba(255,246,226,0)); }
+.pic-k.wipe figcaption { transform: translateY(calc(max(0, 1 - var(--k, 1) * 1.25) * 160%)); }
+
+/* the plan board ran 6px over a 900 high screen once the 2-hour switch and the two-line sentence were in (check-fits, 29 Nov 2026) */
+@media (min-width: 901px) {
+  .board { padding: var(--s4) var(--s5); }
+  .board .pills { margin: var(--s3) 0; }
+  .board .hint { margin: var(--s1) 0 var(--s2); }
+  .board .btn { margin-top: var(--s3); }
+}
+
+/* short laptops (1280 x 650): the opening board and the pick section each fit one screen (check-fits, 29 Nov 2026) */
+@media (min-width: 901px) and (max-height: 700px) {
+  .board { padding: var(--s3) var(--s4); }
+  .board .pills { margin: var(--s2) 0; }
+  .board .perks { padding-top: var(--s2); margin-top: var(--s2); gap: 4px; }
+  #pick-sec { padding-top: var(--s4); }
+  #pick .o-photo { min-height: 7.5rem; }
+  #pick .o { padding: var(--s3) var(--s4); }
+  .pick h2, #h-pick { font-size: clamp(1.7rem, 2.6vw, 2.2rem) !important; }
+  .pick > .pick-plan.wa { min-height: 0; }
+}
+
+/* the Old City label waits for the route, so no empty bar shows while the map is being drawn */
+.jmap.wait:not(.in) .tag.ot { opacity: 0; }
+.jmap.in .tag.ot { opacity: 1; transition: opacity 400ms var(--out) 2200ms; }
+
+/* narrower windows (a side pane, a small laptop): no overlap, the options then the phone below, whole (Tzvi, 29 Nov 2026:
+   "the whatsapp looks weird, maybe its just on the side browser"); the overlap is for 1280 and wider */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .pick { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "h" "t" "p" !important; row-gap: var(--s5); }
+  .pick > h2 { padding-right: 0 !important; grid-column: 1 !important; }
+  .otiles li.o-photo > :not(.o-bg):not(.oi) { margin-right: var(--s4) !important; }
+  .pick > .pick-plan.wa { grid-row: auto !important; margin: 0 auto !important; width: min(30rem, 100%); min-height: 0 !important; align-self: center; }
+  .pics-strip .pic-b, .pics-strip .pic-t { margin-left: 0 !important; }
+}
+
+/* 29 Nov 2026 (Tzvi: "just show dots for the different cities they probably serve"): no route; the areas light up one
+   after another once the outline is drawn, each dot with its name */
+.jmap .stop { fill: var(--gold) !important; stroke: #fff; stroke-width: 2; r: 5.4; filter: drop-shadow(0 0 5px rgba(255, 200, 110, .8)); }
+.jmap.in .stop { transition: opacity 300ms var(--out) calc(200ms + (var(--d) + 1) * 380ms); }
+.jmap.in .sl { transition: opacity 400ms var(--out) calc(260ms + (var(--d) + 1) * 380ms); }
+.jmap.in .tag:not(.ot) { transition: opacity 400ms var(--out) calc(260ms + (var(--d) + 1) * 380ms); }
+.jmap.in .tag.ot, .jmap.in text:not(.sl) { transition: opacity 400ms var(--out) 100ms; }
+
+/* ===== 29 Nov 2026, publish-page's list: taps, hover and press, equal heights, one type scale, a quiet facts row, a thin strip ===== */
+/* one height for every button and toggle of a kind (the page's DIFFERS lines) */
+.btn { min-height: 44px; height: 44px; padding-top: 0; padding-bottom: 0; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+.pill { min-height: 44px; display: inline-flex; align-items: center; }
+.board .perk .toggle { height: 32px; min-height: 32px; box-sizing: border-box; padding-inline: 4px; border-radius: 8px; transition: background 160ms var(--out), transform 120ms var(--out); }
+.board .len { min-height: 32px; transition: background 160ms var(--out), transform 120ms var(--out); }
+/* hover and press show on the plan switches (the STATE lines) */
+@media (hover: hover) { .board .perk .toggle:hover { background: rgba(16, 24, 58, .07); } .board .len:not([aria-checked="true"]):hover { background: rgba(16, 24, 58, .08); } }
+.board .perk .toggle:active, .board .len:active { transform: scale(.97); background: rgba(16, 24, 58, .12); }
+/* 44px to tap on a phone */
+@media (max-width: 560px) {
+  .board .len, .board .perk .toggle, .board .pill { min-height: 44px; height: 44px; }
+  .board .lens { padding: 2px; }
+}
+/* one type scale: 14, 16, 18, 20, 26, 38, 52, 74, 84, 150 */
+@media (min-width: 901px) {
+  .pill, .pill *, #pick-sec .o p, #pick-sec .tl, #pick-sec .o b, .pics figcaption, .area, .board .len, .board .perk .tl { font-size: 14px; }
+  .hero .sub, .board .sentence, .board .sentence b, .unit, .pics-head p, .nm b { font-size: 20px; }
+  .pick-plan .wa-bub .sentence, .pick-plan .wa-bub .sentence b { font-size: 26px; }
+  .pick h2 { font-size: 52px !important; }
+}
+/* the facts under the main button: one quiet line, never a bullet list (round 4: the judges read bullets as a template) */
+.hero .btn-facts { gap: var(--s1) var(--s4); margin: var(--s3) 0 0; font-size: 14px; color: var(--soft); }
+.hero .btn-facts li { padding-left: 10px; }
+.hero .btn-facts li::before { width: 4px; height: 4px; top: .75em; }
+/* the thin band between the photos and the gallery */
+.strip { padding: var(--s5) 0; background: #FBF4E8; border-block: 1px solid rgba(16, 24, 58, .08); text-align: center; }
+.strip p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--ink); }
+.strip b { font-weight: 700; }
+
+/* the rest of the type scale: the shekel sign at 52 beside the 150 number, 21 and 15 folded into 20 and 14 */
+.pcard .big .sym { font-size: 52px; vertical-align: baseline; position: relative; top: -.9em; }
+.cost .unit, .cost .steps b, .cost b, .nm { font-size: 20px; }
+.wa-to b, .wa-to span, .area, footer, footer * { font-size: 14px; }
+/* the chosen length also answers the pointer */
+@media (hover: hover) { .board .len[aria-checked="true"]:hover { box-shadow: 0 2px 7px rgba(16, 24, 58, .28); } }
+/* short laptops (1280 x 650): the facts row waits, and the board gives a little back so the opening fits one screen */
+@media (min-width: 901px) and (max-height: 700px) {
+  .hero .btn-facts { display: none; }
+  .btn { height: 42px; min-height: 42px; }
+  .board .pill { min-height: 36px; height: 36px; }
+  .board-col { padding-block: 0; }
+  .board .perks { gap: 2px; }
+}
+/* the last two stray sizes: step titles at 20, the footer's and the close band's small headings at 14 */
+.cost li b, .cost .steps li b, .steps li b { font-size: 20px; }
+.area, footer h2, footer nav h2, .fcols h2, [class*="foot"] h2 { font-size: 14px; }
+body .steps li b { font-size: 20px; }
+body .close .area, body nav[aria-label="Pages"] h2, body nav[aria-label="Pages"] ~ div h2 { font-size: 14px; }
+body .cost .steps ol li b { font-size: 20px; }
+body nav[aria-label="Pages"] h2, body nav[aria-label="Pages"] ~ div h2 { font-size: 14px !important; }

@@ -34,23 +34,27 @@
   if (location.search) history.replaceState(null, '', location.pathname);
   // the sensible choices made on purpose (3s.16): every week for regular visits, any time of day
   if (!pick('often')) set('often', 'week');
+  set('len', qs.get('len') === '2' ? '2' : '4');
   set('part', '09:00');
 
   var TAKEN = {};
   fetch(API + '/marketplace/gigs/' + GIG + '/taken-slots').then(function (r) { return r.ok ? r.json() : {}; }).then(function (t) { TAKEN = t || {}; drawTaken(); }).catch(function () {});
   function drawTaken() {
     var gone = TAKEN[v('day')] || [];
-    [].forEach.call(document.querySelectorAll('input[name=part]'), function (i) { var off = gone.indexOf(i.value) >= 0; i.disabled = off; i.closest('.opt').classList.toggle('gone', off); if (off && i.checked) i.checked = false; });
+    var four = !(regular() && pick('len') === '2'), late = ['13:30', '15:00'];
+    [].forEach.call(document.querySelectorAll('input[name=part]'), function (i) { i.closest('.opt').hidden = four && late.indexOf(i.value) >= 0; if (i.closest('.opt').hidden && i.checked) i.checked = false; });
+    [].forEach.call(document.querySelectorAll('input[name=part]'), function (i) { if (i.closest('.opt').hidden) return; var off = gone.indexOf(i.value) >= 0; i.disabled = off; i.closest('.opt').classList.toggle('gone', off); if (off && i.checked) i.checked = false; });
   }
   $('day').addEventListener('change', drawTaken);
   function regular() { return pick('kind') === 'regular'; }
-  function weeklyPriced() { return regular() && pick('often') === 'week'; }
+  function hours() { return regular() && pick('len') === '2' ? '2 hours' : '4 hours'; }
+  function weeklyPriced() { return regular() && pick('often') === 'week' && pick('len') !== '2'; }
   function sentence() {
     var k = pick('kind'); if (!k) return '';
     var s, wd = pick('wday'), day = v('day');
     if (k === 'regular') {
       var o = pick('often') === '2weeks' ? 'Every other ' : 'Every ';
-      s = wd && wd !== 'any' ? o + NAMES[wd] + ', 4 hours' : (pick('often') === '2weeks' ? 'Every two weeks' : 'Every week') + ', 4 hours, any day that suits you';
+      s = wd && wd !== 'any' ? o + NAMES[wd] + ', ' + hours() : (pick('often') === '2weeks' ? 'Every two weeks' : 'Every week') + ', ' + hours() + ', any day that suits you';
       if (step > 1 && day) s += ', starting ' + nice(day);
     } else {
       s = k === 'deep' ? 'A deep clean' : k === 'once' ? 'A one-time clean' : 'A clean';
@@ -70,13 +74,15 @@
   }
   function update() {
     $('w-often').classList.toggle('on', regular());
+    $('w-len').classList.toggle('on', regular());
+    $('len-h').textContent = hours(); drawTaken();
     $('w-wday').classList.toggle('on', regular());
     $('day-l').textContent = regular() ? 'Starting from' : 'The day you would like';
     $('para').textContent = sentence() || 'Choose the kind of clean, and your plan is written here.';
     $('sum-lines').innerHTML = lines().map(function (l) { return '<li></li>'; }).join('');
     [].forEach.call($('sum-lines').children, function (li, i) { li.textContent = lines()[i]; });
     $('total-line').innerHTML = weeklyPriced() || !pick('kind') ? 'Weekly, 4 hours <b>₪' + PRICE + ' a visit</b>' : 'Your price <b>sent on WhatsApp</b>';
-    $('send-l').textContent = step === 1 ? 'Continue to when and where' : step === 2 ? 'Continue to your details' : (weeklyPriced() ? 'Send my plan, ₪' + PRICE + ' a visit' : 'Send my plan');
+    $('send-l').textContent = step === 1 ? 'Next: when and where' : step === 2 ? 'Continue to your details' : (weeklyPriced() ? 'Send my plan, ₪' + PRICE + ' a visit' : 'Send my plan');
     $('send-note').textContent = step === 3 ? 'Opens WhatsApp with your plan written out. Nothing to pay on this page.' : 'Nothing to pay on this page.';
     $('back').hidden = step === 1;
   }

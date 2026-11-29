@@ -21,13 +21,13 @@ R5.3 n/a: no certificate in the record, so no short label about one
 R5.4 pass: built to the blueprint: the business speaks as "we"; visible text searched for they, them and their about itself
 R5b.2 pass: built to the blueprint: "Build your plan" to book.html in the header, opening, board, options, price card, close band, phone bar and footer
 R5b.8 pass: built to the blueprint: close line "A clean home every week, on the day you choose."; no "or" without the other choice shown
-R3.11 pass: built to the blueprint: headline is their result (home cleaning your way); order: what (opening), what it costs (₪325 card), what is in a plan (the six options), how it works, then Build your plan; the price comes before the form
+R3.11 pass: built to the blueprint: headline is their result (home cleaning your way); order: what (opening), what it costs (₪325 card), what is in a plan (the options), how it works, then Build your plan; the price comes before the form
 R3o.4 pass: built to the blueprint: one number, +972 50-423-2291 from the listing, labelled "WhatsApp"; whether it or the flyer's 058-713-0664 takes calls is asked (question 1)
 R3e.22 n/a: no owner name or photo in the record; asked for photos (question 10); WhatsApp goes straight to the owner
 R3s.19 pass: built to the blueprint: every page has its own title, description and og tags; one og picture made from the opening, same promise line on all three
 R6.1 pass: built to the blueprint: cleaning playbook: the service and its price lead after the opening, the action is the plan request, no insured or eco claims
 R4.1 pass: built to the blueprint: everything without a price reads "Price on request" in the plan summary; gaps listed in gen/report.md
-R3g.13 pass: built to the blueprint: the room picture, the 4-word headline "Home cleaning, your way.", one short line with the place and the price, one button, then the three facts
+R3g.13 pass: built to the blueprint: the room picture, the 4-word headline "Home cleaning, your way.", one short line saying what to do (pick your day and hours, send the plan on WhatsApp), one button, then the three facts (price, place, WhatsApp) in one quiet row
 R3g.18 pass: built to the blueprint: one kind, weekly home cleaning, said in the headline and the line under it; meta offers "weekly home cleaning"
 R3b.1 pass: built to the blueprint: what (home cleaning, weekly), where (all around Jerusalem), trust (the ₪325 price and the WhatsApp number by the button), next (Build your plan)
 R3b.2 pass: built to the blueprint: the ₪325 a visit fact touches the main button; n/a for kosher: not a food business
@@ -93,7 +93,7 @@ R3x.5 n/a: a bright business, no following light
 R3z.2 pass: built to the blueprint: three layers: the room photo at the back, the words and the plan board in the middle, the Build your plan button in front; the board has the only soft shadow
 R3z.6 pass: built to the blueprint: search words "home cleaning" and "Jerusalem": the h1 says home cleaning, the line under it says weekly home cleaning all around Jerusalem
 R3ab.4 n/a: no real rating yet; nothing stands in its place
-R3.12 pass: built to the blueprint: opening with the plan board, the six options (one tile each, in the flyer's words), the price card with what a visit is, the steps, the close band with the button, footer
+R3.12 pass: built to the blueprint: opening with the plan board, the options (three photo tiles in the flyer's words, plus the plan switches), the price card with what a visit is, the steps, the close band with the button, footer
 R3c.1 pass: built to the blueprint: references in REFERENCES.md and CONCEPT.md with source links (Mobbin Blue Apron, Inspo glideapps-com, 21st Schedule Picker, the saved Pinterest plan cards)
 R3g.17 pass: built to the blueprint: each piece sourced in CONCEPT.md Effects from fresh 21st, Mobbin and Inspo searches made for this build (REFERENCES.md)
 R3g.19 n/a: a service, not a shop
@@ -139,7 +139,7 @@ R3x.2 n/a: no counted number
 R3x.3 n/a: one item in one size, so no tabs
 R3x.4 n/a: one item in one size, nothing to compare
 R3x.11 n/a: no product to turn
-R3z.1 pass: built to the blueprint: the plan line under the six options (the order card: your plan and Build your plan) hangs just under half its height over the top of the price section, the only thing that crosses an edge; on a phone it is whole
+R3z.1 pass: built to the blueprint (reviewed 29 Nov 2026): the WhatsApp phone overlaps the option cards on screens 1280 wide and over; in a narrower window it sits whole beneath them (check-cards-apart.mjs); no card crosses a section edge
 R3z.5 n/a: a light site
 R3ab.1 pass: built to the blueprint: headings say what you get: Your plan, Pick what fits your home, Four hours of cleaning every week for ₪325, Your plan in three steps
 R3ab.2 n/a: no reviews yet
@@ -271,8 +271,8 @@ R3w.6 n/a: not on this site (film: no)
 R3w.7 pass: built to the blueprint: the room picture, gen/view/wide-0.png and tall-0.png, looked at full size: uneven, weathered Jerusalem-stone blocks with real joints, morning sun from one side, not flat; the tall one kept as the same room
 R3v.1 pass: built to the blueprint: sitekit full footer, the same on all three pages: Clean plus and its own line with a quiet Build your plan link; pages; how it works (pick options, we confirm on WhatsApp); where we clean (all around Jerusalem); reach us (WhatsApp); base line with Privacy
 R3v.2 pass: built to the blueprint: menu lists Home, Build your plan and Contact on every page, no #jumps
-R3v.6 pass: built to the blueprint: home: opening tall, the six options long, price card medium, how it works medium, the close band short; never three of one height in a row
-R3v.7 pass: built to the blueprint: home: a bento of the six options from the flyer, a price card beside its four inclusions, numbered steps, a close band; no layout twice in a row
+R3v.6 pass: built to the blueprint (reviewed 29 Nov 2026): home: opening tall, the options long, price band medium, the photo trio medium, one thin strip naming the areas, the close band tall; check-heights passes
+R3v.7 pass: built to the blueprint (reviewed 29 Nov 2026): home: the plan board, three photo option tiles beside the WhatsApp phone, a price card beside numbered steps, three photos, a thin areas strip, the gallery, the close band with the area map; no layout twice in a row
 R3v.8 pass: built to the blueprint: none of the 3v shelf effects; the plan that builds itself is this site's own
 R3v.14 pass: built to the blueprint: three facts under the main button: Weekly, 4 hours, ₪325 · All around Jerusalem · WhatsApp +972 50-423-2291
 R3x.8 pass: built to the blueprint: sitekit writes the skip link, footer h2s and JSON-LD (ld_type HouseCleaningService); the build adds one h1 per page, focus rings, labelled fields with type and autocomplete, a role=status line on the plan form, the first picture with fetchpriority high
@@ -280,3 +280,5 @@ R3x.13 pass: built to the blueprint: every text size a step of --t-1..--t5 and e
 R3r.3 pass: built to the blueprint: check-rules passes after the last edit
 R3r.4 n/a: nothing pointed out twice on this site yet
 <!-- Reviewed 2026-11-17: the owner gave the right phone number, 058-713-0664, now on every page and in the WhatsApp links; nothing else changed, every rule above still holds. -->
+
+Re-checked 2026-11-29: re-read every rule the 29 Nov 2026 changes could touch (2-hour option and its price wording, typing phone, kitchen wipe, dots-only area map with no route, narrow-window layout, taps, hover states, one type scale, quiet facts row, thin areas strip, no price count-up); corrected R3g.13, R3.11, R3.12, R3z.1, R3v.6 and R3v.7; every scripted rule rerun by publish-page --check

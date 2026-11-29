@@ -8,7 +8,7 @@
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var NAMES = { sun: 'Sunday', mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday' };
   var KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri'];
-  var S = { often: 'week', day: 'tue', kind: 'regular', same: false, sup: false };
+  var S = { often: 'week', day: 'tue', kind: 'regular', same: false, sup: false, len: '4' };
 
   // the real dates: the week that holds tomorrow, and the three after it; days before tomorrow cannot be chosen
   var t0 = new Date(); t0.setHours(12, 0, 0, 0); var first = new Date(t0); first.setDate(t0.getDate() + 1);
@@ -44,7 +44,8 @@
     }
     return out;
   }
-  function label() { return S.kind === 'deep' ? 'Deep clean' : S.kind === 'once' ? 'One time' : '4 hours'; }
+  // on the narrowest phones the short word, so the label stays inside its block at 12 px
+  function label() { var n = matchMedia('(max-width: 440px)').matches; return S.kind === 'deep' ? (n ? 'Deep' : 'Deep clean') : S.kind === 'once' ? (n ? 'Once' : 'One time') : (n ? S.len + ' h' : S.len + ' hours'); }
   function place(anim, stagger) {
     var to = wanted();
     visits.forEach(function (v, w) {
@@ -67,31 +68,51 @@
     cells.forEach(function (c) { c.setAttribute('aria-pressed', to.indexOf(c) >= 0 ? 'true' : 'false'); });
   }
   function firstDate() { var c = wanted().filter(Boolean)[0]; return c ? c._d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : ''; }
+  // letters appear one by one behind a caret, then the real markup (the bold price) is put back
+  function typeIn(el, html) {
+    var tmp = document.createElement('i'); tmp.innerHTML = html; var txt = tmp.textContent, i = 0;
+    clearInterval(el._ty); el.classList.add('ty'); el.textContent = '';
+    el._ty = setInterval(function () {
+      i += 2; el.textContent = txt.slice(0, i);
+      if (i >= txt.length) { clearInterval(el._ty); el.innerHTML = html; el.classList.remove('ty'); }
+    }, 28);
+  }
   function sentence() {
     var day = NAMES[S.day], p = '<b>₪' + PRICE + ' a visit</b>';
     if (S.kind === 'deep') return 'A deep clean on ' + firstDate() + '. We send the price for your home on WhatsApp.';
     if (S.often === 'once' || S.kind === 'once') return 'One visit on ' + firstDate() + '. We send the price for your home on WhatsApp.';
+    if (S.len === '2') return (S.often === '2weeks' ? 'Every other ' : 'Every ') + day + ', 2 hours. We send the price on WhatsApp.';
     if (S.often === '2weeks') return 'Every other ' + day + ', 4 hours. We send the price on WhatsApp.';
     return 'Every ' + day + ', 4 hours, ' + p + '.';
   }
   function draw(anim, stagger) {
     place(anim, stagger);
-    $('sentence').innerHTML = $('pick-sentence').innerHTML = sentence();
+    var sn = sentence(), ps = $('pick-sentence'), was = ps.innerHTML;
+    $('sentence').innerHTML = sn;
+    if (anim && !still && was && was !== sn) typeIn(ps, sn); else ps.innerHTML = sn;
+    // the WhatsApp preview: a short typing moment, then the message as it will arrive (Tzvi, 23 Nov 2026)
+    var bub = $('wa-bub');
+    if (bub && anim && !still) { bub.classList.add('typing'); clearTimeout(bub._t); bub._t = setTimeout(function () { bub.classList.remove('typing'); }, 450); }
     var L = [];
     if (S.same) L.push('The same cleaner each visit, please.');
     if (S.sup) L.push('Please bring equipment and supplies.');
-    $('lines').innerHTML = $('pick-lines').innerHTML = L.map(function (l) { return '<li>' + l + '</li>'; }).join('');
+    $('lines').innerHTML = L.map(function (l) { return '<li>' + l + '</li>'; }).join('');
+    // the phone types a newly ticked line out as you watch (judges, 29 Nov 2026: "type the message live")
+    var pl = $('pick-lines'), had = [].map.call(pl.children, function (li) { return li.dataset.t; });
+    pl.innerHTML = L.map(function (l) { return '<li data-t="' + l + '">' + (anim && !still && had.indexOf(l) < 0 ? '' : l) + '</li>'; }).join('');
+    [].forEach.call(pl.children, function (li) { if (!li.textContent) typeIn(li, li.dataset.t); });
     board.querySelectorAll('.pill').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.often === S.often ? 'true' : 'false'); });
     glide();
+    board.querySelectorAll('.len').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.len === S.len ? 'true' : 'false'); });
     document.querySelectorAll('.toggle').forEach(function (b) {
       var k = b.dataset.opt, on = k === 'same' ? S.same : k === 'sup' ? S.sup : S.kind === k;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    var q = 'often=' + (S.kind === 'regular' ? S.often : 'once') + '&day=' + S.day + '&kind=' + S.kind + (S.same ? '&same=1' : '') + (S.sup ? '&sup=1' : '');
+    var q = 'often=' + (S.kind === 'regular' ? S.often : 'once') + '&day=' + S.day + '&kind=' + S.kind + (S.same ? '&same=1' : '') + (S.sup ? '&sup=1' : '') + (S.kind === 'regular' && S.len === '2' ? '&len=2' : '');
     $('board-go').href = $('pick-go').href = 'book.html?' + q;
     // the phone bar follows the plan: the price only for the weekly 4-hour visit
     var bp = document.querySelector('#bar .p');
-    if (bp) bp.innerHTML = S.kind === 'regular' && S.often === 'week' ? '<b>₪' + PRICE + ' a visit</b>Weekly, 4 hours' : '<b>Your plan</b>Price on WhatsApp';
+    if (bp) bp.innerHTML = S.kind === 'regular' && S.often === 'week' && S.len === '4' ? '<b>₪' + PRICE + ' a visit</b>Weekly, 4 hours' : '<b>Your plan</b>Price on WhatsApp';
   }
   // the highlight glides between the pills (T7)
   var gl = board.querySelector('.glide');
@@ -101,7 +122,8 @@
   }
   addEventListener('resize', glide);
   board.addEventListener('click', function (e) {
-    var c = e.target.closest('.day'), p = e.target.closest('.pill');
+    var c = e.target.closest('.day'), p = e.target.closest('.pill'), ln = e.target.closest('.len');
+    if (ln) { S.len = ln.dataset.len; if (S.kind !== 'regular') { S.kind = 'regular'; if (S.often === 'once') S.often = 'week'; } draw(true); }
     if (c && !c.disabled) { S.day = c.dataset.d; draw(true); }
     if (p) { S.often = p.dataset.often; if (S.often !== 'once' && S.kind !== 'regular') S.kind = 'regular'; draw(true); }
   });
@@ -132,5 +154,58 @@
       requestAnimationFrame(function () { ticking = 0; var y = Math.min(scrollY, innerHeight); ph.style.transform = 'translateY(' + (y * .35) + 'px)'; });
     }, { passive: true });
   }
+  // the kitchen photo is wiped clean left to right as it scrolls up: 0 with its top at the screen's foot, 1 at
+  // 60% down the screen (it was 1 at 38% down, and in a short window the photo sat half-hidden while on screen) (round 5, 29 Nov 2026; a scroll number, as Safari runs no CSS scroll timelines)
+  var pk = document.querySelector('.pic-k');
+  if (pk && !still) {
+    var kq = false, ku = function () { kq = false; var r = pk.getBoundingClientRect();
+      pk.style.setProperty('--k', Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.4))).toFixed(3)); };
+    addEventListener('scroll', function () { if (!kq) { kq = true; requestAnimationFrame(ku); } }, { passive: true });
+    ku(); pk.classList.add('wipe');
+  }
+  // the Jerusalem outline and the route are drawn by the scroll as the close band rises (round 5, 29 Nov 2026: the
+  // judges, three rounds running: "draw the map as you scroll"); once it is whole, the stops, names and the van run
+  // on their own clock (reduced motion: drawn from the start)
+  var jm = document.querySelector('.jmap');
+  if (jm && !still) {
+    jm.classList.add('wait');
+    var jp = [].slice.call(jm.querySelectorAll('path')), jr = jm.querySelector('.route'), jdone = false, jq = false;
+    var ju = function () {
+      jq = false; if (jdone) return;
+      var r = jm.getBoundingClientRect(), m = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.85)));
+      jp.forEach(function (p) {
+        if (p === jr) p.style.strokeDashoffset = 1 - Math.min(1, Math.max(0, (m - .3) / .65));
+        else { p.style.strokeDashoffset = 1 - Math.min(1, m * 1.5); p.style.fillOpacity = Math.max(0, (m - .5) * 2); }
+      });
+      if (m >= 1) { jdone = true; jp.forEach(function (p) { p.style.strokeDashoffset = p.style.fillOpacity = ''; }); jm.classList.add('in'); }
+    };
+    addEventListener('scroll', function () { if (!jq) { jq = true; requestAnimationFrame(ju); } }, { passive: true });
+    ju();
+  }
   board.classList.add('live');
+})();
+
+// no count-up on the price (Tzvi, 29 Nov 2026: a number counts up only when the business wants to impress with it, like
+// five-star ratings or clients served, never a price that is on the high side)
+(function () {
+  // a ticked option flies from its button into the plan it joins: the board's lines, or the WhatsApp bubble (26 Nov 2026)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.toggle'); if (!b) return;
+    setTimeout(function () {
+      if (b.getAttribute('aria-pressed') !== 'true') return;
+      var to = b.closest('.board') ? document.getElementById('lines') : document.getElementById('wa-bub');
+      if (!to) return;
+      var a = b.getBoundingClientRect(), z = to.getBoundingClientRect();
+      if (z.bottom < 0 || z.top > innerHeight) return; // not on screen: nothing to fly to
+      var f = document.createElement('span'); f.className = 'fly'; f.setAttribute('aria-hidden', 'true');
+      f.textContent = (b.querySelector('.tl') || b).textContent.trim();
+      f.style.left = a.left + 'px'; f.style.top = a.top + 'px'; document.body.appendChild(f);
+      requestAnimationFrame(function () {
+        f.style.transform = 'translate(' + (z.left + 16 - a.left) + 'px,' + (z.bottom - 30 - a.top) + 'px) scale(.8)';
+        f.style.opacity = '0';
+      });
+      setTimeout(function () { f.remove(); to.classList.remove('got'); void to.offsetWidth; to.classList.add('got'); }, 680);
+    }, 0);
+  });
 })();

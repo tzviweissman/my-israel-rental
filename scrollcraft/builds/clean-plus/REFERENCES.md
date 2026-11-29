@@ -40,3 +40,21 @@ trustworthy, bright page. Every line below is about that.
 - pinterest: searched "cleaning service website", "home cleaning landing page" and "cleaning plan builder ui"; kept a hero with the quote card inside the first screen (plan builder starts in the opening), tinted option tiles with a running total (pick-rooms-tiles-generator.jpg), blue plan cards on white, and services, steps, pricing as the page order. Dropped the green stock-photo cleaner templates: green is RBS's colour and Clean Plus is blue and gold.
 - fingerprints: taken by RBS Cleaning, avoided: squeegee or window wipe, steamed-glass haze, light pass, green. Taken by other sites and avoided: window shapes opening on a photo (whipped-cup, elisheva, rs-modest, american-crust), pieces settling into a grid (noa-levi), slats (ls-fruit), the glint across words (B11, X19), crack line (krysp), lit steps S1 and camera walk S4 (kashermybnb), scattered photos settling (noa-levi), floating balloons (michal-balloons), dark flashlight (finest-cut). Clean Plus keeps to a bright white ground, the flyer's blue and navy, a plan builder with a live summary, and no film.
 - videos-2026-11-15: read 15 Nov 2026 when the build moved to main: two Claude Code workflow videos (briefs with a runnable check, /goal, model and effort dials), about how sites are built, not how they look; nothing for the Clean Plus page, its runnable check is gen/test-form.mjs
+
+## Why they are a 5
+The two best sites of the kind, opened live on 23 Nov 2026 (screenshots in gen/compare/): Homeaglow (https://www.homeaglow.com/) and Molly Maid (https://www.mollymaid.com/).
+- Homeaglow puts the booking card over a big photo of the work, on the first screen -> our plan board sits beside the opening photo, already showing the weekly visit and its price
+- Homeaglow explains what each number of hours covers in a plain table -> our board and sentence say "4 hours, ₪325 a visit"; a table of what a visit covers waits for the owner's answer (OWNER-QUESTIONS.md 3)
+- Molly Maid shows the people who do the work, in uniform, in real homes -> we have no real photo of their team yet; the generated room is never shown as a customer's home, and the owner is asked for photos (OWNER-QUESTIONS.md 10)
+- Molly Maid names each kind of clean on its own tile (one-time, recurring, apartments) -> our option tiles are the six on their flyer, each adding its line to the plan
+- Both put reviews with names high on the page -> the review section is ready and fills from their real reviews once given (3ab.3), never written for them
+- Both have one main button in one colour on every screen -> our one blue "Build your plan" button with the running arrow
+
+## Compared
+compare.jpg puts our home page beside Homeaglow and Molly Maid (23 Nov 2026).
+- Their first screen is a photo of people cleaning; ours is an empty room -> changed: nothing yet, a real team photo is asked of the owner; a generated one would show people who do not work there
+- Their text is larger and calmer to read -> changed: every line people read is now 16 px at a laptop (3ah.4)
+- Their prices line up -> changed: prices use even-width digits (3aj.7)
+- Their sections sit apart; our steps touched the price card on phones -> changed: the steps now have room under the card
+- They show reviews and a guarantee; we show neither -> changed: nothing, both wait for the owner (OWNER-QUESTIONS.md) since we never invent them
+

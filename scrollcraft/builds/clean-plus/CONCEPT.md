@@ -35,3 +35,14 @@ Accent #3062E5 (the flyer's royal blue) on the main button, the one blue headlin
 
 ## Not alike
 clean-plus: different from all 24 other pages
+
+## Body (written 23 Nov 2026 for rules added after the site went live; describes the site as built)
+- showpiece: the plan board, where the visitor taps a day and how often and watches the visits move down four weeks with the price line following (from: Homeaglow's booking card over the photo, https://www.homeaglow.com/, and Blue Apron's live plan, https://mobbin.com/sites/sections/01f8c42d-5c3a-443d-8ea9-d12969567b8d)
+- treatments: the gold sparkle from their flyer as the booked mark (the one small touch); the plan line hanging half over the edge into the price section (3z.1); the arrow running along a short line on every main button
+- motion: the opening arrives in order, menu bar at 0 ms, headline at 150 ms, the line under it at 400 ms, the photo fading in over 700 ms at 600 ms, the button at 850 ms and the board at 1000 ms, each rising 14 px over 600 ms; then the visits land one week after another, each dropping 14 px from scale 90% over 320 ms, and the gold mark settles 180 ms after its visit from scale 90% over 260 ms; the how-often highlight glides between pills over 260 ms; option tiles have no entrance; buttons shrink to 97% when pressed and the arrow's line grows over 220 ms on hover (hover devices only); reduced motion keeps only the fades
+
+## Look changes, 23 Nov 2026
+- preview: gen/board/look.html (the five changes judged on the look: warm sunlit opening, Jerusalem as the signature, varied tiles and a big price card, bigger pictures, one gold accent); Tzvi: "Light up the whole city, and build all five"
+- opening: a new generated sunlit room (gen/pics/warm, the same room brief at golden hour), the words on a navy shade, "your way." gold
+- photo plan: first screen, hands smoothing fresh linen on a bed in low sun across a whole laptop screen (gen/hero.py, 3 credits, 29 Nov 2026; rules 3aj.31); the three room cards keep the kitchen with a hand at work, the made bed and the bathroom; phones keep the tall daylight room for now
+- first screens: gen/board/first-a.html gen/board/first-b.html gen/board/first-c.html; Tzvi: "i liked it better before", then "1": the full sunlit room under the navy shade stays (gen/board/opening-kept.png)
