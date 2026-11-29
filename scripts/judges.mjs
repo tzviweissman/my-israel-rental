@@ -50,6 +50,8 @@ Our owner's standing rules: never suggest anything that breaks them. A price nev
 the business wants to impress with, like ratings or clients served, may count). No long dashes in any text. Prices show only
 in the business's own currency. A customer never signs in to order or review. When you are given a second strip made at
 1000 wide (screens-narrow.jpg, a side pane), judge it too: at that width nothing may sit on top of anything else.
+Judge size and scale only from the full-size screens (one picture per screen, at the real phone or laptop width),
+never from a contact sheet, where every screen is shrunk and everything reads as too small.
 The pictures are stills taken after each screen has finished arriving; a still cannot show motion, so judge motion
 from the contact sheet of the recorded preview and the motion notes you are given, never from a still alone.
 When you are given burst sheets (preview-burst-*.jpg: six frames of one moment, a fraction of a second apart, in
