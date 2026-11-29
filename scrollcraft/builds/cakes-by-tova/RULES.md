@@ -415,3 +415,5 @@ Re-checked 2026-11-29: 29 Nov 2026: the hero after the opening (photo 1.3x past 
 Re-checked 2026-11-29: 29 Nov 2026: What's the occasion? is now four photo panels, the chosen one opening wide (gen/board/judged.md); every rule looked at again, answers unchanged
 
 Re-checked 2026-11-29: 29 Nov: publish-check fixes (button colour source, narrow-phone wraps)
+
+Re-checked 2026-11-29: 29 Nov: Chanukah parts follow her listing's switch; a holiday place for new listings

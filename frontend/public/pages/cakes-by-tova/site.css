@@ -1708,3 +1708,20 @@ section.chanukah .box .box-ph { display: block; width: 100%; height: min(34svh, 
 /* publish check, 29 Nov 2026: at 360px "Message Tova on WhatsApp" broke onto two lines; the narrowest phones get less
    side padding so it stays one line */
 @media (max-width: 400px) { .btn-big, .tv-close .btn-big { padding-inline: var(--s3); } .pr-back { white-space: nowrap; } }
+
+/* ── A holiday listing she adds later (29 Nov 2026, Tzvi: "a holiday section that she can switch"): drawn by
+   public/pages/mir-listings.js from her listing's name, photo and products, in her own type and colours. Empty and
+   hidden until such a listing is switched on. ── */
+.mir-holidays[hidden] { display: none; }
+.mir-holiday { max-width: 74rem; margin: 0 auto; padding: var(--s9) var(--gutter); }
+.mir-holiday .mh-head { display: flex; align-items: center; gap: var(--s5); margin-bottom: var(--s6); }
+.mir-holiday .mh-ph { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+.mir-holiday .mh-t { font-size: var(--t4); }
+.mir-holiday .mh-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--s5); }
+.mir-holiday .mh-card { display: flex; flex-direction: column; gap: var(--s2); text-decoration: none; color: var(--ink); background: #fff; border-radius: 18px; padding: var(--s3) var(--s3) var(--s4); box-shadow: 0 10px 30px -18px rgba(60, 30, 20, .45); transition: transform 300ms ease; }
+.mir-holiday .mh-card:hover, .mir-holiday .mh-card:focus-visible { transform: translateY(-3px); }
+.mir-holiday .mh-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.mir-holiday .mh-n { font: var(--t1)/1.15 var(--font-head); }
+.mir-holiday .mh-p { color: var(--accent); font-weight: 700; font-size: var(--t0); }
+.mir-holiday .mh-more { margin: var(--s6) 0 0; }
+@media (prefers-reduced-motion: reduce) { .mir-holiday .mh-card { transition: none; } }

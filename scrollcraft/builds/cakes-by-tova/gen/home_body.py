@@ -74,6 +74,9 @@ def build(CAT, BY, WA_D, ASK):
     # products, each in the currency it is sold in. Its photo hangs over the section's lower edge into the menu (3ae.1).
     GIFT0 = json.loads(re.search(r'window\.CAT = (.*);\s*$', open('assets/catalog-gifts.js', encoding='utf8').read(), re.S).group(1))
     GB = {i['name']: i for i in GIFT0['items']}
+    # 29 Nov 2026 (Tzvi: "a holiday section that she can switch"): the Chanukah tab, panel and section go when she
+    # pauses her Chanukah listing and come back when she turns it on (public/pages/mir-listings.js)
+    LISTING = {'chanukah': ' data-mir-listing="0e116a98-26d0-4ffa-b8a6-a89db85cc11d"'}
     OCC = [
         ('shabbat', 'Shabbat', 'p/1efa433907d9.webp', 'A chocolate babka, sliced', 'shop.html', 'Order for Shabbat',
          [(BY['Challah'], 'Challah', ''), (BY['Chocolate Babka'], 'Chocolate babka', ''), (BY['Loaf Cake'], 'Loaf cake', '')], ''),
@@ -90,12 +93,12 @@ def build(CAT, BY, WA_D, ASK):
         page = 'gifts.html' if cur else 'shop.html'
         rows = ''.join(f'<li><a href="{page}?p={it["id"]}"><span>{escape(nm)}</span><b>{"from " if it["size"] == "from" else ""}{P(it["price"], cur) if cur else P(it["price"])}{(" " + escape(u)) if u else ""}</b></a></li>'
                        for it, nm, u in items)
-        return (f'<div class="oc-p{" on" if i == 0 else ""}" id="oc-{k}" role="tabpanel" aria-labelledby="ot-{k}"{"" if i == 0 else " hidden"}>'
+        return (f'<div class="oc-p{" on" if i == 0 else ""}" id="oc-{k}" role="tabpanel" aria-labelledby="ot-{k}"{"" if i == 0 else " hidden"}{LISTING.get(k, "")}>'
                 f'<ul class="oc-l">{rows}</ul><a class="btn" href="{href}">{escape(btn)}</a></div>')
 
     # 29 Nov 2026 (judges: "the four tiny thumbnails read as a plain tab widget"): the photos are the picker, four tall
     # panels side by side, the chosen one opening wide; ranked over big tiles by four judges (gen/board/judged.md, 3aj.18)
-    strips = ''.join(f'<button class="oc-t" id="ot-{k}" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" aria-controls="oc-{k}" data-k="{k}">'
+    strips = ''.join(f'<button class="oc-t" id="ot-{k}" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" aria-controls="oc-{k}" data-k="{k}"{LISTING.get(k, "")}>'
                      f'<img class="oc-ph{" on" if i == 0 else ""}" data-k="{k}" src="assets/{src}" alt="{escape(alt, True)}" width="900" height="1200"'
                      f'{" decoding=\"async\"" if i == 0 else " loading=\"lazy\" decoding=\"async\""}><span>{escape(label)}</span></button>'
                      for i, (k, label, src, alt, *_r) in enumerate(OCC))
@@ -126,7 +129,7 @@ def build(CAT, BY, WA_D, ASK):
                 f'<button class="btn-line btn-sm" type="button" data-add="{it["id"]}" aria-label="Add {escape(name, True)}, {it["price"]:g}">Add</button></figcaption></figure>')
 
     picks = ''.join(f'<button type="button" role="radio" data-f="{k}" aria-checked="{"true" if k == "jel" else "false"}">{escape(t)}</button>' for k, t in fill)
-    chanukah = f'''  <section class="sec chanukah" id="chanukah" aria-labelledby="h-ch">
+    chanukah = f'''  <section class="sec chanukah" id="chanukah" aria-labelledby="h-ch" data-mir-listing="0e116a98-26d0-4ffa-b8a6-a89db85cc11d">
     <div class="wrap">
       <div class="dbox ch-main" data-n="6" data-f="jel" data-dn="{dn}" data-mix="{mix}">
         <div class="ch-side rev"><p class="ribbon">Chanukah</p>
@@ -240,4 +243,7 @@ def build(CAT, BY, WA_D, ASK):
     </div>
   </section>
 '''
+    # a holiday listing she adds later (Purim, Rosh Hashana) gets its own section here, from her listing's name,
+    # photo and products (public/pages/mir-listings.js); empty and hidden until then
+    chanukah += '\n  <div class="mir-holidays" data-mir-holiday data-shop="shop.html" data-class="sec" hidden></div>\n'
     return occasion, week, special, chanukah, abroad, how
