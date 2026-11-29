@@ -38,5 +38,5 @@ for (const [i, t] of at.entries()) {
   await page.evaluate(() => document.getAnimations().forEach((x) => x.play()));
 }
 await browser.close();
-execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...files.flatMap((f) => ['-i', f]), '-filter_complex', `hstack=inputs=${files.length},scale=${Math.min(3600, w * files.length)}:-2`, '-q:v', '3', `${out}.jpg`]);
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...files.flatMap((f) => ['-i', f]), '-filter_complex', `${files.length > 1 ? `hstack=inputs=${files.length},` : ''}scale=${Math.min(3600, w * files.length)}:-2`, '-q:v', '3', `${out}.jpg`]);
 console.log(`${out}.jpg: the ${files.length} frames side by side, for the judges`);
