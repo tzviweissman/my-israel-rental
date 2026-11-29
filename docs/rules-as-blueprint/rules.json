@@ -4191,7 +4191,7 @@
   },
   {
    "id": "R3ao.5",
-   "rule": "A food site's REFERENCES.md names three food sites from our saved folders on a category line, and its inspo line says the industry searched",
+   "rule": "REFERENCES.md names three saved sites of the site's own business category on a category line, and its inspo line says the industry or category searched",
    "how": [
     "ASK"
    ],

@@ -1511,9 +1511,9 @@ Full text: reference/full-rules.md section 3ao; notes and frames in docs/inspo/v
 4. Builds started from 29 Nov 2026: no head+body font pair, and no ground+ink pair (within 24), the same as another
    site's. `node scripts/brand-pairs.mjs` lists all sites (docs/inspo/brand-pairs.json); read it before BRAND.md;
    check-concept refuses a clash.
-5. Sites not published by 29 Nov 2026 in an industry we have saved (food now): REFERENCES.md's `- category:` line
-   names three sites from our own folders of it (`node scripts/inspo-local.mjs food <words>`), and `- inspo:` says the
-   industry it filtered on. check-references.
+5. Every site not published by 29 Nov 2026: REFERENCES.md's `- category:` line names three saved sites of its own
+   business category (`node scripts/inspo-local.mjs <category> <words>`, from by-look.tsv and the category's folders),
+   and `- inspo:` says the industry or category it filtered on. check-references.
 
 ## 3ap. A reason to come back (Tzvi, 29 Nov 2026)
 
