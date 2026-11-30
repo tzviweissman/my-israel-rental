@@ -22,7 +22,7 @@
   }
   function open(it) {
     cur = it; n = 1;
-    document.getElementById('sh-img').src = 'assets/p/' + it.id + '.webp';
+    document.getElementById('sh-img').src = '/pages/gifted-israel/assets/p/' + it.id + '.webp';
     document.getElementById('sh-img').alt = it.name;
     document.getElementById('sh-name').textContent = it.name;
     document.getElementById('sh-pr').textContent = money(it.price);
