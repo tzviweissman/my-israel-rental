@@ -257,7 +257,8 @@ Prices are read with `get_cost` at the time, never from memory.
    claims (§2), copy (§5), the first screen (§3g.13, §3ah), the category checklist and the sections every page has (§3b, §3), design and
    persuasion (§3c, §3e, §3g, §3i, §3s), honest deals and calm prices (§3j, §3ak), similar products (§3l),
    owner-filled places
-   (§3m), design and story (§5a), build rules (§3a). The approved stills sit in the real opening
+   (§3m; and the owner's own switches: `kit.holidays()` on the home page and `kit.listing(<id>)` on every seasonal
+   section, tab and panel, starter README), design and story (§5a), build rules (§3a). The approved stills sit in the real opening
    (`kit.opening_slides`, `slides.js`), so the film can be scrolled as stills before any clip exists (§0b.6a).
    New motion is tried on `scrollcraft/starter/kit/test.html` first. Two habits (§3al.9): before a risky
    change (a new layout, a scroll effect, anything touching the order flow), write back in two or three lines
@@ -313,7 +314,9 @@ Prices are read with `get_cost` at the time, never from memory.
     scripts/judge-lessons.mjs --add <build>` logs it and rewrites the playbook; file any "Not yet a theme" note (§3aj.32).
     **Gate, yes 4:** his yes to publish, quoted in the report.
 11. **Publish, check it live, report (free).** `node scripts/publish-page.mjs <folder> <slug> --check` lists
-    every problem. Then publish in the background (`run_in_background`), never in the foreground: re-recording
+    every problem. Commit with `node scripts/commit-site.mjs "<message>" <paths>`: it merges a main that moved
+    first and fails if any changed file was left out (Cakes by Tova, 29 Nov 2026: three refused commits and one
+    half commit by hand). Then publish in the background (`run_in_background`), never in the foreground: re-recording
     the preview passes 10 minutes on long sites (The Gift Boutique, 16 Nov 2026). Pushing is Tzvi's call; before asking him, `git fetch` and look for the change on
     `origin/main` (`git log origin/main -S"<a line of it>" -- <file>`): another session may have pushed it already
     (the recorder fix, 29 Nov 2026, was asked about after it had landed). Pushing it

@@ -286,6 +286,20 @@ def faq(title_html: str) -> str:
 '''
 
 
+def holidays(shop: str = 'shop.html') -> str:
+    """The place a listing the site was not built with gets its own section (a new holiday menu, say), shown by
+    public/pages/mir-listings.js only once the owner has one switched on (Cakes by Tova, 29 Nov 2026). Put it on the
+    home page after the seasonal or product sections, every site. Its look is .mir-holiday in site.css."""
+    return f'  <div class="mir-holidays" data-mir-holiday data-shop="{escape(shop)}" data-class="sec" hidden></div>\n'
+
+
+def listing(gig_id: str) -> str:
+    """The attribute that ties a seasonal section, its picker tab or panel to its own listing: switching the listing
+    off in the dashboard hides them and the menu links to them (mir-listings.js). Use the listing's id from the record:
+    f'<section class="sec" id="chanukah"{kit.listing(gig_id)}>'."""
+    return f' data-mir-listing="{escape(gig_id)}"'
+
+
 def price(amount, currency: str = 'ILS') -> str:
     """A price whose sign is set in the body face, so a display font without
     ₪ never shows a broken glyph (3o.5)."""

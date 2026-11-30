@@ -67,6 +67,10 @@ one edge-to-edge section.
    regenerated adds `.foot.full h2` to its own site.css (its footer headings were h4).
    Gift cards (rules 3x.14): copy `gift.js` beside `site.js`, put `SITE.gift_section()` on the order page and
    `<script src="gift.js"></script>` in its tail. It stays hidden until the owner switches gift cards on.
+   Owners change the site from their dashboard (Cakes by Tova, 29 Nov 2026; `public/pages/mir-listings.js`):
+   put `kit.holidays()` on the home page after the product or seasonal sections, so a new holiday listing gets its
+   own section, and give every seasonal section, its picker tab and panel `kit.listing(<listing id>)`, so switching
+   that listing off hides them. Products, photos, sold out, pauses and deals need nothing from the build.
 
 3. **Write CONCEPT.md first** (page rules 3q): three ideas from saved effects in `docs/inspo` (cite the pictures), one from the business's own words, the choice, the wow gate. `node scripts/check-concept.mjs <folder>` checks it, and publishing a new page refuses without it.
 

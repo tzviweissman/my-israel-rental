@@ -96,6 +96,18 @@ section.sec { padding-block: clamp(2.5rem, 7svh, 5rem); }
 .gal-ph { margin: 0; border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); }
 .gal-ph img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 760px) { .gal-grid { grid-template-columns: 1fr 1fr; } }
+/* a listing the site was not built with (a new holiday), drawn by mir-listings.js into kit.holidays() */
+.mir-holidays[hidden] { display: none; }
+.mir-holiday { max-width: 74rem; margin: 0 auto; padding: var(--s9) var(--gutter); }
+.mir-holiday .mh-head { display: flex; align-items: center; gap: var(--s5); margin-bottom: var(--s6); }
+.mir-holiday .mh-ph { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+.mir-holiday .mh-t { font-size: var(--t4); margin: 0; }
+.mir-holiday .mh-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--s5); }
+.mir-holiday .mh-card { display: flex; flex-direction: column; gap: var(--s2); text-decoration: none; color: var(--ink); background: var(--surface); border-radius: var(--r); padding: var(--s3) var(--s3) var(--s4); }
+.mir-holiday .mh-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--r) - 4px); }
+.mir-holiday .mh-n { font: var(--t1)/1.15 var(--font-head); }
+.mir-holiday .mh-p { font-weight: 700; }
+.mir-holiday .mh-more { margin: var(--s6) 0 0; }
 .faq-list { margin-top: clamp(1.5rem, 3vw, 2.2rem); max-width: 50rem; }
 .faq-q { border-top: 1px solid var(--line); } .faq-q:last-child { border-bottom: 1px solid var(--line); }
 .faq-q summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font: 600 var(--t0)/1.35 var(--font-body); }
