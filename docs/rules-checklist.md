@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 192: 3. Sections and worlds
-- 348: 4. Photos and media
-- 379: 5. Prices and savings
-- 402: 6. Order and booking flow
-- 429: 7. Motion
-- 461: 8. Phone
-- 476: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 483: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 494: 9. Finish
-- 499: Retired
+- 350: 4. Photos and media
+- 381: 5. Prices and savings
+- 404: 6. Order and booking flow
+- 431: 7. Motion
+- 463: 8. Phone
+- 478: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 485: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 496: 9. Finish
+- 501: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -341,6 +341,8 @@ R3ar.1 | Builds first judged from 30 Nov 2026: the grey-box home page passed che
 R3ar.2 | Builds first judged from 30 Nov 2026: every ticked or n/a blueprint line was confirmed PASS or NA-OK by a fresh checker who did not build the site, in gen/verify-<stage>.md | 3ar.2 | script: `node scripts/blueprint.mjs --done <build>`
 R3ar.3 | Builds first judged from 30 Nov 2026: each first screen's - judges want: line and its place on the board give its photo share at a laptop and a phone and the judges' Film: yes or no | 3ar.3 | script: `node scripts/check-concept.mjs <build>` (Ceiling, the - judges want: lines); LOOK (the board)
 R3ar.4 | Sites first published from 30 Nov 2026: each home-page section that sells products (Add buttons) is led by pictures of what it sells: each item's own photo card, one big picture that changes to the item chosen, or the product moving; never a ruled list of names and prices beside one picture that stays the same | 3ar.4, 3ag.2 | LOOK; n/a if no section adds products to a basket
+R3as.1 | Builds first judged from 30 Nov 2026: CONCEPT.md's ## Scroll script has one "- screen <n>: <what arrives, moves, swaps or hands over>" line per laptop screen of the home page, top to footer, none "nothing" or a repeat of the one before, each handover saying how; the grey-box page is built to it | 3as.1 | script: `node scripts/check-concept.mjs <build>` (Scroll); LOOK: the built page's scroll matches the script
+R3as.2 | Builds first judged from 30 Nov 2026: CONCEPT.md's "- detail: <one small interaction>; on: <place>, <place>, <place>" line names one hover, handover, number effect, cursor or mark done the same way in three or more places across the site's pages | 3as.2 | script: `node scripts/check-concept.mjs <build>` (Detail); LOOK: the same detail in each place named
 R3u.8 | A tilted label over headings, if used, is this site's own shape from its world and in fingerprints.json, never another site's | 3u.8 | LOOK: its "label" in fingerprints.json differs from every other site's; n/a if none
 R3u.9 | Questions are rounded cards on `<details>`, "+" in an accent circle turning into "x", the answer opening smoothly inside the card | 3u.9 | LOOK: open two on a phone; n/a if no questions section
 R3u.10 | A business with two or more places has its list beside a map in the site's colours with numbered pins, the map held on a laptop and above the list on a phone | 3u.10 | LOOK; n/a with one place or none

@@ -4358,6 +4358,28 @@
    "built_by": "the page plan draws each selling section led by its big picture",
    "confirmed_by": "LOOK (the fresh checker and the reviewer)",
    "status": "built"
+  },
+  {
+   "id": "R3as.1",
+   "rule": "Builds first judged from 30 Nov 2026: CONCEPT.md's ## Scroll script names what changes on every laptop screen of the home page, top to footer, and how each handover happens; the grey-box page is built to it",
+   "how": [
+    "GEN",
+    "EYE"
+   ],
+   "built_by": "build phase 5: the page plan writes ## Scroll script before the grey boxes",
+   "confirmed_by": "check-concept Scroll; LOOK on the built scroll",
+   "status": "built"
+  },
+  {
+   "id": "R3as.2",
+   "rule": "Builds first judged from 30 Nov 2026: one small interaction (hover, handover, number effect, cursor or mark) is done the same way in three or more places across the site, named on CONCEPT.md's - detail: line",
+   "how": [
+    "GEN",
+    "EYE"
+   ],
+   "built_by": "build phase 5: the page plan writes - detail: beside - thread:",
+   "confirmed_by": "check-concept Detail; LOOK",
+   "status": "built"
   }
  ]
 }
