@@ -38,31 +38,31 @@ Sections (line each starts on; read with that offset):
 - 2788: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
 - 2805: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
 - 2851: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
-- 2874: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2907: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2956: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 3040: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 3092: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3508: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3548: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3646: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3721: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3805: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3867: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3879: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3907: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3962: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3996: 4. What is reported to the owner instead (content gaps)
-- 4005: 5. How to write
-- 4054: 5a. Lessons from the practice pages
-- 4085: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4134: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4151: 6. Playbooks for the most common businesses
-- 4278: 7. Choosing the three options (automatic page builder only)
-- 4302: 8. Photos, video and the tools
-- 4533: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4603: 9. The scroll sections: what the practice pages become
-- 4639: 10. Open decisions (need Tzvi)
+- 2881: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2914: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2963: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 3047: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 3099: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3515: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3555: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3653: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3728: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3812: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3874: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3886: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3914: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3969: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 4003: 4. What is reported to the owner instead (content gaps)
+- 4012: 5. How to write
+- 4061: 5a. Lessons from the practice pages
+- 4092: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4141: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4158: 6. Playbooks for the most common businesses
+- 4285: 7. Choosing the three options (automatic page builder only)
+- 4309: 8. Photos, video and the tools
+- 4540: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4610: 9. The scroll sections: what the practice pages become
+- 4646: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2870,6 +2870,13 @@ only Aidy Yaniv and Clean Plus had anything across a line, and no site had an ob
    its own there, such as the order box). It is marked `data-travel`. It never covers words or buttons (3h.17) and
    holds still under reduced motion. Planned in CONCEPT.md's `## Body` on a `- travels:` line (what, from which
    section, to which). Checked by `scripts/check-seams.mjs` (TRAVEL); that it moves well is a LOOK.
+   **Smooth (30 Nov 2026, Tzvi on Homespread's loaf: "very glitchy").** When the object is picked, it is built from
+   `scrollcraft/starter/travel.js`, the way the award sites carry one (jjettas.com's card): it follows a smoothed
+   scroll, a turn is every frame of its clip blended on a canvas, it changes size by scale, its shadow is drawn in the
+   canvas and every move has scroll of its own. check-seams (SMOOTH) scrolls it with a real mouse wheel and fails a
+   move over 150 px in a 60th of a second, or more than 1 in 20 stretches of 30 frames under 50 a second. A real 360 of the product comes from
+   `scrollcraft/starter/turn360.py`, whose SHAPE line flags a clip that reshapes the product instead of turning it.
+   No site published before 30 Nov 2026 marks data-travel, so none is held to it.
 
 ## 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
 

@@ -36,25 +36,25 @@ Sections (line each starts on; read with that offset):
 - 1252: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
 - 1259: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
 - 1272: 3ae. One part leads into the next (Tzvi, 18 Nov 2026)
-- 1281: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
-- 1292: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
-- 1304: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
-- 1320: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1334: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1424: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1437: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1459: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1481: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1504: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1524: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1531: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1541: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1556: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1566: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1574: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1607: 5a. Design and story (from rules 5a, 5b and 8)
-- 1637: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1660: 3a. (cont.) Look through it, fix it, then show it
+- 1284: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
+- 1295: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
+- 1307: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
+- 1323: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
+- 1337: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1427: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1440: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1462: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1484: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1507: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1527: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1534: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1544: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1559: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1569: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1577: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1610: 5a. Design and story (from rules 5a, 5b and 8)
+- 1640: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1663: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1277,6 +1277,9 @@ menu of 3ai, judged only when the page marks them.
 sections, 48 px into each. (2) One object of the business's own, marked `data-travel` and planned on a
 `- travels:` line in `## Body`, goes down the page with the visitor for a screen and a half and reaches another
 section, never covering words; still under reduced motion. Both checked by check-seams (CROSS, TRAVEL). New sites only.
+A travelling object is built from `scrollcraft/starter/travel.js` (smoothed scroll, every turn frame blended on a
+canvas, scale not width, shadow in the canvas); check-seams SMOOTH fails a move over 150 px in one frame or under 50
+fps on a real wheel scroll (30 Nov 2026). A product's 360 comes from `starter/turn360.py` (SHAPE flags a reshaping clip).
 
 ## 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
 
