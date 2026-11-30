@@ -417,3 +417,5 @@ Re-checked 2026-11-29: 29 Nov 2026: What's the occasion? is now four photo panel
 Re-checked 2026-11-29: 29 Nov: publish-check fixes (button colour source, narrow-phone wraps)
 
 Re-checked 2026-11-29: 29 Nov: Chanukah parts follow her listing's switch; a holiday place for new listings
+
+Re-checked 2026-11-30: 30 Nov: fix only: shop catalogue photos (byName), script picture paths made absolute at publish, gift listing marked on #abroad so it is not shown again as a new section; no design change

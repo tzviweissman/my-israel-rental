@@ -171,7 +171,7 @@ def build(CAT, BY, WA_D, ASK):
                 f'<span class="pr-b"><img class="pr-mark" src="assets/mark.webp" alt="" width="40" height="40"><b>{escape(g["name"])}</b><span class="pr-pr">from {P(g["price"], "USD")}</span>'
                 f'<small>Hand delivered in Israel</small><small class="pr-back">Tap to turn back</small></span></span></button>')
 
-    abroad = f'''  <section class="sec abroad" id="abroad" aria-labelledby="h-ab">
+    abroad = f'''  <section class="sec abroad" id="abroad" aria-labelledby="h-ab"{kit.listing("c2e8a09e-6f35-46ea-8d61-0a55f77ae401")}>
     <div class="wrap ab-grid">
       <div class="ab-t rev">
         <p class="ribbon">From abroad</p>

@@ -37,7 +37,7 @@
     // photo); a flavour she has no photo of says the picture is her jelly doughnuts (24 Nov 2026, reviewer)
     // her own photo, large (26 Nov 2026, judges: the six cut-out circles "looked pasted on"): her assorted doughnuts for
     // assorted, her filled doughnuts for one flavour; it fades across when the photo changes
-    var ph = box.querySelector('.box-ph'), src = 'assets/p/' + (f === 'mix' ? box.dataset.mix : box.dataset.dn) + '.webp';
+    var ph = box.querySelector('.box-ph'), src = '/pages/cakes-by-tova/assets/p/' + (f === 'mix' ? box.dataset.mix : box.dataset.dn) + '.webp';
     if (ph.getAttribute('src') !== src) { ph.classList.remove('in'); void ph.offsetWidth; ph.src = src; ph.alt = f === 'mix' ? 'Her assorted filled doughnuts' : 'Her filled doughnuts dusted with powdered sugar'; ph.classList.add('in'); }
     // the photo shows more doughnuts than a box holds: the note says what is pictured and how many come (26 Nov 2026, reviewer)
     var note = box.querySelector('.pic-note'); note.hidden = false;

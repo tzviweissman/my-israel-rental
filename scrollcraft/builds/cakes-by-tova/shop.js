@@ -234,6 +234,9 @@
   var ORD = document.getElementById('order').dataset, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var STEP = 24, limit = STEP, query = '', hideOut = false;
   var $$ = function (sel, root) { return [].slice.call((root || cat).querySelectorAll(sel)); };
+  // byName lives in the block above, out of reach here: its call threw and stopped the live catalogue's cards getting
+  // their photos (Tzvi, 30 Nov 2026: "the shop page is missing pictures")
+  function byName(n) { return CAT.items.filter(function (it) { return it.name.toLowerCase() === n; })[0]; }
   var groups = function () { return $$('.grp:not(.grp-pop)'); };
   var gName = function (g) { return g.dataset.c || ((g.querySelector('h2') || {}).textContent || '').trim(); };
   function itemOf(pc) {

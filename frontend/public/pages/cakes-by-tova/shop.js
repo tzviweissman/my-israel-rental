@@ -40,7 +40,7 @@
   function keyNow() { return cur.opts && cur.opts.length ? (pick ? cur.id + '::' + pick : '') : cur.id; }
   function open(it) {
     cur = it; n = 1; pick = it.opts && it.opts.length === 1 ? it.opts[0][0] : '';
-    var img = document.getElementById('sh-img'); img.src = it.img || 'assets/p/' + it.id + '.webp'; img.alt = it.name; img.width = it.w; img.height = it.h;
+    var img = document.getElementById('sh-img'); img.src = it.img || '/pages/cakes-by-tova/assets/p/' + it.id + '.webp'; img.alt = it.name; img.width = it.w; img.height = it.h;
     img.style.maxWidth = it.w < 600 ? Math.round(it.w * 1.35) + 'px' : '';   // a small photo is never shown past 1.35x its size (3p.6)
     document.getElementById('sh-name').textContent = it.name;
     document.getElementById('sh-pr').innerHTML = (it.size === 'from' ? 'from ' : '') + money(it.price) + (it.was ? ' <s>' + money(it.was) + '</s>' : '');
@@ -234,6 +234,9 @@
   var ORD = document.getElementById('order').dataset, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var STEP = 24, limit = STEP, query = '', hideOut = false;
   var $$ = function (sel, root) { return [].slice.call((root || cat).querySelectorAll(sel)); };
+  // byName lives in the block above, out of reach here: its call threw and stopped the live catalogue's cards getting
+  // their photos (Tzvi, 30 Nov 2026: "the shop page is missing pictures")
+  function byName(n) { return CAT.items.filter(function (it) { return it.name.toLowerCase() === n; })[0]; }
   var groups = function () { return $$('.grp:not(.grp-pop)'); };
   var gName = function (g) { return g.dataset.c || ((g.querySelector('h2') || {}).textContent || '').trim(); };
   function itemOf(pc) {

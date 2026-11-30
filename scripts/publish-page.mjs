@@ -308,6 +308,11 @@ function rewrite(html) {
     .replace(/(['"])(?:\.\/)?(assets\/[^'"\s]*)\1/g, (m, q, u) => `${q}${BASE}${/\.\w{2,5}$/.test(u) ? withStamp(u) : u}${q}`);
 }
 
+function rewriteJsWith(js, base, stamp = (u) => u) {
+  return js.replace(/(?<!\+\s*)(['"])(?:\.\/)?(assets\/[^'"\s]*)\1/g, (m, q, u) => `${q}${base}${/\.\w{2,5}$/.test(u) ? stamp(u) : u}${q}`);
+}
+const rewriteJs = (js) => rewriteJsWith(js, BASE, withStamp);
+
 // What an owner may edit (Tzvi, 9 Oct 2026: edit like Claude Design).
 // Text: the outermost element that holds text directly and only inline
 // formatting inside it (so its content can be replaced as a whole, and
@@ -385,7 +390,12 @@ for (const name of fs.readdirSync(SRC)) {
   } else if (/\.(css|js)$/i.test(name) || name === 'prices.json') {
     // prices.json: which listing each price on the page comes from, so
     // frontend/server.js can show the price set in the dashboard.
-    fs.copyFileSync(from, path.join(OUT, name));
+    // A script's own picture paths ('assets/p/' + id + '.webp') resolve against the page's address, /business/<slug>,
+    // so left relative they pointed at /business/assets/: Cakes by Tova's doughnut box and every product sheet photo on
+    // three shops were blank (Tzvi, 30 Nov 2026: "is it missing the picture for the jelly donuts"). The same rewrite the
+    // HTML gets for script strings; one already joined to a base of its own (HERE + 'assets/') is left alone.
+    if (/\.js$/i.test(name)) fs.writeFileSync(path.join(OUT, name), rewriteJs(fs.readFileSync(from, 'utf8')));
+    else fs.copyFileSync(from, path.join(OUT, name));
     files += 1;
   }
 }
