@@ -3478,6 +3478,20 @@ is asked of a site published before 22 Nov 2026.
    - Why: Clean Plus's plan card and map passed as still pictures, then were judged "a widget, not an event" for three
      built rounds; the motion was only judged once it was built, and its rounds were spent finding that out.
    - Checked by `scripts/check-concept.mjs` (Moments).
+36. **One product is featured in two sections at most; the page gets shorter instead** (Tzvi, 30 Nov 2026, Boxed Israel: "The pages keep repeating the same item just make the page shorter").
+   - When: every page of every site, before judging and before publishing.
+   - A product is featured in a section when its heading names it or a photo at least 30% of the screen wide shows it
+     (by its alt text). A third section that would feature it is cut, not given another angle of the same box; no photo
+     is used more than twice and no product photo is cropped by more than 15% (29 Nov 2026).
+   - Why: Boxed Israel showed the Classic Box in the map's card, "What's inside", the texture break, its own feature,
+     the Chanukah step and the close: six photos passed the photo check because each was a different shot.
+   - Checked by `scripts/check-photos.mjs <page url> --record <build>/src/record.json`, which publish-page runs.
+37. **A removed section's styles go with it** (Tzvi, 30 Nov 2026, Boxed Israel's side line and ticker).
+   - When: every page, whenever a section or element is taken out.
+   - Every class named in the page's own `<style>` is used somewhere else on the page (its markup or its script).
+   - Why: taking out the side line, the ticker and two sections left 13 dead rules behind; a later edit can bring one
+     back to life by accident, and they make the page harder to read for the next session.
+   - Checked by `scripts/check-photos.mjs`.
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
 

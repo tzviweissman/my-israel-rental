@@ -3845,6 +3845,26 @@
    "status": "built"
   },
   {
+   "id": "R3aj.36",
+   "rule": "One product is featured in two sections at most, no photo used more than twice, no product photo cropped over 15%",
+   "how": [
+    "KIT"
+   ],
+   "built_by": "Phase 5 and publish-page",
+   "confirmed_by": "node scripts/check-photos.mjs <page url> --record <build>/src/record.json",
+   "status": "built"
+  },
+  {
+   "id": "R3aj.37",
+   "rule": "No class in the page's own styles is unused (a removed section's styles go with it)",
+   "how": [
+    "KIT"
+   ],
+   "built_by": "Phase 5 and publish-page",
+   "confirmed_by": "node scripts/check-photos.mjs <page url>",
+   "status": "built"
+  },
+  {
    "id": "R3aj.17",
    "rule": "Each first screen's photo on a plain ground is checked for a direction of light (ground spread); an EVEN one is re-lit or kept even with the reason",
    "how": [

@@ -43,25 +43,25 @@ Sections (line each starts on; read with that offset):
 - 2955: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 3039: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 3091: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3482: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3522: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3620: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3695: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3779: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3841: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3853: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3881: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3936: 4. What is reported to the owner instead (content gaps)
-- 3945: 5. How to write
-- 3994: 5a. Lessons from the practice pages
-- 4025: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4074: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4091: 6. Playbooks for the most common businesses
-- 4218: 7. Choosing the three options (automatic page builder only)
-- 4242: 8. Photos, video and the tools
-- 4473: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4543: 9. The scroll sections: what the practice pages become
-- 4579: 10. Open decisions (need Tzvi)
+- 3496: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3536: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3634: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3709: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3793: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3855: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3867: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3895: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3950: 4. What is reported to the owner instead (content gaps)
+- 3959: 5. How to write
+- 4008: 5a. Lessons from the practice pages
+- 4039: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4088: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4105: 6. Playbooks for the most common businesses
+- 4232: 7. Choosing the three options (automatic page builder only)
+- 4256: 8. Photos, video and the tools
+- 4487: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4557: 9. The scroll sections: what the practice pages become
+- 4593: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3478,6 +3478,20 @@ is asked of a site published before 22 Nov 2026.
    - Why: Clean Plus's plan card and map passed as still pictures, then were judged "a widget, not an event" for three
      built rounds; the motion was only judged once it was built, and its rounds were spent finding that out.
    - Checked by `scripts/check-concept.mjs` (Moments).
+36. **One product is featured in two sections at most; the page gets shorter instead** (Tzvi, 30 Nov 2026, Boxed Israel: "The pages keep repeating the same item just make the page shorter").
+   - When: every page of every site, before judging and before publishing.
+   - A product is featured in a section when its heading names it or a photo at least 30% of the screen wide shows it
+     (by its alt text). A third section that would feature it is cut, not given another angle of the same box; no photo
+     is used more than twice and no product photo is cropped by more than 15% (29 Nov 2026).
+   - Why: Boxed Israel showed the Classic Box in the map's card, "What's inside", the texture break, its own feature,
+     the Chanukah step and the close: six photos passed the photo check because each was a different shot.
+   - Checked by `scripts/check-photos.mjs <page url> --record <build>/src/record.json`, which publish-page runs.
+37. **A removed section's styles go with it** (Tzvi, 30 Nov 2026, Boxed Israel's side line and ticker).
+   - When: every page, whenever a section or element is taken out.
+   - Every class named in the page's own `<style>` is used somewhere else on the page (its markup or its script).
+   - Why: taking out the side line, the ticker and two sections left 13 dead rules behind; a later edit can bring one
+     back to life by accident, and they make the page harder to read for the next session.
+   - Checked by `scripts/check-photos.mjs`.
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
 
