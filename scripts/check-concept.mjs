@@ -40,6 +40,7 @@ import { checkIdeas } from './check-ideas.mjs';
 import { newerRules, judgedFrom, headingDays, SINCE_3AR } from './rule-dates.mjs';
 import { judgeReview } from './judges.mjs';
 import { top } from './judge-lessons.mjs';
+import { library } from './section-library.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 
@@ -247,10 +248,18 @@ export function checkConcept(dir) {
     const ready = (/^\s*[-*]\s*ready\s*:(.*)$/im.exec(s) || [])[1] || '';
     const ok = (id) => ready.split(';').some((part) => {
       const m = new RegExp(`#${id}\\b\\s*(.*)`).exec(part);
-      return m && (/^(big_object|photo_pause|block)\b/.test(m[1].trim()) || /^own\s*:\s*\S+(\s+\S+){3,}/.test(m[1].trim()));
+      const lib = /^library:([\w-]+)/.exec(m ? m[1].trim() : '');
+      return m && (/^(big_object|photo_pause|block)\b/.test(m[1].trim()) || (lib && library().some((r) => r.id === lib[1])) || /^own\s*:\s*\S+(\s+\S+){3,}/.test(m[1].trim()));
     });
     const short = ids.filter((id) => !ok(id));
-    if (short.length) problems.push(`Ready: no "- ready: #<id> big_object|photo_pause|block|own: <why>" entry for ${short.map((i) => '#' + i).join(', ')}: each section names the starter piece it begins from (3ar.5)`);
+    if (short.length) problems.push(`Ready: no "- ready: #<id> big_object|photo_pause|block|library:<entry>|own: <why>" entry for ${short.map((i) => '#' + i).join(', ')}: each section names the starter piece it begins from, a section that scored 4 elsewhere first (node scripts/section-library.mjs lists them; 3ar.5, 3at.2)`);
+  }
+  if (from3ar && !newer.has('R3at.1')) {
+    // every section a photographed scene, planned before the grey boxes, never a product card on a flat ground (3at.1)
+    const ids = [...((/^\s*[-*]\s*sections\s*:(.*)$/im.exec(s) || [])[1] || '').matchAll(/#([\w-]+)/g)].map((m) => m[1]);
+    const scene = (id) => (new RegExp(`^\\s*[-*]\\s*scene\\s*:\\s*#${id}\\b\\s*:?\\s*(.*)$`, 'im').exec(s) || [])[1] || '';
+    const short = ids.filter((id) => { const t = scene(id).trim(); return /^n\/a\b/i.test(t) ? t.split(/\s+/).length < 5 : t.split(';').filter((x) => x.trim().split(/\s+/).length >= 2).length < 3; });
+    if (short.length) problems.push(`Scenes: no "- scene: #<id>: <place>; <light>; <the one big object>" line (or "n/a: <why>") for ${short.map((i) => '#' + i).join(', ')}: every section is planned as a photographed scene before the grey boxes, its pictures made in one batch (3at.1)`);
   }
   if (from3ar && !newer.has('R3ar.3') && /^\s*[-*]\s*first screens\s*:.*["“][^"”]+["”]/im.test(s)) {
     // each first screen shown with its photo share and whether it needs a film to reach a 4

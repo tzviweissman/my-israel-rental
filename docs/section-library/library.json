@@ -1,0 +1,28 @@
+[
+ {
+  "id": "boxed-israel-soon",
+  "site": "boxed-israel",
+  "section": "soon",
+  "scores": [
+   4.5,
+   4.5
+  ],
+  "what": "Night holiday scene: a real lit Jerusalem stone doorway with a menorah, huge script holiday word, three of the owner's boxes drop onto the step and the doorway glow brightens with each landing",
+  "picture": "docs/section-library/boxed-israel-soon.jpg",
+  "code": "scrollcraft/builds/boxed-israel/gen/greybox.py#soon",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "boxed-israel-run",
+  "site": "boxed-israel",
+  "section": "run",
+  "scores": [
+   4.25,
+   4.25
+  ],
+  "what": "Opening on a hard seam between two worlds (the sender's sky, their Jerusalem stone doorstep); scroll carries the product across the seam and a hand takes it",
+  "picture": "docs/section-library/boxed-israel-run.jpg",
+  "code": "scrollcraft/builds/boxed-israel/gen/greybox.py#run",
+  "added": "2026-11-30"
+ }
+]

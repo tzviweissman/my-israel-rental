@@ -129,6 +129,17 @@ a person would say. A pun only counts if the offer is still clear without knowin
 Answer with one line first, exactly:
 Judge: pick N
 then up to 3 short bullets: why it beats the others, and what would make it stronger.`;
+// The scored sites that set the scale, with their full paths, printed under the brief (rules 3at.3, Tzvi, 30 Nov 2026:
+// "All four"). Boxed Israel v16 was judged from the brief alone with no anchors beside it, and scored below v15 though
+// it fixed what both judges asked: a judging with no fixed pictures measures the judge, not the site.
+export function anchorList() {
+  const dir = path.join(ROOT, 'docs', 'judge-anchors');
+  const rows = JSON.parse(fs.readFileSync(path.join(dir, 'anchors.json'), 'utf8'));
+  return '\n\nThe anchors (open every one before scoring; they are the same pictures in every judging of every site):\n'
+    + rows.map((a) => `- ${path.join(dir, a.file)}: ${a.score}, ${a.what}`).join('\n');
+}
+// judgings dated from this day must keep each judge's Versus: line, the proof the anchors were open (3at.3)
+const SINCE_VERSUS = Date.UTC(2026, 11, 1);
 const median = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 export function calibration() {
@@ -153,6 +164,10 @@ export function judgeReview(text) {
   if (missing.length) return { why: `review.md judges miss a score from 1 to 5 for: ${missing.join(', ')} (3aj.4)` };
   const apart = areas.filter((a) => Math.max(...judges.map((j) => j[a])) - Math.min(...judges.map((j) => j[a])) > 1);
   if (apart.length && judges.length < 3) return { why: `the judges differ by more than 1 on ${apart.join(', ')}: ask a third judge (3aj.4)` };
+  const headDay = (/^##[^\n]*?\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* (20\d\d)\b/m.exec(text.slice(Math.max(0, last))) || []);
+  const when = headDay[1] ? Date.UTC(+headDay[3], 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(headDay[2]) / 3, +headDay[1]) : 0;
+  const versus = (text.slice(Math.max(0, last)).match(/^[-*\s]*Versus\s*\d*\s*:.*anchor-5/gim) || []).length;
+  if (when >= SINCE_VERSUS && versus < judges.length) return { why: `the newest judging has ${versus} "Versus: anchor-5 .., anchor-4 .., anchor-3 .." line(s) for ${judges.length} judges: give each judge the anchors (judges.mjs --brief lists them) and keep each judge's Versus: line (3at.3)` };
   const med = Object.fromEntries(areas.map((a) => [a, median(judges.map((j) => j[a]))]));
   const off = calibration();
   const rating = Math.round((areas.reduce((s, a) => s + med[a], 0) / areas.length + off) * 100) / 100;
@@ -256,7 +271,7 @@ function showParts(j) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
-  if (process.argv[2] === '--brief') { console.log(JUDGE_BRIEF); process.exit(0); }
+  if (process.argv[2] === '--brief') { console.log(JUDGE_BRIEF + anchorList()); process.exit(0); }
   if (process.argv[2] === '--brief-plan') { console.log(PLAN_BRIEF); process.exit(0); }
   if (process.argv[2] === '--brief-variants') { console.log(VARIANTS_BRIEF); process.exit(0); }
   if (process.argv[2] === '--ad-brief') { console.log(AD_JUDGE_BRIEF); process.exit(0); }

@@ -2,59 +2,60 @@
 
 <!-- contents: made by scripts/contents.mjs, do not edit by hand -->
 Sections (line each starts on; read with that offset):
-- 75: 0. Use the same tools (this is what gives the full capability)
-- 168: 0b. Build order (learned from the last builds, Tzvi 15 Oct 2026)
-- 246: 2. Facts: only theirs
-- 315: 5. How to write
-- 360: 3b. The category checklist (what the best real sites share)
-- 387: 3. (cont.) The sections every page has (Tzvi, 6 Oct 2026)
-- 410: 3c. From the design and persuasion study (Tzvi, 7 Oct 2026)
-- 453: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
-- 492: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
-- 522: 3g. From the six design videos (Tzvi, 14 Oct 2026)
-- 583: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after the PULP video)
-- 653: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
-- 675: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
-- 770: 3k. A website, not a page (Tzvi, 19 Oct 2026)
-- 833: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
-- 865: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
-- 892: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
-- 935: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
-- 968: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
-- 1026: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
-- 1050: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
-- 1078: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
-- 1157: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
-- 1161: 3v. Real-website structure, and effects to choose from (Tzvi, 1 Nov 2026)
-- 1173: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
-- 1184: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 1199: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 1211: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 1218: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 1230: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 1241: 3bb. Small touches (Tzvi, 12 Nov 2026)
-- 1253: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
-- 1260: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
-- 1273: 3ae. One part leads into the next (Tzvi, 18 Nov 2026)
-- 1288: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
-- 1299: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
-- 1311: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
-- 1327: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1342: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1432: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1445: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1467: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1489: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1512: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1532: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1539: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1549: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1566: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1580: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1588: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1621: 5a. Design and story (from rules 5a, 5b and 8)
-- 1651: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1674: 3a. (cont.) Look through it, fix it, then show it
+- 76: 0. Use the same tools (this is what gives the full capability)
+- 169: 0b. Build order (learned from the last builds, Tzvi 15 Oct 2026)
+- 247: 2. Facts: only theirs
+- 316: 5. How to write
+- 361: 3b. The category checklist (what the best real sites share)
+- 388: 3. (cont.) The sections every page has (Tzvi, 6 Oct 2026)
+- 411: 3c. From the design and persuasion study (Tzvi, 7 Oct 2026)
+- 454: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
+- 493: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
+- 523: 3g. From the six design videos (Tzvi, 14 Oct 2026)
+- 584: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after the PULP video)
+- 654: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
+- 676: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
+- 771: 3k. A website, not a page (Tzvi, 19 Oct 2026)
+- 834: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
+- 866: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
+- 893: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
+- 936: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
+- 969: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
+- 1027: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
+- 1051: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
+- 1079: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
+- 1158: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
+- 1162: 3v. Real-website structure, and effects to choose from (Tzvi, 1 Nov 2026)
+- 1174: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
+- 1185: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
+- 1200: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 1212: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 1219: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 1231: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 1242: 3bb. Small touches (Tzvi, 12 Nov 2026)
+- 1254: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
+- 1261: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
+- 1274: 3ae. One part leads into the next (Tzvi, 18 Nov 2026)
+- 1289: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
+- 1300: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
+- 1312: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
+- 1328: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
+- 1343: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1433: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1446: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1468: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1490: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1513: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1533: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1540: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1550: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1567: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1581: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1596: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1604: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1637: 5a. Design and story (from rules 5a, 5b and 8)
+- 1667: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1690: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1576,6 +1577,21 @@ Full text: reference/full-rules.md section 3as. Rules 1 and 2 hold builds first 
    customers' upright videos (`.reels`, all in view, 3ab), and the 15th opening move, plan to real (`.plan-real`; a
    scroll film from a matched pair is better: the real picture first, the plan drawn from that same picture, one clip
    between them; put forward for makers' sites, first when the owner has a drawing; `unused-moves.mjs`: `plan-to-real`).
+
+## 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+
+Full text: reference/full-rules.md section 3at. Rules 1 and 2 hold builds first judged from 30 Nov 2026; 3 judgings
+dated from 1 Dec 2026.
+1. With the page plan: one `- scene: #<id>: <place>; <light>; <the one big object>` line per section (or `n/a: <why>`),
+   every scene's picture in the one shot list and made before the grey-box page is judged; no section judged as a card
+   on flat cream (check-concept Scenes).
+2. Sections every judge scored 4 or more go into `docs/section-library` (`node scripts/section-library.mjs --add`, at
+   the end of a build); the page-plan writer gets `node scripts/section-library.mjs` and starts each section from the
+   nearest entry, adapted (`- ready: #<id> library:<entry>`, check-concept Ready).
+3. Every judge opens the anchors `judges.mjs --brief` lists; each judge's `Versus:` line is kept in judged.md
+   (judges.mjs).
+4. A new look rule only for a lesson not marked weak in docs/judge-lessons.md; a weak one gets a scene, a library
+   section or a kit change.
 
 ## 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
 

@@ -89,7 +89,11 @@ edit by hand: change the themes file and run the script. Rules 3aj.32 to 3aj.34.
 The top ${TOP} go to the ideas writer, the page-plan judges (\`--brief-plan\`) and CONCEPT.md's \`- lesson <id>:\` lines.
 "When answered" is how the rating moved at the next judging once the judges stopped raising it.
 
-${rows.map((r, i) => `${i + 1}. **${r.t.id}**: ${r.t.rule}\n   Raised in ${r.n} judgings on ${r.sites.length} sites (${r.sites.join(', ') || 'none yet'}); when answered: ${avg(r.moved)}.`).join('\n')}
+A lesson marked **weak** was answered three or more times and lifted the rating by under 0.1 on average: another
+check or gate for it will not help either. Answer it with a planned scene (3at.1) or a section from the library
+(3at.2), and propose a new rule only for a lesson that is not weak (3at.4).
+
+${rows.map((r, i) => `${i + 1}. **${r.t.id}**${weak(r) ? ' (weak)' : ''}: ${r.t.rule}\n   Raised in ${r.n} judgings on ${r.sites.length} sites (${r.sites.join(', ') || 'none yet'}); when answered: ${avg(r.moved)}.`).join('\n')}
 
 ## Each site: ratings by stage
 
@@ -110,6 +114,8 @@ ${loose.length ? loose.join('\n') : 'None.'}
 }
 
 export const top = () => rank().slice(0, TOP).map((r) => r.t);
+// answered three or more times and the rating barely moved: rules for it are not working (3at.4)
+export const weak = (r) => r.moved.length >= 3 && r.moved.reduce((a, b) => a + b, 0) / r.moved.length < 0.1;
 
 const self = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 if (self) {
