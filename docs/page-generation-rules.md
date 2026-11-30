@@ -27,42 +27,42 @@ Sections (line each starts on; read with that offset):
 - 1829: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
 - 1946: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026; replaces "sections change worlds" of 21 Oct)
 - 1967: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
-- 2038: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
-- 2122: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 2239: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 2335: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 2360: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 2400: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 2693: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
-- 2720: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
-- 2788: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
-- 2805: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2851: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
-- 2881: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2914: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2963: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 3047: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 3099: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3515: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3555: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3653: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3728: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3812: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3874: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3886: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3914: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3979: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 4033: 4. What is reported to the owner instead (content gaps)
-- 4042: 5. How to write
-- 4091: 5a. Lessons from the practice pages
-- 4122: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4171: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4188: 6. Playbooks for the most common businesses
-- 4315: 7. Choosing the three options (automatic page builder only)
-- 4339: 8. Photos, video and the tools
-- 4570: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4640: 9. The scroll sections: what the practice pages become
-- 4676: 10. Open decisions (need Tzvi)
+- 2044: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
+- 2128: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
+- 2245: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 2341: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 2366: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 2406: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 2699: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
+- 2726: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
+- 2794: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
+- 2811: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
+- 2857: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
+- 2887: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2920: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2969: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 3053: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 3105: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3521: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3561: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3659: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3734: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3818: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3880: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3892: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3920: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3985: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 4044: 4. What is reported to the owner instead (content gaps)
+- 4053: 5. How to write
+- 4102: 5a. Lessons from the practice pages
+- 4133: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4182: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4199: 6. Playbooks for the most common businesses
+- 4326: 7. Choosing the three options (automatic page builder only)
+- 4350: 8. Photos, video and the tools
+- 4581: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4651: 9. The scroll sections: what the practice pages become
+- 4687: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2022,7 +2022,13 @@ uses into its own site.css and site.js and swaps in its own colours.
     again, so one thing changes at a time (0b step 6a).
 12. **New motion is tried on a test page first** (ncQUil5c2Gw): any moving piece not already in the kit
     is built on its own small page with buttons that fire each state (add, remove, open, close, replay)
-    and watched at 4 fps or more before it goes into a site; then it joins the kit.
+    and watched at 4 fps or more before it goes into a site; then it joins the kit. Before it is built, the
+    rules it touches are looked up (search this file for what it is: review, button, photo, video, menu, price)
+    and named in a comment at the top of its test section, so a clash is found on paper (Tzvi, 30 Nov 2026: "Do
+    all 3", after a customer-video row was planned as a swiping row against 3ab.2). It joins the kit only when
+    `node scripts/check-kit.mjs <its section id>` passes (no script error, no sideways scroll, no words under a
+    picture, phone taps 44 px and no zoom on tap, check-overlap and check-reviews-open on the test page) and its
+    pictures from that check, at laptop and phone size, have been looked at.
 13. **Every build ends with "Not done yet" and "For your call"** (m491R3ewNgE, QUI6Ug4cHnE): the report
     to Tzvi says what the site does not do yet (waiting for the owner's photos, FAQ or figures; links
     that go nowhere yet) and at most two judgement calls we made that he may want otherwise. Kept in the
@@ -4028,7 +4034,12 @@ are kit options, never defaults (5 to 8 from Jack Roberts, Nate Herk and Apple, 
    version (`.plan-real`, `.pr-pin`, `.pr-real`, optional `.pr-plan`) builds the real photo up from the bottom over
    the drawing, and draws a pencil sketch from the photo when no drawing is given. `unused-moves.mjs` lists it as
    `plan-to-real`, with Nate Herk's architect site (a blueprint grows a steel frame, then becomes the tower) and
-   MotionSites' Rooftop Dining.
+   MotionSites' Rooftop Dining. The film is made as a matched pair (Jack Roberts' method): the finished picture first
+   (the owner's photo, or one made from it), then the plan made from that same picture ("the same view, as a pencil
+   drawing" or "as a blueprint"), so every line of the plan sits where the real thing will be; then one clip from
+   the plan as its first frame to the real picture as its last. When: choosing the opening of a maker's site (cakes,
+   events, cleaning, building, gardens), it is one of the options put forward, first when the owner has a real
+   drawing, plan or sketch of their own (none of our sites opens this way yet, 30 Nov 2026).
 
 ## 4. What is reported to the owner instead (content gaps)
 
