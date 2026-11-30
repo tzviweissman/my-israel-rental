@@ -165,3 +165,4 @@ which is a different report type). Flagged as documentation drift, same as the
 2026-11-26 - ambiguity aversion (how payment works, shown before commitment) - order page form above Send (OrderPage.jsx)
 2026-11-27 - recognition heuristic - service cards on the Services board and home (`ServiceCard.jsx`, `Services.jsx:435`)
 2026-11-28 - picture superiority effect (proposal) - listing editor's logo-as-card-picture switch (EditListingModal.jsx)
+2026-11-30 - psychological distance (construal level), real day count - holiday line on food shops' business pages (HolidaySoonBar.jsx)
