@@ -523,3 +523,16 @@ console.log(`published ${folder} as /business/${slug} (${files} files in fronten
     if (code !== 0) { console.error('The preview clip could not be re-recorded; run scripts/showcase-preview.mjs before pushing.'); process.exit(1); }
   }
 }
+
+// Published from an extra copy of the code (a worktree)? Its lab frames take gigabytes, so say how to free them
+// once this work is on main (30 Nov 2026: 14 finished copies held 35 GB and filled the disk).
+{
+  const { execSync } = await import('node:child_process');
+  const g = (c) => execSync(`git ${c}`, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  try {
+    if (path.resolve(ROOT, g('rev-parse --git-dir')) !== path.resolve(ROOT, g('rev-parse --git-common-dir'))) {
+      console.log(`\nThis copy of the code (${ROOT}) can be deleted once this site is committed and pushed to main:\n  node scripts/remove-worktree.mjs "${ROOT}"`
+        + '\n(run from the main checkout; it refuses while anything here is not on main)');
+    }
+  } catch { /* not a git checkout */ }
+}

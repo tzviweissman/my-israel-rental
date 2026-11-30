@@ -5,7 +5,7 @@
  *   node scripts/remove-worktree.mjs --stale                list the copies whose work is already on main (deletes nothing)
  *   node scripts/remove-worktree.mjs --stale --yes          remove all of those
  *   node scripts/remove-worktree.mjs --report               every copy, biggest first: size, last commit, unsaved changes (27 Nov 2026)
- *   node scripts/remove-worktree.mjs <path> --discard       remove a copy even with unsaved changes (they are lost; its commits stay on its branch)
+ *   node scripts/remove-worktree.mjs <path> --discard       remove a copy even with unsaved changes (backed up first to ../worktree-backups/<name>; its commits stay on its branch)
  *
  * setup-worktree.mjs links node_modules, frontend/node_modules and backend/.venv to the main checkout's own folders,
  * and older copies were linked by hand. Deleting a worktree the ordinary way can follow such a link and empty the
@@ -17,8 +17,8 @@
  * "Stale" means: no uncommitted changes and its last commit already on origin/main.
  */
 import { execSync } from 'node:child_process';
-import { existsSync, lstatSync, readdirSync, unlinkSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
 
 const git = (c, cwd) => execSync(`git ${c}`, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const here = process.cwd();
@@ -156,6 +156,31 @@ const no = why_not(target, info);
 // A single named copy may have commits not on main (its branch is kept by git); only uncommitted work blocks it,
 // unless --discard says to throw that work away (asked for by Tzvi after seeing --report).
 const discard = args.includes('--discard') && no === 'has changes that are not committed';
-if (discard) console.log(`Discarding ${git('status --porcelain', target).split('\n').filter(Boolean).length} unsaved change(s) in ${target}`);
+if (discard) {
+  console.log(`Discarding ${git('status --porcelain', target).split('\n').filter(Boolean).length} unsaved change(s) in ${target}`);
+  backup(target);
+}
+
+// Before unsaved work is thrown away, keep it (30 Nov 2026): edits as changes.patch, never-committed text files,
+// and never-committed clips. Lab frames and screenshots are left behind (scratch, and gigabytes).
+function backup(top) {
+  const dest = join(resolve(main, '..'), 'worktree-backups', basename(top));
+  mkdirSync(dest, { recursive: true });
+  const head = git('rev-parse HEAD', top);
+  writeFileSync(join(dest, 'changes.patch'), execSync('git diff HEAD --binary --no-color', { cwd: top, maxBuffer: 1 << 30 }));
+  const skip = /\.(jpe?g|png|webp|gif|webm|mov|mp3|wav|zip|glb|pdf|avif|ttf|woff2?|log)$/i;
+  let n = 0;
+  for (const r of git('ls-files --others --exclude-standard', top).split('\n').filter(Boolean)) {
+    if (skip.test(r)) continue;
+    const to = join(dest, 'new-files', r);
+    mkdirSync(dirname(to), { recursive: true });
+    copyFileSync(join(top, r), to);
+    n += 1;
+  }
+  writeFileSync(join(dest, 'README.txt'), `Unsaved work from ${top}, kept before it was deleted (${new Date().toISOString().slice(0, 10)}).\n`
+    + `Branch ${info.branch || '-'} at ${head} (its commits stay in git).\nRestore: git worktree add <path> ${head}, then git apply changes.patch there.\n`
+    + 'new-files/ holds files that were never committed (clips included).\n');
+  console.log(`Backed up to ${dest} (patch + ${n} new file(s))`);
+}
 if (no && !discard && no !== 'has commits that are not on main') { console.log(`Not removed: ${no}.`); process.exit(1); }
 process.exit(remove(target) ? 0 : 1);
