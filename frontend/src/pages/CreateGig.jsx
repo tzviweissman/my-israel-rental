@@ -343,7 +343,12 @@ const CreateGig = () => {
   const pending = useRef(null);
   const needAccount = (name, ...args) => {
     if (token) return false;
-    pending.current = [name, args];
+    // Copy picked photos NOW. A FileList is live: every photo input resets
+    // itself (`e.target.value = ''`) right after handing it over, which
+    // empties the kept list in Chrome and Safari, so after sign-in the
+    // upload ran with zero photos and did nothing, silently (DOMINA, 30 Nov
+    // 2026: "can't add photos").
+    pending.current = [name, args.map((a) => (a instanceof FileList ? Array.from(a) : a))];
     setAskAccount(true);
     return true;
   };
