@@ -165,6 +165,14 @@ def _with_product(model: str, args: dict, ref: str) -> dict:
     args = dict(args)
     keep = (f"The {p['name']} stays exactly as in the real photo: {p['traits']} "
             f"Any extra piece or copy of it looks exactly the same. Keep its shape, colour, size, count and any words on it.")
+    # The photo's own angle (Boxed Israel, 30 Nov 2026: an overhead box photo asked for "at step height" came back
+    # standing on its edge like a flat print, 0.64 credits redone). "view": from above | from the side | cut-out ...
+    if p.get("view"):
+        keep += (f" The real photo is taken {p['view']}; seen from any other angle it rests on its base as the real "
+                 f"object would, never standing on its edge like a flat print.")
+    else:
+        print(f"note: {ref} has no 'view' (how its photo is taken, e.g. 'from above'); add it to docs/products/",
+              file=sys.stderr)
     if "image_url" in args and "image_urls" not in args:
         # A clip: its start picture is already chosen; the product's traits still go into the words.
         args["prompt"] = f"{args.get('prompt', '')} {keep}".strip()
