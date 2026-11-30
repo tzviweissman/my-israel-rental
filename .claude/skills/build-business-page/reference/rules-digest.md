@@ -36,25 +36,25 @@ Sections (line each starts on; read with that offset):
 - 1253: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
 - 1260: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
 - 1273: 3ae. One part leads into the next (Tzvi, 18 Nov 2026)
-- 1285: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
-- 1296: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
-- 1308: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
-- 1324: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1338: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1428: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1441: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1463: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1485: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1508: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1528: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1535: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1545: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1562: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1576: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1584: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1617: 5a. Design and story (from rules 5a, 5b and 8)
-- 1647: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1670: 3a. (cont.) Look through it, fix it, then show it
+- 1288: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
+- 1299: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
+- 1311: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
+- 1327: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
+- 1342: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1432: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1445: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1467: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1489: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1512: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1532: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1539: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1549: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1566: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1580: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1588: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1621: 5a. Design and story (from rules 5a, 5b and 8)
+- 1651: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1674: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1280,7 +1280,10 @@ sections, 48 px into each. (2) One object of the business's own, marked `data-tr
 section, never covering words; still under reduced motion. Both checked by check-seams (CROSS, TRAVEL). New sites only.
 A travelling object is built from `scrollcraft/starter/travel.js` (smoothed scroll, every turn frame blended on a
 canvas, scale not width, shadow in the canvas); check-seams SMOOTH fails a move over 150 px in one frame or under 50
-fps on a real wheel scroll (30 Nov 2026). A product's 360 comes from `starter/turn360.py` (SHAPE flags a reshaping clip).
+fps on a real wheel scroll (30 Nov 2026). A product's 360 comes from `starter/turn360.py` (SHAPE flags a reshaping clip;
+frames at even steps of the turn). It turns at one steady rate (`spin`, `face: true` lands it front first), holds its
+place on the screen and moves with the page only in a scene of its own (`ride: true`), and fades before the menu bar
+(`clear`); check-travel (CUT, WORDS, STOP) fails it cut off, covered by read words or a stop with no place.
 
 ## 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
 
@@ -1329,7 +1332,8 @@ plan and listed on CONCEPT.md's `- treatments:` line; a fourth needs Tzvi's yes.
 list to complete** (22 Nov 2026): pick from what the picked first screen and the references do. The menu: a crossing
 (3ae.1), a travelling object (3ae.2), a drawn mark (3af.1), loose photos (3af.3), colour cards (3af.4), a card over
 an edge (3z.1), live art in code (3ak.1), the openings and effects of 3al.7, a custom cursor and the photo sphere among them, and of 3am.4 (by category fit), a 3bb touch that
-is there for looks. One not picked is `n/a: not picked (treatments)`. Not counted:
+is there for looks, the sliced word (`data-slice`, starter/slice.js) and the ending as the opening run backwards (one
+clip played both ways; 30 Nov 2026). One not picked is `n/a: not picked (treatments)`. Not counted:
 the owner's note (3af.2), a touch that only states a true fact, plain labels above headings. Still asked of every
 new site: order flow, basket, menu bar, footer, three facts, two signature sections (the showpiece may be one), the
 rhythm, the one touch (3p.5), which counts as the first of the three when it is something seen and is written first on the treatments line, and every honesty, phone, speed and accessibility rule. check-compared TREATMENTS.

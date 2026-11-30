@@ -3278,7 +3278,7 @@
     "GEN"
    ],
    "built_by": "CONCEPT.md ## Body '- travels:' line planned before build",
-   "confirmed_by": "check-seams TRAVEL (only when data-travel is on the page) -> confirm only, LOOK for the motion",
+   "confirmed_by": "check-seams TRAVEL and SMOOTH, check-travel CUT, WORDS and STOP (only when data-travel is on the page) -> confirm only, LOOK for the motion",
    "gremier_retry": false,
    "status": "planned"
   },

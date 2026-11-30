@@ -236,6 +236,9 @@ ${lp.stdout}${lp.stderr}`);
     ['check-keyboard.mjs', 'hides focused controls under a bar, draws fake toggles or misaligns prices', 'R3aj.7'],
     // one part leads into the next: something crosses a section line, one object travels down with you (Tzvi, 18 Nov 2026, rules 3ae)
     ['check-seams.mjs', 'has a home page where nothing crosses a section line or travels with the visitor', 'R3ae.1'],
+    // the travelling object always whole and clear: never cut by the menu bar or the screen, no words over it, every
+    // stop placed (Tzvi, 30 Nov 2026, Homespread: "half cut off on top of the screen"); pages without one pass
+    ['check-travel.mjs', 'has a travelling object cut off by the menu bar or the screen, words over it, or a stop with no place', 'R3ae.2'],
     // what 37 Awwwards Sites of the Day share: an eased wheel, no rows of equal boxes, one moving strip at most (Tzvi, 27 Nov 2026, rules 3an)
     ['check-award-body.mjs', 'has rows of equal boxes, an uneased wheel or more than one moving strip', 'R3an.2'],
     // the page as an iPhone shows it: Safari's engine, where a film led only by seeking stands still (Tzvi, 14 Nov 2026, rules 3aa.30)

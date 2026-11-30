@@ -38,31 +38,31 @@ Sections (line each starts on; read with that offset):
 - 2794: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
 - 2811: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
 - 2857: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
-- 2887: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2920: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2969: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 3053: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 3105: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3521: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3561: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3659: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3734: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3818: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3880: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3892: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3920: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3985: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 4044: 4. What is reported to the owner instead (content gaps)
-- 4053: 5. How to write
-- 4102: 5a. Lessons from the practice pages
-- 4133: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4182: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4199: 6. Playbooks for the most common businesses
-- 4326: 7. Choosing the three options (automatic page builder only)
-- 4350: 8. Photos, video and the tools
-- 4581: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4651: 9. The scroll sections: what the practice pages become
-- 4687: 10. Open decisions (need Tzvi)
+- 2896: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2929: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2978: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 3062: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 3123: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3539: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3579: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3677: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3752: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3836: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3898: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3910: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3938: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 4003: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 4062: 4. What is reported to the owner instead (content gaps)
+- 4071: 5. How to write
+- 4120: 5a. Lessons from the practice pages
+- 4151: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4200: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4217: 6. Playbooks for the most common businesses
+- 4344: 7. Choosing the three options (automatic page builder only)
+- 4368: 8. Photos, video and the tools
+- 4599: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4669: 9. The scroll sections: what the practice pages become
+- 4705: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2882,6 +2882,15 @@ only Aidy Yaniv and Clean Plus had anything across a line, and no site had an ob
    canvas and every move has scroll of its own. check-seams (SMOOTH) scrolls it with a real mouse wheel and fails a
    move over 150 px in a 60th of a second, or more than 1 in 20 stretches of 30 frames under 50 a second. A real 360 of the product comes from
    `scrollcraft/starter/turn360.py`, whose SHAPE line flags a clip that reshapes the product instead of turning it.
+   **Whole and clear (30 Nov 2026, Tzvi on the same loaf: "its not turning smoothly", "half cut off on top of the
+   screen", then six reference sites where the product holds the centre while the scenes change round it).** The
+   turn runs at one steady rate for the whole page (`spin`), from frames at even steps of the turn (turn360.py); a stop
+   with `face: true` lands it front first. It holds its place on the screen while each section moves past it, and moves
+   with the page only where it sits in a scene of its own (`ride: true`: a photo, a bowl, the table), and it fades out
+   before the menu bar (`clear`), so it is never seen cut. `scripts/check-travel.mjs`, run by publish-page, fails it
+   cut by the menu bar or a screen edge (CUT), readable words over it (WORDS) or a stop with no place or out of order
+   (STOP), at 1280x720, 1440x900 and 1920x1080. A giant backdrop word it may pass in front of is marked
+   `aria-hidden="true"` (it is said elsewhere on the page), or WORDS counts it as read.
    No site published before 30 Nov 2026 marks data-travel, so none is held to it.
 
 ## 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
@@ -3085,6 +3094,15 @@ together they made the page busy.
      closing the page, and a trail that follows the visitor (3an.8 to 3an.11);
    - the story that ends at the button: one device of theirs advancing a step a section, its last step the call to
      action (3ao.1);
+   - the sliced word: a giant word of theirs (their name, a product line) built from five level strips that slide in
+     from alternate sides as it arrives, broken apart as it leaves or re-formed when a tab picks it (`data-slice`,
+     `scrollcraft/starter/slice.js`; from the mushroom site Tzvi sent on 30 Nov 2026, "i like how the letters form and
+     unform"; Homespread's GRAINHAUS, dip names and HOMESPREAD); a backdrop word is aria-hidden and may sit behind a
+     travelling object, never behind words that are read;
+   - the ending is the opening run backwards: the page closes on the movement it opened with, played the other way,
+     from one clip (Homespread's halves close into the loaf in the opening, and the same clip backwards breaks it open on
+     their table at the end: one paid clip for both; from the DRIP bottle, whose cap comes off and goes back on,
+     30 Nov 2026);
    - any other effect added for looks counts the same way (3u.6 to 3u.8, 3v.8, 3x.5, 3x.6, 3x.12, 3g.7).
    The one small touch of 3p.5 is the first of the three (decided 22 Nov 2026): when it is something the visitor sees
    (a pointer, a sweep, a mark), it is written first on the `- treatments:` line as `touch: <what>`, so a site has

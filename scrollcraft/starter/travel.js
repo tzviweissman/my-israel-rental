@@ -10,9 +10,16 @@
  *     than that, or the delays add up and it reaches the last stops after the page has gone past them;
  *   - size changes by transform scale, never width (a layout every frame), and the shadow is drawn in the canvas, never a
  *     CSS drop-shadow (re-blurred every frame: 25 frames a second at 1920 wide);
- *   - it leans into its sideways speed and tips forward as it drops (pitch), both from its speed against the page, so
- *     where it rests with the page it sits still.
- * check-seams.mjs drives it with a real mouse wheel and fails a move over 150 px in one frame or a stretch under 50 fps.
+ *   - it leans into its sideways speed and tips forward as it drops (pitch), both from its speed against where it
+ *     rests, so a resting object sits still;
+ *   - the turn runs at one steady rate (spin), never a different speed between each pair of stops and none while it
+ *     rests, and its frames are even steps of the turn (turn360.py), since the clip eases in and out ("its not
+ *     turning smoothly");
+ *   - it holds its place on the screen while the page moves past, and rides with the page only where it sits in a
+ *     scene (ride), or every rest carried it half off the top of the screen; it fades out before a fixed menu bar
+ *     (clear), so it is never seen cut.
+ * check-seams.mjs drives it with a real mouse wheel and fails a move over 150 px in one frame or a stretch under 50 fps;
+ * check-travel.mjs fails it cut by the bar or a screen edge, readable words over it, or a stop with a bad scroll.
  *
  * Markup, placed first in <main> or <body> (fixed, so it sits between the sections' grounds and their words; give the
  * words a higher z-index where it passes behind them):
@@ -25,14 +32,20 @@
  *   Travel({ el: canvas, count: 99, src: function (k) { return 'assets/turn/' + (k < 10 ? '0' : '') + k + '.webp'; },
  *            when: '(min-width: 1025px)',          // laptops only by default; phones keep the page as it is
  *            stops: function (v) { ... return [ {x, y, w, s, hold, turn, a}, ... ] or null },
- *            each: function (y, i, alpha) { return alpha; } });   // optional: runs every frame (an opening hand-over)
+ *            each: function (y, i, alpha) { return alpha; },   // optional: runs every frame (an opening hand-over)
+ *            spin: 2,      // optional, and best: turns from the end of the first rest to the last stop at one steady
+ *                          // rate (stops' turn ignored); a stop with face: true bends it to land on a whole turn there
+ *            clear: function () { return menuBar.getBoundingClientRect().bottom; } });   // optional: fades it out under a fixed bar
  *   A stop: x, y = the object's centre in page px; w = its width there; s = the scroll at which it arrives (usually
  *   the place's y minus half a screen; with a hold it is the middle of the rest, which runs from s - hold/2 to
  *   s + hold/2); hold = scroll it rests there for (default 0); turn = turns so far (1 = 360 degrees, about
- *   two over a whole page reads as turning, three as spinning; default 0); a = opacity (default 1). stops() gets {vw, vh, rect(el)}; rect gives
+ *   two over a whole page reads as turning, three as spinning; default 0); a = opacity (default 1); ride = true where it
+ *   sits in the page (in a photo) and scrolls away with it; otherwise it holds its place on the screen, y - s, while
+ *   the page moves past (the last stop always rides); face = true lands it on a whole turn (its front) there. stops() gets {vw, vh, rect(el)}; rect gives
  *   an element's page box {x, y (centres), w, h, top}. Return null when a part it needs is missing: it then stays off.
  *   Returns {plan, kick, stops}: call plan() after anything that moves the page, kick() to redraw; stops() gives the
- *   stops as used (after the scroll-room pass), for a check.
+ *   stops as used (after the scroll-room pass), for a check. Each one is also pushed to window.TRAVELS, which is how
+ *   check-travel.mjs reads them (a stop with a NaN place once kept the loaf from ever reaching its bowl, unseen).
  * Under reduced motion it stays off (hidden), so the page keeps its own still picture where the object would rest:
  * that picture is what holds still for 3ae.2. The frames load only when it is on, after the page.
  */
@@ -74,6 +87,7 @@
       })(f);
       s.forEach(function (t) { t.hold = t.hold || 0; t.turn = t.turn || 0; if (t.a == null) t.a = 1; });   // a missing field once left it stuck or unseen
       var raw = s.map(function (t) { return (t.raw = t.s); });   // raw: where the page put it, kept for a check
+      s.forEach(function (t, k) { t.sy = t.y - t.s; if (k === s.length - 1) t.ride = true; });   // its place on the screen; the last one stays in the page
       // scroll of its own for every move (see the top): a long move first takes it from the rests either side of it
       // (0.6 px of scroll for each px it crosses on screen, measured where the page put the stops, never from a moved
       // arrival, which fed on itself), and only what the rests cannot give moves the arrival later
@@ -85,7 +99,31 @@
         if (gap() < want) P.hold = Math.max(0, P.hold - 2 * (want - gap()));
         if (gap() < want) S.s += want - gap();
       }
+      if (o.spin != null) {   // the turn's marks: the end of the first rest, each facing stop, the last stop
+        var s0 = s[0].s + s[0].hold / 2, s1 = s[s.length - 1].s, at = function (v) { return o.spin * (v - s0) / Math.max(1, s1 - s0); };
+        marks = [{ s: s0, t: 0 }];
+        // a facing stop holds its front through its rest (a mark at each end of it); an unseen last stop (a: 0) adds no
+        // turn of its own, so the loaf is still on its front where something else takes over from it (a break, a photo)
+        s.forEach(function (t, k) {
+          if (!t.face || k === 0 || k === s.length - 1 || t.s - t.hold / 2 <= marks[marks.length - 1].s) return;
+          var w = Math.max(marks[marks.length - 1].t + 1, Math.round(at(t.s)));
+          marks.push({ s: t.s - t.hold / 2, t: w }); if (t.hold) marks.push({ s: t.s + t.hold / 2, t: w });
+        });
+        var last = s[s.length - 1], prev = marks[marks.length - 1];
+        marks.push({ s: Math.max(s1, prev.s + 1), t: Math.max(prev.t + (last.a ? 1 : 0), Math.round(o.spin)) });
+      }
       stops = s; cur = scrollY; lastX = lastY = null; lastDrawn = ''; kick();
+    };
+    // spin: the turn at a steady rate for the whole way (o.spin turns from the end of the first rest to the last stop),
+    // so it never stops on a rest or speeds up between close stops; a stop with face: true lands on a whole turn (the
+    // frames' first, front view), the rate bending a little either side of it (Tzvi, 30 Nov: "its not turning smoothly",
+    // then the loaf landed beside the breads showing its underside); without o.spin, each stop's own turn
+    var marks = [];
+    var spin = function (y, A, B, u) {
+      if (o.spin == null) return lerp(A.turn, B.turn, u);
+      if (y <= marks[0].s) return 0;
+      for (var k = 1; k < marks.length; k++) if (y <= marks[k].s) return lerp(marks[k - 1].t, marks[k].t, (y - marks[k - 1].s) / Math.max(1, marks[k].s - marks[k - 1].s));
+      return marks[marks.length - 1].t;
     };
     var draw = function (now) {
       running = false;
@@ -97,18 +135,32 @@
       while (i < stops.length - 1 && y > stops[i + 1].s - stops[i + 1].hold / 2) i++;
       var A = stops[i], B = stops[Math.min(i + 1, stops.length - 1)], from = A.s + A.hold / 2, to = B.s - B.hold / 2;
       var u = B === A || y <= from ? 0 : Math.min(1, (y - from) / Math.max(1, to - from)), e = ease(u);
-      var x = lerp(A.x, B.x, e), py = lerp(A.y, B.y, e), w = lerp(A.w, B.w, e), turn = lerp(A.turn, B.turn, u), al = lerp(A.a, B.a, e);
+      var x = lerp(A.x, B.x, e), w = lerp(A.w, B.w, e), turn = spin(y, A, B, u), al = lerp(A.a, B.a, e);
       if (o.each) { var r = o.each(y, i, al); if (typeof r === 'number') al = r; }
-      // a lift between stops (an arc, not a straight slide)
-      var lift = Math.sin(Math.PI * u) * vh * .06 * (B === A ? 0 : 1), pageY = py - lift;
-      var vx = lastX === null ? 0 : (x - lastX) / Math.max(dt, 1 / 120), vy = lastY === null ? 0 : (pageY - lastY) / Math.max(dt, 1 / 120);
-      lastX = x; lastY = pageY;
+      // where it sits on the screen: a stop holds still on the screen while the page moves past it, the way the award
+      // sites keep their object in view (DRIP's bottle, the jellyfish); a riding stop sits in the page (in a photo) and
+      // moves with it. Before this every rest rode with the page, so a long rest carried it half off the top (Tzvi, 30 Nov)
+      var at = function (t) { return t.ride ? t.y - scrollY : t.sy; };
+      var ride = lerp(A.ride ? 1 : 0, B.ride ? 1 : 0, e);
+      var lift = Math.sin(Math.PI * u) * vh * .06 * (B === A ? 0 : 1), sy = lerp(at(A), at(B), e) - lift;   // an arc, not a slide
+      // a held move is kept whole on the screen: below the menu bar (o.clear()), above the bottom and inside both sides
+      if (!A.ride && !B.ride) {
+        var hh = w * FH / W0 / 2 + 12, hw = w / 2 + 12, vw = innerWidth;
+        sy = Math.max((o.clear ? o.clear() : 0) + hh, Math.min(vh - hh, sy)); x = Math.max(hw, Math.min(vw - hw, x));
+      }
+      var ref = sy + ride * scrollY;   // ref: still where it rests, on the screen or in the page
+      // where it rides up with the page towards the menu bar (o.clear(): the bar's bottom on the screen), it fades out
+      // over the last third of its height before it, gone as it touches, so it is never seen cut (Tzvi, 30 Nov: "half
+      // cut off on top"); a held move never gets there (above)
+      if (o.clear && ride > 0) { var fh = w * FH / W0, near = o.clear() + fh * .3 - (sy - fh / 2); if (near > 0) al *= Math.max(0, 1 - near / (fh * .3)); }
+      var vx = lastX === null ? 0 : (x - lastX) / Math.max(dt, 1 / 120), vy = lastY === null ? 0 : (ref - lastY) / Math.max(dt, 1 / 120);
+      lastX = x; lastY = ref;
       var damp = 1 - Math.pow(.02, dt);
       tilt += (clamp(vx * .012, 12) - tilt) * damp;
       pitch += (clamp(-vy * .01, 14) - pitch) * damp;   // dropping tips the top towards you, rising tips it back
       var sc = w / W0;
       tv.style.opacity = al.toFixed(3);
-      tv.style.transform = 'translate3d(' + (x - W0 / 2).toFixed(1) + 'px,' + (pageY - scrollY - FH / 2).toFixed(1) + 'px,0) scale(' + sc.toFixed(4)
+      tv.style.transform = 'translate3d(' + (x - W0 / 2).toFixed(1) + 'px,' + (sy - FH / 2).toFixed(1) + 'px,0) scale(' + sc.toFixed(4)
         + ') perspective(' + (W0 * 2) + 'px) rotateX(' + pitch.toFixed(2) + 'deg) rotate(' + tilt.toFixed(2) + 'deg)';
       paint(turn);
       if (cur !== target || Math.abs(tilt) > .05 || Math.abs(pitch) > .05) kick();
@@ -118,6 +170,8 @@
     addEventListener('resize', plan); wide.addEventListener('change', plan);
     if (document.readyState === 'complete') plan(); else addEventListener('load', plan);
     if (document.fonts) document.fonts.ready.then(function () { if (document.readyState === 'complete') plan(); });
-    return { plan: plan, kick: kick, stops: function () { return stops; } };
+    var api = { plan: plan, kick: kick, stops: function () { return stops; } };
+    (window.TRAVELS = window.TRAVELS || []).push(api);   // for check-travel.mjs
+    return api;
   };
 })();

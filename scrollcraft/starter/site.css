@@ -540,3 +540,14 @@ body:not(.no-js) #order.is-empty .osteps, body:not(.no-js) #order.is-empty .form
 .trail { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 4; pointer-events: none; }
 .trail-mark { position: absolute; width: 34px; height: 34px; max-width: none; opacity: 0; transform: rotate(var(--turn)) scale(.5); transition: opacity 500ms var(--out), transform 500ms var(--out); }
 .trail-mark.in { opacity: .85; transform: rotate(var(--turn)); }
+
+/* the sliced word (slice.js, data-slice; rules 3ai menu): five level strips of one word, slid in from alternate sides as
+   --slp goes from 0 to 1. The word itself stays in place and readable (screen readers read it; its colour is clear),
+   and each strip is laid over it with the same padding, alignment and wrapping, so a centred, padded or two-line word
+   builds in its own shape. --slp has its own name: --p is choices.js's (the shrinking opening photo, 3an.8). */
+@property --slp { syntax: '<number>'; inherits: true; initial-value: 1; }
+.sliced { position: relative; }
+.sliced .sl-z { color: transparent; }
+.sliced .sl { position: absolute; inset: 0; box-sizing: border-box; padding: inherit; pointer-events: none;
+  transform: translateX(calc(var(--d) * (1 - var(--slp)) * 34vw)); opacity: calc(var(--slp) * 1.6); }
+.sliced.sl-on { --slp: 0; } .sliced.sl-on.on { --slp: 1; transition: --slp 700ms var(--out, cubic-bezier(.22, 1, .36, 1)); }
