@@ -178,6 +178,43 @@
     draw();
   }
 
+  // 3as.5 Pinned inset photo and 3as.8 plan to real: --p runs 0 to 1 while the section's pinned screen is held
+  const pinned = [...document.querySelectorAll('.inset, .plan-real')];
+  if (pinned.length && !still) {
+    let on = false;
+    const draw = () => {
+      on = false;
+      for (const sec of pinned) {
+        const r = sec.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+        sec.firstElementChild.style.setProperty('--p', p.toFixed(3));
+      }
+    };
+    addEventListener('scroll', () => { if (!on) { on = true; requestAnimationFrame(draw); } }, { passive: true });
+    addEventListener('resize', draw); draw();
+  }
+  // 3as.8 no drawing given: draw one from the photo (grey, its edges found, turned into dark lines on the paper)
+  for (const pin of document.querySelectorAll('.pr-pin')) {
+    if (pin.querySelector('.pr-plan')) continue;
+    if (!document.getElementById('pr-pencil')) document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pr-pencil" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="-5" intercept="1"/><feFuncG type="linear" slope="-5" intercept="1"/><feFuncB type="linear" slope="-4.4" intercept="1"/></feComponentTransfer></filter></svg>');
+    const plan = pin.querySelector('.pr-real').cloneNode();
+    plan.className = 'pr-plan'; plan.alt = ''; plan.setAttribute('aria-hidden', 'true'); plan.style.filter = 'url(#pr-pencil)';
+    pin.prepend(plan);
+  }
+
+  // 3as.7 Customers' videos: each plays muted while most of it is on screen; the round button turns its sound on
+  const reels = document.querySelectorAll('.reels video');
+  if (reels.length) {
+    const seen = new IntersectionObserver((es) => { for (const e of es) e.isIntersecting && !still ? e.target.play().catch(() => {}) : e.target.pause(); }, { threshold: 0.6 });
+    for (const v of reels) {
+      v.muted = true; v.loop = true; v.playsInline = true; if (still) v.controls = true; seen.observe(v);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'sound'; b.textContent = '🔇'; b.setAttribute('aria-label', 'Sound on');
+      b.onclick = () => { for (const o of reels) if (o !== v) o.muted = true; v.muted = !v.muted; if (!v.muted) v.play();
+        for (const x of document.querySelectorAll('.reels .sound')) { const m = x.parentElement.querySelector('video').muted; x.textContent = m ? '🔇' : '🔊'; x.setAttribute('aria-label', m ? 'Sound on' : 'Sound off'); } };
+      v.after(b);
+    }
+  }
+
   // WhatsApp phone: waPhone(el).set(lines) makes the chat match the list, new lines landing one at a time after
   // typing dots, removed ones shrinking away; the first bubble (the greeting) is kept. Reduced motion: no dots, no motion.
   window.waPhone = (el) => {

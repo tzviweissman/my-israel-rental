@@ -16,7 +16,7 @@ in `../by-look.tsv`, so they show in by-look.md), which of our categories it sui
 second it happens, what moves and how, **what the mouse does** where a cursor is visible, and the idea a small
 business site could take.
 
-**Its move** (`move` column, added the same day for rule 3aq.2): each design's wow as one of 14 opening moves,
+**Its move** (`move` column, added the same day for rule 3aq.2): each design's wow as one of 15 opening moves,
 set by a Sonnet reader from its wow and motion lines. Our own sites' moves are in `../our-moves.tsv`, and
 `node scripts/unused-moves.mjs <category>` lists the moves our sites of a category have not used, with these sheets.
 
@@ -36,6 +36,7 @@ set by a Sonnet reader from its wow and motion lines. Our own sites' moves are i
 | pour-flood | the product opens, pours or rips and fills the page, becoming the next ground | 10 |
 | day-night | the same scene changes light or time | 8 |
 | facts-pin | labels, tags or small widgets pop onto the photo | 8 |
+| plan-to-real | the business's own plan, sketch or drawing becomes the finished thing (added 30 Nov 2026: Rooftop Dining, retagged from zoom-through, and Aldworth & Partners from Nate Herk's video, sheet in `../videos-2026-11-30`) | 2 |
 
 **Mouse effects:** MotionSites has no live demos (the design pages link nowhere outside the paid plan), so mouse
 effects are known only where the preview shows the cursor: 148 of 247 do, and in 17 of those nothing visibly reacts.

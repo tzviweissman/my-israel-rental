@@ -120,7 +120,9 @@ Already ours:
 - the owner's phone video;
 - no shade over photos.
 
-Worth adding to the kit, as options:
+Worth adding to the kit, as options (1 to 4 built 30 Nov 2026 after Tzvi's "Yes, all four": rules 3as.5 to 3as.8,
+on `scrollcraft/starter/kit/test.html`; the customer videos became a grid, since they are reviews and 3ab.2 keeps
+reviews in view on a phone; Nate Herk's opening is in `aldworth-plan-to-real.webp`):
 1. **Pinned inset photo**: a full-bleed photo that shrinks to an inset as its words rise. It's a handover for every
    site with big photos, and the most repeated pattern here (three videos).
 2. **Cut-out tiles**: each service or product cut out on one flat brand colour (AnyVan).

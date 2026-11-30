@@ -50,11 +50,11 @@ Sections (line each starts on; read with that offset):
 - 1534: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
 - 1544: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
 - 1561: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1571: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1579: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1612: 5a. Design and story (from rules 5a, 5b and 8)
-- 1642: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1665: 3a. (cont.) Look through it, fix it, then show it
+- 1574: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1582: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1615: 5a. Design and story (from rules 5a, 5b and 8)
+- 1645: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1668: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1567,6 +1567,9 @@ Full text: reference/full-rules.md section 3as. Rules 1 and 2 hold builds first 
 2. `- detail: <one small interaction>; on: <place>, <place>, <place>`: one hover, handover, number effect or cursor done
    the same way in three or more places across the pages (check-concept Detail).
 3. Kit option: photo in the name (`.nameslot`); 4. kit option: pixel dissolve (`.pixels[data-pixels]`, `--to`).
+5. Kit options (scrollcraft/starter/kit): pinned inset photo (`.inset`), cut-out tiles on one colour (`.cutouts`),
+   customers' upright videos (`.reels`, all in view, 3ab), and the 15th opening move, plan to real (`.plan-real`; a
+   scroll film from a matched pair of stills is better; `unused-moves.mjs` lists it as `plan-to-real`).
 
 ## 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
 

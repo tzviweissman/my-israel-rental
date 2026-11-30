@@ -206,3 +206,59 @@ html.arriving .curtain > i { transform-origin: top; animation: slab-out 520ms cu
   grid-template-columns: repeat(var(--cols, 14), 1fr); grid-template-rows: repeat(var(--rows, 6), 1fr); }
 .pixels i { background: var(--to, #fff); opacity: 0; }
 .pixels i.on { opacity: 1; box-shadow: 0 0 0 .6px var(--to, #fff); }
+
+/* 3as.5 Pinned inset photo (30 Nov 2026, from Apple's scroll, three videos): a full-bleed photo with its words over
+   it stays put while the words rise away and the photo draws in to a rounded inset; the next words appear under it.
+   <section class="inset"><div class="inset-pin"><img class="inset-pic" src alt><div class="inset-over">…</div>
+   <div class="inset-under">…</div></div></section>. kit.js sets --p from 0 to 1 over the section's scroll. The photo
+   is cut with clip-path, never scaled, so it stays sharp. */
+.inset { height: 220svh; position: relative; background: var(--ground, #fff); }
+.inset-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; --p: 0; }
+.inset-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  clip-path: inset(calc(var(--p) * 7%) calc(var(--p) * var(--side, 9%)) calc(var(--p) * 30%) round calc(var(--p) * 28px)); }
+.inset-over { position: absolute; inset: auto 0 12% 0; text-align: center; color: #fff; padding: 0 1rem;
+  opacity: calc(1 - var(--p) * 2.5); transform: translateY(calc(var(--p) * -60svh)); }
+.inset-under { position: absolute; inset: auto 0 6% 0; height: 22%; display: grid; place-content: center; text-align: center; padding: 0 1rem;
+  opacity: calc(var(--p) * 3 - 1.8); transform: translateY(calc((1 - var(--p)) * 30px)); }
+@media (max-width: 699px) { .inset-pin { --side: 4%; } }
+@media (prefers-reduced-motion: reduce) { .inset { height: auto; } .inset-pin { position: relative; --p: 1 !important; } }
+
+/* 3as.6 Cut-out tiles (30 Nov 2026, from Jack Roberts' AnyVan site): each service or product cut out (no ground) on
+   one flat brand colour, all tiles the same colour, so the grid reads as one set. The object breaks the tile's top
+   edge and lifts on hover. <div class="cutouts"><a class="cutout" href><img src="cut.webp" alt><b>Name</b></a>…</div>.
+   A photo shot on white can stand in with mix-blend-mode: multiply (.cutout.on-white). */
+.cutouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(46%, 220px), 1fr)); gap: clamp(2.9rem, 5vw, 4rem) clamp(.6rem, 2vw, 1.25rem); padding-top: 2.5rem; }
+.cutout { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 4.4; padding: 1rem 1.1rem;
+  background: var(--tile, #F2C14E); border-radius: 22px; color: var(--tile-ink, #111827); text-decoration: none; }
+.cutout img { position: absolute; left: 50%; bottom: 24%; width: 78%; height: 100%; object-fit: contain; object-position: bottom;
+  transform: translateX(-50%); filter: drop-shadow(0 14px 14px rgba(0,0,0,.18)); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.cutout.on-white img { mix-blend-mode: multiply; filter: none; }
+.cutout b { position: relative; font-size: clamp(1rem, 2.2vw, 1.25rem); }
+.cutout:hover img, .cutout:focus-visible img { transform: translateX(-50%) translateY(-10px) scale(1.04) rotate(-2deg); }
+@media (prefers-reduced-motion: reduce) { .cutout img { transition: none; } }
+
+/* 3as.7 Customers' videos in a row (30 Nov 2026, from AnyVan's "Word on the street" and Blaze Smith): upright 9:16
+   clips from the owner's phone, the name under each; each plays muted while it is on screen, the round button for sound.
+   Never a swiping row: they are reviews, so all stay in view (3ab.2), two side by side on a phone, a row on a laptop.
+   <div class="reels"><figure><video src muted loop playsinline preload="none" poster></video><figcaption>Name</figcaption></figure>…</div> */
+.reels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 44%), 1fr)); justify-items: center; gap: 1.1rem .8rem; }
+.reels figure { margin: 0; position: relative; width: 100%; max-width: 240px; }
+.reels video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; display: block; background: #ddd; cursor: pointer; }
+.reels figcaption { padding: .5rem .2rem 0; font-weight: 600; font-size: .9rem; }
+.reels .sound { position: absolute; top: .4rem; right: .4rem; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: .95rem; cursor: pointer; }
+
+/* 3as.8 Plan to real (30 Nov 2026, from Nate Herk's architect site): the business's own plan (a sketch, floor plan,
+   table plan, cake drawing) becomes the finished thing as you scroll, built up from the bottom. The best version is a
+   generated scroll film from a matched pair of stills (3ae); this is the code version, for when it is not. Without
+   a drawing, kit.js draws one from the photo itself (an SVG pencil filter).
+   <section class="plan-real"><div class="pr-pin"><img class="pr-real" src alt><img class="pr-plan" src="sketch.webp"
+   alt="" aria-hidden="true"><h2 class="pr-words">…</h2></div></section> (leave out .pr-plan to have it drawn) */
+.plan-real { height: 230svh; position: relative; background: var(--paper, #F6F1E7); }
+.pr-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; --p: 0; }
+.pr-real, .pr-plan { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pr-plan { mix-blend-mode: multiply; }
+.pr-real { z-index: 1; -webkit-mask-image: linear-gradient(to top, #000 calc(var(--p) * 130% - 30%), transparent calc(var(--p) * 130%));
+  mask-image: linear-gradient(to top, #000 calc(var(--p) * 130% - 30%), transparent calc(var(--p) * 130%)); }
+.pr-words { position: absolute; z-index: 2; inset: auto 0 10% 0; margin: 0; text-align: center; padding: 0 1rem; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.35);
+  opacity: calc(var(--p) * 3 - 1.6); }
+@media (prefers-reduced-motion: reduce) { .plan-real { height: auto; } .pr-pin { position: relative; --p: 1 !important; } .pr-plan { display: none; } }

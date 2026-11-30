@@ -52,17 +52,17 @@ Sections (line each starts on; read with that offset):
 - 3886: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
 - 3914: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
 - 3979: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 4013: 4. What is reported to the owner instead (content gaps)
-- 4022: 5. How to write
-- 4071: 5a. Lessons from the practice pages
-- 4102: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4151: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4168: 6. Playbooks for the most common businesses
-- 4295: 7. Choosing the three options (automatic page builder only)
-- 4319: 8. Photos, video and the tools
-- 4550: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4620: 9. The scroll sections: what the practice pages become
-- 4656: 10. Open decisions (need Tzvi)
+- 4033: 4. What is reported to the owner instead (content gaps)
+- 4042: 5. How to write
+- 4091: 5a. Lessons from the practice pages
+- 4122: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4171: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4188: 6. Playbooks for the most common businesses
+- 4315: 7. Choosing the three options (automatic page builder only)
+- 4339: 8. Photos, video and the tools
+- 4570: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4640: 9. The scroll sections: what the practice pages become
+- 4676: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3896,9 +3896,9 @@ static-ad-rules section 29 (a numbered picker, three rows of risk, a storyboard 
    on 29 Nov 2026 over our 26 sites: see `docs/inspo/one-look-2026-11-29.md`.
 2. **The opening move is chosen, and judged beside where it came from** (universal; sites first published from 29 Nov
    2026). In build phase 2, `node scripts/unused-moves.mjs <category>` lists the opening moves our sites of the
-   category have not used (of 14: product worlds, pour and flood, camera fly-in, facts pinned on the photo, day to
+   category have not used (of 15: product worlds, pour and flood, camera fly-in, facts pinned on the photo, day to
    night, split and assemble, product turn, type stage, scroll film, product rail, pointer reveal, zoom through,
-   particles, cards arrive), each with MotionSites sheets of it, the wow and the mouse. CONCEPT.md says
+   particles, cards arrive, plan to real), each with MotionSites sheets of it, the wow and the mouse. CONCEPT.md says
    `- move: <move> (from: <sheet>.webp)`; judge-pack then draws `judge/opening-vs-reference.jpg`, our opening frames
    above the reference's, and the judges see whether ours reached it. REFERENCES.md's `## Compared` holds one picture
    of the look family BRAND.md's `- look:` chose. Checked by check-compared (MOVE, LOOK). Why: of our 10 food sites,
@@ -3979,8 +3979,9 @@ cannot take them back. Rule 4 is a design rule, held to sites first published fr
 ## 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
 
 From nine YouTube videos and the Kalkbrenner Site of the Day recorded live (`docs/inspo/videos-2026-11-30`). Rules 1
-and 2 change how a page is planned, so they hold builds first judged from 30 Nov 2026 (`judgedFrom`, as 3ar); 3 and 4
-are kit options, never defaults.
+and 2 change how a page is planned, so they hold builds first judged from 30 Nov 2026 (`judgedFrom`, as 3ar); 3 to 8
+are kit options, never defaults (5 to 8 from Jack Roberts, Nate Herk and Apple, `more-styles.md` there; Tzvi, 30 Nov
+2026: "Yes, all four"). Each is on `scrollcraft/starter/kit/test.html`.
 
 1. **The scroll script is written with the page plan** (universal). When: writing the page plan, before the grey-box
    page is built, and again whenever a section is added, cut or moved. CONCEPT.md has a `## Scroll script` part: one
@@ -4009,6 +4010,25 @@ are kit options, never defaults.
 4. **Pixel dissolve** (kit option; site-specific). A full-bleed photo breaks into blocks of the next section's ground as
    it leaves the screen (`.pixels[data-pixels]`, `--to: <next ground>`). A hand-over with no shared object, for a
    business with nothing to pour or carry. A phone gets half the columns. From paulkalkbrenner.net.
+5. **Pinned inset photo** (kit option; site-specific). A full-bleed photo with its words over it holds still while the
+   words rise away and the photo draws in to a rounded inset, and the next words appear under it (`.inset`,
+   `.inset-pin`, `.inset-pic`, `.inset-over`, `.inset-under`). The photo is cut, never scaled, so it stays sharp. A
+   hand-over out of any big photo; the most repeated pattern in the second batch (Apple, and two other videos).
+6. **Cut-out tiles** (kit option; site-specific). Each service or product cut out with no ground of its own, on tiles
+   of one flat brand colour, the object breaking the tile's top edge and lifting on hover (`.cutouts`, `.cutout`,
+   `--tile`). A category grid that reads as one set. Needs real cut-outs of the owner's own products (a photo shot on
+   white can stand in: `.cutout.on-white`). From Jack Roberts' AnyVan site.
+7. **Customers' videos** (kit option; site-specific). Upright 9:16 clips customers sent the owner, the first name and
+   area under each, each playing muted while on screen, a round button for sound (`.reels`). They are reviews, so 3ab
+   holds: all in view (two side by side on a phone, never a swiping row), only clips the owner may show, the name the
+   owner was allowed to give. From AnyVan's "Word on the street" and Blaze Smith's shop videos.
+8. **Plan to real** (an opening move, the 15th; site-specific). The business's own plan becomes the finished thing as
+   you scroll: a cake drawing becomes the cake, a floor plan the cleaned room, a table plan the set hall. The best
+   version is a scroll film from a matched pair of stills (the plan, then the real thing made from it; 3ae). The code
+   version (`.plan-real`, `.pr-pin`, `.pr-real`, optional `.pr-plan`) builds the real photo up from the bottom over
+   the drawing, and draws a pencil sketch from the photo when no drawing is given. `unused-moves.mjs` lists it as
+   `plan-to-real`, with Nate Herk's architect site (a blueprint grows a steel frame, then becomes the tower) and
+   MotionSites' Rooftop Dining.
 
 ## 4. What is reported to the owner instead (content gaps)
 
