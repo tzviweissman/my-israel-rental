@@ -4358,6 +4358,16 @@
    "built_by": "the page plan draws each selling section led by its big picture",
    "confirmed_by": "LOOK (the fresh checker and the reviewer)",
    "status": "built"
+  },
+  {
+   "id": "R3ar.5",
+   "rule": "Builds first judged from 30 Nov 2026: CONCEPT.md's - ready: line names the starter piece (big_object, photo_pause, block, or own: why) each section begins from",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "the page plan picks a kit piece per section in CONCEPT.md",
+   "confirmed_by": "node scripts/check-concept.mjs <build> (Ready)",
+   "status": "built"
   }
  ]
 }

@@ -241,6 +241,17 @@ export function checkConcept(dir) {
     if (!/^Structure: check-build --plan passed/m.test(st)) problems.push('Structure: no gen/board/plan-structure.txt: CHECK_BASE=<preview> node scripts/check-build.mjs --plan <build> passes on the grey-box page before its judges score it, and writes it (3ar.1)');
     else if (judged.length && day(st) > Math.max(...judged)) problems.push('Structure: the grey-box page passed check-build --plan after its last judging; judge it again as it now is (3ar.1)');
   }
+  if (from3ar && !newer.has('R3ar.5')) {
+    // each section in - sections: names the starter piece it begins from (3ar.5)
+    const ids = [...((/^\s*[-*]\s*sections\s*:(.*)$/im.exec(s) || [])[1] || '').matchAll(/#([\w-]+)/g)].map((m) => m[1]);
+    const ready = (/^\s*[-*]\s*ready\s*:(.*)$/im.exec(s) || [])[1] || '';
+    const ok = (id) => ready.split(';').some((part) => {
+      const m = new RegExp(`#${id}\\b\\s*(.*)`).exec(part);
+      return m && (/^(big_object|photo_pause|block)\b/.test(m[1].trim()) || /^own\s*:\s*\S+(\s+\S+){3,}/.test(m[1].trim()));
+    });
+    const short = ids.filter((id) => !ok(id));
+    if (short.length) problems.push(`Ready: no "- ready: #<id> big_object|photo_pause|block|own: <why>" entry for ${short.map((i) => '#' + i).join(', ')}: each section names the starter piece it begins from (3ar.5)`);
+  }
   if (from3ar && !newer.has('R3ar.3') && /^\s*[-*]\s*first screens\s*:.*["“][^"”]+["”]/im.test(s)) {
     // each first screen shown with its photo share and whether it needs a film to reach a 4
     const wants = [...s.matchAll(/^\s*[-*]\s*judges want\s*:\s*(\S+?)\s*:\s*(.+)$/gim)];

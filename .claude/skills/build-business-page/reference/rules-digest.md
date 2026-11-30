@@ -49,11 +49,11 @@ Sections (line each starts on; read with that offset):
 - 1523: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
 - 1530: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
 - 1540: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1555: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1563: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1596: 5a. Design and story (from rules 5a, 5b and 8)
-- 1626: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1649: 3a. (cont.) Look through it, fix it, then show it
+- 1557: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1565: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1598: 5a. Design and story (from rules 5a, 5b and 8)
+- 1628: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1651: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1539,7 +1539,7 @@ Full text: reference/full-rules.md section 3aq. Sites first published from 29 No
 
 ## 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
 
-Full text: reference/full-rules.md section 3ar. Rules 1 to 3 hold builds first judged from 30 Nov 2026; rule 4 sites
+Full text: reference/full-rules.md section 3ar. Rules 1 to 3 and 5 hold builds first judged from 30 Nov 2026; rule 4 sites
 first published from that day.
 1. With the page plan: `CHECK_BASE=<preview> node scripts/check-build.mjs --plan <build>` passes on the grey-box page
    before its judges score it (writes gen/board/plan-structure.txt); a fix after the judging means judging again
@@ -1551,6 +1551,8 @@ first published from that day.
    (check-concept Ceiling).
 4. Each section that sells products is led by pictures of them: each item's photo card, one big picture that follows
    the choice, a colour world or the product moving; never a list of names and prices beside one fixed picture (LOOK).
+5. `- ready: #<id> big_object|photo_pause|block|own: <why>; ...` in CONCEPT.md names the starter piece each section
+   in `- sections:` begins from (kit.big_object, kit.photo_pause, kit.block); builds first judged from 30 Nov 2026 (check-concept Ready).
 
 ## 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
 

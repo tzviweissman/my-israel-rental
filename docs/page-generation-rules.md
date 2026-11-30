@@ -51,17 +51,17 @@ Sections (line each starts on; read with that offset):
 - 3866: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
 - 3878: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
 - 3906: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3961: 4. What is reported to the owner instead (content gaps)
-- 3970: 5. How to write
-- 4019: 5a. Lessons from the practice pages
-- 4050: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4099: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4116: 6. Playbooks for the most common businesses
-- 4243: 7. Choosing the three options (automatic page builder only)
-- 4267: 8. Photos, video and the tools
-- 4498: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4568: 9. The scroll sections: what the practice pages become
-- 4604: 10. Open decisions (need Tzvi)
+- 3971: 4. What is reported to the owner instead (content gaps)
+- 3980: 5. How to write
+- 4029: 5a. Lessons from the practice pages
+- 4060: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4109: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4126: 6. Playbooks for the most common businesses
+- 4253: 7. Choosing the three options (automatic page builder only)
+- 4277: 8. Photos, video and the tools
+- 4508: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4578: 9. The scroll sections: what the practice pages become
+- 4614: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3906,7 +3906,7 @@ static-ad-rules section 29 (a numbered picker, three rows of risk, a storyboard 
 ## 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
 
 Homespread was judged 3.44, then 3.22, against a target of 4. What held it there was knowable early, when a change cost
-nothing. Rules 1 to 3 change how a build is planned and judged, so they hold only builds first judged from 30 Nov 2026
+nothing. Rules 1 to 3 and 5 change how a build is planned and judged, so they hold only builds first judged from 30 Nov 2026
 (`judgedFrom` in `scripts/rule-dates.mjs`: gen/board/judged.md names no earlier date); a build already past those steps
 cannot take them back. Rule 4 is a design rule, held to sites first published from 30 Nov 2026 (3a, "How a rule is added").
 
@@ -3957,6 +3957,16 @@ cannot take them back. Rule 4 is a design rule, held to sites first published fr
    measured 30 Nov 2026 at a laptop, all the pictures of Cakes by Tova's photo-card sections together cover 19 to 25% of
    the screen, while the one loaf beside Homespread's bread list alone covers 30% (Graza's card row: 58%). What
    separates them is each item having its own picture, or the one picture following the choice.
+5. **Each middle section names the ready section it starts from** (universal; with the page plan, before it is drawn;
+   Tzvi, 30 Nov 2026: "lets do all 3"). When: phase 5's page plan on paper, every build first judged from 30 Nov 2026.
+   CONCEPT.md has one `- ready: #<id> <piece>; #<id> <piece>; ...` line naming, for each section in the `- sections:`
+   line, the starter piece it begins from: `big_object` (one oversized object bleeding off the screen, words in their
+   own column), `photo_pause` (a full-bleed photo with one line), `block` (the whole section on a colour from the
+   product), or `own: <why no ready piece fits>` (at least four words). The pieces are `kit.big_object()`,
+   `kit.photo_pause()` and `kit.block()` in `scrollcraft/starter/sitekit.py`. Why: the ready pieces were built from
+   what 25 judgings asked for most (docs/judge-lessons.md), but a piece in the kit helps only if a build reaches for it;
+   Cakes by Tova's two weakest sections (3.25 and 3.375 on 30 Nov 2026) were rows of equal cards, the thing they replace.
+   Checked by `scripts/check-concept.mjs` (Ready).
 
 ## 4. What is reported to the owner instead (content gaps)
 

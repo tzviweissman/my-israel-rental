@@ -199,7 +199,8 @@ Prices are read with `get_cost` at the time, never from memory.
    (§3aj.2). Then write `## Chosen` in IDEAS.md and CONCEPT.md, add its kind to `scrollcraft/motions.json`, and
    set `--has film=yes|no` to match his pick.
 5. **The page in grey boxes, and the film in sketches (free, then Tzvi).** Write CONCEPT.md `## Body`: the
-   `- sections:` line (§3ad), two `- signature:` lines, one of which may be the showpiece (§3ad, §3ah), the
+   `- sections:` line (§3ad) with its `- ready:` line naming the starter piece each section begins from
+   (`big_object`, `photo_pause`, `block`, or `own: <why>`; §3ar.5), two `- signature:` lines, one of which may be the showpiece (§3ad, §3ah), the
    `- showpiece:` line, the `- treatments:` line, three at most, picked from the menu (§3ai, which lists
    3ak.1 and the choices of §3al.7), and the `- motion:` line (§3e), written with numbers: each moment's
    duration, distance or scale and stagger, what waits until the previous step has settled, alignments in
