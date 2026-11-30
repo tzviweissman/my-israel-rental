@@ -2,65 +2,66 @@
 
 <!-- contents: made by scripts/contents.mjs, do not edit by hand -->
 Sections (line each starts on; read with that offset):
-- 148: 1. The job, in one line
-- 153: 2. What the AI gets, and the only facts it may use
-- 186: 3. Hard rules (checked: a page breaking one is thrown away and remade)
-- 223: 3. (cont.) The sections every page has (Tzvi, 6 Oct 2026)
-- 265: 3a. Look through it, fix it, then show it (Tzvi, 5 Oct 2026)
-- 333: 3b. The category checklist (from the Inspo study)
-- 376: 3c. From the design and persuasion study (Tzvi, 7 Oct 2026)
-- 509: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
-- 626: 0b. The build order, learned from the last builds (Tzvi, 15 Oct 2026)
-- 773: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
-- 838: 3g. From the six design videos (Tzvi, 14 Oct 2026)
-- 1013: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after a video of a fruit-juice site, PULP)
-- 1313: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
-- 1352: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
-- 1467: 3k. A website, not a page (Tzvi, 19 Oct 2026)
-- 1546: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
-- 1578: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
-- 1605: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
-- 1654: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
-- 1691: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
-- 1765: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
-- 1790: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
-- 1827: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
-- 1944: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026; replaces "sections change worlds" of 21 Oct)
-- 1965: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
-- 2036: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
-- 2120: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 2237: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 2333: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 2358: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 2398: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 2691: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
-- 2718: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
-- 2786: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
-- 2803: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2849: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
-- 2872: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2905: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2954: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 3038: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 3090: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3481: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3521: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3619: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3694: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3778: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3840: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3852: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3880: 4. What is reported to the owner instead (content gaps)
-- 3889: 5. How to write
-- 3938: 5a. Lessons from the practice pages
-- 3969: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4018: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4035: 6. Playbooks for the most common businesses
-- 4162: 7. Choosing the three options (automatic page builder only)
-- 4186: 8. Photos, video and the tools
-- 4417: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4487: 9. The scroll sections: what the practice pages become
-- 4523: 10. Open decisions (need Tzvi)
+- 149: 1. The job, in one line
+- 154: 2. What the AI gets, and the only facts it may use
+- 187: 3. Hard rules (checked: a page breaking one is thrown away and remade)
+- 224: 3. (cont.) The sections every page has (Tzvi, 6 Oct 2026)
+- 266: 3a. Look through it, fix it, then show it (Tzvi, 5 Oct 2026)
+- 334: 3b. The category checklist (from the Inspo study)
+- 377: 3c. From the design and persuasion study (Tzvi, 7 Oct 2026)
+- 510: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
+- 627: 0b. The build order, learned from the last builds (Tzvi, 15 Oct 2026)
+- 774: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
+- 839: 3g. From the six design videos (Tzvi, 14 Oct 2026)
+- 1014: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after a video of a fruit-juice site, PULP)
+- 1314: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
+- 1353: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
+- 1468: 3k. A website, not a page (Tzvi, 19 Oct 2026)
+- 1547: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
+- 1579: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
+- 1606: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
+- 1655: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
+- 1692: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
+- 1766: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
+- 1791: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
+- 1828: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
+- 1945: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026; replaces "sections change worlds" of 21 Oct)
+- 1966: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
+- 2037: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
+- 2121: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
+- 2238: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 2334: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 2359: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 2399: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 2692: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
+- 2719: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
+- 2787: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
+- 2804: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
+- 2850: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
+- 2873: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2906: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2955: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 3039: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 3091: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3482: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3522: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3620: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3695: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3779: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3841: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3853: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3881: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3936: 4. What is reported to the owner instead (content gaps)
+- 3945: 5. How to write
+- 3994: 5a. Lessons from the practice pages
+- 4025: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4074: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4091: 6. Playbooks for the most common businesses
+- 4218: 7. Choosing the three options (automatic page builder only)
+- 4242: 8. Photos, video and the tools
+- 4473: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4543: 9. The scroll sections: what the practice pages become
+- 4579: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3876,6 +3877,61 @@ static-ad-rules section 29 (a numbered picker, three rows of risk, a storyboard 
    chosen product brings its own world, its colour wiping across the section, its giant word behind it and the
    product lifting in (kit 3aq.4 in scrollcraft/starter/kit; from MotionSites' Smoothie Slider, Gelato Shop, Cereal
    Boxes). Best with cut-out products; every world's words are checked with readable.mjs.
+
+## 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+
+Homespread was judged 3.44, then 3.22, against a target of 4. What held it there was knowable early, when a change cost
+nothing. Rules 1 to 3 change how a build is planned and judged, so they hold only builds first judged from 30 Nov 2026
+(`judgedFrom` in `scripts/rule-dates.mjs`: gen/board/judged.md names no earlier date); a build already past those steps
+cannot take them back. Rule 4 is a design rule, held to sites first published from 30 Nov 2026 (3a, "How a rule is added").
+
+1. **The grey-box page passes the structure checks before its plan is judged** (universal; with the page plan). When:
+   once the grey-box home page is built, before its two judges score it (3aj.33, 3aj.10), and again after any change to
+   the order or the parts of a section. `CHECK_BASE=<preview> node scripts/check-build.mjs --plan scrollcraft/builds/<folder>`
+   runs only the checks of the page's structure (fits, overlap, same place, footer, menu, three facts, section heights,
+   web basics, says the offer, look, five, keyboard, small text) and on a pass writes gen/board/plan-structure.txt.
+   Every failure is fixed on the grey boxes before the judges are briefed; a fix made after the judging means the plan
+   is judged again. Why: Homespread's plan was judged four times on paper, then 21 checks failed on the finished site,
+   and the fixes for three of them (the offer line straight under the headline, three facts under the button, three
+   sections in a row the same height) moved the opening and a section the judges had already scored, so the judged
+   plan was no longer the built page. Checked by `scripts/check-concept.mjs` (Structure): the file exists, and its day is
+   not after the newest dated judging in judged.md (the paper plan, 3aj.33, or the grey-box page's own, 3aj.10).
+2. **A fresh checker confirms the plan lines before they count** (universal). When: after the sections are built, after
+   the motion, after the phone pass and at the finish, before the next stage starts. A Sonnet subagent that did not
+   build the site gets BLUEPRINT.md's lines of the stages since the last check and the served pages, and writes
+   gen/verify-<stage>.md: one line per rule, `<id> PASS|NA-OK|FAIL|CANT <what it saw>`. The builder ticks lines as
+   before, but a tick (or an n/a) counts only once the newest verify file says PASS or NA-OK for it: each FAIL or CANT
+   is fixed (a plan line that changed on purpose is rewritten to what was built, with why) and the checker looks again
+   at those lines only, in a newer file. A line "not on this site" is proved by site-has and needs no checker. Why:
+   Homespread's 333 plan lines were written up front and ticked by the builder alone; two fresh checkers at the end
+   found 107 untrue (31 of 113 in the stages up to the opening, 76 of 220 in the rest), among them shop bugs no script had
+   caught: the sold-out package could be added to the basket, a Friday-only bakery accepted any weekday, the footer's
+   WhatsApp link was wa.me/0534600753 (it opens nothing), and an order ended with no summary. Checked by
+   `scripts/blueprint.mjs --done`, and `--rules` writes an unconfirmed line to RULES.md as todo, so check-rules fails.
+3. **Each first screen goes to Tzvi with its ceiling** (universal; with the three first screens, before his pick). When:
+   the three first screens are on part B of the board. Each screen's `- judges want: <screen>:` line (3aj.34), and its
+   place on the board, also give its photo share at a laptop and a phone from `scripts/check-opening-photo.mjs` and the
+   judges' answer to whether it reaches a 4 without a generated film: `photo: laptop 100%, phone 92%; film: no, <why>`.
+   `judges.mjs --brief` asks the judges of first screens for a `Film:` line. A screen whose judges say yes, on a build
+   that can have no clips (Tzvi's cap on paid pictures, or film=no), says beside it on the board, in one line, that it
+   needs a film to reach a 4. Why: Homespread's judges asked, in both rounds of the finished site, for a scroll-led film
+   of the loaf being cut, which his cap of four pictures ruled out, and its phone photo share was measured only after
+   his pick. Both set the build's ceiling and both could be known before he chose. Checked by check-concept (Ceiling)
+   on the - judges want: lines; the board itself by LOOK.
+4. **Every section that sells is led by pictures of what it sells** (universal for shops; how is site-specific). When: a
+   home-page section after the opening where products are added to the basket. It shows what it sells in pictures:
+   each item's own photo card (3ag.2), one big picture that changes to the item chosen (a dip's bowl, a package's photo),
+   the product in its own colour world (3aq.4), or the product moving. A ruled list of names and prices beside one
+   picture that stays the same is what this stops; it is the section-wide side of 3ag.2, which says how each item's card
+   is led by its photo. A section of prices with no product to show (a service's plans, how to order, the hours) is not
+   one of these sections. Why: the Homespread judges called its middle sections "coloured price lists", each needing
+   its own photographed or moving moment; the sections they rated highest were the dips, whose one big bowl and colour
+   change to the dip chosen, and the table's full-screen photo. From Graza (each product large in its own colour) and
+   Poilâne (the loaf photographed big, the words beside it). Checked by LOOK (the fresh checker of rule 2 and the
+   reviewer). It is not a script because the share of the screen a section's pictures cover does not separate the two:
+   measured 30 Nov 2026 at a laptop, all the pictures of Cakes by Tova's photo-card sections together cover 19 to 25% of
+   the screen, while the one loaf beside Homespread's bread list alone covers 30% (Graza's card row: 58%). What
+   separates them is each item having its own picture, or the one picture following the choice.
 
 ## 4. What is reported to the owner instead (content gaps)
 

@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 192: 3. Sections and worlds
-- 342: 4. Photos and media
-- 373: 5. Prices and savings
-- 396: 6. Order and booking flow
-- 423: 7. Motion
-- 455: 8. Phone
-- 470: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 477: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 488: 9. Finish
-- 493: Retired
+- 346: 4. Photos and media
+- 377: 5. Prices and savings
+- 400: 6. Order and booking flow
+- 427: 7. Motion
+- 459: 8. Phone
+- 474: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 481: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 492: 9. Finish
+- 497: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -335,6 +335,10 @@ R3ao.2 | The film's key moment is three stills A, B and C on part D of the board
 R3ao.3 | REFERENCES.md has a lapa: line (kept pages by lapa.ninja links), a refero: line (design systems by styles.refero.design links) and a fonts: line (fontshare.com links, or why the fonts stay) | 3ao.3 | script: check-references (concept runs it); sites published before 29 Nov 2026 keep their REFERENCES.md
 R3ao.4 | The head and body fonts, and the ground and ink colours, are not another site's pair (docs/inspo/brand-pairs.json) | 3ao.4 | script: brand-pairs (concept runs it); builds started before 29 Nov 2026 are not held to it
 R3ao.5 | REFERENCES.md names three saved sites of the site's own business category on a category: line, and its inspo: line says the industry or category searched | 3ao.5 | script: check-references (concept runs it); sites published before 29 Nov 2026 keep their REFERENCES.md
+R3ar.1 | Builds first judged from 30 Nov 2026: the grey-box home page passed check-build --plan (gen/board/plan-structure.txt) on or before the day it was last judged | 3ar.1 | script: `node scripts/check-concept.mjs <build>` (Structure)
+R3ar.2 | Builds first judged from 30 Nov 2026: every ticked or n/a blueprint line was confirmed PASS or NA-OK by a fresh checker who did not build the site, in gen/verify-<stage>.md | 3ar.2 | script: `node scripts/blueprint.mjs --done <build>`
+R3ar.3 | Builds first judged from 30 Nov 2026: each first screen's - judges want: line and its place on the board give its photo share at a laptop and a phone and the judges' Film: yes or no | 3ar.3 | script: `node scripts/check-concept.mjs <build>` (Ceiling, the - judges want: lines); LOOK (the board)
+R3ar.4 | Sites first published from 30 Nov 2026: each home-page section that sells products (Add buttons) is led by pictures of what it sells: each item's own photo card, one big picture that changes to the item chosen, or the product moving; never a ruled list of names and prices beside one picture that stays the same | 3ar.4, 3ag.2 | LOOK; n/a if no section adds products to a basket
 R3u.8 | A tilted label over headings, if used, is this site's own shape from its world and in fingerprints.json, never another site's | 3u.8 | LOOK: its "label" in fingerprints.json differs from every other site's; n/a if none
 R3u.9 | Questions are rounded cards on `<details>`, "+" in an accent circle turning into "x", the answer opening smoothly inside the card | 3u.9 | LOOK: open two on a phone; n/a if no questions section
 R3u.10 | A business with two or more places has its list beside a map in the site's colours with numbered pins, the map held on a laptop and above the list on a phone | 3u.10 | LOOK; n/a with one place or none

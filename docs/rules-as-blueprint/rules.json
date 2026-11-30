@@ -4297,6 +4297,47 @@
    "built_by": "build phase 2: unused-moves.mjs and unused-looks.mjs; judge-pack draws opening-vs-reference.jpg",
    "confirmed_by": "check-compared MOVE, LOOK",
    "status": "built"
+  },
+  {
+   "id": "R3ar.1",
+   "rule": "Builds first judged from 30 Nov 2026: the grey-box home page passes check-build --plan before it is judged",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "build phase 5: check-build.mjs --plan on the grey-box page writes gen/board/plan-structure.txt",
+   "confirmed_by": "check-concept Structure",
+   "status": "built"
+  },
+  {
+   "id": "R3ar.2",
+   "rule": "Builds first judged from 30 Nov 2026: a ticked or n/a blueprint line counts only once a fresh checker confirmed it in gen/verify-<stage>.md",
+   "how": [
+    "EYE"
+   ],
+   "built_by": "a fresh Sonnet checker after the sections, the motion, the phone pass and at the finish",
+   "confirmed_by": "blueprint.mjs --done and --rules",
+   "status": "built"
+  },
+  {
+   "id": "R3ar.3",
+   "rule": "Builds first judged from 30 Nov 2026: each first screen carries its photo share at a laptop and a phone and the judges' Film: answer",
+   "how": [
+    "ASK",
+    "EYE"
+   ],
+   "built_by": "build phase 4: check-opening-photo.mjs and the judges' Film: line (judges.mjs --brief)",
+   "confirmed_by": "check-concept Ceiling; the board by eye",
+   "status": "built"
+  },
+  {
+   "id": "R3ar.4",
+   "rule": "Sites first published from 30 Nov 2026: each home-page section that sells products is led by pictures of what it sells, never a price list beside one fixed picture",
+   "how": [
+    "EYE"
+   ],
+   "built_by": "the page plan draws each selling section led by its big picture",
+   "confirmed_by": "LOOK (the fresh checker and the reviewer)",
+   "status": "built"
   }
  ]
 }

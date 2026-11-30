@@ -61,3 +61,17 @@ export function newerRules(root, dir) {
   const answered = new Set([...rules.matchAll(/^[-*\s]*(R[0-9][0-9a-z]*\.[0-9]+)\b[\s:|-]*(pass|n\/a|fix)\b/gim)].map((m) => m[1]));
   return new Set([...ruleAdded(root)].filter(([id, t]) => t > made && !answered.has(id)).map(([id]) => id));
 }
+
+// A rule that changes how a build is planned or judged holds only the builds first judged on or after its day: those whose
+// gen/board/judged.md names no earlier date (Homespread, 30 Nov 2026: rules 3ar.1 to 3ar.3 ask for steps a build already
+// past them cannot take back). A build with no judged.md is an older build and is not held. Only the dates on its "## "
+// headings count (a quoted "Tzvi, 26 Nov 2026" in a note does not), and a judged.md with no dated heading is held.
+const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+export const headingDays = (t) => [...t.matchAll(/^##[^\n]*?\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* (20\d\d)\b/gm)].map((m) => Date.UTC(+m[3], MONTHS.indexOf(m[2]), +m[1]));
+export function judgedFrom(dir, since) {
+  let t = '';
+  try { t = fs.readFileSync(path.join(dir, 'gen', 'board', 'judged.md'), 'utf8'); } catch { return false; }
+  const d = headingDays(t);
+  return !d.length || Math.min(...d) >= since;
+}
+export const SINCE_3AR = Date.UTC(2026, 10, 30);

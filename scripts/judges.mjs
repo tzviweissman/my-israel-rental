@@ -68,6 +68,9 @@ then one line "Alike: <the two sections that look most alike, and why>" (a page 
 never above 3.5 for layout or wow),
 then up to 5 short bullets: what would most make the site more striking, naming the screen, and last one line
 "To a 5:" naming the one or two changes that would make it one of the most striking sites of its kind.
+When you are judging first screens for the owner to pick between (not a finished site), add one line
+"Film: yes, <why>" when this screen could reach a 4 only with a generated scroll film (moving clips), or "Film: no, <why>"
+when code and the owner's own photos can get it there.
 Last, one line exactly: Remember: <what a visitor would tell a friend about the FIRST screen, in under ten words>,
 or "Remember: nothing" if nothing on it would be retold.`;
 // The plan judged before anything is built (Tzvi, 29 Nov 2026: "make it a 5 before we even build anything rather than

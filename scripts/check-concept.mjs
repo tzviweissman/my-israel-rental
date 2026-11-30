@@ -37,7 +37,7 @@ import path from 'node:path';
 import { checkReferences } from './check-references.mjs';
 import { brandClashes } from './brand-pairs.mjs';
 import { checkIdeas } from './check-ideas.mjs';
-import { newerRules } from './rule-dates.mjs';
+import { newerRules, judgedFrom, headingDays, SINCE_3AR } from './rule-dates.mjs';
 import { judgeReview } from './judges.mjs';
 import { top } from './judge-lessons.mjs';
 
@@ -228,6 +228,24 @@ export function checkConcept(dir) {
     // Tzvi picks knowing what the judges would still change in each option
     const wants = [...s.matchAll(/^\s*[-*]\s*judges want\s*:\s*(\S+?)\s*:\s*(.+)$/gim)];
     if (wants.length < 3) problems.push('Wants: no "- judges want: <option>: <their notes, and what they would change in it later>" line for each first screen shown to Tzvi, written before his pick (3aj.34)');
+  }
+  // Homespread, 30 Nov 2026 (Tzvi: "Do all 4"): builds first judged from that day only (judgedFrom)
+  const from3ar = judgedFrom(dir, SINCE_3AR);
+  if (from3ar && !newer.has('R3ar.1')) {
+    // the grey-box page passed the structure checks on or before the day its plan was last judged
+    const sf = path.join(dir, 'gen', 'board', 'plan-structure.txt');
+    const st = fs.existsSync(sf) ? fs.readFileSync(sf, 'utf8') : '';
+    const day = (t) => { const m = /\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* (20\d\d)\b/.exec(t || ''); return m ? Date.UTC(+m[3], MONTHS.indexOf(m[2]), +m[1]) : null; };
+    // against the newest judging of any kind (the grey-box page's own, 3aj.10, comes after its paper plan, 3aj.33)
+    const judged = headingDays(jt);
+    if (!/^Structure: check-build --plan passed/m.test(st)) problems.push('Structure: no gen/board/plan-structure.txt: CHECK_BASE=<preview> node scripts/check-build.mjs --plan <build> passes on the grey-box page before its judges score it, and writes it (3ar.1)');
+    else if (judged.length && day(st) > Math.max(...judged)) problems.push('Structure: the grey-box page passed check-build --plan after its last judging; judge it again as it now is (3ar.1)');
+  }
+  if (from3ar && !newer.has('R3ar.3') && /^\s*[-*]\s*first screens\s*:.*["“][^"”]+["”]/im.test(s)) {
+    // each first screen shown with its photo share and whether it needs a film to reach a 4
+    const wants = [...s.matchAll(/^\s*[-*]\s*judges want\s*:\s*(\S+?)\s*:\s*(.+)$/gim)];
+    const short = wants.filter((w) => !/photo\s*:\s*laptop\s*\d+\s*%\s*,\s*phone\s*\d+\s*%/i.test(w[2]) || !/film\s*:\s*(yes|no)\b/i.test(w[2])).map((w) => w[1]);
+    if (short.length) problems.push(`Ceiling: the - judges want: line for ${short.join(', ')} has no "photo: laptop N%, phone N%" (check-opening-photo) and "film: yes|no, <why>" (the judges' Film: line): Tzvi picks knowing each screen's ceiling (3ar.3)`);
   }
   return problems;
 }

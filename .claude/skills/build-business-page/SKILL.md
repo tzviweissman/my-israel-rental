@@ -190,7 +190,7 @@ Prices are read with `get_cost` at the time, never from memory.
    before the board, or shown on the board with its share written beside it, so Tzvi picks knowing (Bawk Bawk, 26 Nov
    2026: all three were 27 to 42% and it was found only after the build). Measure each screen's photo with `python scripts/check-light-pool.py <photo> [--soft]` beside the two top sites' first screens (`gen/compare/`); one more than 8 under them is re-lit or replaced, or shown on the board with both numbers, and CONCEPT.md's `- light:` line keeps them (3aj.14). Once the words and their shade sit on it, `node scripts/check-screen-light.mjs <screen url> <ref> <ref>` measures the finished screen too; DIM or FLAT is fixed before judging. The same run prints a photo's ground spread; one EVEN (no direction of light) is re-lit or kept even with the reason, written on that line before the board (3aj.17). Then two
    fresh Sonnet judges score each screen with `judges.mjs --brief` beside the two top sites; fix any under 4 and
-   judge again before Tzvi sees them (first score Levain-level references and our three blind, the references' wow is the target, §3aj.26; a mix of screens is scored on paper beside its parents before it is built, §3aj.27; a film site asks how phones get the film in the same message, `- phones:`, §3aj.28; when every screen is 3.5 or more, the judges pick different winners and a round moved each by half a point or less, stop and show him the split, §3aj.24), the lines in `gen/board/judged.md` (§3aj.10). They are part B of the board, each screen with the judges' notes beside it, including what they would still change in it, and a `- judges want: <screen>:` line in CONCEPT.md, before Tzvi picks (§3aj.34). On the next new site (Tzvi, 22 Nov 2026), one of the three tries the split
+   judge again before Tzvi sees them (first score Levain-level references and our three blind, the references' wow is the target, §3aj.26; a mix of screens is scored on paper beside its parents before it is built, §3aj.27; a film site asks how phones get the film in the same message, `- phones:`, §3aj.28; when every screen is 3.5 or more, the judges pick different winners and a round moved each by half a point or less, stop and show him the split, §3aj.24), the lines in `gen/board/judged.md` (§3aj.10). They are part B of the board, each screen with the judges' notes beside it, including what they would still change in it, and a `- judges want: <screen>:` line in CONCEPT.md, before Tzvi picks (§3aj.34). Each line and each screen on the board also gives its ceiling: its photo share from `check-opening-photo.mjs` and the judges' `Film:` answer (`photo: laptop N%, phone N%; film: yes|no, <why>`), and a screen that reaches a 4 only with a film the build cannot have says so beside it (§3ar.3). On the next new site (Tzvi, 22 Nov 2026), one of the three tries the split
    opening and one the panel wipe (§3al.7), both free code, set beside Ruben Stom's frames
    (`docs/inspo/videos-ruben-stom-2026-11-22/Op5kncXOL-A-split-intro-halves-opening.png`,
    `MJojygFwGjA-panel-rises-wipes-over-image-labels-up.png`), to see whether they stop our openings looking alike.
@@ -209,7 +209,10 @@ Prices are read with `get_cost` at the time, never from memory.
    and is finished at the judging. Build the home page from the starter with real words and real prices, and a plain grey picture, at the final shape, wherever a picture is
    still to be made. Draw the showpiece at its final size and place, with its motion written beside it, never a small
    placeholder (§3aj.12). Run the sameness checks now, while a change costs nothing: `check-body-alike.mjs`,
-   `check-rhythm.mjs`, `check-heights.mjs`, `check-signature-body.mjs`, `check-fits.mjs`.
+   `check-rhythm.mjs`, `check-heights.mjs`, `check-signature-body.mjs`, `check-fits.mjs`. Then
+   `CHECK_BASE=<preview> node scripts/check-build.mjs --plan scrollcraft/builds/<folder>`, the structure checks: they pass
+   before the grey-box page goes to its judges, and a fix made after the judging means judging it again (§3ar.1). Every
+   section that sells is drawn led by its big picture, at its final size (§3ar.4: no price list beside one picture).
    With a film (`film=yes`): `node scripts/blueprint.mjs --check <build> film`, then the sketch sheet
    `gen/storyboard.png`, a row per concept, drawn to those rules (§0b.5b); the motion as numbered steps
    (§0b.5); every object's source and end (rules 3h.18); how it really happens, from a real reference, and the key moment with
@@ -250,7 +253,11 @@ Prices are read with `get_cost` at the time, never from memory.
    **Gate, yes 3:** `beats_seen` quotes his yes to every setup; `clipchain.py make` refuses a clip without it.
    A site with no film has no part D and no yes here: its gate is the product-match sheets.
 7. **Build the real site, with the stills where the film goes (free).** Plan the last stages first
-   (`node scripts/blueprint.mjs --check <build>`), and tick lines as they are built. Build from the starter
+   (`node scripts/blueprint.mjs --check <build>`), and tick lines as they are built. A tick counts only once a fresh
+   Sonnet checker who did not build the site has seen it (§3ar.2): after the sections, after the motion, after the
+   phone pass and at the finish, it gets the stages' lines since the last check and the served pages and writes
+   `gen/verify-<stage>.md`, one `<id> PASS|NA-OK|FAIL|CANT <what it saw>` line each; fix each FAIL, then it looks again
+   at those only. Build from the starter
    (`scrollcraft/starter`, §3p.1) as a website, not a page. A site made by `gen/build.py` is changed in `gen/build.py`,
    `gen/own.css` or `gen/*.js` and rebuilt, never in the files it writes (§3aj.9, check-built): pages by kind, one menu bar, full footer, Shop with
    steps, basket between pages, orders saved before WhatsApp (§3k, §3v). While building, follow: facts and

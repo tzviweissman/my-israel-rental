@@ -32,6 +32,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { WHEN, contradicted } from './site-has.mjs';
+import { newerRules, judgedFrom, SINCE_3AR } from './rule-dates.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const CHECKLIST = path.join(ROOT, 'docs', 'rules-checklist.md');
@@ -193,6 +194,17 @@ const write = (plans, has = readHas()) => {
 const FILLER = /^(\?|todo|tbd|done|ok|yes|pass|planned|as (the )?rule|follows? (the )?rule|will (do|follow)|see rule|standard|default|same as)\b/i;
 const planned = (p) => !!(p && p.plan && p.plan.length >= 12 && !FILLER.test(p.plan));
 const na = (p) => /^n\/a\b/i.test(p.plan || '');
+// rules 3ar.2 (Homespread, 30 Nov 2026): a line counts as built, or n/a, only once a fresh checker who did not build the site
+// confirmed it: gen/verify-<stage>.md, one "<id> PASS|NA-OK|FAIL|CANT <what it saw>" line per rule, the newest file's verdict
+// winning. Builds first judged from that day only; a "not on this site" line is proved by site-has, not by a checker.
+const held3ar = judgedFrom(dir, SINCE_3AR) && !(() => { try { return newerRules(ROOT, dir).has('R3ar.2'); } catch { return false; } })();
+const verdicts = new Map();
+if (held3ar && fs.existsSync(path.join(dir, 'gen'))) {
+  const vf = fs.readdirSync(path.join(dir, 'gen')).filter((f) => /^verify-.+\.md$/i.test(f)).map((f) => path.join(dir, 'gen', f))
+    .sort((a, b) => fs.statSync(a).mtimeMs - fs.statSync(b).mtimeMs);
+  for (const f of vf) for (const m of fs.readFileSync(f, 'utf8').matchAll(/^\W*(R[0-9][0-9a-z]*\.[0-9]+)\W+(PASS|NA-OK|FAIL|CANT)\b/gm)) verdicts.set(m[1], m[2]);
+}
+const confirmed = (id, p) => !held3ar || /^n\/a: not on this site \(\w+: no\)$/.test(p?.plan || '') || /^(PASS|NA-OK)$/.test(verdicts.get(id) || '');
 
 if (mode === 'write' || mode === 'update') {
   if (mode === 'write' && fs.existsSync(file) && !args.includes('--force')) { console.error(`${file} exists; use --update to add new rules, or --force to start again`); process.exit(2); }
@@ -210,6 +222,8 @@ if (mode === 'write' || mode === 'update') {
 
 if (!fs.existsSync(file)) { console.error(`no BLUEPRINT.md in ${dir}: run node scripts/blueprint.mjs ${target}`); process.exit(1); }
 const plans = read();
+// rules 3ar.1 to 3ar.3 change steps a build judged before 30 Nov 2026 is already past: n/a for it, unread
+if (!held3ar) for (const id of ['R3ar.1', 'R3ar.2', 'R3ar.3']) if (plans.has(id) && !planned(plans.get(id))) plans.set(id, { done: false, plan: 'n/a: judged before 30 Nov 2026, the steps of rules 3ar.1 to 3ar.3 were already past' });
 const missing = items.filter((i) => !plans.has(i.id)).map((i) => i.id);
 if (missing.length) { console.error(`BLUEPRINT.md lacks ${missing.length} newer rule(s): ${missing.slice(0, 10).join(' ')}; run --update`); process.exit(1); }
 
@@ -259,6 +273,8 @@ if (mode === 'check') {
 if (mode === 'done') {
   const open = items.filter((i) => { const p = plans.get(i.id); return !(p.done && planned(p)) && !na(p); });
   if (open.length) { console.log(`${open.length} line(s) not built yet:`); for (const i of open.slice(0, 40)) console.log(`  ${i.id}: ${(plans.get(i.id).plan || i.rule).slice(0, 90)}`); process.exit(1); }
+  const unseen = items.filter((i) => !confirmed(i.id, plans.get(i.id)));
+  if (unseen.length) { console.log(`${unseen.length} line(s) not confirmed by a fresh checker (gen/verify-<stage>.md, rules 3ar.2):`); for (const i of unseen.slice(0, 40)) console.log(`  ${i.id}: ${verdicts.get(i.id) || 'not checked'}`); process.exit(1); }
   console.log('every line of the blueprint is built or n/a'); process.exit(0);
 }
 if (mode === 'rules') {
@@ -266,7 +282,8 @@ if (mode === 'rules') {
   let open = 0;
   for (const it of items) {
     const p = plans.get(it.id);
-    if (na(p)) lines.push(`${it.id} ${p.plan.replace(/^n\/a\s*:?\s*/i, 'n/a: ')}`);
+    if ((na(p) || (p.done && planned(p))) && !confirmed(it.id, p)) { lines.push(`${it.id} todo: ${verdicts.get(it.id) || 'not confirmed'} by a fresh checker (gen/verify-<stage>.md, 3ar.2)`); open++; }
+    else if (na(p)) lines.push(`${it.id} ${p.plan.replace(/^n\/a\s*:?\s*/i, 'n/a: ')}`);
     else if (p.done && planned(p)) lines.push(`${it.id} pass: built to the blueprint: ${p.plan}`);
     else { lines.push(`${it.id} todo`); open++; }
   }
