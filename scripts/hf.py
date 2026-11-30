@@ -96,6 +96,11 @@ def _from_rate(desc: str, args: dict) -> dict | None:
     rates = dict(re.findall(r"(\d+p|\dK):\s*\$(\d+(?:\.\d+)?)", desc))
     res = str(args.get("resolution", "")).lower()
     rate = next((float(v) for k, v in rates.items() if k.lower() == res), None)
+    if rate is None:
+        # Kling 3.0, 30 Nov 2026: "...per second of output video at 1080p: audio off (sound=off): $0.0962; audio on
+        # (sound=on): $0.1443", one rate per sound setting (off when the request does not say)
+        snd = re.search(r"\(sound=%s\):\s*\$(\d+(?:\.\d+)?)" % re.escape({True: "on", False: "off"}.get(args.get("sound"), str(args.get("sound", "off"))).lower()), desc)
+        rate = float(snd.group(1)) if snd else None
     if rate is None and not rates:
         one = re.search(r"\$(\d+(?:\.\d+)?) per (?:generated |video )?second", desc)
         rate = float(one.group(1)) if one else None
@@ -165,6 +170,14 @@ def _with_product(model: str, args: dict, ref: str) -> dict:
     args = dict(args)
     keep = (f"The {p['name']} stays exactly as in the real photo: {p['traits']} "
             f"Any extra piece or copy of it looks exactly the same. Keep its shape, colour, size, count and any words on it.")
+    # The photo's own angle (Boxed Israel, 30 Nov 2026: an overhead box photo asked for "at step height" came back
+    # standing on its edge like a flat print, 0.64 credits redone). "view": from above | from the side | cut-out ...
+    if p.get("view"):
+        keep += (f" The real photo is taken {p['view']}; seen from any other angle it rests on its base as the real "
+                 f"object would, never standing on its edge like a flat print.")
+    else:
+        print(f"note: {ref} has no 'view' (how its photo is taken, e.g. 'from above'); add it to docs/products/",
+              file=sys.stderr)
     if "image_url" in args and "image_urls" not in args:
         # A clip: its start picture is already chosen; the product's traits still go into the words.
         args["prompt"] = f"{args.get('prompt', '')} {keep}".strip()

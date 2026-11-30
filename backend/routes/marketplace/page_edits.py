@@ -380,6 +380,8 @@ async def get_page_edits(slug_or_id: str):
                         {"id": o.get("id"), "name": o.get("name"), "price": o.get("price"), "in_stock": bool(o.get("in_stock", True))}
                         for o in (p.get("options") or []) if isinstance(o, dict) and o.get("id") and o.get("name")
                     ],
+                    # "choose up to N", its paid extra picks and free sides (orders.choice_line, 30 Nov 2026)
+                    **{k: p.get(k) for k in ("picks", "picks_included", "more_price", "sides_from", "sides", "sides_more") if p.get(k) is not None},
                 })
         for row in (g.get("products") or []) + (g.get("tiers") or []):
             if row.get("price_kind") == "quote":

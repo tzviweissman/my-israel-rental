@@ -15,11 +15,11 @@ not here.
 | Family | Pictures | What it looks like | Suits most |
 |---|---|---|---|
 | [Warm editorial](#warm-editorial) | 223 | Cream or paper ground, serif or elegant type, magazine layout, photo-led and calm. | place, events, beauty |
-| [Dark studio](#dark-studio) | 282 | Black or near-black ground, a lit product or subject, cinematic and premium. | service, events, fashion-shop |
-| [Quiet minimal](#quiet-minimal) | 242 | White or pale ground, lots of empty space, small calm type, few colours. | fashion-shop, service, beauty |
+| [Dark studio](#dark-studio) | 283 | Black or near-black ground, a lit product or subject, cinematic and premium. | service, events, fashion-shop |
+| [Quiet minimal](#quiet-minimal) | 243 | White or pale ground, lots of empty space, small calm type, few colours. | fashion-shop, service, beauty |
 | [Bold colour](#bold-colour) | 230 | Whole screens of saturated flat colour, loud and poster-like, colour per product or section. | events, food-shop, service |
 | [Playful hand-drawn](#playful-hand-drawn) | 86 | Illustration, doodles, stickers, hand lettering, paper-cut; friendly and fun. | events, food-shop, place |
-| [Giant type](#giant-type) | 93 | The type is the picture: huge or cropped wordmarks, letters filling the screen, raw type-first grids. | events, service, fashion-shop |
+| [Giant type](#giant-type) | 95 | The type is the picture: huge or cropped wordmarks, letters filling the screen, raw type-first grids. | events, service, fashion-shop |
 | [Full-bleed film](#full-bleed-film) | 202 | A full-screen photo, video or 3D scene carries the page, type on top; immersive. | place, rental, events |
 | [Tech and data](#tech-data) | 56 | Readouts, wireframes, number grids, tiny mono labels, maps; engineering or futuristic. | service, events, rental |
 | [Soft gradient](#soft-gradient) | 116 | Pastel or glowing gradients, frosted glass, soft 3D shapes; the modern AI or SaaS look. | service, beauty, events |
@@ -257,7 +257,7 @@ Cream or paper ground, serif or elegant type, magazine layout, photo-led and cal
 | [videos-ruben-stom-2026-11-22/vQm2DcpFjaM-floor-plan-section-text-left-video-right.png](videos-ruben-stom-2026-11-22/vQm2DcpFjaM-floor-plan-section-text-left-video-right.png) | Linden | off-white ground, small eyebrow, serif heading, framed floor plan card right | rental, service |
 
 <a id="dark-studio"></a>
-## Dark studio (282)
+## Dark studio (283)
 
 Black or near-black ground, a lit product or subject, cinematic and premium.
 
@@ -533,6 +533,7 @@ Black or near-black ground, a lit product or subject, cinematic and premium.
 | [videos-2026-11-17/jason-lee-tool-in-hero.jpg](videos-2026-11-17/jason-lee-tool-in-hero.jpg) | car-part.com redesign | black ground, yellow accent, part search in hero, car cut-out, big numbers row | service, fashion-shop |
 | [videos-2026-11-17/nate-herk-layers-and-salon.jpg](videos-2026-11-17/nate-herk-layers-and-salon.jpg) | Salon flow and others | dark green ground, layered silhouette depth, salon photo with slots card, glow outlined panels | beauty, service |
 | [videos-2026-11-22/cwai-driftwave-before-after.png](videos-2026-11-22/cwai-driftwave-before-after.png) | Driftwave | dark ground, silver 3d shape, serif headline, white page with black hero block | service |
+| [videos-2026-11-30/flip-photo-travels-between-sections.jpg](videos-2026-11-30/flip-photo-travels-between-sections.jpg) | GSAP Flip tutorial | charcoal ground, one tilted framed photo travelling side to side, short text with orange words | place, events, rental |
 | [videos-ruben-stom-2026-11-22/5EABQy-8uwo-project-page-dark-card-left.png](videos-ruben-stom-2026-11-22/5EABQy-8uwo-project-page-dark-card-left.png) | Lumiere Studio | near-black text panel, large serif title, tall cream page preview on right | service, fashion-shop |
 | [videos-ruben-stom-2026-11-22/5EABQy-8uwo-wipe-text-fades-out.png](videos-ruben-stom-2026-11-22/5EABQy-8uwo-wipe-text-fades-out.png) | Lumiere Studio | black card covering text, cream page preview on right, fade to black | service, fashion-shop |
 | [videos-ruben-stom-2026-11-22/BVMuRw8BgJg-astronaut-floats-over-headline-a.png](videos-ruben-stom-2026-11-22/BVMuRw8BgJg-astronaut-floats-over-headline-a.png) | Orbit | black starfield, giant white sans headline, cut-out figure overlapping letters | service, events |
@@ -547,7 +548,7 @@ Black or near-black ground, a lit product or subject, cinematic and premium.
 | [videos-ruben-stom-2026-11-22/WficN4HcfKw-northmill-hero-frosted-card.png](videos-ruben-stom-2026-11-22/WficN4HcfKw-northmill-hero-frosted-card.png) | Northmill | dim gym photo, wide light caps wordmark, frosted dark card lower right, vertical nav | trainer, service |
 
 <a id="quiet-minimal"></a>
-## Quiet minimal (242)
+## Quiet minimal (243)
 
 White or pale ground, lots of empty space, small calm type, few colours.
 
@@ -778,6 +779,7 @@ White or pale ground, lots of empty space, small calm type, few colours.
 | [videos-2026-11-25/7FU98O0JLHs-ledger-index-follows-scroll.png](videos-2026-11-25/7FU98O0JLHs-ledger-index-follows-scroll.png) | Kestrel | white ground, serif headline, tiny mono labels, side index that follows scroll, generous empty space | service |
 | [videos-2026-11-25/7FU98O0JLHs-tweaks-panel.png](videos-2026-11-25/7FU98O0JLHs-tweaks-panel.png) | Kestrel | pale misty mountain photo, thin grotesk headline, outlined button, tiny coordinate labels | service, place |
 | [videos-2026-11-25/mvfo3pUiCCA-exploded-product-on-scroll.png](videos-2026-11-25/mvfo3pUiCCA-exploded-product-on-scroll.png) | VR headset site | light grey ground, exploded product parts, floating white card, one dark button | fashion-shop |
+| [videos-2026-11-30/kalkbrenner-page-change.jpg](videos-2026-11-30/kalkbrenner-page-change.jpg) | Paul Kalkbrenner | white page, black grotesque headline, the new page rising over the old one, black and white portrait | events, service |
 | [videos-ruben-stom-2026-11-22/47geVNoSrz4-burnett-ticker-row-drifting-left-a.png](videos-ruben-stom-2026-11-22/47geVNoSrz4-burnett-ticker-row-drifting-left-a.png) | Burnett | white ground, single row of tall portraits, tiny captions, small centred wordmark | fashion-shop, beauty, service |
 | [videos-ruben-stom-2026-11-22/47geVNoSrz4-burnett-ticker-row-drifting-left-b.png](videos-ruben-stom-2026-11-22/47geVNoSrz4-burnett-ticker-row-drifting-left-b.png) | Burnett | white ground, single row of tall portraits, tiny captions, small centred wordmark | fashion-shop, beauty, service |
 | [videos-ruben-stom-2026-11-22/aBdxnhKegRU-split-scroll-titles-up-photos-down-a.png](videos-ruben-stom-2026-11-22/aBdxnhKegRU-split-scroll-titles-up-photos-down-a.png) | Kendall | white ground, list of serif titles left, column of photos right, active title large | fashion-shop, beauty, service |
@@ -1129,7 +1131,7 @@ Illustration, doodles, stickers, hand lettering, paper-cut; friendly and fun.
 | [videos-ruben-stom-2026-11-22/wbVWftxYNzY-scroll-line-starts-drawing.png](videos-ruben-stom-2026-11-22/wbVWftxYNzY-scroll-line-starts-drawing.png) | Journey site | cream ground, doodles, headline scrolling away, pinned card and drawn line | service, events, trainer |
 
 <a id="giant-type"></a>
-## Giant type (93)
+## Giant type (95)
 
 The type is the picture: huge or cropped wordmarks, letters filling the screen, raw type-first grids.
 
@@ -1228,6 +1230,8 @@ The type is the picture: huge or cropped wordmarks, letters filling the screen, 
 | [videos-2026-11-07/f1-site-sections.jpg](videos-2026-11-07/f1-site-sections.jpg) | Varga | giant cropped name, cut-out figure, alternating dark and light sections, short headlines with full stop | trainer, events |
 | [videos-2026-11-22/tae-final-hero-motion-brief.png](videos-2026-11-22/tae-final-hero-motion-brief.png) | Jay Brown portfolio | huge heavy caps headline full width, tilted phone cards carousel, warm grey ground, plain text nav | service, events, fashion-shop |
 | [videos-2026-11-22/tae-moodboard-take-and-skip-notes.png](videos-2026-11-22/tae-moodboard-take-and-skip-notes.png) | Fiasco, Instrument | full width heavy caps headline, photos floating around edges, flat yellow ground, sticky notes | fashion-shop, events |
+| [videos-2026-11-30/kalkbrenner-photo-in-the-name-opening.jpg](videos-2026-11-30/kalkbrenner-photo-in-the-name-opening.jpg) | Paul Kalkbrenner | white ground, giant black name, a full-screen photo that shrinks into a slot between the words, photos cycling in the slot | events, service, food-shop |
+| [videos-2026-11-30/kalkbrenner-pixel-dissolve-scroll.jpg](videos-2026-11-30/kalkbrenner-pixel-dissolve-scroll.jpg) | Paul Kalkbrenner | full-bleed photos breaking into square pixel blocks, grey and acid-green and orange grounds, giant 2026 numbers | events, service |
 
 <a id="full-bleed-film"></a>
 ## Full-bleed film (202)

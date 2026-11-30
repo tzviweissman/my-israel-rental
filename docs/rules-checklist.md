@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 192: 3. Sections and worlds
-- 349: 4. Photos and media
-- 380: 5. Prices and savings
-- 403: 6. Order and booking flow
-- 430: 7. Motion
-- 462: 8. Phone
-- 477: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 484: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 495: 9. Finish
-- 500: Retired
+- 351: 4. Photos and media
+- 382: 5. Prices and savings
+- 405: 6. Order and booking flow
+- 432: 7. Motion
+- 464: 8. Phone
+- 479: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 486: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 497: 9. Finish
+- 502: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -245,7 +245,7 @@ R3ad.1 | At least two sections after the opening take a form only this business 
 R3ad.2 | The menu bar, steps and closing band are written for this site, not the starter's markup in new colours (60% or more of a part's classed elements shared with a live page fails) | 3ad.2, 3p.1 | script: `node scripts/check-body-alike.mjs <build>`
 R3ad.3 | The home page has a rhythm after the opening: two or more changes of ground, one headline at least 1.6x the others, one edge-to-edge picture or film or a collage of different sizes | 3ad.3, 3v.6 | script: `node scripts/check-rhythm.mjs <urls>`
 R3ae.1 | A choice (3ai.2): when picked on the "- treatments:" line, one of the business's own pictures, films or objects, marked data-cross, sits across the line between two neighbouring home sections, 48 px or more into each; n/a when not picked | 3ae.1, 3ai | script: `node scripts/check-seams.mjs <urls>` (CROSS, judged when the page has data-cross)
-R3ae.2 | A choice (3ai.2): when picked, one object of the business's own, marked data-travel and planned on a "- travels:" line in CONCEPT.md "## Body", stays in view for a screen and a half of scroll and reaches another section, never covering words; n/a when not picked | 3ae.2, 3h.25, 3ai | script: `node scripts/check-seams.mjs <urls>` (TRAVEL, judged when the page has data-travel) plus LOOK that it moves well
+R3ae.2 | A choice (3ai.2): when picked, one object of the business's own, marked data-travel and planned on a "- travels:" line in CONCEPT.md "## Body", stays in view for a screen and a half of scroll and reaches another section, never covering words; n/a when not picked | 3ae.2, 3h.25, 3ai | script: `node scripts/check-seams.mjs <urls>` (TRAVEL and SMOOTH, judged when the page has data-travel: built from starter/travel.js, no move over 150 px in a frame, no stretch under 50 fps on a real wheel scroll) plus LOOK that it moves well
 R3af.1 | A choice (3ai.2): when picked, one drawn mark taken from the business's own logo or product (or a mascot drawn from them) appears in three or more parts of the site doing a job (bullets, pointer, chosen state, dividers, confirmation), planned on a "- mark:" line in CONCEPT.md "## Body"; never a stock icon set; n/a when not picked | 3af.1, 3ai | LOOK: the mark in each place listed on the "- mark:" line, laptop and phone
 R3af.2 | Optional: owners are not asked for a note; when an owner offers a short note in their own words and a photo, it is signed with their name beside their real photos, planned on a "- owner:" line; never written for them, not a decoration | 3af.2, 2 | LOOK: the note's words against what the owner sent; n/a when none was offered
 R3af.3 | A choice (3ai.2): when picked, and the site has four or more photos of their own work, one set is laid loose (tilted, overlapping, labelled by hand) and can be dragged or tapped to flip to what it is and its price; a tap is enough on a phone, still under reduced motion, planned on a "- loose:" line; n/a when not picked | 3af.3, 3s, 3ai | LOOK: tap and drag at laptop and phone, reduced motion on
@@ -342,6 +342,8 @@ R3ar.2 | Builds first judged from 30 Nov 2026: every ticked or n/a blueprint lin
 R3ar.3 | Builds first judged from 30 Nov 2026: each first screen's - judges want: line and its place on the board give its photo share at a laptop and a phone and the judges' Film: yes or no | 3ar.3 | script: `node scripts/check-concept.mjs <build>` (Ceiling, the - judges want: lines); LOOK (the board)
 R3ar.4 | Sites first published from 30 Nov 2026: each home-page section that sells products (Add buttons) is led by pictures of what it sells: each item's own photo card, one big picture that changes to the item chosen, or the product moving; never a ruled list of names and prices beside one picture that stays the same | 3ar.4, 3ag.2 | LOOK; n/a if no section adds products to a basket
 R3ar.5 | Builds first judged from 30 Nov 2026: CONCEPT.md's - ready: line names, for each section in - sections:, the starter piece it begins from (big_object, photo_pause, block) or own: why none fits | 3ar.5 | script: `node scripts/check-concept.mjs <build>` (Ready)
+R3as.1 | Builds first judged from 30 Nov 2026: CONCEPT.md's ## Scroll script has one "- screen <n>: <what arrives, moves, swaps or hands over>" line per laptop screen of the home page, top to footer, none "nothing" or a repeat of the one before, each handover saying how; the grey-box page is built to it | 3as.1 | script: `node scripts/check-concept.mjs <build>` (Scroll); LOOK: the built page's scroll matches the script
+R3as.2 | Builds first judged from 30 Nov 2026: CONCEPT.md's "- detail: <one small interaction>; on: <place>, <place>, <place>" line names one hover, handover, number effect, cursor or mark done the same way in three or more places across the site's pages | 3as.2 | script: `node scripts/check-concept.mjs <build>` (Detail); LOOK: the same detail in each place named
 R3u.8 | A tilted label over headings, if used, is this site's own shape from its world and in fingerprints.json, never another site's | 3u.8 | LOOK: its "label" in fingerprints.json differs from every other site's; n/a if none
 R3u.9 | Questions are rounded cards on `<details>`, "+" in an accent circle turning into "x", the answer opening smoothly inside the card | 3u.9 | LOOK: open two on a phone; n/a if no questions section
 R3u.10 | A business with two or more places has its list beside a map in the site's colours with numbered pins, the map held on a laptop and above the list on a phone | 3u.10 | LOOK; n/a with one place or none

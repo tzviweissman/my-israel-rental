@@ -258,6 +258,20 @@ export function checkConcept(dir) {
     const short = wants.filter((w) => !/photo\s*:\s*laptop\s*\d+\s*%\s*,\s*phone\s*\d+\s*%/i.test(w[2]) || !/film\s*:\s*(yes|no)\b/i.test(w[2])).map((w) => w[1]);
     if (short.length) problems.push(`Ceiling: the - judges want: line for ${short.join(', ')} has no "photo: laptop N%, phone N%" (check-opening-photo) and "film: yes|no, <why>" (the judges' Film: line): Tzvi picks knowing each screen's ceiling (3ar.3)`);
   }
+  // planned in, not checked after (rules 3as, Tzvi, 30 Nov 2026: "rather build like this in the first place"); builds
+  // first judged from that day, as 3ar
+  if (from3ar && !newer.has('R3as.1')) {
+    // what changes on every laptop screen of the home page, written before the grey boxes
+    const shots = part('Scroll script').split(/\r?\n/).map((l) => /^\s*[-*]\s*screen\s*\d+\s*:(.*)$/i.exec(l)).filter(Boolean).map((m) => m[1].trim());
+    const dead = shots.filter((t, k) => t.split(/\s+/).length < 3 || /^(nothing|none|static|text|same|-)\b/i.test(t) || t === shots[k - 1]);
+    if (shots.length < 5) problems.push('Scroll: no "## Scroll script" part with a "- screen <n>: <what arrives, moves, swaps or hands over>" line for each laptop screen of the home page, top to footer, five or more (3as.1)');
+    else if (dead.length) problems.push(`Scroll: ${dead.length} screen line(s) change nothing or repeat the one before ("${dead[0]}"): give each screen something that arrives, moves, swaps or hands over, or make the section shorter (3as.1)`);
+  }
+  if (from3ar && !newer.has('R3as.2')) {
+    // one small interaction done the same way in three or more places
+    const [what = '', on = ''] = ((/^\s*[-*]\s*detail\s*:(.*)$/im.exec(s) || [])[1] || '').split(/;\s*on\s*:/i);
+    if (what.trim().split(/\s+/).length < 3 || on.split(',').filter((x) => x.trim()).length < 3) problems.push('Detail: no "- detail: <one small interaction>; on: <place 1>, <place 2>, <place 3>" line: one hover, handover, number effect or cursor done the same way in three or more places across the site (3as.2)');
+  }
   return problems;
 }
 

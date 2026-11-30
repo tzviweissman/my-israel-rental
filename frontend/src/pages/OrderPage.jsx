@@ -77,6 +77,7 @@ export default function OrderPage() {
   const [data, setData] = useState(null);       // null loading, false not available
   const [qty, setQty] = useState({});           // product id -> qty
   const [picked, setPicked] = useState({});     // product id -> option ids, for "choose up to N" (backend picks)
+  const [sided, setSided] = useState({});       // product id -> free side product ids (backend sides_from)
   const [extra, setExtra] = useState('');
   const [notes, setNotes] = useState('');
   // The store's own questions (backend custom_fields.py).
@@ -214,13 +215,33 @@ export default function OrderPage() {
     }))
     : [{ key: p.id, product: p, option: null, name: p.name, price: p.price }]);
   const pickNames = (p) => p.options.filter((o) => (picked[p.id] || []).includes(o.id)).map((o) => o.name).join(', ');
-  const lines = products.flatMap(rowsOf).filter((r) => (qty[r.key] || 0) > 0).map((r) => ({
-    ...r, qty: qty[r.key], ...(r.product.picks && (picked[r.product.id] || []).length ? { name: `${r.product.name} (${pickNames(r.product)})` } : {}),
-  }));
+  // The same price as backend orders.choice_line: each chosen option's extra, and more_price past picks_included.
+  const isMore = (p) => !!p.picks_included && (picked[p.id] || []).length > p.picks_included;
+  const pickPrice = (p) => Number(p.price || 0) + p.options.filter((o) => (picked[p.id] || []).includes(o.id)).reduce((s, o) => s + Number(o.price || 0), 0)
+    + (isMore(p) ? Number(p.more_price || 0) : 0);
+  const sideList = (p) => (p.sides_from ? data.products.filter((x) => x.group === p.sides_from && onSale(x)) : []);
+  const sideMax = (p) => (isMore(p) && p.sides_more) || p.sides || 0;
+  const sideNames = (p) => sideList(p).filter((x) => (sided[p.id] || []).includes(x.id)).map((x) => x.name);
+  const lines = products.flatMap(rowsOf).filter((r) => (qty[r.key] || 0) > 0).map((r) => {
+    const sides = sideNames(r.product);
+    const base = r.product.picks && (picked[r.product.id] || []).length ? `${r.product.name} (${pickNames(r.product)})` : r.name;
+    return { ...r, qty: qty[r.key], ...(r.product.picks ? { price: pickPrice(r.product) } : {}),
+      name: sides.length ? `${base} + ${sides.join(', ')}` : base };
+  });
   const togglePick = (p, id) => setPicked((m) => {
     const cur = m[p.id] || [];
-    if (cur.includes(id)) return { ...m, [p.id]: cur.filter((x) => x !== id) };
+    if (cur.includes(id)) {
+      const next = cur.filter((x) => x !== id);
+      // back to the included picks: the sides go back to the smaller count
+      if (p.picks_included && next.length <= p.picks_included) setSided((sm) => ({ ...sm, [p.id]: (sm[p.id] || []).slice(0, p.sides || 0) }));
+      return { ...m, [p.id]: next };
+    }
     return cur.length >= p.picks ? m : { ...m, [p.id]: [...cur, id] };
+  });
+  const toggleSide = (p, id) => setSided((m) => {
+    const cur = m[p.id] || [];
+    if (cur.includes(id)) return { ...m, [p.id]: cur.filter((x) => x !== id) };
+    return cur.length >= sideMax(p) ? m : { ...m, [p.id]: [...cur, id] };
   });
   // The menu's own sections ("Platters", "Sauces"), in the order they first appear (backend product group).
   const sections = [...new Set(products.map((p) => p.group || ''))];
@@ -309,7 +330,8 @@ export default function OrderPage() {
       const w = windowsForDay.find((x) => `${x.start}-${x.end}` === windowKey);
       const body = {
         lines: lines.map((l) => ({ product_id: l.product.id, qty: l.qty, option_id: l.option ? l.option.id : null,
-          ...(l.product.picks ? { option_ids: picked[l.product.id] || [] } : {}) })),
+          ...(l.product.picks ? { option_ids: picked[l.product.id] || [] } : {}),
+          ...((sided[l.product.id] || []).length ? { side_ids: sided[l.product.id] } : {}) })),
         extra_items: extra.trim(), notes: notes.trim(), fulfilment: table ? 'pickup' : fulfilment, date: table ? data.today : date,
         window: !table && w ? { weekday: w.weekday, start: w.start, end: w.end } : null,
         table,
@@ -507,6 +529,7 @@ export default function OrderPage() {
                     <fieldset className="mt-1 ps-3" data-testid={`order-picks-${p.id}`}>
                       <legend className="text-xs" style={{ color: 'var(--brand-muted)' }}>
                         {t('order.pickUpTo', 'Choose up to {{n}}', { n: p.picks })} · {(picked[p.id] || []).length}/{p.picks}
+                        {!!p.picks_included && !!p.more_price && <> · {t('order.pickMore', '{{n}} included, more for {{price}}', { n: p.picks_included, price: money(p.more_price, p.currency || currency) })}</>}
                       </legend>
                       <div className="flex flex-wrap gap-2 mt-1">
                         {p.options.filter((o) => o.in_stock !== false).map((o) => {
@@ -516,7 +539,27 @@ export default function OrderPage() {
                               className="px-3 min-h-[40px] rounded-full border text-sm" dir="auto"
                               style={on ? { background: 'var(--ink)', color: '#fff', borderColor: 'var(--ink)' } : { borderColor: 'var(--brand-border)', color: 'var(--ink)' }}
                               data-testid={`order-pick-${p.id}-${o.id}`}>
-                              {o.name}
+                              {o.name}{Number(o.price) > 0 ? ` +${money(o.price, p.currency || currency)}` : ''}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+                  )}
+                  {sideList(p).length > 0 && kindOf(p) !== 'quote' && (
+                    <fieldset className="mt-1 ps-3" data-testid={`order-sides-${p.id}`}>
+                      <legend className="text-xs" style={{ color: 'var(--brand-muted)' }}>
+                        {t('order.sidesIncluded', '{{group}}: {{n}} included', { n: sideMax(p), group: p.sides_from })} · {(sided[p.id] || []).length}/{sideMax(p)}
+                      </legend>
+                      <div className="flex flex-wrap gap-2 mt-1">
+                        {sideList(p).map((x) => {
+                          const on = (sided[p.id] || []).includes(x.id);
+                          return (
+                            <button key={x.id} type="button" aria-pressed={on} onClick={() => toggleSide(p, x.id)}
+                              className="px-3 min-h-[40px] rounded-full border text-sm" dir="auto"
+                              style={on ? { background: 'var(--ink)', color: '#fff', borderColor: 'var(--ink)' } : { borderColor: 'var(--brand-border)', color: 'var(--ink)' }}
+                              data-testid={`order-side-${p.id}-${x.id}`}>
+                              {x.name}
                             </button>
                           );
                         })}

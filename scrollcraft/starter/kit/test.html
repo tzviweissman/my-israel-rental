@@ -27,6 +27,8 @@
   <div class="bean" data-depth="1.2" style="right:10%;top:30%"></div>
   <div class="bean far" data-depth="0.85" style="right:22%;bottom:12%"></div>
   <div>
+    <!-- 3as.3 photo in the name: fills the screen on load, shrinks into the slot, then changes photo -->
+    <h1 class="nameslot" style="font-size:clamp(2.4rem,8vw,6rem);margin:0 0 1rem"><span>Gift</span> <span class="nameslot-pic"><img src="../../../frontend/public/pages/the-gift-boutique/assets/gift-1.webp" alt="A gift box"><img src="../../../frontend/public/pages/the-gift-boutique/assets/gift-2.webp" alt=""><img src="../../../frontend/public/pages/the-gift-boutique/assets/gift-3.webp" alt=""></span> <span>Boutique</span></h1>
     <h1 data-arrive="1">Cakes for <span class="rot" data-words="birthdays|weddings|Shabbat">birthdays</span></h1>
     <p data-arrive="2">The line under the headline, plainly.</p>
     <div class="pic" data-arrive="3"></div>
@@ -40,6 +42,9 @@
   <details class="faq-q"><summary>How far ahead should I order?</summary><p>A second answer, longer, so the open height can be watched growing smoothly over two or three lines on a phone.</p></details>
 </section>
 <section style="height:120vh"><p>Scroll room for the depth test.</p></section>
+<!-- 3as.4 pixel dissolve: the photo breaks into the next section's ground as it leaves the screen -->
+<div id="pixels-demo" style="position:relative;height:100svh;overflow:hidden"><img src="../../../frontend/public/pages/the-gift-boutique/assets/gift-4.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><div class="pixels" data-pixels="14x6" style="--to:#F3EDE4" aria-hidden="true"></div></div>
+<section style="background:#F3EDE4;max-width:none;margin:0"><h2 style="max-width:720px;margin:0 auto">The next section, on the ground the blocks were</h2></section>
 
 <!-- 31 Oct 2026 pieces (rules 3v). Photos borrowed from The Gift Boutique for the test only. -->
 <section id="v14">

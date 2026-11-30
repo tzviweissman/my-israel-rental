@@ -8,18 +8,50 @@
 // "<product id>::<option id>+<option id>" and the order goes to the API as option_ids. it.choose names a sizes legend
 // ("Choose your chicken"). An empty sizes list is not "no size chosen": it once made every picks product Out of stock.
 // a product with no photo (it.w 0) gets a one-column sheet.
+// Paid choices (Bawk Bawk, 30 Nov 2026; backend orders.choice_line): a flavour's own price is added ("Grilled +$5"),
+// it.more_price once past it.picks_included, and it.sides of the it.sides_from group are free (it.sides_more with the
+// extra), chosen in the sheet; the key gains "::<side id>+<side id>" and the order sends them as side_ids.
 (function () {
   var CAT = window.CAT, by = CAT.by, money = CAT.money;
-  // a picks key ("<pid>::<o1>+<o2>") is its own basket line: made known here so the basket, labels and totals see it
+  function fl(it, id) { return (it.flavours || []).filter(function (f) { return f.id === id; })[0]; }
+  function isMore(it, ids) { return !!it.picks_included && ids.length > it.picks_included; }
+  function pickPrice(it, ids) { return it.price + ids.reduce(function (s, id) { return s + (+(fl(it, id) || {}).price || 0); }, 0) + (isMore(it, ids) ? +it.more_price || 0 : 0); }
+  function sideMax(it, more) { return (more && it.sides_more) || it.sides || 0; }
+  function sideItems(it) { return it.sides_from ? CAT.items.filter(function (x) { return x.cat === it.sides_from || x.group === it.sides_from; }) : []; }
+  // a picks key ("<pid>::<o1>+<o2>", then "::<s1>+<s2>" with sides) is its own basket line: made known here so the
+  // basket, labels and totals see it
   function ensure(k) {
     if (by[k]) return by[k];
-    var pz = String(k).split('::'), it = by[pz[0]]; if (!it || !pz[1] || !it.picks) return null;
-    var ids = pz[1].split('+'), names = ids.map(function (o) { return ((it.flavours || []).filter(function (f) { return f.id === o; })[0] || {}).name; });
-    if (names.some(function (x) { return !x; }) || ids.length > it.picks) return null;
-    return (by[k] = { id: k, pid: it.id, price: it.price, label: it.name + ' (' + names.join(', ') + ')', ids: ids });
+    var pz = String(k).split('::'), it = by[pz[0]], ids = [], sides = pz[2] ? pz[2].split('+') : [], price, label;
+    if (!it) return null;
+    if (it.picks && pz[1]) {
+      ids = pz[1].split('+'); var names = ids.map(function (o) { return (fl(it, o) || {}).name; });
+      if (names.some(function (x) { return !x; }) || ids.length > it.picks) return null;
+      price = pickPrice(it, ids); label = it.name + ' (' + names.join(', ') + ')';
+    } else if (pz[1]) { var z = by[pz[0] + '::' + pz[1]]; if (!z || !sides.length) return null; price = z.price; label = z.label || it.name + ' (' + z.name + ')'; }
+    else if (sides.length) { price = it.price; label = it.name; }
+    else return null;
+    if (sides.length) {
+      var sn = sides.map(function (id) { return (by[id] || {}).name; });
+      if (sn.some(function (x) { return !x; }) || sides.length > sideMax(it, isMore(it, ids))) return null;
+      label += ' + ' + sn.join(', ');
+    }
+    return (by[k] = { id: k, pid: it.id, price: price, label: label, ids: ids, sides: sides });
   }
   CAT.ensure = ensure;
-  var chosen = [];
+  var chosen = [], sided = [];
+  function sidesHtml(it) {
+    var xs = sideItems(it); if (!xs.length || !it.sides) return '';
+    var m = sideMax(it, isMore(it, chosen));
+    return '<p class="sd-l">' + it.sides_from + ': ' + m + ' included</p>' + xs.map(function (x) {
+      return '<label class="sz chip"><input type="checkbox" name="sd" value="' + x.id + '"' + (sided.indexOf(x.id) > -1 ? ' checked' : '') + '><span>' + x.name + '</span></label>';
+    }).join('');
+  }
+  function drawSides() {
+    var m = sideMax(cur, isMore(cur, chosen)); sided = sided.slice(0, m);
+    [].forEach.call(sizesEl.querySelectorAll('input[name=sd]'), function (i) { i.checked = sided.indexOf(i.value) > -1; i.disabled = !i.checked && sided.length >= m; i.parentNode.classList.toggle('out', i.disabled); });
+    var l = sizesEl.querySelector('.sd-l'); if (l) l.textContent = cur.sides_from + ': ' + m + ' included';
+  }
   var BIN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ORD = document.getElementById('order').dataset, WA = ORD.wa, GIG = ORD.gig, NAME = ORD.name, ADDON = ORD.addon || '';
   var FIRST_DAYS = +(ORD.leadDays || 1);
@@ -44,17 +76,17 @@
     if (it.w) { img.src = it.img || 'assets/p/' + it.id + '.webp'; img.alt = it.name; img.width = it.w; img.height = it.h; }
     document.getElementById('sh-name').textContent = it.name;
     document.getElementById('sh-desc').textContent = it.desc;
-    var zs = it.sizes || []; size = zs.filter(function (z) { return !z.out; })[0] || null; chosen = [];
+    var zs = it.sizes || []; size = zs.filter(function (z) { return !z.out; })[0] || null; chosen = []; sided = [];
     if (sizesEl && it.picks) {
       sizesEl.hidden = false;
-      sizesEl.innerHTML = '<legend>Choose up to ' + it.picks + ' flavours</legend>' + it.flavours.map(function (f) {
-        return '<label class="sz chip"><input type="checkbox" name="fl" value="' + f.id + '"><span>' + f.name + '</span></label>';
-      }).join('');
+      sizesEl.innerHTML = '<legend>Choose up to ' + it.picks + ' flavours' + (it.picks_included && it.more_price ? ', ' + it.picks_included + ' included, more for ' + money(it.more_price) : '') + '</legend>' + it.flavours.filter(function (f) { return !f.out; }).map(function (f) {
+        return '<label class="sz chip"><input type="checkbox" name="fl" value="' + f.id + '"><span>' + f.name + (+f.price > 0 ? ' +' + money(f.price) : '') + '</span></label>';
+      }).join('') + sidesHtml(it);
     } else if (sizesEl) {
-      sizesEl.hidden = !zs.length;
-      sizesEl.innerHTML = zs.length ? '<legend>' + (it.choose || 'Choose a size') + '</legend>' + zs.map(function (z) {
+      sizesEl.hidden = !zs.length && !sidesHtml(it);
+      sizesEl.innerHTML = (zs.length ? '<legend>' + (it.choose || 'Choose a size') + '</legend>' + zs.map(function (z) {
         return '<label class="sz' + (z.out ? ' out' : '') + '"><input type="radio" name="sz" value="' + z.id + '"' + (z === size ? ' checked' : '') + (z.out ? ' disabled' : '') + '><span>' + z.name + '</span><b>' + (z.out ? 'Sold out' : money(z.price)) + '</b></label>';
-      }).join('') : '';
+      }).join('') : '') + sidesHtml(it);
     }
     label();
     sheet.showModal(); document.body.style.overflow = 'hidden';
@@ -65,13 +97,24 @@
     if (e.target.name === 'fl') {
       chosen = [].filter.call(sizesEl.querySelectorAll('input[name=fl]'), function (i) { return i.checked; }).map(function (i) { return i.value; });
       [].forEach.call(sizesEl.querySelectorAll('input[name=fl]'), function (i) { i.disabled = !i.checked && chosen.length >= cur.picks; i.parentNode.classList.toggle('out', i.disabled); });
-      label();
+      drawSides(); label();
+    }
+    if (e.target.name === 'sd') {
+      sided = [].filter.call(sizesEl.querySelectorAll('input[name=sd]'), function (i) { return i.checked; }).map(function (i) { return i.value; });
+      drawSides(); label();
     }
   });
+  // the basket key of what the sheet holds now (ensure() makes it known)
+  function sheetKey() {
+    var k = cur.picks ? cur.id + '::' + chosen.join('+') : unit().id;
+    if (sided.length) k += (k.indexOf('::') < 0 ? '::' : '') + '::' + sided.join('+');
+    return k;
+  }
   function unit() { return size || cur; }
   function label() {
     var u = unit(), out = cur.out || (cur.sizes && cur.sizes.length && !size), quote = cur.price_kind === 'quote', need = cur.picks && !chosen.length;
-    document.getElementById('sh-pr').innerHTML = quote ? 'Ask for the price' : size ? money(size.price)
+    if (cur.picks && chosen.length) u = { price: pickPrice(cur, chosen) };
+    document.getElementById('sh-pr').innerHTML = quote ? 'Ask for the price' : cur.picks && chosen.length ? money(u.price) : size ? money(size.price)
       : (cur.size === 'from' ? 'from ' : '') + money(cur.price) + (cur.was ? ' <s>' + money(cur.was) + '</s>' : '');
     document.getElementById('sh-size').textContent = cur.picks ? (chosen.length ? chosen.length + ' of ' + cur.picks + ' flavours chosen' : 'Choose up to ' + cur.picks + ' flavours') : size ? size.name : cur.size === 'from' ? 'Built for your guest count' : cur.size;
     document.getElementById('sh-n').textContent = n;
@@ -87,7 +130,7 @@
   sheet.querySelector('.step').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; n = Math.max(1, Math.min(20, n + (+b.dataset.d))); label(); });
   document.getElementById('sh-add').addEventListener('click', function () {
     if (cur.price_kind === 'quote') { window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi ' + NAME + ', what is the price of ' + cur.name + '?'), '_blank'); return; }
-    var id = cur.picks ? ensure(cur.id + '::' + chosen.join('+')).id : unit().id; CAT.add(id, n); q[id] = window.siteBasket.get()[id]; update(); close();
+    var k = sheetKey(), id = by[k] ? k : ensure(k).id; CAT.add(id, n); q[id] = window.siteBasket.get()[id]; update(); close();
   });
   // a phone bottom sheet closes by swiping it down, as well as by its Close button (rules 3e.17)
   var y0 = null;
@@ -109,7 +152,10 @@
   function fromBasket() { var s = window.siteBasket.get(), o = {}; Object.keys(s).forEach(function (k) { if (ensure(k)) o[k] = Math.max(0, Math.min(20, +s[k] || 0)); }); return o; }
   var declined = false;
   var no = document.getElementById('addon-no'); if (no) no.addEventListener('click', function () { declined = true; update(); });
-  var q = fromBasket(), step = 1, send = document.getElementById('send');
+  var raw = window.siteBasket.get(), q = fromBasket(), step = 1, send = document.getElementById('send');
+  // a choice the owner added in the dashboard (Grilled chicken) is known only once catalog.js reads the live listing,
+  // on DOMContentLoaded: its basket lines come back then instead of being dropped
+  addEventListener('DOMContentLoaded', function () { var back = 0; Object.keys(raw).forEach(function (k) { if (!q[k] && ensure(k)) { q[k] = Math.max(0, Math.min(20, +raw[k] || 0)); back++; } }); if (back) update(); });
   function pickup() { return document.querySelector('input[name=ful]:checked').value === 'pickup'; }
   function total() { var t = 0; for (var k in q) t += q[k] * CAT.unit(k); return t; }
   // a product sold for pickup only (dashboard: "Pickup only", e.g. a pickup bundle) makes the order a pickup; the server
@@ -170,7 +216,12 @@
   function itemised() { var out = []; for (var k in q) if (q[k]) out.push('• ' + q[k] + ' × ' + CAT.label(k) + ' (' + money(q[k] * CAT.unit(k)) + ')'); return out; }
   function save(notes) {
     // a size's basket key is "<product id>::<option id>", as the order API takes it
-    var ls = []; for (var k in q) if (q[k]) { var pz = k.split('::'); ls.push(pz[1] && (by[pz[0]] || {}).picks ? { product_id: pz[0], option_ids: pz[1].split('+'), qty: q[k] } : pz[1] ? { product_id: pz[0], option_id: pz[1], qty: q[k] } : { product_id: k, qty: q[k] }); }
+    var ls = []; for (var k in q) if (q[k]) {
+      var pz = k.split('::'), ln = { product_id: pz[0], qty: q[k] };
+      if (pz[1] && (by[pz[0]] || {}).picks) ln.option_ids = pz[1].split('+'); else if (pz[1]) ln.option_id = pz[1];
+      if (pz[2]) ln.side_ids = pz[2].split('+');
+      ls.push(ln);
+    }
     var post = fetch(API + '/marketplace/order-form/' + GIG + '/orders', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ lines: ls, fulfilment: pickup() ? 'pickup' : 'delivery', address: pickup() ? undefined : v('addr'), date: v('when'), customer_name: v('me'), customer_phone: v('ph'), notes: notes }) })
       .then(function (r) { return r.json().then(function (j) { return r.ok ? j : null; }, function () { return null; }); }).catch(function () { return null; });

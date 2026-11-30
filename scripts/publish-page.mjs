@@ -62,6 +62,15 @@ if (!fs.existsSync(path.join(SRC, 'index.html'))) {
   process.exit(1);
 }
 
+// A build's own copy of the code keeps the checks it was cut with: Boxed Israel's copy passed a page that main's
+// newer check-photos failed (30 Nov 2026). Name every check main has changed since this copy branched off.
+try {
+  const { execSync } = await import('node:child_process');
+  const stale = execSync('git diff --name-only HEAD...origin/main -- scripts/check-*.mjs scripts/check-*.py',
+    { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  if (stale) console.warn(`\nWARNING: main has newer checks than this copy; merge origin/main before trusting a pass:\n  ${stale.split('\n').join('\n  ')}\n`);
+} catch { /* no origin/main here: nothing to compare */ }
+
 // Every rule is checked on EVERY publish, new page or republish, and every problem is listed at once
 // (Tzvi, 24 Oct 2026: "the rules get skipped a lot"; that day three first publishes stopped one problem
 // at a time, ten minutes apart, on rules added after the sites were built). Republishes used to skip

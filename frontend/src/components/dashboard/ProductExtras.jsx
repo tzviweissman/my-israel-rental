@@ -26,7 +26,16 @@ export function cleanExtras(o) {
   // "Choose up to N" (backend ProductItem.picks): only with 2+ choices; 1 or empty is the usual pick-one.
   const n = parseInt(o.picks, 10);
   const picks = options.length >= 2 && n >= 2 ? Math.min(n, 10, options.length) : null;
+  // The price covers `picks_included`; more cost `more_price` once. Free sides from one group (backend choice_line).
+  const num = (v, lo, hi) => { const x = parseInt(v, 10); return Number.isFinite(x) && x >= lo && x <= hi ? x : null; };
+  const incl = picks ? num(o.picks_included, 1, picks - 1) : null;
+  const more = incl ? parseFloat(o.more_price) : NaN;
+  const sidesFrom = String(o.sides_from || '').trim() || null;
+  const sides = sidesFrom ? num(o.sides, 1, 10) : null;
+  const sidesMore = sides && incl ? num(o.sides_more, sides + 1, 10) : null;
   return { stock, low_stock_at: stock === null ? null : low, options, picks, goes_with: goesWith,
+    picks_included: incl, more_price: incl && Number.isFinite(more) && more >= 0 ? more : null,
+    sides_from: sides ? sidesFrom : null, sides, sides_more: sidesMore,
     available_from: date(o.available_from), available_until: date(o.available_until),
     // only sent once set, so an untouched product still compares equal to its original
     pickup_only: o.pickup_only ? true : ('pickup_only' in o ? false : null) };
@@ -34,10 +43,13 @@ export function cleanExtras(o) {
 
 export default function ProductExtras({ option: o, onChange, i, others = [] }) {
   const { t } = useTranslation();
-  const has = (o.stock !== null && o.stock !== undefined && o.stock !== '') || (o.options || []).length > 0 || !!o.picks || (o.goes_with || []).length > 0 || !!o.available_from || !!o.available_until || !!o.pickup_only;
+  const has = (o.stock !== null && o.stock !== undefined && o.stock !== '') || (o.options || []).length > 0 || !!o.picks || !!o.sides_from || (o.goes_with || []).length > 0 || !!o.available_from || !!o.available_until || !!o.pickup_only;
   const [open, setOpen] = useState(has);
   const opts = o.options || [];
   const setOpt = (k, patch) => onChange({ options: opts.map((x, j) => (j === k ? { ...x, ...patch } : x)) });
+  // The listing's own sections ("Signature Sauces"), for "comes with" (backend sides_from).
+  const groups = [...new Set(others.map((x) => String(x.group || '').trim()).filter(Boolean))];
+  const many = o.picks > 1;
 
   return (
     <div className="text-sm" data-testid={`product-extras-${i}`}>
@@ -88,7 +100,7 @@ export default function ProductExtras({ option: o, onChange, i, others = [] }) {
 
           <div>
             <p className="font-semibold text-gray-700">{t('editListing.choices', 'Sizes, flavours or colours')}</p>
-            <p className="text-xs text-gray-600 mb-2">{t('editListing.choicesHelp', 'The customer picks one. Leave the price empty to use the product price.')}</p>
+            <p className="text-xs text-gray-600 mb-2">{many ? t('editListing.choicesHelpMany', 'A price on a choice is added to the product price when it is chosen, e.g. Grilled chicken 5.') : t('editListing.choicesHelp', 'The customer picks one. Leave the price empty to use the product price.')}</p>
             {opts.length >= 2 && (
               <label className="inline-flex items-center gap-2 mb-2">
                 {t('editListing.picksLabel', 'The customer chooses')}
@@ -101,13 +113,30 @@ export default function ProductExtras({ option: o, onChange, i, others = [] }) {
                 {o.picks > 1 && <span className="text-xs text-gray-600">{t('editListing.picksHelp', 'at the product price, e.g. a platter of 3 flavours')}</span>}
               </label>
             )}
+            {many && (
+              <div className="flex flex-wrap items-center gap-2 mb-2" data-testid={`product-more-${i}`}>
+                {t('editListing.picksIncluded', 'The price includes')}
+                <select value={o.picks_included || ''} onChange={(e) => onChange({ picks_included: e.target.value ? Number(e.target.value) : null })}
+                        className={box} style={boxStyle} data-testid={`product-picks-included-${i}`}>
+                  <option value="">{t('editListing.picksAll', 'all {{n}}', { n: o.picks })}</option>
+                  {Array.from({ length: o.picks - 1 }, (_, k) => k + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+                {!!o.picks_included && (
+                  <label className="inline-flex items-center gap-2">
+                    {t('editListing.morePrice', 'More, up to {{n}}, for', { n: o.picks })}
+                    <input type="number" min="0" value={o.more_price ?? ''} onChange={(e) => onChange({ more_price: e.target.value })}
+                           className={`${box} w-24`} style={boxStyle} data-testid={`product-more-price-${i}`} />
+                  </label>
+                )}
+              </div>
+            )}
             <ul className="space-y-2">
               {opts.map((x, k) => (
                 <li key={x.id || k} className="flex flex-wrap items-center gap-2">
                   <input value={x.name || ''} maxLength={40} onChange={(e) => setOpt(k, { name: e.target.value })} dir="auto"
                          placeholder={t('editListing.choicePh', 'e.g. Large')} className={`${box} flex-1 min-w-[8rem]`} style={boxStyle} data-testid={`product-choice-${i}-${k}`} />
                   <input type="number" min="0" value={x.price ?? ''} onChange={(e) => setOpt(k, { price: e.target.value })}
-                         placeholder={t('editListing.choicePrice', 'Price')} className={`${box} w-24`} style={boxStyle} aria-label={t('editListing.choicePrice', 'Price')} />
+                         placeholder={many ? t('editListing.choiceExtra', 'Extra') : t('editListing.choicePrice', 'Price')} className={`${box} w-24`} style={boxStyle} aria-label={many ? t('editListing.choiceExtra', 'Extra') : t('editListing.choicePrice', 'Price')} />
                   <label className="inline-flex items-center gap-1 min-h-[44px]">
                     <input type="checkbox" checked={x.in_stock !== false} onChange={(e) => setOpt(k, { in_stock: e.target.checked })} /> {t('editListing.inStock', 'In stock')}
                   </label>
@@ -123,6 +152,37 @@ export default function ProductExtras({ option: o, onChange, i, others = [] }) {
               </button>
             )}
           </div>
+          {/* Free sides the customer chooses from one section, e.g. sauces (backend sides_from). */}
+          {groups.length > 0 && (
+            <div data-testid={`product-sides-${i}`}>
+              <p className="font-semibold text-gray-700">{t('editListing.sides', 'Comes with, free')}</p>
+              <div className="flex flex-wrap items-center gap-2 mt-1">
+                {t('editListing.sidesUpTo', 'up to')}
+                <select value={o.sides || ''} onChange={(e) => onChange({ sides: e.target.value ? Number(e.target.value) : null, ...(e.target.value && !o.sides_from ? { sides_from: groups[0] } : {}) })}
+                        className={box} style={boxStyle} data-testid={`product-sides-n-${i}`}>
+                  <option value="">{t('editListing.sidesNone', 'nothing')}</option>
+                  {Array.from({ length: 10 }, (_, k) => k + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+                {!!o.sides && (
+                  <select value={o.sides_from || groups[0]} onChange={(e) => onChange({ sides_from: e.target.value })} dir="auto"
+                          className={box} style={boxStyle} aria-label={t('editListing.sidesFrom', 'From the section')} data-testid={`product-sides-from-${i}`}>
+                    {groups.map((g) => <option key={g} value={g}>{g}</option>)}
+                  </select>
+                )}
+                {!!o.sides && !!o.picks_included && (
+                  <label className="inline-flex items-center gap-2">
+                    {t('editListing.sidesMore', 'with the extra, up to')}
+                    <select value={o.sides_more || ''} onChange={(e) => onChange({ sides_more: e.target.value ? Number(e.target.value) : null })}
+                            className={box} style={boxStyle} data-testid={`product-sides-more-${i}`}>
+                      <option value="">{o.sides}</option>
+                      {Array.from({ length: 10 - o.sides }, (_, k) => k + o.sides + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+                    </select>
+                  </label>
+                )}
+              </div>
+              <p className="text-xs text-gray-600 mt-1">{t('editListing.sidesHelp', 'The customer picks them on the order form, e.g. 2 sauces with a platter.')}</p>
+            </div>
+          )}
           {/* "Add to your order" on the order form (backend pairings.py). */}
           {others.length > 0 && (
             <div data-testid={`product-goes-with-${i}`}>
