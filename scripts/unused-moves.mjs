@@ -43,4 +43,10 @@ for (const m of order.slice(0, Number(nArg) || 4)) {
   for (const r of [...lib[m]].sort((a, b) => mouse(b) - mouse(a)).slice(0, 3))
     console.log(`  ${DIR}/${r[col.folder]}/${r[col.name]}.webp  ${r[col.title]}: ${r[col.wow]}${mouse(r) ? `\n    mouse: ${r[col.mouse]}` : ''}`);
 }
+// how scenes hand over (Tzvi, 30 Nov 2026: "these sites flow from one to the next, ours are sections stacked on top
+// of each other"): the designs of this category where an object, material or camera carries one scene into the next
+const RANK = { flood: 0, carry: 1, through: 2, morph: 3 };
+const flows = rows.filter((r) => r[col.suits].split(',').includes(cat) && r[col.flow] in RANK).sort((a, b) => RANK[a[col.flow]] - RANK[b[col.flow]]);
+console.log(`\nScene handovers (${flows.length} designs for ${cat}; flood, carry, through, morph):`);
+for (const r of flows.slice(0, 8)) console.log(`  ${r[col.flow]}: ${DIR}/${r[col.folder]}/${r[col.name]}.webp  ${r[col.title]}: ${r[col.handover]}`);
 console.log('\nOpen each sheet; write CONCEPT.md "- move: <move> (from: <sheet>.webp)" and plan its touch or scroll version for phones.');

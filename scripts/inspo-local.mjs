@@ -88,7 +88,7 @@ function moves() {
   const [head, ...rs] = fs.readFileSync(f, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => l.split('\t'));
   const k = Object.fromEntries(head.map((h, i) => [h, i]));
   return rs.map((r) => ({ cats: r[k.suits].split(',').map((x) => x.trim()), where: `docs/inspo/motionsites-2026-11-29/${r[k.folder]}/${r[k.name]}.webp`,
-    text: `${r[k.title]} (move ${r[k.move]}): ${r[k.wow]}; mouse: ${r[k.mouse]}; take: ${r[k.take]}` }));
+    text: `${r[k.title]} (move ${r[k.move]}, flow ${r[k.flow]}): ${r[k.wow]}; handover: ${r[k.handover]}; mouse: ${r[k.mouse]}; take: ${r[k.take]}` }));
 }
 
 // every record of every JSON list under docs/inspo, read as one entry (an ad's idea, category and picture together)
