@@ -2514,6 +2514,41 @@ class OrderLineIn(BaseModel):
     option_id: Optional[str] = Field(None, max_length=40)
     # Several of them, for a product with `picks` ("choose up to 3 flavours").
     option_ids: list[str] = Field(default_factory=list, max_length=10)
+    # The free sides chosen, products of the product's `sides_from` group ("2 sauces included").
+    side_ids: list[str] = Field(default_factory=list, max_length=10)
+
+
+def choice_line(prod: dict, ids: list[str], side_ids: list[str], products: dict) -> tuple[float, str, dict]:
+    """A product with `picks`: its unit price, line name and line fields. Each chosen option's price is added,
+    `more_price` once past `picks_included`, and the free sides (`sides`, or `sides_more` with the extra) are
+    named on the line. Raises ValueError with the message for the customer."""
+    chosen = [o for o in prod["options"] if o["id"] in ids and o.get("in_stock", True)]
+    if not chosen or len(chosen) != len(set(ids)) or len(chosen) > prod["picks"]:
+        raise ValueError(f"Pick up to {prod['picks']} for {prod['name']}")
+    price = float(prod.get("price") or 0) + sum(float(o.get("price") or 0) for o in chosen)
+    more = bool(prod.get("picks_included")) and len(chosen) > prod["picks_included"]
+    if more:
+        price += float(prod.get("more_price") or 0)
+    names = ", ".join(o["name"] for o in chosen)
+    fields = {"option_ids": [o["id"] for o in chosen], "option": names}
+    sides = pick_sides(prod, side_ids, products, more)
+    if sides:
+        fields["sides"] = [s["name"] for s in sides]
+        names += f"; {', '.join(fields['sides'])}"
+    return price, f"{prod['name']} ({names})", fields
+
+
+def pick_sides(prod: dict, side_ids: list[str], products: dict, more: bool = False) -> list[dict]:
+    """The free sides chosen for a product, checked against its `sides_from` group and count."""
+    if not side_ids:
+        return []
+    n = (prod.get("sides_more") if more else None) or prod.get("sides") or 0
+    group = prod.get("sides_from")
+    sides = [products.get(i) for i in side_ids]
+    if not group or len(side_ids) > n or len(set(side_ids)) != len(side_ids) \
+            or any(not s or s.get("group") != group or not s.get("in_stock", True) for s in sides):
+        raise ValueError(f"Choose up to {n} {group or 'sides'} for {prod['name']}")
+    return sides
 
 
 from .occasion_reminders import RemindIn  # noqa: E402
@@ -2602,6 +2637,8 @@ def _products_for_order(gig: dict[str, Any]) -> list[dict[str, Any]]:
             "options": [{"id": o.get("id"), "name": o.get("name"), "price": o.get("price"), "in_stock": o.get("in_stock", True)}
                         for o in p.get("options") or []],
             "picks": p.get("picks") if p.get("options") else None,
+            **{k: p.get(k) for k in ("picks_included", "more_price") if p.get("picks") and p.get("options")},
+            **({k: p.get(k) for k in ("sides_from", "sides", "sides_more")} if p.get("sides_from") and p.get("sides") else {}),
         })
     return out
 
@@ -2800,14 +2837,12 @@ async def place_website_order(gig_id: str, payload: WebsiteOrderIn, request: Req
             to_confirm = True
         price, name, opt = float(prod.get("price") or 0), prod["name"], None
         if prod.get("options") and prod.get("picks"):
-            # Choose up to N at the product's price: the line names the choices.
-            ids = ln.option_ids or ([ln.option_id] if ln.option_id else [])
-            chosen = [o for o in prod["options"] if o["id"] in ids and o.get("in_stock", True)]
-            if not chosen or len(chosen) != len(set(ids)) or len(chosen) > prod["picks"]:
-                raise HTTPException(status_code=400, detail=f"Pick up to {prod['picks']} for {prod['name']}")
-            name = f"{prod['name']} ({', '.join(o['name'] for o in chosen)})"
-            lines.append({"product_id": prod["id"], "name": name, "price": price, "qty": ln.qty,
-                          "option_ids": [o["id"] for o in chosen], "option": ", ".join(o["name"] for o in chosen)})
+            # Choose up to N: the line names the choices and its price adds their extras (choice_line).
+            try:
+                price, name, fields = choice_line(prod, ln.option_ids or ([ln.option_id] if ln.option_id else []), ln.side_ids, products)
+            except ValueError as e:
+                raise HTTPException(status_code=400, detail=str(e))
+            lines.append({"product_id": prod["id"], "name": name, "price": price, "qty": ln.qty, **fields})
             subtotal += price * ln.qty
             currencies.add((prod.get("currency") or "ILS").upper())
             continue
@@ -2818,8 +2853,14 @@ async def place_website_order(gig_id: str, payload: WebsiteOrderIn, request: Req
             if opt.get("price") is not None:
                 price = float(opt["price"])
             name = f"{prod['name']} ({opt['name']})"
+        try:
+            sides = [s["name"] for s in pick_sides(prod, ln.side_ids, products)]
+        except ValueError as e:
+            raise HTTPException(status_code=400, detail=str(e))
+        if sides:
+            name = f"{name[:-1]}; {', '.join(sides)})" if opt else f"{name} ({', '.join(sides)})"
         lines.append({"product_id": prod["id"], "name": name, "price": price, "qty": ln.qty,
-                      **({"option_id": opt["id"], "option": opt["name"]} if opt else {})})
+                      **({"option_id": opt["id"], "option": opt["name"]} if opt else {}), **({"sides": sides} if sides else {})})
         subtotal += price * ln.qty
         currencies.add((prod.get("currency") or "ILS").upper())
     if len(currencies) > 1:

@@ -331,6 +331,7 @@ textarea.fld { min-height: 88px; resize: vertical; }
 .sz:has(input:checked) { border-color: var(--ink); background: var(--surface); }
 .sz:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 .sz.out { opacity: .5; cursor: not-allowed; }
+.sizes-pick .sd-l { grid-column: 1 / -1; margin: var(--s4) 0 0; font-weight: 700; } /* the free sides' heading (shop.js) */
 .sheet.nophoto .sh-in { grid-template-columns: 1fr; max-width: 40rem; }
 .buy { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-top: var(--s5); padding-block: var(--s4); background: var(--ground); border-top: 1px solid var(--line); }
 .step { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: var(--r); }

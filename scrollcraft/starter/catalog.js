@@ -47,6 +47,18 @@
         if (!it) return;
         if (Number(p.price) > 0) it.price = Number(p.price); it.out = p.in_stock === false; it.pickup_only = !!p.pickup_only;
         (p.options || []).forEach(function (o) { var z = by[it.id + '::' + o.id]; if (z) { if (Number(o.price) > 0) z.price = Number(o.price); z.out = o.in_stock === false || it.out; } });
+        // paid choices and free sides as the owner set them in the dashboard (shop.js ensure); a flavour's price is its extra
+        ['picks_included', 'more_price', 'sides_from', 'sides', 'sides_more'].forEach(function (k) { if (p[k] !== undefined) it[k] = p[k]; });
+        if (p.picks && !it.flavours && it.sizes) { it.flavours = []; it.sizes = []; } // the owner made a pick-one a "choose up to N"
+        if (it.flavours && p.picks) {
+          it.picks = p.picks;
+          (p.options || []).forEach(function (o) {
+            if (!o || !o.id || !o.name) return;
+            var f = it.flavours.filter(function (x) { return x.id === o.id; })[0];
+            if (!f) it.flavours.push(f = { id: o.id, name: String(o.name).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }) });
+            f.price = Number(o.price) > 0 ? Number(o.price) : 0; f.out = o.in_stock === false;
+          });
+        }
       });
     } catch (e) { /* the typed-in catalogue stays */ }
   }

@@ -661,8 +661,18 @@ class ProductItem(BaseModel):
     # Sizes, flavours or colours the customer picks one of.
     options: list[ProductOption] = Field(default_factory=list, max_length=20)
     # Set: the customer picks UP TO this many of `options` instead of one, at the product's own price
-    # ("Medium platter, choose up to 3 flavours"; Bawk Bawk Chicken, 23 Nov 2026). Option prices are not added.
+    # ("Medium platter, choose up to 3 flavours"; Bawk Bawk Chicken, 23 Nov 2026). Here an option's price is
+    # ADDED for that choice ("Grilled chicken +$5"; Bawk Bawk, 30 Nov 2026).
     picks: Optional[int] = Field(None, ge=2, le=10)
+    # The product price covers this many picks; more, up to `picks`, cost `more_price` once
+    # ("Half waffle: 1 chicken, or 2 for $12 more").
+    picks_included: Optional[int] = Field(None, ge=1, le=9)
+    more_price: Optional[float] = Field(None, ge=0, le=100_000)
+    # Comes with up to `sides` products of this listing's `sides_from` group, free ("Platter: 2 sauces
+    # included"); `sides_more` instead when the customer took the extra picks above.
+    sides_from: Optional[str] = Field(None, max_length=60)
+    sides: Optional[int] = Field(None, ge=1, le=10)
+    sides_more: Optional[int] = Field(None, ge=1, le=10)
     # Other products of this listing that go with it, by id, for "Add to
     # your order" on the order form (pairings.py).
     goes_with: list[str] = Field(default_factory=list, max_length=4)
