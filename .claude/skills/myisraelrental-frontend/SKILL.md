@@ -83,6 +83,8 @@ Placeholder figures from the preview files ("1,200+ active rentals", "19 cities"
 - Port-in-clips must not `loop` unless crossfaded; a looping push-in visibly rewinds on scroll-back.
 - Port 3000 is often taken by an unrelated app on this machine; if `npm start` fails, that's why.
 - Frontend installs need `--legacy-peer-deps` (react-day-picker vs date-fns v4).
+- **When keeping picked files for later (universal: a sign-in prompt, a confirm step, any await before reading them):** copy `e.target.files` with `Array.from` first. A FileList is live, and the `e.target.value = ''` every photo input runs after handing it over empties it in Chrome and Safari. The sign-up form kept it across "Save your page" and uploaded zero photos after sign-in, with no error (DOMINA, 30 Nov 2026). `node scripts/check-signup-photos.mjs` checks that path on an iPhone, a phone and a laptop.
+- **When sending photos anywhere other than `uploadFilesFast` (universal):** shrink them with `compressImage` from `utils/fastUpload` first. The product reader refuses a picture over 5 MB, and full-size phone photos went to it raw (30 Nov 2026).
 
 ## 9. Before claiming done
 

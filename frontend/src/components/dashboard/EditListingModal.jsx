@@ -51,7 +51,7 @@ import ProductSuppliers from './ProductSuppliers';
 import WholesaleOffers from './WholesaleOffers';
 import { useTranslation } from 'react-i18next';
 import { PriceKindPicker } from '../forms/PriceKind';
-import { uploadFilesFast, reportUploadFailure } from '../../utils/fastUpload';
+import { uploadFilesFast, reportUploadFailure, compressImage } from '../../utils/fastUpload';
 import { productPhotos } from '../../utils/productPhotos';
 import SizeFields, { withSize } from '../marketplace/SizeFields';
 import ProductExtras, { cleanExtras } from './ProductExtras';
@@ -232,7 +232,8 @@ export default function EditListingModal({ gig, API, token, onClose, onSaved }) 
     try {
       const body = new FormData();
       if (text) body.append('text', text);
-      files.forEach((f) => body.append('files', f));
+      // Shrunk first, as in the sign-up form: the reader refuses a picture over 5 MB.
+      (await Promise.all(files.map(compressImage))).forEach((f) => body.append('files', f));
       const { data } = await axios.post(`${API}/marketplace/products/extract`, body, {
         headers: { Authorization: `Bearer ${token}` },
       });

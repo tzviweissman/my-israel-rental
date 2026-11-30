@@ -567,7 +567,9 @@ const CreateGig = () => {
     try {
       const body = new FormData();
       if (text) body.append('text', text);
-      files.forEach((f) => body.append('files', f));
+      // Shrunk first, like every other upload: up to 15 full-size phone photos went raw over mobile data, and
+      // the reader refuses a picture over 5 MB. Never throws; a picture it cannot shrink goes as it is.
+      (await Promise.all(files.map(shrinkPhoto))).forEach((f) => body.append('files', f));
       const { data } = await axios.post(`${API}/marketplace/products/extract`, body, {
         headers: { Authorization: `Bearer ${token}` },
       });
