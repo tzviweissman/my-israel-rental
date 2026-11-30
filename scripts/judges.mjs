@@ -56,16 +56,23 @@ The pictures are stills taken after each screen has finished arriving; a still c
 from the contact sheet of the recorded preview and the motion notes you are given, never from a still alone.
 When you are given burst sheets (preview-burst-*.jpg: six frames of one moment, a fraction of a second apart, in
 reading order), compare their frames to see what moves and how; motion that shows there counts.
-Score seven areas from 1 to 5 (half points allowed):
+The scale is set by pictures, not words: the anchor-*.jpg files are sites already scored, each named with its score
+(anchor-5: one of the most striking sites of its kind; anchor-4: clearly professional and memorable; anchor-3: decent
+but forgettable, a verdict our owner gave himself). Score by comparing, not by feel. First put our site beside each
+anchor and decide: better, level or worse. Then place each area on that ladder: level with anchor-4 is 4, between
+anchor-4 and anchor-5 is 4.25 to 4.75, between anchor-3 and anchor-4 is 3.25 to 3.75, and so on. Quarter points are
+allowed and expected: two versions that differ must not get the same number. An anchor from another trade still sets
+the level; judge the craft, not the trade.
+Score seven areas from 1 to 5:
   layout (composition, rhythm, variety between sections), light (depth, photography, light and shadow),
   colour, type, detail (finish, craft, small touches), motion (effects and how things move and react),
   wow (unique, memorable, eye-catching: would someone remember this site tomorrow and show it to a friend?).
-Scale: 5 one of the most striking sites of its kind anywhere; 4 clearly professional and memorable, level with the
-references; 3 a decent but forgettable small-business site. Be strict; compare directly with the references.
 Answer with one line first, exactly:
 Judge: layout N, light N, colour N, type N, detail N, motion N, wow N
-then one line "Alike: <the two sections that look most alike, and why>" (a page that repeats one shot or layout is
-never above 3.5 for layout or wow),
+then one line exactly: Versus: anchor-5 better|level|worse, anchor-4 better|level|worse, anchor-3 better|level|worse
+then, when you are given section-*.jpg pictures, one line scoring each section on the same ladder (its look overall),
+named as in its file name, e.g. "Sections: menu 3.5, special 3.25, chanukah 4"
+then one line "Alike: <the two sections that look most alike, and why>" (a note for the builder; it caps nothing),
 then up to 5 short bullets: what would most make the site more striking, naming the screen, and last one line
 "To a 5:" naming the one or two changes that would make it one of the most striking sites of its kind.
 When you are judging first screens for the owner to pick between (not a finished site), add one line
@@ -127,7 +134,9 @@ const median = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 
 export function calibration() {
   try {
     const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'judge-calibration.json'), 'utf8')).slice(-5);
-    if (!rows.length) return 0;
+    // one verdict is one site's story, not a trend (30 Nov 2026: Tzvi's single "3" on Cakes by Tova took 0.42 off every
+    // site); his verdicts also set the anchors (docs/judge-anchors), which carry them into every judging anyway
+    if (rows.length < 3) return 0;
     return Math.min(0, rows.reduce((s, r) => s + (r.tzvi - r.judged), 0) / rows.length);
   } catch { return 0; }
 }
@@ -154,11 +163,18 @@ export function judgeReview(text) {
     : !(Math.abs(said - rating) < 0.06) ? `review.md's "Rating:" line must say ${rating}/5 (median per area, calibration ${off.toFixed(2)})` : '';
   // what a visitor would retell about the first screen (Tzvi, 28 Nov 2026, from Cakes by Tova: ten rounds of polish
   // left a forgettable opening at 3.4). Judgings from before this line was asked have none and are not held to it.
-  const tell = (text.slice(Math.max(0, last)).match(/^Remembers*:.*$/gim) || []).map((l) => l.replace(/^Remembers*:s*/i, '').trim());
+  const now_ = text.slice(Math.max(0, last));
+  const tell = (now_.match(/^Remember\s*:.*$/gim) || []).map((l) => l.replace(/^Remember\s*:\s*/i, '').trim());
+  // each section on the same ladder (30 Nov 2026): the median per section, weakest first, so a round fixes the section
+  // that drags the site down instead of guessing from one blended number
+  const secs = {};
+  for (const m of now_.matchAll(/^Sections\s*\d*\s*:(.*)$/gim)) for (const s of m[1].matchAll(/([\w-]+)\s+(\d(?:\.\d+)?)/g)) (secs[s[1]] ||= []).push(Number(s[2]));
+  const sections = Object.entries(secs).map(([k, v]) => [k, median(v)]).sort((a, b) => a[1] - b[1]);
+  const alike = (now_.match(/^Alike\s*\d*\s*:.*$/gim) || []).map((l) => l.replace(/^Alike\s*\d*\s*:\s*/i, '').trim());
   const blank = tell.filter((t) => /^(?:nothing|none|-|).?$/i.test(t)).length;
   const forget = tell.length >= 2 && blank * 2 > tell.length
     ? `${blank} of ${tell.length} judges would remember nothing of the first screen: give the opening one idea of the business's own before polishing the rest (3aj.4)` : '';
-  return { why: why || forget, rating, med, off, tell };
+  return { why: why || forget, rating, med, off, tell, sections, alike };
 }
 
 // An ad's judging file (docs/ads/gen/<name>/judges.md, A29.4). Per rule, the sheet the judges saw, then each judge's
@@ -233,6 +249,12 @@ export function feedbackProblems(dir) {
   return out;
 }
 
+// the weakest sections first and the judges' "Alike" notes: what the next round fixes
+function showParts(j) {
+  if (j.sections?.length) console.log(`sections, weakest first: ${j.sections.map(([k, v]) => `${k} ${v}`).join(', ')}`);
+  for (const a of j.alike || []) console.log(`alike (fix, not a cap): ${a}`);
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
   if (process.argv[2] === '--brief') { console.log(JUDGE_BRIEF); process.exit(0); }
   if (process.argv[2] === '--brief-plan') { console.log(PLAN_BRIEF); process.exit(0); }
@@ -244,14 +266,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   // a judging file on its own, such as a build's gen/board/judged.md (rules 3aj.10): only the rating, no feedback check
   if (/\.md$/i.test(dir)) {
     const j = judgeReview(fs.readFileSync(dir, 'utf8'));
-    console.log(j.rating !== undefined ? `rating ${j.rating}/5 (calibration ${j.off.toFixed(2)})` : 'no rating yet');
+    console.log(j.rating !== undefined ? `rating ${j.rating}/5 (calibration ${j.off.toFixed(2)})` : 'no rating yet'); showParts(j);
     if (j.why) console.log(`- ${j.why}`);
     process.exit(j.why ? 1 : 0);
   }
   const review = path.join(dir, 'review.md');
   const j = fs.existsSync(review) ? judgeReview(fs.readFileSync(review, 'utf8')) : { why: 'no review.md' };
   const fb = feedbackProblems(dir);
-  console.log(j.rating !== undefined ? `rating ${j.rating}/5 (calibration ${j.off.toFixed(2)})` : 'no rating yet');
+  console.log(j.rating !== undefined ? `rating ${j.rating}/5 (calibration ${j.off.toFixed(2)})` : 'no rating yet'); showParts(j);
   for (const p of [j.why, ...fb].filter(Boolean)) console.log(`- ${p}`);
   process.exitCode = j.why || fb.length ? 1 : 0;
 }

@@ -6,6 +6,8 @@ This site: {about}. Your pictures are in {folder} (open every one with the Read 
   page" are the sheet's own cuts, not the site. Text looks smaller here than it is.
 - `closeup-*-real-size.jpg`: pieces of reading text cropped at their REAL size on a 1366x800 laptop. Judge text size and
   finish from these, not from the shrunk strips.
+- `anchor-5-*.jpg`, `anchor-4-*.jpg`, `anchor-3-*.jpg`: sites already scored 5, 4 and 3, the ladder you place ours on
+  (anchor-3 is a whole home page shrunk into eleven screens; the others are first screens at laptop size).
 - `compare.jpg`: the site beside two of the best sites of its kind.
 - `opening-1366x800.jpg` and `opening-390x844.jpg`: the first screen as it plays, eight separate frames, each labelled
   in red with its time after the address is opened (the very first frame can be blank: the page has not painted yet).

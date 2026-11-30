@@ -286,6 +286,44 @@ def faq(title_html: str) -> str:
 '''
 
 
+# Ready sections from what the judges asked for most, on every site (docs/judge-lessons.md, 30 Nov 2026: whole sites sat
+# at 3.5 on the same notes while single screens built this way reached 4). Each answers a playbook lesson by
+# construction, so a new site starts from them instead of a row of equal cards. Looks live in site.css under
+# "ready sections"; colours come from the site's own tokens or the ground you pass.
+
+def big_object(img: str, title_html: str, text_html: str = '', *, sid: str = '', end: bool = False,
+               ground: str = '', ink: str = '') -> str:
+    """one-big-thing: one oversized object or photo (img: a picture() or <img>) that bleeds off the side of the screen,
+    with the heading overlapping it. end=True puts the object on the start side instead. Use for each middle section;
+    never two in a row on the same side."""
+    style = f' style="--blk-g:{ground};--blk-i:{ink or "inherit"}"' if ground else ''
+    i = f' id="{sid}"' if sid else ''
+    return f'''  <section class="sec big-obj{' blk' if ground else ''}{' big-obj--end' if end else ''}"{i}{style}>
+    <div class="bo-words wrap"><h2 class="rev">{title_html}</h2>{f'<div class="bo-text rev">{text_html}</div>' if text_html else ''}</div>
+    <div class="bo-pic rev">{img}</div>
+  </section>
+'''
+
+
+def photo_pause(img: str, line_html: str = '', *, sid: str = '') -> str:
+    """strong-close / rhythm: a full-bleed photo with nothing on it but one short line, a breath between sections and
+    the pause before the close. img: a picture() of a bright photo (photos-first)."""
+    i = f' id="{sid}"' if sid else ''
+    return f'''  <section class="photo-pause"{i} aria-label="{escape(re.sub('<[^>]+>', '', line_html) or 'photo', True)}">
+    {img}{f'<p class="pp-line rev">{line_html}</p>' if line_html else ''}
+  </section>
+'''
+
+
+def block(ground: str, ink: str, inner: str, *, sid: str = '', cls: str = '') -> str:
+    """colour-blocks: a whole section on a ground taken from the product (its icing, its box, its sauce), not one
+    accent on a pale page. inner is the section's content; ink must read on ground at 4.5:1."""
+    i = f' id="{sid}"' if sid else ''
+    return f'''  <section class="sec blk {cls}"{i} style="--blk-g:{ground};--blk-i:{ink}">
+{inner}  </section>
+'''
+
+
 def holidays(shop: str = 'shop.html') -> str:
     """The place a listing the site was not built with gets its own section (a new holiday menu, say), shown by
     public/pages/mir-listings.js only once the owner has one switched on (Cakes by Tova, 29 Nov 2026). Put it on the

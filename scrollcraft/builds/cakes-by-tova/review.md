@@ -264,3 +264,18 @@ Rating: 3.19/5
 (Builder, 27 Nov 2026: after merging main, the pages differ from the nineteenth look only by one hidden, empty size picker (#sh-sizes) the new starter adds to the shop and gifts item sheets; nothing a visitor sees changed.)
 
 Tzvi approved: 29 Nov 2026, "she likes it which is most important so push"
+
+## Judged 30 Nov 2026 on the new scale (scored anchors 5, 4, 3 in docs/judge-anchors; quarter points; each section scored), the live site unchanged
+Judge 1: layout 3.5, light 3.5, colour 3.75, type 3.75, detail 3.5, motion 3.5, wow 3.25
+Versus 1: anchor-5 worse, anchor-4 worse, anchor-3 better
+Sections 1: menu 3.25, menu-more 3.25, special 3.5, chanukah 3.75, how 3.5, abroad 3.75, footer 3.75
+Alike 1: menu and menu-more, the same cream ground, heading, squiggle and three rounded cards with an Add pill
+Remember: A cake shaped like the letter E spells the name.
+Judge 2: layout 3.75, light 3.75, colour 3.75, type 3.75, detail 3.5, motion 3.5, wow 3.25
+Versus 2: anchor-5 worse, anchor-4 worse, anchor-3 better
+Sections 2: menu 3.5, menu-more 3.25, special 3.75, chanukah 3.75, how 3.5, abroad 4, footer 3.75
+Alike 2: menu and menu-more, a cream page with a heading, squiggle and a row of three rounded photo cards
+Remember: The cake shaped like the letter E.
+Both: keep the cake E longer (build or travel it through the page), break the two card rows with one oversized
+product section, tighten the dark Special screen, carry the raspberry into bolder blocks mid-page.
+Rating: 3.57/5

@@ -71,6 +71,11 @@ one edge-to-edge section.
    put `kit.holidays()` on the home page after the product or seasonal sections, so a new holiday listing gets its
    own section, and give every seasonal section, its picker tab and panel `kit.listing(<listing id>)`, so switching
    that listing off hides them. Products, photos, sold out, pauses and deals need nothing from the build.
+   Ready sections from what the judges asked for most (docs/judge-lessons.md, 30 Nov 2026), so a site starts from
+   them instead of rows of equal cards: `kit.big_object()` (one oversized object bleeding off the screen, words in their
+   own column; alternate `end=True`), `kit.photo_pause()` (a full-bleed bright photo with one line, before the close),
+   `kit.block(ground, ink, ...)` (a whole section on a colour from the product), and the type scale's `--t6` for the
+   opening headline (`.hero-h`, over twice the section headings) and `.big-num` for prices and numbers.
 
 3. **Write CONCEPT.md first** (page rules 3q): three ideas from saved effects in `docs/inspo` (cite the pictures), one from the business's own words, the choice, the wow gate. `node scripts/check-concept.mjs <folder>` checks it, and publishing a new page refuses without it.
 

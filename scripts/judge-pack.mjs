@@ -171,6 +171,12 @@ const faults = made.filter((f) => !fs.existsSync(f) || fs.statSync(f).size < 800
   }
   await b.close();
 }
+// the scored sites that set the scale (docs/judge-anchors, 30 Nov 2026): judges place ours against them, not by feel
+for (const a of JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'judge-anchors', 'anchors.json'), 'utf8'))) {
+  const o = path.join(out, a.file);
+  fs.copyFileSync(path.join(ROOT, 'docs', 'judge-anchors', a.file), o);
+  made.push(o);
+}
 if (faults.length) { console.error(`NOT READY for the judges:\n  ${faults.join('\n  ')}`); process.exit(1); }
 // one brief for every judge of every site (26 Nov 2026: it was reworded by hand three times in a week, as the pack
 // grew): docs/judge-brief.md with {about} from judge.json and {folder}, written beside the pictures
