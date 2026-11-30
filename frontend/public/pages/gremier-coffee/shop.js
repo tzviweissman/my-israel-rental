@@ -19,7 +19,7 @@
   var sheet = document.getElementById('sheet'), cur = null, n = 1;
   function open(it) {
     cur = it; n = 1;
-    var img = document.getElementById('sh-img'); img.src = 'assets/p/' + it.id + '.webp'; img.alt = it.name; img.width = it.w; img.height = it.h;
+    var img = document.getElementById('sh-img'); img.src = '/pages/gremier-coffee/assets/p/' + it.id + '.webp'; img.alt = it.name; img.width = it.w; img.height = it.h;
     document.getElementById('sh-name').textContent = it.name;
     document.getElementById('sh-pr').innerHTML = (it.size === 'from' ? 'from ' : '') + money(it.price) + (it.was ? ' <s>' + money(it.was) + '</s>' : '');
     document.getElementById('sh-size').textContent = it.size === 'from' ? 'Built for your guest count' : it.size;

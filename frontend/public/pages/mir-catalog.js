@@ -68,9 +68,25 @@
     var outLabel = cat.getAttribute('data-out') || 'Out of stock';
     var askLabel = cat.getAttribute('data-ask') || 'Ask for the price';
 
+    // the photo each product had in the typed-in list, by name: a product with no photo in the dashboard keeps the
+    // site's own (Cakes by Tova, 30 Nov 2026: none of her products has a dashboard photo, so every shop card was blank)
+    // and its section: a product with no group in the dashboard stays in the section it was built in, and one added since
+    // joins its listing's section. A page built from some of the business's listings (Tova's shop in shekels, her gifts
+    // page in dollars) keeps to their currencies, so the live list no longer mixed the two pages into one section.
+    var built = {}, key = function (n) { return String(n || '').trim().toLowerCase(); };
+    list.querySelectorAll('li').forEach(function (li) {
+      var nm = li.querySelector('[data-f="name"]'), im = li.querySelector('img'), gp = li.closest('.grp, [data-c]');
+      var gh = gp && (gp.getAttribute('data-c') || ((gp.querySelector('[data-f="group"], h2, h3') || {}).textContent || '').trim());
+      if (nm) built[key(nm.textContent)] = { src: im && im.getAttribute('src'), group: gh || '' };
+    });
+    // by currency, not listing, so a listing she adds later (a holiday menu in shekels) still shows in the shop
+    var cur = {}, gigGroup = {};
+    products.forEach(function (p) { var b = built[key(p.name)]; if (!b) return; cur[p.currency || ''] = 1; if (p.gig_id && !(p.gig_id in gigGroup)) gigGroup[p.gig_id] = b.group; });
+    var mine = Object.keys(cur).length ? products.filter(function (p) { return cur[p.currency || '']; }) : products;
     var order = [], groups = {};
-    products.forEach(function (p) {
-      var g = p.group || other;
+    mine.forEach(function (p) {
+      var b = built[key(p.name)];
+      var g = p.group || (b && b.group) || gigGroup[p.gig_id] || other;
       if (!groups[g]) { groups[g] = []; order.push(g); }
       groups[g].push(p);
     });
@@ -93,7 +109,8 @@
         var ds = it.querySelector('[data-f="desc"]'); if (ds) { if (p.description) ds.textContent = p.description; else ds.remove(); }
         var pr = it.querySelector('[data-f="price"]'); if (pr) pr.textContent = p.in_stock ? price : outLabel;
         var img = it.querySelector('[data-f="img"]');
-        if (img) { if (p.image) { img.src = p.image; img.alt = p.name; } else img.remove(); }
+        var src = p.image || (built[key(p.name)] || {}).src;
+        if (img) { if (src) { img.src = src; img.alt = p.name; } else img.remove(); }
         var a = it.querySelector('[data-f="link"]');
         if (a) {
           if (p.in_stock && href && p.price_kind !== 'quote') {
