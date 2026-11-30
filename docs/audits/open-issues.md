@@ -664,3 +664,11 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - [Low] Remind me next time: reminders went out for a business its owner had hidden. First seen 29 Nov 2026. Fixed 29 Nov, bc90a5fd (not on main yet).
 - (info, tests) `test_page_edits.py::test_most_ordered_counts_orders_not_quantities` is flaky: Classic and House tie at 3 orders and their order depends on Python's set order (`rank_most_ordered`, unchanged since 24 Nov). 29 Nov 2026.
 - Still open, 29 Nov: test-i18n-parity's 3 checks (`browse.*`, `wizard.pick*`, two plural sets) fail on main; the fixes sit on the audit merge branches.
+
+## UI audit of 30 Nov 2026 (claude/sweet-knuth-s7cynn)
+- [Medium] Cakes by Tova shop page, tablet portrait (768 to 820 wide): the photo leaves the words 89 to 136px, the heading and first item are cut off (`site.css:541-554`, one column only under 760px). First seen 30 Nov 2026 (2026-11-30-ui-audit.md). Open, needs a republish.
+- [Medium] Clean Plus home, phones: price, area and WhatsApp line under the main button is #4B5368 on navy, 2.25:1 (`site.css:1253` not limited to laptops). First seen 30 Nov 2026 (2026-11-30-ui-audit.md). Open, needs a republish.
+- [Low] Dashboard: "Edit your page" appears twice on a designed site's business card (old button plus the new "Change your website" card). First seen 30 Nov 2026 (2026-11-30-ui-audit.md). Open, Tzvi's call.
+- [Low] Pause orders: "Close later, not today" summary has no open/close sign (`PauseOrders.jsx:96`, `flex` removes the marker). First seen 30 Nov 2026 (2026-11-30-ui-audit.md). Open.
+- [Low] Remind me next time: occasion chips 40px tall. First seen 30 Nov 2026. Fixed 30 Nov, 4baaeb29 (not on main yet).
+- [Low] Site deal card: "Code" copy button 34px tall. First seen 30 Nov 2026. Fixed 30 Nov, 7a632249 (not on main yet).
