@@ -651,9 +651,9 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - Needs a decision: the 27 Nov price check fetched the live site, against the nightly prompt (pick one rule); 15 live rentals with missing or monthly-looking nightly prices (call the owners); flavour picks out-of-stock (before Bawk Bawk goes live); service cards with no business; payment-link save error in English; old page draft restores old payment links; staff test texts; ad maker chips under 44px.
 
 ## Dead-ends audit of 29 Nov 2026 (claude/zen-euler-afs14x)
-- [Medium] "Change your website" card: "Pause orders" opened Pause orders for the business last picked on the Orders page, not the card's business (`WebsiteHelp.jsx:41`, `OrdersTab.jsx:132`). First seen 29 Nov 2026 (2026-11-29-dead-ends.md). Fixed 29 Nov, 1b556173, not on main yet.
-- [Low] Booking status page: "Remind me next time" failed (404, "That did not save") for a listing with no business (`BookingTrackPage.jsx:163`, `occasion_reminders.py:125`). First seen 29 Nov 2026 (2026-11-29-dead-ends.md). Fixed 29 Nov, 4082cded, not on main yet.
-- [Low] "Change your website" card said "On your site now" for a deal past its last day. First seen 29 Nov 2026 (2026-11-29-dead-ends.md). Fixed 29 Nov, 503dc3af, not on main yet.
+- [Medium] "Change your website" card: "Pause orders" opened Pause orders for the business last picked on the Orders page, not the card's business (`WebsiteHelp.jsx:41`, `OrdersTab.jsx:132`). First seen 29 Nov 2026 (2026-11-29-dead-ends.md). Fixed 29 Nov, 1b556173, carried as 7eafda0b in PR "Audit fixes 2026-11-30".
+- [Low] Booking status page: "Remind me next time" failed (404, "That did not save") for a listing with no business (`BookingTrackPage.jsx:163`, `occasion_reminders.py:125`). First seen 29 Nov 2026 (2026-11-29-dead-ends.md). Fixed 29 Nov, 4082cded, carried as 79c633d9 in PR "Audit fixes 2026-11-30".
+- [Low] "Change your website" card said "On your site now" for a deal past its last day. First seen 29 Nov 2026 (2026-11-29-dead-ends.md). Fixed 29 Nov, 503dc3af, carried as c2333257 in PR "Audit fixes 2026-11-30".
 - [Low] Site deal: a deal on an item that sold out is hidden on the site while the card says "On your site now"; a last day already past is accepted with "Your deal is on your site" (`businesses.py SiteDeal`, `page_edits.py live_deal`). First seen 29 Nov 2026 (2026-11-29-dead-ends.md). Needs Tzvi.
 - Fixed: tooling `check-shop-subcategories.mjs` takes `--api` (22 Nov line). Audit setup: MongoDB and Playwright both OK on 29 Nov.
 - Still open, re-checked 29 Nov: checkout codes "Show it at checkout" on one checkout of four (22 Nov); "Add common questions" opens the services list (15 Nov); renter "Add a listing to start counting" (2 Oct); "Worth keeping?" hints without a link (15 Nov); admin "Preview public page" (15 Nov); `/notifications/preferences` unread (1 Nov).
@@ -661,7 +661,7 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 ## Code review of 29 Nov 2026 (claude/exciting-bell-tfn38l)
 - [Low] Site special deal: a deal keeps showing its discount code after the owner deletes or switches off that code; customers copy a code the order then refuses ("This code is not valid"). The code is checked only when the deal is saved (`businesses.py:876-881`), not when it is shown (`page_edits.py:211` live_deal). First seen 29 Nov 2026 (2026-11-29-site-audit.md).
 - [Low] Remind me next time: a reminder is moved to next year before it is sent, so when the text fails and there is no email (phone-only orders) nothing goes and the year is lost (`occasion_reminders.py:292-298`). First seen 29 Nov 2026 (2026-11-29-site-audit.md).
-- [Low] Remind me next time: reminders went out for a business its owner had hidden. First seen 29 Nov 2026. Fixed 29 Nov, bc90a5fd (not on main yet).
+- [Low] Remind me next time: reminders went out for a business its owner had hidden. First seen 29 Nov 2026. Fixed 29 Nov, bc90a5fd, carried as 2f90354f in PR "Audit fixes 2026-11-30".
 - (info, tests) `test_page_edits.py::test_most_ordered_counts_orders_not_quantities` is flaky: Classic and House tie at 3 orders and their order depends on Python's set order (`rank_most_ordered`, unchanged since 24 Nov). 29 Nov 2026.
 - Still open, 29 Nov: test-i18n-parity's 3 checks (`browse.*`, `wizard.pick*`, two plural sets) fail on main; the fixes sit on the audit merge branches.
 
@@ -670,5 +670,11 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - [Medium] Clean Plus home, phones: price, area and WhatsApp line under the main button is #4B5368 on navy, 2.25:1 (`site.css:1253` not limited to laptops). First seen 30 Nov 2026 (2026-11-30-ui-audit.md). Open, needs a republish.
 - [Low] Dashboard: "Edit your page" appears twice on a designed site's business card (old button plus the new "Change your website" card). First seen 30 Nov 2026 (2026-11-30-ui-audit.md). Open, Tzvi's call.
 - [Low] Pause orders: "Close later, not today" summary has no open/close sign (`PauseOrders.jsx:96`, `flex` removes the marker). First seen 30 Nov 2026 (2026-11-30-ui-audit.md). Open.
-- [Low] Remind me next time: occasion chips 40px tall. First seen 30 Nov 2026. Fixed 30 Nov, 4baaeb29 (not on main yet).
-- [Low] Site deal card: "Code" copy button 34px tall. First seen 30 Nov 2026. Fixed 30 Nov, 7a632249 (not on main yet).
+- [Low] Remind me next time: occasion chips 40px tall. First seen 30 Nov 2026. Fixed 30 Nov, 4baaeb29, carried as d00b92cc in PR "Audit fixes 2026-11-30".
+- [Low] Site deal card: "Code" copy button 34px tall. First seen 30 Nov 2026. Fixed 30 Nov, 7a632249, carried as e5290742 in PR "Audit fixes 2026-11-30".
+
+## Audit follow-up of 30 Nov 2026 (claude/audit-merge-c2rwid, PR "Audit fixes 2026-11-30", replaces #34)
+- Carries all commits of PR #34 (claude/audit-merge-be7ltg), rebuilt on today's main (2101a6d8) with no conflicts, plus the new commits of claude/zen-euler-afs14x (dead-ends 29 Nov), claude/exciting-bell-tfn38l (code review 29 Nov) and claude/sweet-knuth-s7cynn (UI audit 30 Nov).
+- Kept: website help card Pause orders opens the tapped business (7eafda0b); booking status page shows Remind me only for a listing with a business, matching the server's 404 (79c633d9); ended deal no longer says "On your site now", same day rule as page_edits.live_deal (c2333257); no occasion reminder for a hidden business, same `active` default as public_business (2f90354f); Remind me chips 44px (d00b92cc); site deal "Code" button 44px (e5290742).
+- Dropped: nothing. Each fix read against the code it depends on and none is already on main.
+- Checked: test-i18n-parity all passed; check-pages-scripts 101 checked, 0 broken; both locale files import (217 keys each, websiteHelp.dealEnded in both); occasion_reminders.py compiles; mir-deal.js parses. Not run: pytest (the sandbox Python crashes loading cryptography), frontend build and renders (no app node_modules).
