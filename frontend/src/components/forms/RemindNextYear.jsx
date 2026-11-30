@@ -50,7 +50,7 @@ export default function RemindNextYear({ kind, token, onChange }) {
 
   const chip = (k) => (
     <button key={k} type="button" onClick={() => setOccasion(onChange && occasion === k ? '' : k)} aria-pressed={occasion === k}
-      className="px-3 min-h-[40px] rounded-full text-sm border"
+      className="px-3 min-h-[44px] rounded-full text-sm border"
       style={occasion === k ? { background: 'var(--ink)', color: '#fff', borderColor: 'var(--ink)' } : { borderColor: 'var(--brand-border)', color: 'var(--ink)', background: '#fff' }}
       data-testid={`remind-${k}`}>
       {t(`remindNext.o.${k}`, k)}
