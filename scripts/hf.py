@@ -96,6 +96,11 @@ def _from_rate(desc: str, args: dict) -> dict | None:
     rates = dict(re.findall(r"(\d+p|\dK):\s*\$(\d+(?:\.\d+)?)", desc))
     res = str(args.get("resolution", "")).lower()
     rate = next((float(v) for k, v in rates.items() if k.lower() == res), None)
+    if rate is None:
+        # Kling 3.0, 30 Nov 2026: "...per second of output video at 1080p: audio off (sound=off): $0.0962; audio on
+        # (sound=on): $0.1443", one rate per sound setting (off when the request does not say)
+        snd = re.search(r"\(sound=%s\):\s*\$(\d+(?:\.\d+)?)" % re.escape({True: "on", False: "off"}.get(args.get("sound"), str(args.get("sound", "off"))).lower()), desc)
+        rate = float(snd.group(1)) if snd else None
     if rate is None and not rates:
         one = re.search(r"\$(\d+(?:\.\d+)?) per (?:generated |video )?second", desc)
         rate = float(one.group(1)) if one else None
