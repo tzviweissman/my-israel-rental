@@ -104,6 +104,9 @@ const CHECK_ONLY = process.argv.includes('--check');
     const cmp = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'check-compared.mjs'), SRC], { encoding: 'utf8' });
     if (cmp.status !== 0) problems.push(`not compared with the best of its kind (3ag.6):
 ${cmp.stdout}${cmp.stderr}`);
+    // one animation name, one movement (Bawk Bawk, 1 Dec 2026: a second "turn" stopped the opening platter arriving)
+    const kf = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'check-keyframes.mjs'), SRC], { encoding: 'utf8' });
+    if (kf.status !== 0) problems.push(`one animation name used for two movements:\n${kf.stdout}${kf.stderr}`);
     // everything priced in the listings can be ordered (Tzvi, 20 Nov 2026: Tova's decorated cakes were not in her shop; rules 3ah.6)
     const lp = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'check-listing-prices.mjs'), SRC], { encoding: 'utf8' });
     if (lp.status !== 0) problems.push(`something priced in the listings cannot be ordered (3ah.6):

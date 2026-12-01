@@ -49,21 +49,60 @@ def new_site() -> bool:
         return False
     return not out or int(out[-1]) >= 1795910400  # 2026-11-29 00:00 UTC
 def concept_warning() -> None:
-    """Every build run says how many concept steps are still open (check-concept), so they are done while building,
-    not found at the commit check days later (Bawk Bawk, 30 Nov 2026: its commit was refused for 25 open steps after
-    the builder work was done). One line; silent when the concept is ready or node is missing. Run from the build folder."""
+    """Every build run says what the commit check will still refuse, so it is done while building, not found days later
+    (Bawk Bawk, 30 Nov and 1 Dec 2026: refused for 27 open concept steps, then for 294 unanswered RULES.md lines nobody
+    had seen): the open concept steps (check-concept), the unanswered rule lines (check-rules), and the owner photos too
+    small to show large (photo_sizes). A line each; silent when all is well or node is missing. Run from the build folder."""
     import os
     import subprocess
-    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-    try:  # by the folder's name from the repo, as the commit check runs it; it reports on stderr
-        r = subprocess.run(['node', 'scripts/check-concept.mjs', os.path.basename(os.getcwd())], cwd=root, capture_output=True,
-                           text=True, timeout=60, encoding='utf-8', errors='replace')
-    except Exception:
-        return
-    open_steps = [l for l in (r.stdout + r.stderr).splitlines() if l.startswith('- ')]
-    if r.returncode and open_steps:
+    name, root = os.path.basename(os.getcwd()), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+
+    def run(script):   # by the folder's name from the repo, as the commit check runs them; they report on stderr
+        try:
+            r = subprocess.run(['node', f'scripts/{script}', name], cwd=root, capture_output=True, text=True, timeout=120,
+                               encoding='utf-8', errors='replace')
+            return r.returncode, (r.stdout + r.stderr).splitlines()
+        except Exception:
+            return 0, []
+    rc, out = run('check-concept.mjs')
+    open_steps = [l for l in out if l.startswith('- ')]
+    if rc and open_steps:
         print(f'concept: {len(open_steps)} step(s) still open, the commit check will refuse this site until they are done '
-              f'(node scripts/check-concept.mjs {os.path.basename(os.getcwd())}). First: {open_steps[0][2:][:140]}')
+              f'(node scripts/check-concept.mjs {name}). First: {open_steps[0][2:][:140]}')
+    rc, out = run('check-rules.mjs')
+    total = next((l.split()[0] for l in out if 'problem(s)' in l and l.split()[0].isdigit()), '')
+    if rc and total:
+        first = next((l.strip() for l in out if l.strip().startswith('FAIL')), '')
+        print(f'rules: {total} RULES.md line(s) unanswered, the commit check will refuse this site until they pass '
+              f'(node scripts/blueprint.mjs --rules {name}, then node scripts/check-rules.mjs {name}). First: {first[:120]}')
+    photo_sizes()
+
+
+def photo_sizes(folder: str = 'src', least: int = 600) -> list:
+    """The owner's photos too small to show large (Bawk Bawk, 1 Dec 2026: three judging rounds ran on a 209 px waffle
+    and 240 px flavour bowls, and every round said light and wow were held back by soft photos). Names each photo in
+    the build's src/ whose short side is under `least` px, so the design keeps it small, or a sharper one is asked
+    for or re-lit, before it is designed around. Prints one line; returns [(file, (w, h))]."""
+    import os
+    try:
+        from PIL import Image
+    except ImportError:
+        return []
+    small = []
+    for d, _, files in os.walk(folder):
+        for f in sorted(files):
+            if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+                try:
+                    size = Image.open(os.path.join(d, f)).size
+                except Exception:
+                    continue
+                if min(size) < least:
+                    small.append((os.path.join(d, f).replace(os.sep, '/'), size))
+    if small:
+        names = ', '.join(f'{os.path.basename(f)} ({w}x{h})' for f, (w, h) in small[:8]) + (' ...' if len(small) > 8 else '')
+        print(f'photos: {len(small)} owner photo(s) under {least} px on the short side, soft if shown large; keep them '
+              f'small, ask the owner for sharper ones, or re-light them first: {names}')
+    return small
 
 
 @dataclass
