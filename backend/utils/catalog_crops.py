@@ -36,6 +36,7 @@ def crop(page: bytes, box: Any) -> bytes | None:
     w, h = im.size
     part = im.crop((round(x0 * w), round(y0 * h), round(x1 * w), round(y1 * h)))
     part = _trim(part, _page_colour(im))
+    part = flat_edges(part)
     if min(part.size) < MIN_SIDE:
         return None
     buf = io.BytesIO()
@@ -86,6 +87,30 @@ def _trim(part, ground):
     return part.crop(box)
 
 
+def flat_edges(part, limit=0.35):
+    """Plain strips at the photo's edges cut away: a band of screen below a WhatsApp photo, its white "more photos"
+    line, a flat pad (The TX Spread, 1 Dec 2026: every catalog photo came with a grey or white band at the bottom).
+    A strip is plain when neighbouring pixels along it barely change; a photo's own rows never are. At most
+    `limit` of each side goes, so a product on a plain ground keeps most of it."""
+    import numpy as np
+    a = np.asarray(part).astype(int)
+
+    def plain(lines):
+        return np.abs(np.diff(lines, axis=1)).sum(axis=2).mean(axis=1) < 6
+
+    def keep(m):
+        n, t, b = len(m), 0, len(m)
+        while t < n * limit and m[t]:
+            t += 1
+        while b > n * (1 - limit) and m[b - 1]:
+            b -= 1
+        return t, b
+
+    top, bottom = keep(plain(a))
+    left, right = keep(plain(a.transpose(1, 0, 2)))
+    return part.crop((left, top, right, bottom))
+
+
 def list_tiles(page: bytes) -> list[tuple[int, int, int, int]]:
     """The photo squares of a list-layout screenshot (one photo per row, in a column at the left or right edge, as in
     a WhatsApp or Instagram catalog), top to bottom, as pixel boxes. Only photos fully on the page.
@@ -121,7 +146,7 @@ def list_tiles(page: bytes) -> list[tuple[int, int, int, int]]:
 
 def tile_crop(page: bytes, box: tuple[int, int, int, int]) -> bytes | None:
     from PIL import Image
-    part = Image.open(io.BytesIO(page)).convert("RGB").crop(box)
+    part = flat_edges(Image.open(io.BytesIO(page)).convert("RGB").crop(box))
     if min(part.size) < MIN_SIDE:
         return None
     buf = io.BytesIO()
