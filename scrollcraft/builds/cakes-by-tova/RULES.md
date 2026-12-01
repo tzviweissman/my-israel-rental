@@ -419,3 +419,9 @@ Re-checked 2026-11-29: 29 Nov: publish-check fixes (button colour source, narrow
 Re-checked 2026-11-29: 29 Nov: Chanukah parts follow her listing's switch; a holiday place for new listings
 
 Re-checked 2026-11-30: 30 Nov: fix only: shop catalogue photos (byName), script picture paths made absolute at publish, gift listing marked on #abroad so it is not shown again as a new section; no design change
+
+Re-checked 2026-12-01: 1 Dec 2026 (Tzvi: "Merge them"): Shop and Send a gift are one Shop in the menu, its two halves switched at the top (Order in Israel, shekels; Gift from abroad, dollars), each with its own basket and order form
+
+Re-checked 2026-12-01: 1 Dec: one Shop with an Israel / gift-from-abroad switch; menu and footer list Home, Shop, Contact
+
+Re-checked 2026-12-01: 1 Dec: the switch sits above the heading in the words' column on a laptop

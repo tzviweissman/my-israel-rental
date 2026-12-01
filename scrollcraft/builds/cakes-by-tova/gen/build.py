@@ -68,7 +68,7 @@ class Tova(kit.Site):
 
 SITE = Tova(
     name='Cakes by Tova', short='Cakes by Tova', slug='cakes-by-tova',
-    pages=[('index', 'Home'), ('shop', 'Shop'), ('gifts', 'Send a gift'), ('contact', 'Contact')],
+    pages=[('index', 'Home'), ('shop', 'Shop'), ('contact', 'Contact')],   # gifts is the Shop's second half (switch below)
     contacts=[kit.Contact('whatsapp-only', WA), kit.Contact('email', MAIL)],
     fonts='family=Young+Serif&family=Varela+Round',
     cta=('shop.html', 'Order'), bar=(f'Challah from ₪25', 'Babka, cookies, pies and cakes'),
@@ -106,6 +106,25 @@ SITE.write('index', 'Cakes by Tova · Challah, cakes and cookies, Jerusalem',
            'Homemade challah from ₪25, babka, loaf cakes, cookies and pies, baked to order in Jerusalem. Chanukah doughnuts, and treats you send from abroad.',
            'og.webp', HOME, HOME_TAIL)
 
+# One Shop with two halves (Tzvi, 1 Dec 2026: "Merge them", of Shop and Send a gift): the menu has one Shop, and the top
+# of both halves switches between ordering in Israel in shekels and sending a gift from abroad in dollars. Each half keeps
+# its own basket, currency and order form (her two kinds of listing), so a basket never mixes shekels and dollars.
+def switch(cur):
+    tab = lambda p, t, sym: (f'<a href="{p}.html"' + (' aria-current="page"' if p == cur else '') +
+                             f'>{t} <span class="sw-c">{sym}</span></a>')
+    return ('<nav class="shop-sw" aria-label="Who the order is for">'
+            + tab('shop', 'Order in Israel', '₪') + tab('gifts', 'Gift from abroad', '$') + '</nav>')
+
+
+def with_switch(html, cur):
+    """the switch goes first inside the page's heading, the same place on both halves"""
+    # first in the heading's grid (.feat on the shop half, .ph-grid on the gifts half): first on a phone, and on a laptop
+    # placed above the heading in the words' column (gen/body.css), so the photo keeps its full height
+    out, n = re.subn(r'(<header class="page-head[^"]*">\s*<div class="wrap[^"]*">(?:<div class="feat">)?)', lambda m: m.group(1) + switch(cur), html, count=1)
+    assert n == 1, 'no page head for the shop switch'
+    return out
+
+
 # ── shop: weekly menu and Chanukah, shekels ──────────────────────────────────
 TAIL = '<script src="assets/catalog-{0}.js"></script>\n<script src="catalog.js"></script>\n<script src="qr.js"></script>\n<script src="shop.js"></script>\n'
 SHOP = kit.shop_page(SITE, SHOPC['items'], SHOPC['cats'], popular='1efa433907d9', wa=WA_D, gig='19b2b12c-6ab4-4a1e-abbc-87c82eeb9d7e',
@@ -128,6 +147,7 @@ FEAT = ('  <header class="page-head feat-head"><div class="wrap"><div class="fea
         f'<button class="btn" id="st-add" type="button" data-add="1efa433907d9">Add Chocolate Babka, {kit.price(55)}</button></div></div></div></div></header>\n')
 SHOP = re.sub(r'  <header class="page-head">.*?</header>\n', lambda m: FEAT, SHOP, count=1, flags=re.S)
 SHOP = re.sub(r'  <div class="wrap"><p class="st-top">.*?</p></div>\n', '', SHOP, flags=re.S)
+SHOP = with_switch(SHOP, 'shop')
 SITE.write('shop', 'Shop · Cakes by Tova, Jerusalem',
            'Challah ₪25, chocolate babka ₪55, loaf cakes ₪55, cookies ₪50 a dozen, pies ₪60, and Chanukah doughnuts and cookies. Delivery in Jerusalem.',
            'og.webp', SHOP + SITE.gift_section(), TAIL.format('shop') + '<script src="gift.js"></script>\n')
@@ -158,6 +178,7 @@ def head_photo(html, src, alt, more=()):
 
 GIFTS = head_photo(GIFTS, 'assets/p/20cbb3a920e2.webp', "Tova's birthday cookie cake, its greeting piped by hand",
                    (('assets/p/38f63bd03c05.webp', 'Her turquoise cake pops with gold sprinkles'),))
+GIFTS = with_switch(GIFTS, 'gifts')
 SITE.write('gifts', 'Send a gift to Israel · Cakes by Tova',
            'Custom birthday cakes, cupcakes, cake pops and treat boxes, wrapped and hand delivered to your family and friends in Israel. Priced in dollars.',
            'og.webp', GIFTS, TAIL.format('gifts'))
@@ -181,6 +202,8 @@ SITE.write('contact', 'Contact · Cakes by Tova',
 
 for p in ('index', 'shop', 'gifts', 'contact'):
     h = open(f'{p}.html', encoding='utf8').read()
+    if p == 'gifts':   # the gifts half is part of the Shop: its menu link shows as the page you are on
+        h = h.replace('<a href="shop.html">Shop</a>', '<a href="shop.html" aria-current="page">Shop</a>', 1)
     open(f'{p}.html', 'w', encoding='utf8').write(head_extra(h, p == 'index'))
 # site.css = the starter's structure with her tokens (gen/site-base.css) + her own parts (gen/tova.css)
 open('site.css', 'w', encoding='utf8').write(open('gen/site-base.css', encoding='utf8').read() + open('gen/tova.css', encoding='utf8').read() + open('gen/body.css', encoding='utf8').read())

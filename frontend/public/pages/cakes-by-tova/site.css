@@ -1725,3 +1725,21 @@ section.chanukah .box .box-ph { display: block; width: 100%; height: min(34svh, 
 .mir-holiday .mh-p { color: var(--accent); font-weight: 700; font-size: var(--t0); }
 .mir-holiday .mh-more { margin: var(--s6) 0 0; }
 @media (prefers-reduced-motion: reduce) { .mir-holiday .mh-card { transition: none; } }
+/* the Shop's two halves (1 Dec 2026, Tzvi: "Merge them"): one switch at the top, the half you are on in ink like the
+   chosen chips; each half keeps its own basket and currency */
+.shop-sw { grid-column: 1 / -1; display: flex; gap: .5rem; margin: 0 0 clamp(1rem, 3vw, 1.6rem); padding: .3rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); width: max-content; max-width: 100%; }
+.shop-sw a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .55rem 1.1rem;
+  border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; text-align: center; line-height: 1.2;
+  transition: background-color 160ms, color 160ms; }
+.shop-sw a[aria-current="page"] { background: var(--ink); color: var(--ground); }
+.shop-sw a:not([aria-current]):hover { background: var(--ground); }
+.shop-sw a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sw-c { font-weight: 400; opacity: .75; }
+@media (max-width: 480px) { .shop-sw { width: 100%; } .shop-sw a { padding: .5rem .6rem; font-size: .88rem; } }
+.shop-sw a { white-space: nowrap; }
+/* on a laptop the switch sits above the heading in the words' column, beside the photo, which keeps its full height */
+@media (min-width: 761px) { .feat .shop-sw { grid-column: 2; grid-row: 1; align-self: end; margin: 0; }
+  .feat .feat-ph { grid-row: 1 / span 2; } .feat .feat-t { grid-column: 2; grid-row: 2; align-self: start; } }
+@media (min-width: 861px) { .ph-grid .shop-sw { grid-column: 1; grid-row: 1; align-self: end; margin: 0; }
+  .ph-grid .ph-side { grid-column: 2; grid-row: 1 / span 2; } .ph-grid .ph-words { grid-column: 1; grid-row: 2; align-self: start; } }
