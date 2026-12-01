@@ -5,7 +5,8 @@
  *   node scripts/remove-worktree.mjs --stale                list the copies whose work is already on main (deletes nothing)
  *   node scripts/remove-worktree.mjs --stale --yes          remove all of those
  *   node scripts/remove-worktree.mjs --report               every copy, biggest first: size, last commit, unsaved changes (27 Nov 2026)
- *   node scripts/remove-worktree.mjs <path> --discard       remove a copy even with unsaved changes (backed up first to ../worktree-backups/<name>; its commits stay on its branch)
+ *   node scripts/remove-worktree.mjs <path> --slim          delete only its lab scratch (recorded frames, review shots), keep the copy
+ *   node scripts/remove-worktree.mjs <path> --discard      remove a copy even with unsaved changes (backed up first to ../worktree-backups/<name>; its commits stay on its branch)
  *
  * setup-worktree.mjs links node_modules, frontend/node_modules and backend/.venv to the main checkout's own folders,
  * and older copies were linked by hand. Deleting a worktree the ordinary way can follow such a link and empty the
@@ -118,6 +119,29 @@ function size(dir) {
   return total;
 }
 
+// Lab scratch a build leaves behind: recorded frames (*.frames/), review screenshots and preview recordings.
+// Only files git does not track, so nothing committed is ever touched. New builds keep their scratch in these
+// folders (scrollcraft/builds/<site>/gen/...), which is what lets --slim clear them (1 Dec 2026).
+const SCRATCH = /(^|\/)(gen\/[^/]*\.frames|[^/]*\.frames|review-shots|gen\/preview)\//;
+function scratch(top) {
+  const out = execSync('git ls-files --others -- ":(glob)**/*.frames/**" ":(glob)**/review-shots/**" ":(glob)**/gen/preview/**"',
+    { cwd: top, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
+  const files = out.split('\n').filter((f) => f && SCRATCH.test(f));
+  let bytes = 0;
+  for (const f of files) { try { bytes += lstatSync(join(top, f)).size; } catch { /* gone */ } }
+  return { files, gb: bytes / 1e9 };
+}
+
+if (args.includes('--slim')) {
+  // node scripts/remove-worktree.mjs <path> --slim : delete a copy's lab scratch, keep the copy and all its work.
+  const top = args[0] && resolve(args[0]);
+  if (!top || top === main || !worktrees().some((w) => w.path === top)) { console.log('Give the path of an extra copy (not the main checkout).'); process.exit(1); }
+  const { files, gb } = scratch(top);
+  for (const f of files) { try { unlinkSync(join(top, f)); } catch { /* in use */ } }
+  console.log(`Removed ${files.length} scratch file(s), ${gb.toFixed(1)} GB, from ${top}`);
+  process.exit(0);
+}
+
 if (args.includes('--report')) {
   // Every copy, biggest first: its size, when it was last touched, and what would be lost by deleting it.
   const rows = [];
@@ -128,11 +152,12 @@ if (args.includes('--report')) {
     try { ahead = Number(git('rev-list --count origin/main..HEAD', w.path)); } catch { /* no main to compare */ }
     let last = '';
     try { last = git('log -1 --format=%cs', w.path); } catch { /* no commits */ }
-    rows.push({ ...w, gb: size(w.path) / 1e9, changed, ahead, last });
+    rows.push({ ...w, gb: size(w.path) / 1e9, changed, ahead, last, scratch: scratch(w.path).gb });
   }
   rows.sort((a, b) => b.gb - a.gb);
   for (const r of rows) {
     console.log(`\n${r.gb.toFixed(1).padStart(5)} GB  ${r.path}${r.branch ? ` [${r.branch}]` : ''}  last commit ${r.last || '-'}`);
+    if (r.scratch >= 0.1) console.log(`          ${r.scratch.toFixed(1)} GB is lab scratch (frames, review shots): free it and keep the copy with --slim`);
     if (r.ahead) console.log(`          ${r.ahead} commit(s) not on main (kept on the branch if the copy is deleted)`);
     if (r.changed.length) {
       console.log(`          ${r.changed.length} unsaved change(s), lost if deleted:`);
@@ -147,7 +172,7 @@ if (args.includes('--report')) {
 
 const target = args[0] && resolve(args[0]);
 if (!target) {
-  console.log('Usage: node scripts/remove-worktree.mjs <path> [--discard] | --stale [--yes] | --report');
+  console.log('Usage: node scripts/remove-worktree.mjs <path> [--discard | --slim] | --stale [--yes] | --report');
   process.exit(2);
 }
 const info = worktrees().find((w) => w.path === target);
