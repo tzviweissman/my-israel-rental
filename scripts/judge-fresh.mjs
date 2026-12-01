@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Judges only ever see pictures of the page as it is now (rules 3au.1, Tzvi, 1 Dec 2026: "do 1-3"). Boxed Israel's
+ * Judges only ever see pictures of the page as it is now (rules 3aj.4, Tzvi, 1 Dec 2026: "do 1-3"). Boxed Israel's
  * grey-box page was judged from a hand-made frames folder holding pictures of two screens cut two days before ("Seven
  * boxes, one route" and the map's card); both judges scored them, and one called the ghost "the plainest screen".
  * judge-pack.mjs empties its folder every time; any judging made by hand (a grey-box page, a board) runs this first.
@@ -28,7 +28,7 @@ const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })
 walk(dir);
 const stale = pics.filter((p) => fs.statSync(p).mtimeMs < newest);
 if (stale.length) {
-  console.error(`STALE: ${stale.length} of ${pics.length} pictures are older than the page, so they show a page that no longer exists:\n  ${stale.map((p) => path.relative(dir, p)).join('\n  ')}\nDelete them or shoot them again before any judge sees the folder (3au.1)`);
+  console.error(`STALE: ${stale.length} of ${pics.length} pictures are older than the page, so they show a page that no longer exists:\n  ${stale.map((p) => path.relative(dir, p)).join('\n  ')}\nDelete them or shoot them again before any judge sees the folder (3aj.4)`);
   process.exit(1);
 }
 console.log(`fresh: ${pics.length} pictures, all taken after the page was last written`);

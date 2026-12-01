@@ -135,7 +135,7 @@ a person would say. A pun only counts if the offer is still clear without knowin
 Answer with one line first, exactly:
 Judge: pick N
 then up to 3 short bullets: why it beats the others, and what would make it stronger.`;
-// The scored sites that set the scale, with their full paths, printed under the brief (rules 3at.3, Tzvi, 30 Nov 2026:
+// The scored sites that set the scale, with their full paths, printed under the brief (rules 3aj.4, Tzvi, 30 Nov 2026:
 // "All four"). Boxed Israel v16 was judged from the brief alone with no anchors beside it, and scored below v15 though
 // it fixed what both judges asked: a judging with no fixed pictures measures the judge, not the site.
 export function anchorList() {
@@ -144,7 +144,7 @@ export function anchorList() {
   return '\n\nThe anchors (open every one before scoring; they are the same pictures in every judging of every site):\n'
     + rows.map((a) => `- ${path.join(dir, a.file)}: ${a.score}, ${a.what}`).join('\n');
 }
-// judgings dated from this day must keep each judge's Versus: line, the proof the anchors were open (3at.3)
+// judgings dated from this day must keep each judge's Versus: line, the proof the anchors were open (3aj.4)
 const SINCE_VERSUS = Date.UTC(2026, 11, 1);
 const median = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
@@ -173,7 +173,7 @@ export function judgeReview(text) {
   const headDay = (/^##[^\n]*?\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* (20\d\d)\b/m.exec(text.slice(Math.max(0, last))) || []);
   const when = headDay[1] ? Date.UTC(+headDay[3], 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(headDay[2]) / 3, +headDay[1]) : 0;
   const versus = (text.slice(Math.max(0, last)).match(/^[-*\s]*Versus\s*\d*\s*:.*anchor-5/gim) || []).length;
-  if (when >= SINCE_VERSUS && versus < judges.length) return { why: `the newest judging has ${versus} "Versus: anchor-5 .., anchor-4 .., anchor-3 .." line(s) for ${judges.length} judges: give each judge the anchors (judges.mjs --brief lists them) and keep each judge's Versus: line (3at.3)` };
+  if (when >= SINCE_VERSUS && versus < judges.length) return { why: `the newest judging has ${versus} "Versus: anchor-5 .., anchor-4 .., anchor-3 .." line(s) for ${judges.length} judges: give each judge the anchors (judges.mjs --brief lists them) and keep each judge's Versus: line (3aj.4)` };
   const med = Object.fromEntries(areas.map((a) => [a, median(judges.map((j) => j[a]))]));
   const off = calibration();
   const rating = Math.round((areas.reduce((s, a) => s + med[a], 0) / areas.length + off) * 100) / 100;

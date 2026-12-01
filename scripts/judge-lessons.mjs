@@ -91,7 +91,7 @@ The top ${TOP} go to the ideas writer, the page-plan judges (\`--brief-plan\`) a
 
 A lesson marked **weak** was answered three or more times and lifted the rating by under 0.1 on average: another
 check or gate for it will not help either. Answer it with a planned scene (3at.1) or a section from the library
-(3at.2), and propose a new rule only for a lesson that is not weak (3at.4).
+(3at.2), and propose a new rule only for a lesson that is not weak (3at.3).
 
 ${rows.map((r, i) => `${i + 1}. **${r.t.id}**${weak(r) ? ' (weak)' : ''}: ${r.t.rule}\n   Raised in ${r.n} judgings on ${r.sites.length} sites (${r.sites.join(', ') || 'none yet'}); when answered: ${avg(r.moved)}.`).join('\n')}
 
@@ -114,7 +114,7 @@ ${loose.length ? loose.join('\n') : 'None.'}
 }
 
 export const top = () => rank().slice(0, TOP).map((r) => r.t);
-// answered three or more times and the rating barely moved: rules for it are not working (3at.4)
+// answered three or more times and the rating barely moved: rules for it are not working (3at.3)
 export const weak = (r) => r.moved.length >= 3 && r.moved.reduce((a, b) => a + b, 0) / r.moved.length < 0.1;
 
 const self = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));

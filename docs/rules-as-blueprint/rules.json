@@ -4423,52 +4423,12 @@
   },
   {
    "id": "R3at.3",
-   "rule": "Judgings dated from 1 Dec 2026: every judge is given the anchors in docs/judge-anchors (judges.mjs --brief lists them) and each judge's Versus: line is kept in judged.md",
-   "how": [
-    "GEN"
-   ],
-   "built_by": "judges.mjs --brief prints the anchors with full paths; judge-pack.mjs copies them",
-   "confirmed_by": "judges.mjs (Versus: lines per judge)",
-   "status": "built"
-  },
-  {
-   "id": "R3at.4",
-   "rule": "A new look rule or check is proposed only for a lesson not marked weak in docs/judge-lessons.md; a weak lesson is answered with a scene, a library section or a kit change",
+   "rule": "An improvement goes into the rule it changes, never a new numbered rule; a look rule only for a lesson not marked weak in docs/judge-lessons.md",
    "how": [
     "EYE"
    ],
    "built_by": "the How we can do better points after each build look the lesson up first",
    "confirmed_by": "judge-lessons.mjs marks weak lessons",
-   "status": "built"
-  },
-  {
-   "id": "R3au.1",
-   "rule": "Judgings from 1 Dec 2026 made by hand (not judge-pack): no picture the judges get is older than the page",
-   "how": [
-    "GEN"
-   ],
-   "built_by": "node scripts/judge-fresh.mjs <pictures> <page.html> before the judges start",
-   "confirmed_by": "judge-fresh.mjs",
-   "status": "built"
-  },
-  {
-   "id": "R3au.2",
-   "rule": "Judgings of a home page from 1 Dec 2026: the judges get the page every half screen at a laptop and a phone size and score how each section hands over",
-   "how": [
-    "GEN"
-   ],
-   "built_by": "judge-pack.mjs (flow-laptop.jpg, flow-phone.jpg); screen-strip.mjs --flow by hand",
-   "confirmed_by": "the judges' brief (judges.mjs, docs/judge-brief.md)",
-   "status": "built"
-  },
-  {
-   "id": "R3au.3",
-   "rule": "Kit option: the product's own line drawing on a route down the left edge, changing per section (route.js)",
-   "how": [
-    "EYE"
-   ],
-   "built_by": "scrollcraft/starter/route.js, chosen at the page plan",
-   "confirmed_by": "LOOK on the flow sheet",
    "status": "built"
   }
  ]

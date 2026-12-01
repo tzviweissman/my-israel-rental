@@ -10,7 +10,7 @@
  *   --size: a narrower window (1000x700 is a side pane); the judges get both (Tzvi, 29 Nov 2026: the Clean Plus phone
  *   looked wrong in his side pane and no judge had seen that width)
  *   --flow: the whole page every half screen instead (default up to 40 tiles), so the judges see how each section hands
- *   over to the next (rules 3au.2, 1 Dec 2026: Boxed Israel's per-section stills hid two screens of empty ground and a
+ *   over to the next (rules 3aj.4, 1 Dec 2026: Boxed Israel's per-section stills hid two screens of empty ground and a
  *   map uncovered and flooded in the same half screen; only a half-screen sheet showed them). Tiles are labelled with
  *   how far down the page they are, and nothing is cut where a section starts.
  */

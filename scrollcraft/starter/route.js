@@ -1,5 +1,5 @@
 /* route.js: a line drawing of the business's own product rides a winding route down the left of the screen for the
- * whole page, leaning into its turns, and changes with the story, one beat per section (rules 3au.3; kit option,
+ * whole page, leaning into its turns, and changes with the story, one beat per section (a kit option,
  * never a default). From OHM in docs/inspo/videos-2026-12-01, where one drawn bike carries the page in a new form on
  * every screen, and first built on Boxed Israel v18 (1 Dec 2026), where one judge's "remember" became the box on its
  * route. For a product with one clear outline (a box, a bottle, a cake, a bike, a key); it is code, no paid picture.
