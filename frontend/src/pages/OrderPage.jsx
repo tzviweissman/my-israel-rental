@@ -536,7 +536,7 @@ export default function OrderPage() {
                           const on = (picked[p.id] || []).includes(o.id);
                           return (
                             <button key={o.id} type="button" aria-pressed={on} onClick={() => togglePick(p, o.id)}
-                              className="px-3 min-h-[40px] rounded-full border text-sm" dir="auto"
+                              className="px-3 min-h-[44px] rounded-full border text-sm" dir="auto"
                               style={on ? { background: 'var(--ink)', color: '#fff', borderColor: 'var(--ink)' } : { borderColor: 'var(--brand-border)', color: 'var(--ink)' }}
                               data-testid={`order-pick-${p.id}-${o.id}`}>
                               {o.name}{Number(o.price) > 0 ? ` +${money(o.price, p.currency || currency)}` : ''}
@@ -556,7 +556,7 @@ export default function OrderPage() {
                           const on = (sided[p.id] || []).includes(x.id);
                           return (
                             <button key={x.id} type="button" aria-pressed={on} onClick={() => toggleSide(p, x.id)}
-                              className="px-3 min-h-[40px] rounded-full border text-sm" dir="auto"
+                              className="px-3 min-h-[44px] rounded-full border text-sm" dir="auto"
                               style={on ? { background: 'var(--ink)', color: '#fff', borderColor: 'var(--ink)' } : { borderColor: 'var(--brand-border)', color: 'var(--ink)' }}
                               data-testid={`order-side-${p.id}-${x.id}`}>
                               {x.name}
