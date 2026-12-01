@@ -43,27 +43,27 @@ Sections (line each starts on; read with that offset):
 - 2979: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 3063: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 3134: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3550: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3590: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3688: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3763: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3847: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3909: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3921: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3949: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 4014: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 4073: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 4114: 4. What is reported to the owner instead (content gaps)
-- 4123: 5. How to write
-- 4172: 5a. Lessons from the practice pages
-- 4203: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4252: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4269: 6. Playbooks for the most common businesses
-- 4396: 7. Choosing the three options (automatic page builder only)
-- 4420: 8. Photos, video and the tools
-- 4651: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4721: 9. The scroll sections: what the practice pages become
-- 4757: 10. Open decisions (need Tzvi)
+- 3570: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3610: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3708: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3783: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3867: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3929: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3941: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3969: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 4034: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 4093: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 4134: 4. What is reported to the owner instead (content gaps)
+- 4143: 5. How to write
+- 4192: 5a. Lessons from the practice pages
+- 4223: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4272: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4289: 6. Playbooks for the most common businesses
+- 4416: 7. Choosing the three options (automatic page builder only)
+- 4440: 8. Photos, video and the tools
+- 4671: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4741: 9. The scroll sections: what the practice pages become
+- 4777: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3451,6 +3451,14 @@ is asked of a site published before 22 Nov 2026.
    - Tzvi's answer is quoted on CONCEPT.md's `- phones:` line and copied to the film brief's "Phones asked:" line.
    - Why: Boxed Israel's hand-over clip waited for this one answer after its stills were made.
    - Checked by `scripts/check-concept.mjs` (Phones), film sites only, once a first screen is picked.
+   - **Any scroll effect, not only a film** (Tzvi, 1 Dec 2026: "Do all 4", after Homespread's travelling loaf and story
+     act ran on laptops only, so on his phone nothing moved, and every phone check had only asked that it look as
+     before). When a site has a travelling object (`- travels:`, travel.js), a story act (act.js) or a scroll film,
+     CONCEPT.md's `- phones:` line says what a phone gets (the object smaller and centred, the act as a still sequence,
+     tall clips). "Phones see nothing", "phones keep the page as it is" and the like need Tzvi's quoted yes on that
+     line. Checked by check-concept (Phones) and by `scripts/check-travel.mjs` (PHONE: on a 390 x 844 phone the object
+     never shows and no act runs, without his quoted yes; WIDE: at 390 or 768 wide the page is ever wider than the
+     screen, the element that sticks out named, as Homespread's act halves made a phone page 547 wide).
 
 29. **Two site rounds at the same rating, Tzvi is asked before a third** (Tzvi, 29 Nov 2026: "Do all 4", after Bawk Bawk's three site rounds at 3.5).
    - When: phase 9, judging the built site (3aj.4), once two rounds in a row give the same `Rating:` under 4. It
@@ -3546,6 +3554,18 @@ is asked of a site published before 22 Nov 2026.
    - Why: taking out the side line, the ticker and two sections left 13 dead rules behind; a later edit can bring one
      back to life by accident, and they make the page harder to read for the next session.
    - Checked by `scripts/check-photos.mjs`.
+
+38. **Anything that depends on where the visitor is, checked from two places** (Tzvi, 1 Dec 2026: "Do all 4", after
+    Homespread's Friday switch).
+   - When: phase 9 and before publishing, on any page that shows a time, a date, a price, a currency or a language
+     that can change with the visitor's place (a "My time" switch, a local delivery hour, a converted price).
+   - The page is opened as a visitor in Israel (Jerusalem time, he-IL) and as one abroad (New York, en-US): what
+     differs is right for each place, and no switch offers choices that show the same thing in a place (hidden there
+     instead). Prices stay in the business's own currency (rule of 12 Nov 2026), so a price that differs is a fault.
+   - Why: Homespread's "Jerusalem time / My time" showed identical hours for a visitor in Israel, two buttons that
+     changed nothing, and every check had run from one place.
+   - Checked by `scripts/check-places.mjs <url>` (SAME fails; DIFFERS and ONLY are printed for the builder to read
+     and judge, a price among them being the fault named above).
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
 

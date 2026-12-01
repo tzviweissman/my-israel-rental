@@ -3766,12 +3766,12 @@
   },
   {
    "id": "R3aj.28",
-   "rule": "Film sites ask how phones get the film with the first board",
+   "rule": "Film sites ask how phones get the film with the first board; any scroll effect says on - phones: what a phone gets, nothing only with Tzvi's quoted yes",
    "how": [
     "ASK"
    ],
    "built_by": "Phase 4: CONCEPT.md - phones: line",
-   "confirmed_by": "node scripts/check-concept.mjs <build> (Phones)",
+   "confirmed_by": "node scripts/check-concept.mjs <build> (Phones) and node scripts/check-travel.mjs <urls> (PHONE, WIDE)",
    "status": "built"
   },
   {
@@ -3862,6 +3862,16 @@
    ],
    "built_by": "Phase 5 and publish-page",
    "confirmed_by": "node scripts/check-photos.mjs <page url>",
+   "status": "built"
+  },
+  {
+   "id": "R3aj.38",
+   "rule": "What depends on the visitor's place is checked from Israel and from abroad; no switch whose choices show the same thing in a place",
+   "how": [
+    "KIT"
+   ],
+   "built_by": "Phase 9 and before publishing",
+   "confirmed_by": "node scripts/check-places.mjs <url>",
    "status": "built"
   },
   {

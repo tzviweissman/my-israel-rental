@@ -22,7 +22,9 @@
  * every repaint Chrome made, joined at 60 a second, and summary.json says the rate it really reached (as agent-browser
  * records; a page that repaints slower records slower). Run video-frames.mjs --burst on fast.mp4 for one movement.
  *
- *   node scripts/watch-site.mjs <outdir> <url> [more urls] [--fps 60]
+ *   node scripts/watch-site.mjs <outdir> <url> [more urls] [--fps 60] [--phone]
+ *   --phone: as a phone (390 x 844, touch, a phone's user agent): no mouse circle, the page scrolled a finger's swipe
+ *   at a time (1 Dec 2026: Homespread's travelling loaf and story act ran on laptops only and no recording showed it)
  *   node scripts/watch-site.mjs <outdir> --list <file of "name url" lines> [--fps 60]
  */
 import { chromium } from 'playwright';
@@ -44,6 +46,7 @@ for (let i = 0; i < argv.length; i++) {
   FAST = Math.min(60, Math.max(1, Number(m[1] || next) || 60));
   argv.splice(i, next ? 2 : 1); break;
 }
+const PHONE = argv.includes('--phone'); if (PHONE) argv.splice(argv.indexOf('--phone'), 1);
 const [outArg, ...rest] = argv;
 if (IS_MAIN && (!outArg || !rest.length)) { console.error('usage: node scripts/watch-site.mjs <outdir> <url> [more] | --list <file> [--fps 60]'); process.exit(2); }
 const outDir = IS_MAIN ? path.resolve(outArg) : '';
@@ -53,6 +56,7 @@ const sites = !IS_MAIN ? [] : rest[0] === '--list'
   : rest.map((u) => [nameOf(u), u]);
 if (IS_MAIN) fs.mkdirSync(outDir, { recursive: true });
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 mir-check';
+const UA_PHONE = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 mir-check';
 
 // in the page: the big boxes, media, headings and fixed or sticky things on screen now
 const SAMPLE = () => {
@@ -213,7 +217,8 @@ async function startFast(ctx, p, dir) {
 const summary = {};
 async function one(b, [name, url]) {
   const dir = path.join(outDir, name); fs.mkdirSync(dir, { recursive: true });
-  const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, userAgent: UA, recordVideo: { dir, size: { width: 1280, height: 800 } } });
+  const vp = PHONE ? { width: 390, height: 844 } : { width: 1280, height: 800 };
+  const ctx = await b.newContext({ viewport: vp, userAgent: PHONE ? UA_PHONE : UA, recordVideo: { dir, size: vp }, ...(PHONE ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {}) });
   const p = await ctx.newPage();
   const log = { name, url, marks: [] }, t0 = Date.now(), samples = [];
   let fast = null;
@@ -227,12 +232,14 @@ async function one(b, [name, url]) {
     samples.push(await p.evaluate(SAMPLE));
     // accept a cookie bar so it does not cover the scroll
     await p.evaluate(() => { for (const el of document.querySelectorAll('button, a')) { if (/^(accept|accept all|agree|ok|got it|allow all|i agree|accept cookies)$/i.test(el.textContent.trim())) { el.click(); break; } } }).catch(() => {});
-    for (let a = 0; a <= 40; a++) { await p.mouse.move(640 + 300 * Math.cos(a / 40 * 2 * Math.PI), 400 + 200 * Math.sin(a / 40 * 2 * Math.PI)); await p.waitForTimeout(40); }
+    if (!PHONE) for (let a = 0; a <= 40; a++) { await p.mouse.move(640 + 300 * Math.cos(a / 40 * 2 * Math.PI), 400 + 200 * Math.sin(a / 40 * 2 * Math.PI)); await p.waitForTimeout(40); }
     mark('mouse circle done');
-    await p.mouse.move(640, 400);
+    if (!PHONE) await p.mouse.move(640, 400);
     let same = 0, last = '';
     for (let i = 0; i < 70; i++) {
-      for (let k = 0; k < 4; k++) { await p.mouse.wheel(0, 100); await p.waitForTimeout(90); }
+      // a phone has no wheel: a swipe moves the page about half a screen, smoothly
+      if (PHONE) { await p.evaluate(() => scrollBy({ top: innerHeight * .5, behavior: 'smooth' })); await p.waitForTimeout(450); }
+      else for (let k = 0; k < 4; k++) { await p.mouse.wheel(0, 100); await p.waitForTimeout(90); }
       await p.waitForTimeout(250);
       const s = await p.evaluate(SAMPLE);
       samples.push(s);

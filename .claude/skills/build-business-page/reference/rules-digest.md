@@ -41,21 +41,21 @@ Sections (line each starts on; read with that offset):
 - 1312: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
 - 1328: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
 - 1345: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1435: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1448: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1470: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1492: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1515: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1535: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1542: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1552: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1569: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1583: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1598: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1606: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1639: 5a. Design and story (from rules 5a, 5b and 8)
-- 1669: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1692: 3a. (cont.) Look through it, fix it, then show it
+- 1438: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1451: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1473: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1495: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1518: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1538: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1545: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1555: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1572: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1586: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1601: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1609: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1642: 5a. Design and story (from rules 5a, 5b and 8)
+- 1672: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1695: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1416,7 +1416,7 @@ Full text: reference/full-rules.md section 3aj. Not asked of a site published be
 26. Before fixing toward 4, two fresh judges score the two top sites and our three screens blind as stills; the
     references' median wow is the target (judged.md `## Calibration`, check-concept, Calibration).
 27. A mix of first screens is scored on paper beside its built parents and built only when it beats the best parent.
-28. Film sites ask how phones get the film with the first board; `- phones:` quotes Tzvi (check-concept, Phones).
+28. Film sites ask how phones get the film with the first board; `- phones:` quotes Tzvi (check-concept, Phones). Since 1 Dec 2026 any scroll effect (travelling object, story act, scroll film): `- phones:` says what a phone gets, and "nothing" or "as it is" needs his quoted yes (check-concept Phones; check-travel PHONE, and WIDE for a page wider than a phone or tablet).
     (26 to 28: Tzvi, 28 Nov 2026, from Boxed Israel's calibration.)
 29. Phase 9: two site rounds in a row at the same Rating under 4, stop: a `- plateau:` line in judged.md and Tzvi is
     asked before a third round (Tzvi, 29 Nov 2026, Bawk Bawk's three rounds at 3.5).
@@ -1431,6 +1431,9 @@ Full text: reference/full-rules.md section 3aj. Not asked of a site published be
     (check-concept, Wants). (32 to 34: Tzvi, 29 Nov 2026, from 52 judgings of five sites.)
 35. Every moment the `- motion:` line names (arrival, signature moving) is drawn as start, midpoint and end pictures
     in gen/board/moments/ (moment-frames.mjs) and judged with the page plan on paper; `Moments:` line (check-concept). (Tzvi, 29 Nov 2026.)
+38. Anything that depends on the visitor's place (time zone, currency, language) is checked from Israel and from
+    abroad with `check-places.mjs <url>`: each right for its place, and no switch whose choices show the same thing in
+    a place (SAME fails; Homespread's "My time" in Israel). (Tzvi, 1 Dec 2026.)
 
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
 

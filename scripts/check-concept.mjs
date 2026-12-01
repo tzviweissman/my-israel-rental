@@ -185,8 +185,23 @@ export function checkConcept(dir) {
     const bp = path.join(dir, 'BLUEPRINT.md');
     const film = fs.existsSync(bp) && /^-\s*film:\s*yes/im.test(fs.readFileSync(bp, 'utf8'));
     const picked = /^\s*[-*]\s*first screens\s*:.*["“][^"”]+["”]/im.test(s);
-    const ph = (/^\s*[-*]\s*phones\s*:(.*)$/im.exec(s) || [])[1] || '';
-    if (film && picked && !/["“][^"”]+["”]/.test(ph)) problems.push('Phones: a film site quotes Tzvi on how phones get the film on a "- phones:" line, asked with the first board (3aj.28)');
+    const ph = (/^\s*[-*]\s*phones\s*:(.*)$/im.exec(s) || [])[1] || '', quoted = /["“][^"”]+["”]/.test(ph);
+    if (film && picked && !quoted) problems.push('Phones: a film site quotes Tzvi on how phones get the film on a "- phones:" line, asked with the first board (3aj.28)');
+    // since 1 Dec 2026 any scroll effect, not only a film (Homespread: the travelling loaf and the story act ran on
+    // laptops only, so on Tzvi's phone nothing moved): a travelling object (a "- travels:" line, data-travel), a story
+    // act (act.js) or a scroll film says on "- phones:" what a phone gets; "nothing", "as it is" and the like need his
+    // quoted yes on that line
+    if (!film) {
+      const html = ['index.html', path.join('gen', 'index.html')].map((f) => path.join(dir, f)).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+      const travels = /^\s*[-*]\s*travels\s*:\s*(?!n\/a|none\b|no\b)\S/im.test(s) || /\bdata-travel\b/.test(html);
+      const act = /\bstory[- ]act\b|\bact\.js\b/i.test((/^\s*[-*]\s*treatments\s*:(.*)$/im.exec(s) || [])[1] || '') || /class="[^"]*\b(?:story-act|hs-act)(?![-\w])/.test(html);
+      const scrollFilm = /\bscroll film\b/i.test((/^\s*[-*]\s*treatments\s*:(.*)$/im.exec(s) || [])[1] || '');   // a film site proper is film: yes above
+      const what = [travels && 'a travelling object', act && 'a story act', scrollFilm && 'a scroll film'].filter(Boolean).join(' and ');
+      if (what && (picked || html)) {
+        if (!ph.trim()) problems.push(`Phones: a site with ${what} says what a phone gets on a "- phones:" line (3aj.28)`);
+        else if (/\b(nothing|none|as it is|as before|unchanged|no (motion|movement|effect)|keeps? the page|laptops? only|still page)\b/i.test(ph) && !quoted) problems.push(`Phones: "- phones:" gives phones none of ${what}; that needs Tzvi's quoted yes on the line (3aj.28)`);
+      }
+    }
   }
   if (!newer.has('R3aj.23')) {
     // the product's weakest-looking item named before the ideas (rules 3aj.23, 27 Nov 2026)

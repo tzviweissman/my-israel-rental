@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 192: 3. Sections and worlds
-- 355: 4. Photos and media
-- 386: 5. Prices and savings
-- 409: 6. Order and booking flow
-- 436: 7. Motion
-- 468: 8. Phone
-- 483: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 490: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 501: 9. Finish
-- 506: Retired
+- 356: 4. Photos and media
+- 387: 5. Prices and savings
+- 410: 6. Order and booking flow
+- 437: 7. Motion
+- 469: 8. Phone
+- 484: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 491: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 502: 9. Finish
+- 507: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -295,7 +295,7 @@ R3aj.24 | Judging stopped on a split only with every screen 3.5 or more, a - spl
 R3aj.25 | The owner was asked for a short phone video of their hand giving the product over or using it | 3aj.25 | look: message-to-owner.md
 R3aj.26 | The two top sites and our three first screens were scored blind before fixing toward 4 | 3aj.26 | script: `node scripts/check-concept.mjs <build>` (Calibration)
 R3aj.27 | A mix of first screens was scored on paper beside its parents before it was built | 3aj.27 | look: gen/board/judged.md ## Ideas on paper
-R3aj.28 | A film site asked how phones get the film with the first board, the answer quoted | 3aj.28 | script: `node scripts/check-concept.mjs <build>` (Phones)
+R3aj.28 | A film site asked how phones get the film with the first board, the answer quoted; a site with any scroll effect (travelling object, story act, scroll film) says on `- phones:` what a phone gets, "nothing" or "as it is" only with Tzvi's quoted yes | 3aj.28 | script: `node scripts/check-concept.mjs <build>` (Phones) and `node scripts/check-travel.mjs <urls>` (PHONE, WIDE)
 R3aj.29 | After two site rounds in a row at the same Rating under 4, Tzvi was asked before a third, with a - plateau: line | 3aj.29 | look: gen/board/judged.md and the chat
 R3aj.30 | A version went in only with light and wow above the page's last judged medians | 3aj.30 | script: `node scripts/check-concept.mjs <build>` (Versions)
 R3aj.31 | A service business with no photos of its own had a photo plan whose first picture shows a person at work or a finished result | 3aj.31 | look: CONCEPT.md - photo plan:
@@ -305,6 +305,7 @@ R3aj.34 | Each option shown to Tzvi carried the judges' notes beside it, in - ju
 R3aj.35 | Every moment the - motion: line names was drawn as start, midpoint and end pictures and judged with the page plan on paper | 3aj.35 | script: `node scripts/check-concept.mjs <build>` (Moments)
 R3aj.36 | No photo used more than twice, no product photo cropped over 15%, and no product featured in more than two sections (the page is made shorter instead) | 3aj.36 | script: `node scripts/check-photos.mjs <page url> --record <build>/src/record.json`
 R3aj.37 | No class in the page's own styles is named nowhere else on the page (a removed section's styles are removed with it) | 3aj.37 | script: `node scripts/check-photos.mjs <page url>`
+R3aj.38 | What depends on the visitor's place (time zone, currency, language) is checked from Israel and from abroad: each right for its place, no switch whose choices show the same thing in a place | 3aj.38 | script: `node scripts/check-places.mjs <url>` (SAME; DIFFERS and ONLY read)
 R3ak.1 | A choice (3ai.2): when picked, live art drawn in code behind the words is seeded from the business's name, uses only the site's colours, bends round the pointer on mouse devices only, has fewer lines on a phone, holds still under reduced motion, is aria-hidden and is never on the product photo, prices or order form; n/a when not picked | 3ak.1, 3ai | LOOK: laptop and phone, reduced motion on, plus script: readable for the words over it
 R3al.1 | Each clip's end still (made first: R3aa.27) names in its prompt the room for the words; a clip where only light, smoke or steam moves says "static locked-off camera, nothing moves except the light" | 3al.1 | LOOK: each clip's end still and its prompt in the brief; n/a with no film when:film
 R3al.2 | The scroll film lands softly: the playback rate eases down onto a sharp resting frame with no motion blur, never a hard stop or a pause that reads as a freeze | 3al.2 | LOOK: the opening scrolled to its end, laptop and phone, the frame it holds; n/a with no film when:film

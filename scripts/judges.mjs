@@ -26,7 +26,7 @@
  *   node scripts/judges.mjs --ad-brief          the brief for an ad's judges (ad rule A29.4; ad-blueprint.mjs reads their file)
  *   node scripts/judges.mjs --headline-brief    the brief for the judges who pick an ad's headline (A2.11 with A29.4)
  *   node scripts/judges.mjs --refs <folder> <page url> [--owner "<words>"|<file>] [--out <dir>]
- *                                               one round against the owner's references: records our page, contact-sheets
+ *                                               one round against the owner's references: records our page (laptop and phone), contact-sheets
  *                                               each reference video, writes brief.md and judge-1.md / judge-2.md to send
  *   node scripts/judges.mjs <build-folder>      prints the rating and the feedback state; exit 1 on a problem.
  *   node scripts/judges.mjs <file.md>           rates one judging file, such as gen/board/judged.md (rules 3aj.10).
@@ -309,11 +309,15 @@ async function refsRound(args) {
     }
   }
   if (!sheets.length) { console.error(`judges --refs: no pictures or videos in ${refs}`); process.exit(2); }
-  // our page, recorded the same way the references were watched
-  console.log(`recording ${url} (watch-site.mjs, a few minutes)...`);
-  const w = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'watch-site.mjs'), path.join(out, 'ours'), url], { stdio: 'inherit', cwd: ROOT });
-  if (w.status !== 0) { console.error('judges --refs: watch-site.mjs failed; nothing written'); process.exit(1); }
-  const ours = fs.readdirSync(path.join(out, 'ours')).filter((f) => /\.(jpg|png|json)$/.test(f)).map((f) => path.join(out, 'ours', f));
+  // our page, recorded the same way the references were watched: on a laptop and on a phone (1 Dec 2026: Homespread's
+  // loaf and story act ran on laptops only, and on Tzvi's phone nothing moved; no judge had seen a phone)
+  const record = (dir, extra) => {
+    console.log(`recording ${url}${extra.length ? ' as a phone' : ''} (watch-site.mjs, a few minutes)...`);
+    const w = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'watch-site.mjs'), path.join(out, dir), url, ...extra], { stdio: 'inherit', cwd: ROOT });
+    if (w.status !== 0) { console.error('judges --refs: watch-site.mjs failed; nothing written'); process.exit(1); }
+    return fs.readdirSync(path.join(out, dir)).filter((f) => /\.(jpg|png|json)$/.test(f)).map((f) => path.join(out, dir, f));
+  };
+  const ours = record('ours', []), phone = record('phone', ['--phone']);
   const brief = `${JUDGE_BRIEF}${anchorList()}
 
 This round also has the owner's own references: the sites he sent as the standard to reach (one contact sheet per
@@ -325,8 +329,13 @@ ${owner ? `\nThe owner's words about this round, his own:\n${owner.trim()}\n` : 
 The references:
 ${sheets.map((s) => `- ${s}`).join('\n')}
 
-Our site (${url}), recorded: the opening, the mouse and the scroll as sheets, and what follows or moves (summary.json):
+Our site (${url}), recorded on a laptop (1280 x 800): the opening, the mouse and the scroll as sheets, and what follows
+or moves (summary.json):
 ${ours.map((s) => `- ${s}`).join('\n')}
+
+The same page on a phone (390 x 844, scrolled a swipe at a time). Score the phone too: add one line after your Judge:
+line, exactly "Phone: layout N, motion N, wow N", and say in a bullet what moves on the laptop but not on the phone.
+${phone.map((s) => `- ${s}`).join('\n')}
 `;
   fs.writeFileSync(path.join(out, 'brief.md'), brief);
   for (const k of [1, 2]) fs.writeFileSync(path.join(out, `judge-${k}.md`), `You are judge ${k} of 2. Work alone: you will not see the other judge.\n`
