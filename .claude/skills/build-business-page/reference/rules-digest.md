@@ -28,34 +28,34 @@ Sections (line each starts on; read with that offset):
 - 1164: 3v. Real-website structure, and effects to choose from (Tzvi, 1 Nov 2026)
 - 1176: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
 - 1187: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 1202: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 1214: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 1221: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 1233: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 1244: 3bb. Small touches (Tzvi, 12 Nov 2026)
-- 1256: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
-- 1263: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
-- 1276: 3ae. One part leads into the next (Tzvi, 18 Nov 2026)
-- 1291: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
-- 1302: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
-- 1314: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
-- 1330: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1347: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1448: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1461: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1483: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1505: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1528: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1548: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1555: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1567: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1584: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1598: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1610: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1618: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1651: 5a. Design and story (from rules 5a, 5b and 8)
-- 1681: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1704: 3a. (cont.) Look through it, fix it, then show it
+- 1204: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 1216: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 1223: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 1235: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 1246: 3bb. Small touches (Tzvi, 12 Nov 2026)
+- 1258: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
+- 1265: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
+- 1278: 3ae. One part leads into the next (Tzvi, 18 Nov 2026)
+- 1293: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
+- 1304: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
+- 1316: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
+- 1332: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
+- 1349: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1450: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1463: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1485: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1507: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1530: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1550: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1557: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1569: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1586: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1602: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1614: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1622: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1655: 5a. Design and story (from rules 5a, 5b and 8)
+- 1685: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1708: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1190,8 +1190,10 @@ Full text: reference/full-rules.md section 3w. **Food that looks filmed:** a rea
 (3w.1); one event per shot, 2 to 4 s, and its end stays (3w.2); thick and opaque reads real, clear and glossy
 reads AI (3w.3); light it in words as a food shoot is lit (3w.4) and the background apart from the food (3w.5);
 fast things sharp (3w.6); the camera slow and steady (3w.7); whatever must be in the picture is in the start
-picture (3w.8). **The prompt shape (3w.9):** shot length, lens, camera path, light, the one action and the second
-it lands, texture words, "Do not" lines; start from a proven prompt in docs/prompts/README.md. **Spend on the
+picture (3w.8). **The prompt is a shot spec (3w.9):** every slot of docs/prompts/README.md
+with numbers: positions in percent, every object counted, colours in hex, camera height, angle and lens, light
+direction and time, the crop's traits word for word, for a clip the start and end frames and the second each thing
+happens, then "Do not" lines; start from a proven prompt there. **Spend on the
 pictures, generate the clip once (now 3h.19):** stills made right first, one clip at full quality, simple motion in
 code, a nearly-right clip trimmed not remade, and the brief's "## Clip plan" written before the first clip
 (film-gate refuses without it); two tries at most; two or more clips of an unproven move: one first, checked, then the rest. A refused close-up gets a step back, not new words (3w.11);
@@ -1584,9 +1586,11 @@ first published from that day.
 ## 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
 
 Full text: reference/full-rules.md section 3as. Rules 1 and 2 hold builds first judged from 30 Nov 2026.
-1. With the page plan: CONCEPT.md `## Scroll script`, one `- screen <n>: <what arrives, moves, swaps or hands over>`
-   line per laptop screen of the home page, top to footer; no screen "nothing" or a repeat; handovers say how
-   (flowing ones chosen per site). The grey boxes are built to it (check-concept Scroll).
+1. The page plan is a build spec: CONCEPT.md `## Scroll script`, one `- screen <n>:` line per laptop screen (none
+   "nothing" or a repeat; handovers say how; check-concept Scroll), and behind each section `gen/board/spec-<section>.md`
+   by Fable before its grey box: laptop and phone frames with every position and size, hex colours with contrast,
+   fonts, every motion's timing and easing, the scroll model, arrival and exit, pictures by file, an acceptance list.
+   No adjective without its numbers; built exactly. Example: `docs/specs/boxed-israel-picker.md`.
 2. `- detail: <one small interaction>; on: <place>, <place>, <place>`: one hover, handover, number effect or cursor done
    the same way in three or more places across the pages (check-concept Detail).
 3. Kit option: photo in the name (`.nameslot`); 4. kit option: pixel dissolve (`.pixels[data-pixels]`, `--to`).

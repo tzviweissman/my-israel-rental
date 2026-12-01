@@ -29,41 +29,41 @@ Sections (line each starts on; read with that offset):
 - 1943: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
 - 1994: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
 - 2048: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 2116: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 2181: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 2206: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 2246: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 2477: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
-- 2501: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
-- 2508: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
-- 2525: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2569: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
-- 2607: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2640: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2683: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2761: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 2826: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3269: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3298: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3356: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3390: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3438: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3491: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3503: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3534: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3596: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3625: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3663: 4. What is reported to the owner instead (content gaps)
-- 3672: 5. How to write
-- 3717: 5a. Lessons from the practice pages
-- 3748: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3806: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3820: 6. Playbooks for the most common businesses
-- 3824: 7. Choosing the three options (automatic page builder only)
-- 3828: 8. Photos, video and the tools
-- 4016: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4028: 9. The scroll sections: what the practice pages become
-- 4032: 10. Open decisions (need Tzvi)
+- 2121: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 2186: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 2211: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 2251: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 2482: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
+- 2506: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
+- 2513: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
+- 2530: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
+- 2574: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
+- 2612: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2645: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2688: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2766: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 2831: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3274: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3303: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3361: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3395: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3443: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3496: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3508: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3539: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3601: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3641: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3679: 4. What is reported to the owner instead (content gaps)
+- 3688: 5. How to write
+- 3733: 5a. Lessons from the practice pages
+- 3764: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3822: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3836: 6. Playbooks for the most common businesses
+- 3840: 7. Choosing the three options (automatic page builder only)
+- 3844: 8. Photos, video and the tools
+- 4032: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4044: 9. The scroll sections: what the practice pages become
+- 4048: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2091,10 +2091,15 @@ before paying, frosted or shaded text over film, the phone loop) is not repeated
 8. **Whatever must be in the picture is in the start picture.** Words alone did not stop an extra item.
    Higgsfield's own workflow video removed an extra place setting only with a layout picture. (1 video.)
    This joins "keep its traits" in section 8.
-9. **The prompt shape.** Give the time of each shot, the lens, the camera path and the light. Name the one
-   action and the second it lands, add texture words, and finish with plain "Do not" lines: no particles,
-   glow, smoke or flash, no pieces appearing, no change of count. The template is in the folder README.
-   (3 videos, prompts seen on screen.) Start from the closest proven prompt in `docs/prompts/README.md`
+9. **The prompt is a shot spec** (universal for every paid picture or clip; Tzvi, 1 Dec 2026: "we should do the
+   same thing for higgsfield, a super detailed prompt"). When: writing any prompt for `hf.py`. It fills every slot of
+   `docs/prompts/README.md` with numbers, not adjectives: where each object sits and how big, in percent of the frame;
+   the count of every object; the ground and props with their colours in hex; the camera's height, angle in degrees
+   and lens in mm; the light's direction, time of day and warmth; the item's own traits read from its crop, kept word
+   for word; for a clip, the length, the start frame and the end frame, and a timeline giving the second each thing
+   happens and where the camera is; and plain "Do not" lines (no particles, glow, smoke or flash, no pieces
+   appearing, no change of count, no text). (3 videos, prompts seen on screen; the density of the Pearl Tea spec Tzvi
+   sent on 1 Dec 2026.) Start from the closest proven prompt in `docs/prompts/README.md`
    (Tzvi, 10 Nov 2026), keep the prompt text in the gen script, and add it there once its result is used.
 10. **Spend on the pictures, generate the clip once:** now in 3h.19 (plan, price, end stills, tries).
 11. **A refused close-up gets a step back, not new words.** Macro shots of warm, soft surfaces were refused
@@ -3600,10 +3605,21 @@ and 2 change how a page is planned, so they hold builds first judged from 30 Nov
 are kit options, never defaults (5 to 8 from Jack Roberts, Nate Herk and Apple, `more-styles.md` there; Tzvi, 30 Nov
 2026: "Yes, all four"). Each is on `scrollcraft/starter/kit/test.html`.
 
-1. **The scroll script is written with the page plan** (universal). When: writing the page plan, before the grey-box
-   page is built, and again whenever a section is added, cut or moved. CONCEPT.md has a `## Scroll script` part: one
-   line per laptop screen of the home page, from the first screen to the footer, `- screen <n>: <what arrives, moves,
-   swaps or hands over on that screen>`. No screen is "nothing", "text", "static" or the same as the one before; a long
+1. **The page plan is a build spec, exact enough to build first time** (universal). When: writing the page plan,
+   before the grey-box page is built, and again whenever a section is added, cut or moved. CONCEPT.md has a
+   `## Scroll script` part: one line per laptop screen of the home page, from the first screen to the footer,
+   `- screen <n>: <what arrives, moves, swaps or hands over on that screen>`. Behind each section's lines is its spec,
+   `gen/board/spec-<section>.md`, written by the ideas writer (Fable) from the inspo it names, before that section's
+   grey box: two design frames (laptop 1440x900, phone 390x844) with every element's position and size; colour tokens
+   in hex with the contrast of every word on its ground; fonts and weights; every motion's trigger, delay, duration,
+   easing, from and to; the scroll model (how many screens it holds, what changes per how much scroll, what can be
+   clicked, keys); how it arrives from the section before and leaves into the next; every picture by file and crop,
+   and any new one with its prompt; reduced motion; and an acceptance list of what a person should see. No adjective
+   without the numbers that make it. The builder builds exactly that, and says in the spec where it had to differ.
+   Worked example: `docs/specs/boxed-israel-picker.md` (Boxed Israel's box picker, 1 Dec 2026: written by Fable from
+   Gelato Lab, Crunch Loops and Blendy, built in one pass with two fixes, and the screen judges had called the weakest
+   three rounds running rose from 3.25 to 3.75; Tzvi: "you see how detailed this prompt is can we also do similar
+   detailed prompts to get better results"). No screen is "nothing", "text", "static" or the same as the one before; a long
    section that holds still for more than a screen gets something that changes inside it (a photo that swaps, a
    number that rolls, the next item arriving), or is made shorter. Where one section hands over to the next, the line
    says how (an edge, a flood, a carried object, the camera through, a pixel dissolve; the flow kinds in

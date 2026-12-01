@@ -9,17 +9,23 @@ is in `docs/inspo/videos-2026-11-01/README.md`.
 it came from. A prompt that needed fixes goes in with the fix that made it work. Many briefs say
 "prompt text not kept"; from now on every gen script keeps its prompt in the file, as these do.
 
-## Every prompt fills these slots
+## Every prompt fills these slots, with numbers (rule 3w.9: the prompt is a shot spec)
+
+Every slot is filled, in this order, with measurable words: a percent, a count, a hex colour, a degree, a second.
+An adjective with no number behind it ("cinematic", "premium", "moody") is cut or replaced by what makes it.
 
 | Slot | Example words |
 |---|---|
-| Shot length (video) | "6 s, one continuous shot, no cuts" |
-| Lens and camera | "tiny probe lens", "camera locked", "rises straight up and tilts down in one soft curve" |
-| The item, from its crop | "the same kraft paper bowl", "four clear sealed tubs with the dark label on each lid" |
-| Layout (pictures), in percent | "top third empty", "bowl rim at about 55 percent of the height" |
-| One action, and when | "four pieces leap up, frozen mid-air", "a thin wisp of steam rises from the vent" |
+| Shot length and cuts (video) | "6 s, one continuous shot, no cuts" |
+| Camera: height, angle, lens, path | "straight overhead, 90 degrees down, 50 mm"; "eye level, 15 degrees below the rim, 85 mm"; "camera locked"; "rises straight up and tilts down in one soft curve over 0 to 4 s" |
+| The item, from its crop: every trait | "the same kraft paper bowl", "four clear sealed tubs with the dark label on each lid" |
+| Every object, counted | "four jumbo muffins in brown tulip papers, one clear bottle of iced coffee with a white cap, nothing else" |
+| Layout, in percent of the frame | "box centred, 60 percent of the width"; "top third empty for words"; "bowl rim at 55 percent of the height" |
+| Ground and props, with colours | "flat dusty sky blue surface #89B3C1", "pale Jerusalem limestone, chiselled" |
+| Light: direction, time, warmth | "low warm morning sun from the upper left, 9 am, long soft shadow to the lower right" |
+| Timeline (video): the second each thing happens | "0 s the lid closed; 1.5 s it lifts; 3 s fully open, held to 6 s" |
+| Start and end frame (video) | "starts on start.png exactly; ends as end.png: the box open, seen from above" |
 | Material | "thick, opaque, matte to satin, never glassy", "visible crumbs and pores" |
-| Light | "warm key light from the upper left", "from behind and above", "falling to near black at the corners" |
 | Do not | "no added or removed pieces, no hands, text, sparks, glow, particles or smoke" |
 
 No praise words ("ultra sharp", "perfect", "stunning", "powerful", "real physics"): they describe
