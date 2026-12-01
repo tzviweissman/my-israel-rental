@@ -8,62 +8,62 @@ Sections (line each starts on; read with that offset):
 - 226: 3. (cont.) The sections every page has (Tzvi, 6 Oct 2026)
 - 268: 3a. Look through it, fix it, then show it (Tzvi, 5 Oct 2026)
 - 336: 3b. The category checklist (from the Inspo study)
-- 379: 3c. From the design and persuasion study (Tzvi, 7 Oct 2026)
-- 512: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
-- 629: 0b. The build order, learned from the last builds (Tzvi, 15 Oct 2026)
-- 776: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
-- 833: 3g. From the six design videos (Tzvi, 14 Oct 2026)
-- 1008: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after a video of a fruit-juice site, PULP)
-- 1291: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
-- 1327: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
-- 1442: 3k. A website, not a page (Tzvi, 19 Oct 2026)
-- 1521: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
-- 1553: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
-- 1580: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
-- 1629: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
-- 1666: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
-- 1740: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
-- 1765: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
-- 1797: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
-- 1914: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
-- 1937: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
-- 1988: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
-- 2042: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 2159: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 2224: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 2249: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 2289: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 2521: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
-- 2545: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
-- 2552: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
-- 2569: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2613: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
-- 2651: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2684: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2730: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2809: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 2874: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3314: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3343: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3406: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3440: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3488: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3541: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3553: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3584: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3649: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3678: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3716: 4. What is reported to the owner instead (content gaps)
-- 3725: 5. How to write
-- 3770: 5a. Lessons from the practice pages
-- 3801: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3859: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3873: 6. Playbooks for the most common businesses
-- 3877: 7. Choosing the three options (automatic page builder only)
-- 3881: 8. Photos, video and the tools
-- 4088: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4100: 9. The scroll sections: what the practice pages become
-- 4104: 10. Open decisions (need Tzvi)
+- 378: 3c. From the design and persuasion study (Tzvi, 7 Oct 2026)
+- 496: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
+- 613: 0b. The build order, learned from the last builds (Tzvi, 15 Oct 2026)
+- 753: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
+- 810: 3g. From the six design videos (Tzvi, 14 Oct 2026)
+- 980: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after a video of a fruit-juice site, PULP)
+- 1292: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
+- 1328: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
+- 1443: 3k. A website, not a page (Tzvi, 19 Oct 2026)
+- 1522: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
+- 1554: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
+- 1581: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
+- 1630: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
+- 1667: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
+- 1741: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
+- 1766: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
+- 1803: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
+- 1920: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
+- 1943: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
+- 1994: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
+- 2048: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
+- 2116: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 2181: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 2206: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 2246: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 2477: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
+- 2501: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
+- 2508: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
+- 2525: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
+- 2569: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
+- 2607: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2640: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2683: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2761: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 2826: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3269: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3298: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3356: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3390: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3438: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3491: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3503: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3534: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3596: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3625: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3663: 4. What is reported to the owner instead (content gaps)
+- 3672: 5. How to write
+- 3717: 5a. Lessons from the practice pages
+- 3748: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3806: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3820: 6. Playbooks for the most common businesses
+- 3824: 7. Choosing the three options (automatic page builder only)
+- 3828: 8. Photos, video and the tools
+- 4016: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4028: 9. The scroll sections: what the practice pages become
+- 4032: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -231,7 +231,7 @@ which you can ask them to send, and social proof if they have."
 1. **A dramatic hero.** The first screen is the page's boldest moment: their
    product or setting full-bleed, the headline at display scale, strong
    contrast. Never a small card floating on a quiet picture. It still answers
-   the four questions (what, where, why trust, what next; since 22 Nov 2026 by 3ah.1 and 3v.14), within the limits of
+   the four questions (what, where, why trust, what next; 3ah.1 and 3v.14), within the limits of
    3g.13, and for a film opening 3h.
 2. **A features section.** What they offer, laid out so it can be scanned:
    one item per service or product, each with its price and what is included,
@@ -344,9 +344,8 @@ failed four of the six until it was applied (Tzvi, 6 Oct 2026). Each failure is
 fixed using only the business's own words and facts.
 
 1. **The first screen answers all four questions:** what it is, where, why
-   trust it, what to do next (answered since 22 Nov 2026 by the one statement of 3ah.1 and
-   the three facts of 3v.14). The line under the name says plainly what you
-   get (for food, it names the food and how it arrives, not a slogan). What
+   trust it, what to do next (by the one statement of 3ah.1 and the three facts of 3v.14). The line under the name
+   says plainly what you get (for food, it names the food and how it arrives, not a slogan). What
    the first screen may hold is 3g.13, the single home.
 2. **Proof touches the main button:** the price, the credential (a kosher
    certificate, a licence, years in business) or the rating sits right beside
@@ -397,8 +396,7 @@ code. Each rule names what it prevents.
    and Mobbin and 21st"): the builder picks from what the research found for
    this kind of business and says in one line what was picked and why. No
    options page is put to Tzvi or the owner unless asked for (section 8a).
-   **Every piece is searched fresh for that build, 21st included:** see 3g.17,
-   the single home of that rule.
+   How often it is searched, and what is kept: 3g.17, the single home of that rule; the REFERENCES.md and IDEAS.md checks: 0b.4.
    *Prevents: the page every AI makes from memory, and the flat page with
    nothing that reacts.*
 2. **No AI default look.** Cream ground with a serif headline and one
@@ -459,37 +457,23 @@ code. Each rule names what it prevents.
     sizes and how to cap photos and headlines: 3p.6.
     *Prevents: seeing half a picture and scrolling to find what it is about
     (Michal Yodaiken's 1-to-1 tile was 940px tall).*
-    **A big photo keeps its own shape** (Tzvi, 26 Oct 2026, RS Modest
-    Activewear: "the wow page is too zoomed in so i cant see many details").
-    A photo is never forced into a box of a very different shape: a tall
-    photo of the product in a wide opening showed only a slice of it.
-    **Extend the photo to the screen's shape; never zoom, never frame it**
-    (Tzvi, 27 Oct 2026: "we cant make it fill the screen and not zoom in?",
-    then "you should always do this"). A framed photo with a blurred copy
-    around it read as a grey area, and filling the screen by cropping cut
-    the outfit in half; both were taken back. Done every time a full-screen
-    or large photo has another shape than its box:
-    1. Pad the photo to the box's shape with its own edge colour (the
-       product where it should sit, empty space where the words go), so
-       the generator only has to continue plain wall and floor.
-    2. Ask an image model (nano_banana_2, 2k, the canvas's aspect ratio) to
-       fill only the padded area with more of the same room, no new objects.
-       The outpaint tool is not used: it re-made the whole scene twice
-       (moved the bag, added plants, cut the leggings).
-    3. Paste the original photo back over its own place with a feathered
-       seam (align with SIFT if the model moved it), so the product's pixels
-       never change. Look at the seam at full size.
-    4. One version per screen shape: wide (16:9) and extra wide (21:9; stretching only the plain wall is fine) for
-       laptops, tall (9:16) for phones, chosen with `<picture>`.
-    The steps are one script, `scrollcraft/starter/extend_photo.py` (`pad`,
-    then the fill, then `paste` and `ultra`; it refuses a fill in which the
-    model resized or moved the photo). Done once the first screen is picked
-    (3aj.2), before the real page is built.
-    Worked example: rs-modest-activewear/gen/wide-brief.md. A photo of a
-    real place (the owner's store, a venue) is not extended, since that
-    invents a place that does not exist: it keeps a crop that shows its main
-    thing and is marked `data-crop-ok`. check-fits fails a big photo that
-    shows under 70% of its width or height, the opening's included.
+    **A big photo keeps its own shape; extend it to the screen's shape, never zoom, never frame it** (Tzvi, 26 Oct 2026,
+    RS Modest Activewear: "the wow page is too zoomed in so i cant see many details"; 27 Oct 2026: "we cant make it fill the
+    screen and not zoom in?", then "you should always do this"). **When:** every full-screen or large photo whose shape
+    differs from its box (a tall photo in a wide opening showed only a slice of it; a framed photo with a blurred copy
+    around it read as a grey area; filling by cropping cut the outfit in half; all three were taken back). Four steps, one
+    script (`scrollcraft/starter/extend_photo.py`, its header holds the method; it refuses a fill in which the model
+    resized or moved the photo): pad the photo to the box's shape with its own edge colour (the product where it should
+    sit, empty space where the words go); an image model (nano_banana_2, 2k, the canvas's aspect ratio) fills only the
+    padded area with more of the same room, no new objects (never the outpaint tool: it re-made the whole scene twice);
+    paste the original back over its own place with a feathered seam, so the product's pixels never change, and look at the
+    seam at full size; one version per screen shape, wide (16:9) and extra wide (21:9; stretching only the plain wall is
+    fine) for laptops, tall (9:16) for phones, chosen with `<picture>`. Done once the first screen is picked (3aj.2),
+    before the real page is built, from a shape check made at the first look (0b.2). Worked example:
+    rs-modest-activewear/gen/wide-brief.md. A photo of a real place (the owner's store, a venue) is not extended, since
+    that invents a place that does not exist: it keeps a crop that shows its main thing and is marked `data-crop-ok`.
+    check-fits fails a big photo that shows under 70% of its width or height, the opening's included.
+
 
 **Three more questions for the owner**, asked with the FAQ request
 (section 3, cont.) and only when their page does not already answer them:
@@ -683,19 +667,13 @@ clips only after his yes to the film as stills (3aa.35); one design board a buil
    placeholders, no "coming soon"). Ask only for what is needed, or for what
    would make the page significantly better, such as more photos. When the
    answers arrive, they slot into a page that already passes its checks.
-   **Check the shape of every big photo now, not after the first draft**
-   (Tzvi, 27 Oct 2026, after RS Modest's opening was cropped, then framed,
-   then extended: "make sure we know how to make a page for it the correct
-   way the first time"). For the opening photo and any photo shown
-   full-screen or large, compare its shape to a laptop (16:9) and a phone
-   (9:16). If it differs, note it now and extend it once the first screen is
-   picked (3aj.2), before the real page is built, with
-   `scrollcraft/starter/extend_photo.py` (§3c.12): `pad`, one nano_banana_2
-   fill per shape (price from get_cost, written in the first-look note),
-   `paste`, `ultra`. The three first screens show the photo whole, with grey
-   where it will be extended. The real page is built on the extended pictures
-   from the start, so it never ships zoomed or framed. A
-   photo of a real place is not extended: it keeps a crop and `data-crop-ok`.
+   **Check the shape of every big photo now, not after the first draft** (Tzvi, 27 Oct 2026, after RS Modest's opening was
+   cropped, then framed, then extended: "make sure we know how to make a page for it the correct way the first time").
+   For the opening photo and any photo shown full-screen or large, compare its shape to a laptop (16:9) and a phone (9:16).
+   If it differs, note it now (the three first screens show the photo whole, with grey where it will be extended); the
+   extension is made once the first screen is picked, by 3c.12, with its fill price from get_cost written in the first-look
+   note, so the real page is built on the extended pictures and never ships zoomed or framed.
+
 3. **List every live-site action the build needs and ask for all of them in
    one go**: loading products, turning on delivery, settings. A blocked write
    discovered after a push left the Gift Boutique page showing one ₪10 item.
@@ -704,24 +682,22 @@ clips only after his yes to the film as stills (3aa.35); one design board a buil
    not on his shekel menu card). Flag any mismatch in the first message, and
    load the real menu into their shop with fixed product ids, so the page's
    order form saves each order with a tracking link before it opens WhatsApp.
-4. **Research before building**: one study a build (§3g.17). Both
-   builds first reused the previous page's effects.
+4. **Research before building: one study a build (3g.17), every source before any idea, and ideas that repeat no other
+   site.** When: every new build, before any idea is shown (a message, a sketch) or any credit is spent.
    **Every source before any idea** (Tzvi, 28 Oct 2026, after Bake away's first three opening ideas were
    made and paid for from one saved folder: "did you look through all our inspo sources", then "how can
-   we make sure you never skip them"). Before any idea is shown or any credit spent, the build holds
-   `REFERENCES.md`: one line for every source in `docs/inspo/README.md` and every `docs/inspo` folder
-   (a new source is required at once), plus Inspo, Mobbin (mobbin.com links), 21st (21st.dev links) and
-   what other sites already use (fingerprints), each saying what was taken or why nothing fits.
-   `node scripts/check-references.mjs <build>` checks it; check-concept (so publish and the commit check)
-   runs it; and a Claude Code hook (`scripts/hooks/require-references.mjs`) blocks Higgsfield generation
+   we make sure you never skip them"). The build holds `REFERENCES.md`: one line for every source in
+   `docs/inspo/README.md` and every `docs/inspo` folder (a new source is required at once), plus Inspo, Mobbin
+   (mobbin.com links), 21st (21st.dev links) and what other sites already use (fingerprints), each saying what was taken
+   or why nothing fits. `node scripts/check-references.mjs <build>` checks it; check-concept (so publish and the commit
+   check) runs it; and a Claude Code hook (`scripts/hooks/require-references.mjs`) blocks Higgsfield generation
    for the build being worked on until it passes. Sites published before this rule are not asked for one.
    Worked example: `scrollcraft/builds/bake-away/REFERENCES.md`.
    **The ideas themselves come from the reading, and repeat no other site** (Tzvi, 29 Oct 2026, on Krysp's
    first four openings: "all your food wow moments are too similar ... did you look at our inspo sources",
-   then "make sure that you dont keep skipping looking through the inspo sources"). REFERENCES.md passed,
-   but a helper had written it and the ideas came from three of its pictures; two were the same kind of
-   event as earlier sites (pieces filling the board, crumbs dropping onto it). So before any idea is shown
-   (a message, a sketch) or any credit spent, the build holds `IDEAS.md`: at least three ideas, one headed
+   then "make sure that you dont keep skipping looking through the inspo sources"). REFERENCES.md passed, but the
+   ideas came from three of its pictures and two were the same kind of event as earlier sites (pieces filling the
+   board, crumbs dropping onto it). So the build holds `IDEAS.md`: at least three ideas, one headed
    "Own", each with `- motion:` (the kind of event, then what happens), `- sources:` (two or more saved
    pictures from two or more saved sources, each opened by the builder and each named in REFERENCES.md)
    and `- steps:` (numbered). `node scripts/check-ideas.mjs <build>` fails an idea whose kind
@@ -733,6 +709,7 @@ clips only after his yes to the film as stills (3aa.35); one design board a buil
    generation and any sketch widget titled as ideas, openings, concepts or films until it passes. A helper
    may read the sources too, but the builder opens every picture an idea cites. Worked example:
    `scrollcraft/builds/krysp/IDEAS.md` (round 1 fails on four counts, round 2 passes).
+
 5. **Plan the phone frame before generating.** A clip made at 16:9 had to be
    re-cropped three times for phones (the box drifted off centre; the arch
    came out tiny). Generate with the subject centred and a margin, and
@@ -930,32 +907,27 @@ make their sites so beautiful: the imagery first, and almost nothing else.
     gate are in 3n (the wow gate), the single home. The film that delivers it
     is 3h.
 
-17. **Every page's effects are its own, found fresh on Mobbin and 21st**
-    (Tzvi, 15 Oct 2026: "make sure you are always making unique effects from
+17. **Every page's effects are its own, found on Mobbin and 21st: one study a build** (Tzvi, 15 Oct 2026: "make sure you are always making unique effects from
     mobbin and 21st dev", after Michal Balloons was started with the Gift
-    Boutique's gold-filling rows and no research). Before any section or
-    effect is built: the searches are run once a build (below); pick from what they return and name the source in the
+    Boutique's gold-filling rows and no research; since 22 Nov 2026 one study a build, Tzvi: merge the repeats, drop
+    what is unnecessary). **This is the single home of the fresh-search rule;** 3c.1, 3e.24, 0b.4 and 8a point here.
+    **When:** before any section or effect is built. The searches are run once, in the study phase, and written in
+    REFERENCES.md (0b.4 holds the checks); pick from what they return and name the source in the
     build's CONCEPT.md (3q) and in the reply ("What we make: after Fiverr's services
     list, Mobbin"). 21st is searched for sections and for the details that make a
     page feel finished: the button's hover and press, an arrow that moves, a tile
-    that lifts, how a price is set (Tzvi, 7 Oct 2026). Never reuse an effect from the last two pages built; the
-    FINGERPRINTS file lists what each page used and a new page is checked
-    against it before anyone sees it. The effects library is a shelf of
-    tested extras, never the starting point.
-    **One study a build, since 22 Nov 2026** (Tzvi: merge the repeats, drop what
-    is unnecessary). The searches are run once, in the study phase, and written
-    in REFERENCES.md. A fresh search of its own is kept for three pieces only:
+    that lifts, how a price is set (Tzvi, 7 Oct 2026). A fresh search of its own is kept for three pieces only:
     the first screen, the showpiece (3ah.5) and the product card. Every other
     piece (a button, an arrow, a list effect) comes from the starter's kit or
-    the effects library, its source named on CONCEPT.md's `## Effects` line, and
-    check-fingerprints still refuses a set too like another site's. Rejected:
+    the effects library, its source named on CONCEPT.md's `## Effects` line (a new search, naming the site or
+    component, or the library). Never reuse an effect from the last two pages built; the FINGERPRINTS file lists what
+    each page used, a new page is checked against it before anyone sees it, and check-fingerprints refuses a set too
+    like another site's. The effects library is a shelf of tested extras, never the starting point. Rejected:
     a search for every piece (dozens a build; Inspo's own budget is one
-    recommend, one or two searches and three to five screens).
-    The note says, for each pick, where it
-    came from: a new search (name the site or component) or the library. An
+    recommend, one or two searches and three to five screens). An
     effect still needs its reason (3c.9): one that says what a control does
-    passes, one that only decorates does not. This is the single home of the
-    fresh-search rule; 3c.1, 3e.24, 0b.4 and 8a point here.
+    passes, one that only decorates does not.
+
 18. **The opening shows what the business offers, before any scroll** (Tzvi, 5 Nov
     2026, on Aaron Dovid's kumzits headline: "people may think theyre on the wrong
     site before they even scroll down"). The wow never replaces this: a stranger
@@ -1099,7 +1071,7 @@ out to the jar, with a new line of huge words over each scene.
 11. **Light it bright from the start, then measure, unless the site's look is dark** (Tzvi, 16 Oct 2026: "at first it was too dark so i dont want similar issues by future builds"; 1 Dec 2026: "dark can be allowed if it's a dark theme; there shouldn't be one look across every site"). **This item is the single home for brightness**: 3h.3, 3h.9 and 3i.1 point here. When it applies, by the site's look (BRAND.md `- look:`), measured on 455 designs in `docs/inspo/motionsites-2026-11-29/motion.tsv` (1 Dec 2026): dark grounds go with the look family, not the business type (dark-studio is dark in 92 of 100, tech-data 24 of 31; quiet-minimal 54 of 55, soft-gradient 51 of 54, warm-editorial 35 of 37 and playful-hand-drawn 26 of 32 are light; food-shop designs lean light 36 to 15).
     - **A site whose look is dark** (dark-studio, tech, a night or glow concept): dark grounds are allowed, a film may fall to near black (3aa.33.5), `brightness.py` does not fail its frames, and the subject is still lit and brighter than everything round it.
     - **Every other look:** the film's ground stays mid-tone or light (golden, cream, sky), prompts ask for bright, warm, soft light with the subject fully lit, never "dark", "black" or "moody" as the default. Check every film and set of generated stills with `scripts/brightness.py` before it goes on a page: middle third at least 33, whole frame at least 22, average at least 30 (out of 100); a product dark by nature (acai, chocolate) is lit and set on a lighter ground. Under that, grade up (ffmpeg eq=gamma) or regenerate, then look at it on a phone screen in daylight.
-    - Never one look across all sites. Stills use `check-light-pool.py` (3aa.33); a still approved on a dark look follows the dark bullet. Why: the Brown Box film was prompted for "a rich deep brown-black background" and averaged 19 of 100; the sites that look expensive light the subject itself (Christian Peverelli video, 16 Oct 2026).
+    - Never one look across all sites. Stills use `check-light-pool.py` (3aa.33); the first screen's photo is measured by 3aj.14 and 3aj.17; a still approved on a dark look follows the dark bullet. Why: the Brown Box film was prompted for "a rich deep brown-black background" and averaged 19 of 100; the sites that look expensive light the subject itself (Christian Peverelli video, 16 Oct 2026).
 12. **One look per product, everywhere on the page** (Tzvi, 17 Oct 2026, on
    Chicken Munch: "the chicken types dont look accurate like the poppers for
    example in the full box look different than when choosing each type",
@@ -1205,38 +1177,61 @@ that policy).*
    vanishing in plain sight. The 8 fps watch finds candidates; the normal-
    speed watch decides. Plan with the object list all the same: a plan where
    everything has a route is what keeps a clip from looking off.
-19. **Generate once: plan the clips so the model never has to invent**
-   (Tzvi, 26 Oct 2026, after Noa Levi's drawer took two films and the fruit
-   burst two: "make a rule that will help prevent needing to make many
-   generations from mistakes"). Most bad clips are bad plans, not bad luck:
-   a video model blends its first frame into its last, and whatever has no
-   route between them comes out as a morph. **A better prompt helps a
-   little; the real fix is choosing a story that is physically possible
-   before generating** (Tzvi, 26 Oct 2026). Never answer a failed clip with
-   a reworded prompt alone: first ask which object had no route, and change
-   the story. Before any video is generated:
-   1. **The ends hold the same things.** List the objects in the start
-      frame and in the end frame. Every object in the end frame is in the
-      start frame, or enters past an edge during the clip, and everything
-      in the start frame is still there or leaves past an edge. If one has
-      no route (boxes in the after photo that the before photo does not
-      have), do not prompt around it: split the film at that point with a
-      still made in between, or change the idea.
-   2. **One kind of action per clip** (taking out, or putting in, or
-      pouring; never taking out and putting in and folding in one clip).
-      A second kind of action is a second clip, chained: the end frame of
-      one is the start frame of the next.
-   3. **Stills before video.** Make every in-between still first (price
-      from get_cost, edited from the owner's photo), check each against the
-      object list, and only then spend on video.
-   4. **Write what frame 1, the middle and the last frame show** for each
-      clip in the brief before generating, and judge the 8 fps watch
-      against that, object by object.
-   5. **Two tries per clip at most.** A clip that fails twice means the
-      plan is wrong: bring a new plan to Tzvi instead of a third try.
-   Worked example: scrollcraft/builds/noa-levi-home-styling/gen/tidy-brief-v3.md
-   (the drawer is emptied, then filled boxes go in, in three clips between
-   four stills).
+19. **Generate once: plan the clips so the model never has to invent** (Tzvi, 26 Oct 2026, after Noa Levi's drawer took two
+   films and the fruit burst two: "make a rule that will help prevent needing to make many generations from mistakes";
+   2 Nov 2026: "is there a way to do this cheaper instead of making a ton of versions per build"; 10 Nov 2026: "i want
+   the rules to be made better so we dont have to regenerate from mistakes so many times"; 14 Nov 2026: "it shows the
+   coffee dropping twice and theres no whirlpool"; one home since 1 Dec 2026 for the plan, the price, the end stills
+   and the tries, folding the old 3w.10, 3aa.27 and 3al.1). **When:** every film, before the first paid still or clip.
+   Most bad clips are bad plans, not bad luck: a video model blends its first frame into its last, and whatever has no
+   route between them comes out as a morph. **A better prompt helps a little; the real fix is choosing a story that is
+   physically possible before generating** (3h.18). Never answer a failed clip with a reworded prompt alone: first ask
+   which object had no route, and change the story. Before any video is generated:
+   1. **The ends hold the same things.** List the objects in the start frame and in the end frame. Every object in the
+      end frame is in the start frame, or enters past an edge during the clip, and everything in the start frame is
+      still there or leaves past an edge. If one has no route (boxes in the after photo that the before photo does not
+      have), do not prompt around it: split the film at that point with a still made in between, or change the idea.
+   2. **One kind of action per clip** (taking out, or putting in, or pouring; never taking out and putting in and
+      folding in one clip). A second kind of action is a second clip, chained: the end frame of one is the start frame
+      of the next. What is still moving at a join stops in its own clip (3aa.28).
+   3. **Stills first, the end still first.** Make every in-between still before any video (price from get_cost, edited
+      from the owner's photo), check each against the object list, and retry the start and end stills until both are
+      exactly right; the clip is made from them. Each clip's end still is made first and the start still from it; its
+      prompt names the room the words need ("clear sky above the roof for the headline"); a clip where only light, smoke
+      or steam moves says so ("static locked-off camera, nothing moves except the light"). Every new clip lands on a
+      planned end still (`end`), looked at full size; only a step that may truly end anywhere says why in `end_free`.
+   4. **The clip plan is written before the first clip.** The brief has a "## Clip plan" section, and the film gate
+      refuses any paid clip without it. It writes what frame 1, the middle and the last frame show for each clip, names
+      the start and end stills by file (they must already exist) and answers:
+      - Edges: the stills have no dark border, cut-off object or stray strip at any edge (RBS Cleaning, a thin dark edge
+        became black bars across the glass, remade).
+      - Same item: count, colour, size and words match the real photo at full size (Bake Away's doughnut came out beige
+        and too big; Whipped Cup had two caramel dishes). Fix a still, never a clip.
+      - One change: the stills differ by one physical step with a real path between them (Noa Levi v1 dropped boxes from
+        nowhere, v2 turned the pile into something else; Krysp's bend and snap in one clip came out in one frame).
+      - Price: the get_cost credits per clip, at full quality.
+      - In code: what moves without a clip (push-in, drift, holds, dissolves, the words).
+      - If it is nearly right: what gets trimmed or dissolved from the still instead of a new clip.
+   5. **Make each clip once, at full quality.** Check the price with get_cost first; a cheap draft only where get_cost
+      shows it under a third of the final's price (on 2 Nov 2026 a 5 s MiniMax clip cost 7.5 credits at 480p and 10 at
+      2K, and the final is a new roll that need not match the draft). Simple motion is done in code, free (a crack or
+      line growing, a slow push-in, the background drifting, holds and dissolves); only what must look physically real (a
+      pour, a stretch, a tear) is generated. A small fault is fixed in the edit (trim it, or dissolve in from the still),
+      not by a new clip. Look at every clip at 4 or more frames a second; check-clip runs on it.
+   6. **Each clip did what its step promised.** check-clip measures smoothness, not whether the step happened. Before the
+      next clip is paid for, the last one's final frame is looked at full size and the step gets an `end_seen` line; a
+      step that did not happen is remade, never patched by the next. `clipchain.py make` refuses the next clip without
+      `end` (or `end_free`) and `end_seen`; `make --dry` runs every check and stops before paying.
+   7. **One clip of a new move first** (Tzvi, 23 Nov 2026, "do all 3", after Burnt): when a film needs two or more clips of
+      a move whose prompt is not yet proven in `docs/prompts/README.md` (hands laying pieces, a pour, a new camera path),
+      make one of them, check it at 4+ fps, and only then roll the rest with what it taught. Clips of a proven move, and
+      a film of one clip, are rolled as planned. Burnt's eight hand clips went out at once and all eight had the same
+      fault: 96 credits, where one test clip would have cost 12.
+   8. **Two tries per clip at most.** A clip that fails twice means the plan is wrong: stop and bring a new plan to Tzvi
+      instead of a third try.
+   Checked by LOOK: each clip's end still and its prompt in the brief; a site with no film has none. Worked example:
+   scrollcraft/builds/noa-levi-home-styling/gen/tidy-brief-v3.md (the drawer is emptied, then filled boxes go in, in three
+   clips between four stills).
 20. **Effects, never too much** (Tzvi, 29 Oct 2026: "there shouldnt be two
     scroll affects on one page especially on mobile where people just want to
     see the products and order fast its a bit annoying", then the same day:
@@ -1254,8 +1249,7 @@ that policy).*
     each, or that has more than three (run by check-build and publish-page).
 21. **Every clip is measured, and the brief says how it really happens** (Tzvi, 1 Nov 2026, Krysp: "the bend and
     the snap dont look natural ... is there a way to control the video creation better so we dont keep having these small
-    issues like random crumbs disappearing"). Krysp's chew lay still while cracks crawled over it, broke somewhere else
-    and was apart in one smeared frame, because the bend and the snap shared one clip and nobody had looked at how a chew
+    issues like random crumbs disappearing"). Why: Krysp's bend and snap shared one clip and nobody had looked at how a chew
     really breaks. Three things, before the film goes in:
    1. **How it really happens.** The brief has a "## How it really happens" section written from a real video or saved
       reference of the action (its link or docs/inspo path in the section): what the material does, step by step (a
@@ -1269,12 +1263,19 @@ that policy).*
       frame: a one-frame snap, a smear, a pop), RUSH (the whole picture lurching: the model redrawing the product), BLANK
       (almost nothing on screen), VANISH and APPEAR (on a plain light ground, a crumb that is there and then gone in the
       open, or turns up from nowhere). Then each numbered step of the brief is ticked off against the clip at 8 fps:
-      seen, or not seen. It caught all three faults of Krysp's first film and passed every other clip we have.
-   4. **Places and materials look photographed** (3w.15; Tzvi, 5 Nov 2026, RBS Cleaning: "the scene and the stone look kind of fake"). Before any
-      clip, the generated still is looked at full size beside a real photograph of that place or material. Hills smooth as dunes,
-      model villages, stones in tidy equal rows, flat soft light: a new still. Prompt it as an ordinary unretouched snapshot from a
-      named real place, saying what is really there. The brief's "## Looks real" section names the photograph (link or docs/inspo
-      path); film-gate refuses a paid video without it.
+      seen, or not seen.
+   4. **Places and materials look photographed** (Tzvi, 5 Nov 2026, RBS Cleaning: "the scene and the stone look kind of
+      fake make a more realsitic scene and make sure the rules make this happen in the future"; before and after in
+      `docs/rule-pictures/real-scene-2026-11-05/`; the old 3w.15). Landscapes, views through windows, stone, walls, wood and
+      rooms give themselves away in the same ways: hills smooth as sand dunes, villages like models on a ridge, stones the
+      same size in tidy rows with no gaps or dirt, flat even light, everything soft. Before any clip, look for those in the
+      generated still, at full size and in a crop of its most detailed part, beside a real photograph of that same place or
+      material (the brief names it). Any of them means a new still. Words that worked: an ordinary unretouched snapshot
+      from a named real place, deep focus, what is really there (lichen, dirt, dark gaps, weeds, broken terraces, plain
+      apartment blocks), messy and irregular. Words that made it worse: documentary, f/8, fine detail, which came out
+      painted. A still costs far less than a clip (price from get_cost; on 5 Nov 2026 about a credit against sixteen), and a
+      fake view fixed after the clips means making the clips again. The brief's "## Looks real" section names the
+      photograph (link or docs/inspo path) and what was looked at; film-gate refuses a paid video without it.
 
 22. **A scroll film is real video, tied exactly to the scroll** (Tzvi, 3 and 4 Nov 2026, Krysp: "the motions dont look
     smooth", "it still doesnt look so smooth like the video i sent you", "it keeps freezing", "its not playing in sync
@@ -1780,7 +1781,12 @@ the rest is looked at by someone who did not build it:
    uses it at laptop and phone size against `docs/page-review-checklist.md`
    (consistency, things respond the way they look, every choice under its
    item, photos, the screen, their facts, the one touch). The builder fixes
-   every FAIL and the reviewer looks again.
+   every FAIL and the reviewer looks again. **The reviewer is told what Tzvi already chose** (Tzvi, 23 Nov 2026; the old
+   3aj.13; when the site has his yeses in parts): its brief lists CONCEPT.md's quoted yeses, FEEDBACK.md's done items and
+   the parts every site must keep (three facts, the full footer, the menu, 3v); an item that only repeats one of those is
+   written "PASS (Tzvi chose: ...)" or "PASS (every-site rule: ...)", never FAIL, while a real fault inside a chosen part
+   still fails (Clean Plus's reviewer failed the varied tiles Tzvi had chosen that day). Checked by the review brief in
+   SKILL.md phase 9.
 3. **Only then** is the finished site shown to Tzvi (the board parts come earlier, 3aj.8). A rule Tzvi has to point out twice gets
    a script or a checklist line the same day.
 
@@ -2090,44 +2096,7 @@ before paying, frosted or shaded text over film, the phone loop) is not repeated
    glow, smoke or flash, no pieces appearing, no change of count. The template is in the folder README.
    (3 videos, prompts seen on screen.) Start from the closest proven prompt in `docs/prompts/README.md`
    (Tzvi, 10 Nov 2026), keep the prompt text in the gen script, and add it there once its result is used.
-10. **Spend on the pictures, generate the clip once** (replaced 2 Nov 2026, Tzvi: "is there a way to do this
-    cheaper instead of making a ton of versions per build"). A draft saves little and proves little: on
-    Higgsfield on 2 Nov 2026 a 5 s MiniMax clip cost 7.5 credits at 480p and 10 at 2K (price from get_cost at the
-    time), and the final is a new roll that
-    need not match the draft. So, on every site's film:
-    1. Retry the start and end pictures (price from get_cost) until both are exactly right; the clip is
-       made from them.
-    2. Make each clip once, straight at full quality. Check the price with get_cost first; a cheap draft
-       only where get_cost shows it under a third of the final's price.
-    3. Simple motion is done in code, free: a crack or line growing, a slow push-in, the background
-       drifting, holds and dissolves. Only what must look physically real (a pour, a stretch, a tear) is
-       generated.
-    4. A small fault is fixed in the edit (trim it, or dissolve in from the still), not by a new clip.
-    Look at every clip at 4 or more frames a second; check-clip runs on it. (2 videos; prices 2 Nov 2026.)
-    5. **The clip plan is written before the first clip, not learned from failed ones** (Tzvi, 10 Nov 2026:
-       "i want the rules to be made better so we dont have to regenerate from mistakes so many times").
-       The brief gets a "## Clip plan" section, and the film gate refuses any paid clip without it. For
-       each clip it names the start and end stills by file (they must already exist), and answers, from
-       the causes of every remade clip so far:
-       - Edges: the stills have no dark border, cut-off object or stray strip at any edge (RBS Cleaning,
-         a thin dark edge became black bars across the glass, remade).
-       - Same item: count, colour, size and words match the real photo at full size (Bake Away's
-         doughnut came out beige and too big; Whipped Cup had two caramel dishes; Bun Intended's bun
-         came out paler and flatter from design words). Fix a still, never a clip.
-       - One change: the stills differ by one physical step with a real path between them (Noa Levi v1
-         dropped boxes from nowhere, v2 turned the pile into something else; Krysp's bend and snap in
-         one clip came out in one frame).
-       - Price: the get_cost credits per clip, at full quality.
-       - In code: what moves without a clip (push-in, drift, holds, dissolves, the words).
-       - If it is nearly right: what gets trimmed or dissolved from the still instead of a new clip.
-       A clip that fails twice means the idea is wrong (rule 3h.19): stop and take it back to Tzvi
-       rather than a third roll.
-    6. **One clip of a new move first** (Tzvi, 23 Nov 2026, "do all 3", after Burnt): when a film needs two or
-       more clips of a move whose prompt is not yet proven in `docs/prompts/README.md` (hands laying pieces, a
-       pour, a new camera path), make one of them, check it at 4+ fps, and only then roll the rest with what it
-       taught. Clips of a proven move, and a film of one clip, are rolled as planned. Burnt's eight hand clips went
-       out at once and all eight had the same fault (hands huge, from the camera's side): 96 credits, where one
-       test clip would have cost 12.
+10. **Spend on the pictures, generate the clip once:** now in 3h.19 (plan, price, end stills, tries).
 11. **A refused close-up gets a step back, not new words.** Macro shots of warm, soft surfaces were refused
     as unsafe twice. If a food close-up is refused, move the camera back a little. (1 video.)
 12. **Biting, chewing and tearing are not solved.** None of the seventeen shows a convincing one; the one
@@ -2142,19 +2111,7 @@ before paying, frosted or shaded text over film, the phone loop) is not repeated
 14. **The film's last frame is the next section's picture**, so nothing jumps where the film hands over to
     the page. (3 videos.)
 
-**Places and materials that look photographed** (Tzvi, 5 Nov 2026, RBS Cleaning: "the scene and the stone look kind of fake make a more realsitic scene and make sure the rules make this happen in the future"; before and after in `docs/rule-pictures/real-scene-2026-11-05/`)
-
-15. **A generated place or material is checked like a photograph before any clip is made.** Landscapes, views
-    through windows, stone, walls, wood and rooms give themselves away in the same ways: hills smooth as sand
-    dunes, villages like models on a ridge, stones the same size in tidy rows with no gaps or dirt, flat even
-    light, everything soft. Look for those in the still, at full size, in a crop of the most detailed part,
-    beside a real photograph of that same place or material (the brief names it). Any of them means a new still.
-    Words that worked: an ordinary unretouched snapshot from a named real place, deep focus, what is really
-    there (lichen, dirt, dark gaps, weeds, broken terraces, plain apartment blocks), messy and irregular. Words
-    that made it worse: documentary, f/8, fine detail, which came out painted. A still costs far less than a clip
-    (price from get_cost; on 5 Nov 2026 about a credit against sixteen), and a fake view fixed after the clips means making the clips again. The brief's "## Looks
-    real" section says which real photograph it was compared with and what was looked at; film-gate refuses a
-    paid clip without it.
+15. **A generated place or material is checked like a photograph before any clip is made:** now in 3h.21.4.
 
 ## 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
 
@@ -2370,7 +2327,7 @@ door, sitting down at the bar, looking down at the table, being handed the cup. 
 customer there, in the order it happens: the bell over the door, the smell of coffee shown as steam, the barista's
 hands sliding the glass across, the first sip. Built so it works:
 - One camera, the visitor's eyes, never a cut to a view they could not have (no shot of themselves from outside).
-- Only the business's real place and real things (their photos are the reference for every still, rule 3w.15); their
+- Only the business's real place and real things (their photos are the reference for every still, rule 3h.21.4); their
   people only with the owner's yes, shown from the shoulders down or as hands.
 - The world answers the visitor: on a laptop, a slow look-around as the pointer moves (a few degrees, never a spin), and
   one small thing that reacts (steam that drifts from the pointer, a door that swings); on a phone, the scroll alone.
@@ -2412,12 +2369,12 @@ part where one exists, so it is there without being remembered.
 21. **Look at the start picture before any clip.** The still is looked at edge by edge before it is sent, and nothing the film is about touches or crosses an edge (the grinder's top was cut off, so it never came apart). `start_seen` says what touches each edge; `clipchain.py make` refuses a new clip without it.
 22. **The start picture is the before.** A clip shows its step's action happening, so its start still shows the moment before it (the grinder whole, the glass empty). `start_seen` says what the start shows before the action; `clipchain.py make` refuses a clip whose line does not.
 23. **Nothing under a fall.** When the story goes on downward, the start still has no floor, table or ground line under the falling thing, or the model lands and piles it up; a still prompt for a floating object ends "an endless plain ground, no table, floor, shelf or horizon" unless the plan wants one. Where one slips in, cut the clip before the landing; `clipchain.py make` looks for one for free before every paid clip. **A planned floor is welcome**: the floor of one scene becoming the ceiling of the next (Wix Studio parallax, 12 Nov 2026) is its own step, built in code as layers or as one clip planned from the start, with a `floor_ok` line.
-24. **The phone is planned with the film.** Before any clip, `gen/chain.json` says how phones get the film (tall 9:16 clips, price from get_cost, or the whole width on the ground) and whose choice it was; `clipchain.py make` refuses a chain without a `phone_plan` line. Gremier's phone screens were 60 percent empty only after all clips were paid for.
+24. **The phone is planned with the film:** now in 3aj.28.
 25. **Starter defaults for what reviews kept finding.** A plain link in running text is in the site's ink and
     underlined, never the browser's blue (Aaron, on tan); anything a link jumps to stops clear of the fixed menu bar
     (Aaron's booking steps scrolled under it). Both are in `scrollcraft/starter/site.css`; a build keeps them.
-26. **Phones are always asked before any generation** (Tzvi, 13 Nov 2026). Before the first paid still or clip of a film, ask Tzvi in plain words how phones get it (tall 9:16 clips at their get_cost credits, or the whole width on the ground, free) and write his answer in his own words; never decide it alone. The film brief has `Phones asked: <date>, Tzvi: "<answer>"`; the film gate refuses any paid video without it and `clipchain.py make` refuses a `phone_plan` that does not quote him. Asked in the same message as the motion steps (3h); the one home of the question is 3aj.28.
-27. **Each clip did what its step promised** (Tzvi, 14 Nov 2026: "it shows the coffee dropping twice and theres no whirlpool"). check-clip measures smoothness, not whether the step happened. Before the next clip is paid for, the last one's final frame is looked at full size and the step gets an `end_seen` line; a step that did not happen is remade, never patched by the next. Every new clip lands on a planned end still (`end`), made first and looked at full size; only a step that may truly end anywhere says why in `end_free`. `clipchain.py make` refuses the next clip without these; `make --dry` runs every check and stops before paying.
+26. **Phones are always asked before any generation:** now in 3aj.28.
+27. **Each clip did what its step promised:** now in 3h.19.6.
 28. **What is moving at a join stops in its own clip.** Each new step has a `carries` line: what is still moving in its start picture and by when it stops ("the falling grounds: the last lands by 1 s"), or "nothing"; its prompt says it too; `clipchain.py make` refuses a step without it.
 29. **The first event plays as the page opens** (Tzvi, 14 Nov 2026: "i dont see the beans dropping"). A scroll-led film stands on its first frame until the visitor scrolls, so an opening that starts with something happening plays that much by itself: `kit.opening_slides(intro=<seconds>)`, muted, then the scroll takes over; `intro=0` when the first picture is already a still moment. The starter refuses an opening without `intro`.
 30. **Phones are checked as an iPhone, not only in Chrome** (Tzvi, 14 Nov 2026: "I can't see it on my phone"). The pour
@@ -2432,12 +2389,11 @@ part where one exists, so it is there without being remembered.
 33. **The product is shot like a premium product photograph** (Tzvi, 18 and 19 Nov 2026, Burnt: "i like how in the
     inspo its dark around the wood so it makes it dramatic", "the angle of the wood made it look dramatic and premium
     ... not just a sky view of the board which is very plain", then of the first remake beside its inspo: "compare to
-    the inspo it still looks better"). Every other check passed a flat, evenly lit board seen from straight above. The
-    first remake, with a pool of light and a 35 degree angle, passed a light check that the inspo passed too (middle 87
-    and edges 47, against 92 and 49) and still looked weaker: what the inspo had was how it was shot. Any business
-    whose opening shows a thing (food, a board, a ring, a chair, a bottle; for a service, its result: the clean room,
-    the fixed tap) gets all five, unless the best sites of its own category in our inspo do otherwise and the brief
-    names them:
+    the inspo it still looks better"). **When:** any business whose opening shows a thing (food, a board, a ring, a
+    chair, a bottle; for a service, its result: the clean room, the fixed tap): all five, unless the best sites of its
+    own category in our inspo do otherwise and the brief names them. Why: the first remake passed the light check the
+    inspo passed too (middle 87 and edges 47, against 92 and 49) and still looked weaker; what the inspo had was how it
+    was shot.
     1. **Close, running off the frame.** The camera is near; the product fills most of the width and at least one
        corner or edge runs out of the frame: a corner or edge of the surface or setting it rests on; the hero item
        itself is seen whole (3aa.8, 3aa.21). Never the whole thing floating small in an empty ground, which reads as a
@@ -2456,24 +2412,24 @@ part where one exists, so it is there without being remembered.
     focus and hero, and the still prompt says the same in those words (Burnt: `low-hero` in gen/fire_stills.py, in the Burnt build). Before
     any still is shown, `python scripts/inspo-beside.py <inspo picture> <still>` puts it beside that picture at the same
     height, and a `shot_seen` line in the brief says what was compared on the five points, and also on each object's
-    shape: a prop or tool designed with an idea of its own, never the plain default (20 Nov 2026: Burnt's iron head
-    was a plain square block while the inspo's sweeps into its neck; Tzvi: "it doesn't need to match exactly the
-    inspo just use similar ideas like the fact that it's not a plain square"). Take the idea, never copy the shape. `python
-    scripts/check-light-pool.py <stills> [--soft]` fails a picture whose edges are not darker than its middle (5); it
-    cannot see 1 to 4, which the side-by-side sheet is for. For stills it is also the brightness check: the product
-    itself must read 33 of 100 or more, while a dark ground on purpose passes (19 Nov 2026: brightness.py, made for
-    films, failed Burnt's dark-walnut stills, and lifting the walnut to pass it made this check call them flat). A dark
-    product is fixed by lighting the product, never the ground round it (Burnt's iron: its steel lifted from 23 to 36,
-    the walnut left matched to the board scenes). brightness.py stays the check for clips.
-    **The approved framing is locked** (19 Nov 2026: room for the words was made by shrinking the approved close-up
-    into a wider frame, which put the whole board back in view, the catalogue look 1 bans, and Tzvi: "its not the
-    better angle that we discussed"). Once a still's framing is approved, every still of that scene keeps it: room for
-    the words is made in the words (their size, their place, the dark the shot already has), never by reframing,
-    shrinking or extending the picture. A framing change is a new approval, asked for before any credit.
+    shape: a prop or tool designed with an idea of its own, never the plain default (Tzvi, 20 Nov 2026, on Burnt's plain
+    square iron head: "it doesn't need to match exactly the inspo just use similar ideas like the fact that it's not a
+    plain square"). Take the idea, never copy the shape. `python scripts/check-light-pool.py <stills> [--soft]` fails a
+    picture whose edges are not darker than its middle (5); it cannot see 1 to 4, which the side-by-side sheet is for.
+    For stills it is also the brightness check (3h.11 is the home of brightness): the product itself must read 33 of
+    100 or more, while a dark ground on purpose passes; brightness.py stays the check for clips (19 Nov 2026: it failed
+    Burnt's dark-walnut stills, and lifting the walnut to pass it made this check call them flat). A dark product is
+    fixed by lighting the product, never the ground round it (Burnt's iron: its steel lifted from 23 to 36).
+    **The approved framing is locked** (Tzvi, 19 Nov 2026, after room for the words was made by shrinking the approved
+    close-up into a wider frame, which put the whole board back in view, the catalogue look 1 bans: "its not the better
+    angle that we discussed"). Once a still's framing is approved, every still of that scene keeps it: room for the words
+    is made in the words (their size, their place, the dark the shot already has), never by reframing, shrinking or
+    extending the picture. A framing change is a new approval, asked for before any credit.
     **The hero fills its frame, or gets its own** (20 Nov 2026: Burnt's iron, a tenth of the approved wide frame, could
     not look as premium as the inspo's, which fills it). The hero object fills at least a third of its frame. Where the
     approved wide frame keeps it smaller, a step whose hero is the product gets a close shot of it as a frame of its
     own beside the wide one, planned in the brief as two frames (a `close` and a `wide`), never one compromise frame.
+
 34. **Real and premium up close** (Tzvi, 20 Nov 2026: "their iron looks better, more real and more premium";
     Burnt's iron beside docs/inspo/pinterest-burnt-2026-11-18/iron-lifted-beside-its-mark-walnut-wisp.jpg,
     gen/fire/iron-close-vs-inspo.jpg, in the Burnt build). Every hero object, in any still, ad or film, is made to these six:
@@ -2684,18 +2640,16 @@ The owner's note (2) is optional and not asked for: used only when the owner off
 ## 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
 
 Tzvi: "compare her site to our inspo or look on awwwards.com or pinterest.com to compare and see why ours doesnt look
-as good", then "add to rules or edit rules so it comes out great the first time". Cakes by Tova had passed every check
-(68 of 68) and the review, yet beside bakery sites from Pinterest, Awwwards and Inspo
-(`docs/inspo/compare-2026-11-19/compare.jpg`) it lost on five things, and none of our rules or checks had looked for
-them. The fixes, made on her site the same day, are the rule. Not asked of a site published before 19 Nov 2026.
+as good", then "add to rules or edit rules so it comes out great the first time". Cakes by Tova passed 68 of 68 checks
+yet beside bakery sites from Pinterest, Awwwards and Inspo (`docs/inspo/compare-2026-11-19/compare.jpg`) it lost on five
+things nothing had looked for; the fixes are the rule. Not asked of a site published before 19 Nov 2026.
 
 1. **Product photos look photographed for a shop.** One plain ground, one soft light, nothing round the product: no foil
    tray edge, counter, fridge, hand, plastic wrap or phone flash. An owner's phone photo that is not like that is re-lit
    before it goes on the page (`scrollcraft/starter/relight_photo.py`: same pieces, same angle, plain ground, soft
    daylight; one API picture each, price read with get_cost first), every result checked piece by piece beside the
    owner's photo (`scripts/product-match-sheet.py`, the 9 Nov rule) and the original kept if anything changed. All of a
-   site's photos are re-lit to the same ground and light, so they read as one shoot. Tova's 24 photos, 19 Nov 2026:
-   price from get_cost (about 1 credit each that day). LOOK, on the photo sheet.
+   site's photos are re-lit to the same ground and light, so they read as one shoot. LOOK, on the photo sheet.
    **Decided when the photos are first looked at, paid for once the first screen is picked** (20 and 22 Nov 2026): re-lit phone photos still scored 3 of 5 for photos with two
    judges, and every redesign round of Cakes by Tova stopped at 3.5 overall because of them. So at the first look each photo is
    marked one of three: shop-ready, re-light, or styled shot. "Styled shot" means the photo cannot reach a 5 even re-lit
@@ -2723,15 +2677,13 @@ them. The fixes, made on her site the same day, are the rule. Not asked of a sit
    `compare.jpg` in the build folder (`node scripts/compare-sheet.mjs <build> <picture 1> <picture 2>`), and
    REFERENCES.md gets a `## Compared` part: each difference that makes ours look worse, and what was changed. The
    reviewer reads both. At least one of the two is a live, shipped site of the category, named by its address
-   (Tzvi, 20 Nov 2026): the two Pinterest bakery designs were concept mockups, studio-shot and never built, and when
-   judged beside real award winners they scored 4 and 3.5, below Sonoma Bakery's 4.5, after three rounds spent chasing
-   them. Checked by `scripts/check-compared.mjs <build>` (LIVE).
+   (Tzvi, 20 Nov 2026: the two Pinterest bakery designs were concept mockups, never built, and beside real award winners
+   scored 4 and 3.5, under Sonoma Bakery's 4.5). Checked by `scripts/check-compared.mjs <build>` (LIVE).
 
 ## 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 
-Cakes by Tova met every rule through 3ag, passed 70 checks and five reviews, and a judge that had not built her put her
-beside the two Pinterest bakery designs and the Awwwards bakery sites of 3ag (`docs/inspo/compare-2026-11-19`) and gave
-her 3 of 5: photos 3, layout 3, type 3.5, colour 3.5, opening 3, shop 2.5. Tzvi did not want a loop of building,
+Cakes by Tova passed 70 checks and five reviews, and a judge that had not built her put her beside the best bakery
+sites of 3ag and gave her 3 of 5 (photos 3, layout 3, opening 3, shop 2.5). Tzvi did not want a loop of building,
 comparing and rebuilding: what a 5 has is planned before the build and checked while it is built. Each rule below is
 one of the judge's reasons. Not asked of a site published before 20 Nov 2026.
 
@@ -2740,7 +2692,7 @@ one of the judge's reasons. Not asked of a site published before 20 Nov 2026.
    kinds of offer names them in the line directly under it, in the customer's words ("Challah, Chanukah doughnuts and
    gifts from abroad, baked to order by Tova in Jerusalem"); `<meta name="offers">` uses the same words, and 3g.18's
    check reads the headline and that line together (Tzvi, 21 Nov 2026, "its way better", after the Cake Truffle
-   mock-up; until then the offers had to be in the headline itself, which made it read as a menu, not a moment). Never a stack of big tray names, tabs or lines beside it:
+   mock-up). Never a stack of big tray names, tabs or lines beside it:
    Tova's had her headline plus "Weekly bakes", "Chanukah treats" and "Gifts from abroad" in big type, which read as a
    flyer. The headline keeps the scale's biggest size (`--t5`) on every laptop, short ones included, and its button is
    large (56 px tall, `--t1` words): the second judge (3.5 of 5) found Tova's shrunk to `--t4` on an 800 px screen with a
@@ -2877,6 +2829,12 @@ These come from three videos: Tae Online HD on the Claude design skill, Mansel S
 Create With AI testing six design skills. The notes and frames are in `docs/inspo/videos-2026-11-22/`. None of these
 is asked of a site published before 22 Nov 2026.
 
+**The judging ladder: the one place the order is written** (Tzvi, 1 Dec 2026: "Improvements should be replacing rules"). Judging happens at four rungs, cheapest first; each rung says what is judged, by whom, with what pictures and what it must reach, and 3aj.4 is the home of how every judge scores (areas, anchors, flow sheets, fresh pictures, `Remember:`, calibration).
+- **1. Ideas on paper** (phase 4, 3aj.22; a merged idea is scored beside its parents there; the references are scored blind first, 3aj.26). Judged: IDEAS.md's strongest three as a coded layout sketch with their motion steps. By: one fresh Sonnet judge. Pictures: the sketches and the two top sites. Must reach: 4 on paper, or the idea is changed or replaced before it is built; the references' blind median wow is the target for rung 2.
+- **2. First screens and the page plan** (phases 4 and 5, 3aj.10 with its showpiece and structure-notes parts; 3aj.33 with 3aj.35 for the page plan on paper; 3ar.1 first). Judged: the three first screens (3aj.20, 3aj.21) and the grey-box page, with the owner's real photos. By: two fresh judges given `judges.mjs --brief`. Pictures: the screens beside the two top sites, the playbook's lessons, a start, midpoint and end picture of each moment. Must reach: 4 with no area under 3.5, structure notes fixed on the grey boxes; when they split or stop moving, Tzvi decides (3aj.24).
+- **3. The board** (3aj.8, with 3aj.34 and 3ar.3). Judged: nothing new; Tzvi picks. He sees each option's judged scores, the judges' wants and the ceiling (photo share, whether a film is needed to reach 4), and says yes four times.
+- **4. The built site** (phase 9, 3aj.4; 3aj.30 for a changed screen; 3ar.2 for the plan lines; 3r.2 for the independent review). Judged: the page as it is, every half screen at laptop and phone size, beside compare.jpg (3ag.6). By: two fresh judges, a third when they differ by more than 1 on an area. Must reach: 4 with no area under 3.5 after the calibration; two rounds at the same rating under 4 and Tzvi is asked before a third (3aj.24). A section every judge scored 4 goes into the library (3at.2).
+
 1. **Every reference says what to take and what to skip.** In REFERENCES.md, the line for each picture an idea cites
    carries `Take:` (what this site uses from it) and `Skip:` (what it leaves out), within that line or the two under
    it. An example: "Take: photos float round the edges, the headline in the middle. Skip: the yellow and their font."
@@ -2986,7 +2944,7 @@ is asked of a site published before 22 Nov 2026.
    - Four parts, filled in order: A the references with their `Take:` and `Skip:` lines and the `- avoids:` list;
      B the three first screens (2); C the home page in grey boxes with real words and prices, and the film as a
      sketch sheet (3h.6) with its scroll timeline (3ak.2) and the start, midpoint and end picture of each
-     scroll-tied effect (3al.5); D the film as stills (3aa.35), each clip's end still made first (3al.1).
+     scroll-tied effect (3al.5); D the film as stills (3aa.35), each clip's end still made first (3h.19.3).
    - Tzvi says yes four times: to the first screen (B, quoted on `- first screens:`), to the page plan and the
      sketch row (C, quoted on `- page plan:` and in the film brief), to the film as stills (D, `beats_seen`), and
      to the finished site before it is published. A site with no film has no D and three yeses.
@@ -3003,16 +2961,28 @@ is asked of a site published before 22 Nov 2026.
    puts the folder back (in check-build). Applies to sites first published after this rule; older sites drift from
    the starter and are spared.
 
-10. **The mock-ups are judged before Tzvi sees them, and before anything is built** (Tzvi, 23 Nov 2026: "is there a way to make it a 4-5 the first time without needing to redo it several times", then "Yes add all 4").
+10. **The mock-ups are judged before Tzvi sees them, and before anything is built** (Tzvi, 23 Nov 2026: "is there a way to make it a 4-5 the first time without needing to redo it several times", then "Yes add all 4"; 26 Nov 2026 "do all 4"; one home for the mock-up judging, folding the old 3aj.12 and 3aj.16).
    - When: the three first screens (2) and the grey-box page (8, part C), on every site started after this rule.
    - Each is scored by two fresh judges given `node scripts/judges.mjs --brief`, beside the two top sites, exactly as
      the finished site is (4). A first screen or page plan under 4 is fixed or replaced before Tzvi sees it.
    - `gen/board/judged.md` holds one `## <what was judged, date>` heading per judging with its `Judge N:` lines and
      `Rating: N/5`. The newest judging must rate 4 or more with no area under 3.5 (`node scripts/judges.mjs
      <build>/gen/board/judged.md`).
+   - **The showpiece is full size in the mock-up** (the old 3aj.12): on the grey-box page and every judging of it, the
+     `- showpiece:` moment is drawn at its final size and place, with its motion described, never a small placeholder,
+     and the judges are told which part is the showpiece, so they score it at its real strength. Checked by eye at the
+     page-plan judging.
+   - **Structure notes are fixed on the grey boxes, not after the build** (the old 3aj.16; phase 5, before Tzvi's yes 2):
+     every note about a section's structure (two things fighting for the eye, small or alike cards, an empty area, a
+     hard cut between sections, a showpiece too small) is fixed in the grey-box page and judged again; only notes on
+     finish (colour, light, type size) may wait for the real pictures. gen/board/judged.md lists each structure note
+     with how it was fixed (`- fixed: <note>: <change>`); checked by eye at the page-plan judging.
    - Why: Clean Plus was built from a preview nobody judged, scored 3.43, and the judges named the dim opening the
-     preview already showed; the fix then cost a rebuild and a full re-check instead of minutes of plain HTML.
+     preview already showed; its Jerusalem map, the idea every judge remembered, began as a small line and reached full
+     size only after two judgings, and its two boxes in the opening, small option cards and hard navy-to-white cut came
+     back in five built rounds.
    - Checked by `scripts/check-concept.mjs` (Judged).
+
 
 11. **A picture with words on it is planned around where the words sit** (Tzvi, 23 Nov 2026: "is there a way to make it a 4-5 the first time without needing to redo it several times", then "Yes add all 4").
    - When: a generated, re-lit or extended picture that words sit on or overlap (an opening, a band, a card).
@@ -3024,36 +2994,23 @@ is asked of a site published before 22 Nov 2026.
    - Checked by `scripts/check-concept.mjs`: CONCEPT.md's `- words on pictures:` line names, for each such picture,
      where the words sit and on what.
 
-12. **The showpiece is full size in the mock-up** (Tzvi, 23 Nov 2026: "is there a way to make it a 4-5 the first time without needing to redo it several times", then "Yes add all 4").
-   - When: the grey-box page (8, part C) and every judging of it.
-   - The `- showpiece:` moment is drawn at its final size and place, with its motion described, never a small
-     placeholder, so the judges score it at its real strength.
-   - Why: Clean Plus's Jerusalem map was the idea every judge remembered, but it began as a small line in the close
-     band and reached full size only after two judgings.
-   - Checked by eye at the page-plan judging; the judges are told which part is the showpiece.
+12. **The showpiece is full size in the mock-up:** now in 3aj.10.
 
-13. **The reviewer is told what Tzvi already chose** (Tzvi, 23 Nov 2026: "is there a way to make it a 4-5 the first time without needing to redo it several times", then "Yes add all 4").
-   - When: the independent review (3r.2) of a site Tzvi has said yes to in parts.
-   - The reviewer's brief lists CONCEPT.md's quoted yeses, FEEDBACK.md's done items and the parts every site must
-     keep (three facts, the full footer, the menu, 3v). An item that only repeats one of those is written
-     "PASS (Tzvi chose: ...)" or "PASS (every-site rule: ...)", never FAIL; a real fault inside a chosen part still fails.
-   - Why: Clean Plus's reviewer failed the varied tiles Tzvi had chosen that day and the three facts and full footer
-     every site must have, which would have undone his choice or broken the rules.
-   - Checked by the review brief in SKILL.md phase 9.
+13. **The reviewer is told what Tzvi already chose:** now in 3r.2.
 
-14. **The first screen's photo is as bright as the references' before it is picked** (Tzvi, 26 Nov 2026: "not only faster and right the first time but how we can make features the site has better or how builds can produce better more beautiful unique website designs", then "do all 4").
+14. **The first screen's photo is as bright as the references' before it is picked** (Tzvi, 26 Nov 2026: "not only faster and right the first time but how we can make features the site has better or how builds can produce better more beautiful unique website designs", then "do all 4"; a measured sub-check of 3h.11, the home of brightness).
    - When: phase 4, each of the three first screens with a photo, before the board goes to Tzvi; a cleaning service,
      bakery, clinic or other bright brand always; a dark, dramatic brand (grill, bar) measures with its own aim.
    - Run `python scripts/check-light-pool.py <the screen's photo> [--soft]` and the same on the two top sites'
      first-screen pictures (`gen/compare/`). A photo whose product mean is more than 8 under the references' is
      re-lit or replaced before the board, or shown on the board with both numbers, so Tzvi picks knowing.
-   - Why: Clean Plus's chosen room was a golden-hour photo in browns; nine rounds of code (shades, panels, filters)
-     never lifted "light" above 3, and all three judges finally named the photo itself as dim and muddy.
+   - Why: Clean Plus's chosen room was a golden-hour photo in browns; nine rounds of code never lifted "light" above 3,
+     and all three judges finally named the photo itself as dim and muddy.
    - And again on the finished screen (Tzvi, 27 Nov 2026: "Do 1 and 2"): once the words, their shade or panel and the board sit on the photo,
      `node scripts/check-screen-light.mjs <url> <reference 1> <reference 2>` measures the settled first screen's
-     brightness and depth (the spread of light and shadow) beside the references'. DIM or FLAT is fixed before judging:
-     Clean Plus's daylight room passed alone, then a white wash under the headline made the screen "washed out and flat"
-     (depth 15 against the references' 29 and 31) and light stayed at 3. The `- light:` line gives both measurements.
+     brightness and depth (the spread of light and shadow) beside the references'. DIM or FLAT is fixed before judging
+     (Clean Plus's room passed alone, then a white wash under the headline made it "washed out and flat": depth 15 against
+     the references' 29 and 31). The `- light:` line gives both measurements.
    - Checked by `scripts/check-concept.mjs` (Light): CONCEPT.md's `- light:` line gives each first screen's measured
      product mean beside the references'.
 
@@ -3067,17 +3024,9 @@ is asked of a site published before 22 Nov 2026.
    - Checked by `scripts/check-concept.mjs` (Thread): CONCEPT.md's `- thread:` line names the idea and at least two
      places it returns.
 
-16. **The judges' structure notes are fixed on the grey-box page, not after the build** (Tzvi, 26 Nov 2026: "not only faster and right the first time but how we can make features the site has better or how builds can produce better more beautiful unique website designs", then "do all 4").
-   - When: the page-plan judging of 3aj.10 (phase 5), before Tzvi's yes 2.
-   - Every note about a section's structure (two things fighting for the eye, small or alike cards, an empty area,
-     a hard cut between sections, a showpiece too small) is fixed in the grey-box page and judged again; only notes
-     on finish (colour, light, type size) may wait for the real pictures. gen/board/judged.md lists each structure
-     note with how it was fixed (`- fixed: <note>: <change>`).
-   - Why: Clean Plus's two boxes in the opening, small option cards and hard navy-to-white cut came back in five built
-     rounds; each was a structure change that costs minutes in grey boxes and hours in the finished site.
-   - Checked by eye at the page-plan judging; the `- fixed:` lines in gen/board/judged.md.
+16. **The judges' structure notes are fixed on the grey-box page, not after the build:** now in 3aj.10.
 
-17. **The first screen's photo is checked for a direction of light before the board** (Tzvi, 27 Nov 2026: "Do all 4", on Boxed Israel's lessons).
+17. **The first screen's photo is checked for a direction of light before the board, and a flat one is re-lit once** (Tzvi, 27 Nov 2026: "Do all 4", on Boxed Israel's lessons; a measured sub-check of 3h.11; folds the old 3aj.19).
    - When: phase 4, each first screen whose photo is a product on a plain ground (check-light-pool prints a ground
      spread only where a quarter or more of the picture is that ground; a scene has none). It sits beside 3aj.14:
      3aj.14 asks whether the photo is as bright as the references', this asks whether its light comes from
@@ -3088,32 +3037,25 @@ is asked of a site published before 22 Nov 2026.
      the board, or planned for phase 6 when the pick decides which photo) or "kept even: <why>" (a flat colour-block
      studio look chosen on purpose, as Milk Bar's pie on red, which measures 1.0). Never a failure: a deliberate flat
      look the owner or Tzvi chose is not a defect.
-   - Why: Boxed Israel's overhead box on its blue measured 63, level with Levain (68) and Milk Bar (62), so 3aj.14 passed; both judges still called it flat in two rounds, and two rounds of code could not answer it.
+   - **One shared photo upgrade before the board** (Tzvi, 27 Nov 2026: "Do all 4 and rebuild the three screens", after
+     Boxed Israel's three first screens stopped at wow 3.5). When the owner's main product photo is in every first screen
+     and is flat (EVEN, or a record shot with no light of its own), it is re-lit (or one styled shot made from it)
+     through `scripts/hf.py`, the price read from the API first, at most a few credits, checked piece by piece beside
+     the original (`scripts/product-match-sheet.py`), and the same upgraded photo goes into all three screens; a set of
+     photos shot the same way (one box, several fillings) is re-lit together with one prompt so they still match. It is
+     spent whichever screen Tzvi picks, so it is never money on a rejected option; every other paid picture waits for
+     his pick (3aj.2, 3aj.8). Checked by: CONCEPT.md's `- light:` line names the re-lit file; docs/higgsfield-log.jsonl has
+     the request.
+   - Why: Boxed Israel's overhead box on its blue measured 63, level with Levain (68) and Milk Bar (62), so 3aj.14
+     passed; both judges still called it flat in two rounds ("a documentation photo" beside Levain's and Milk Bar's lit
+     food), and two rounds of code lifted light only from 2.5 to 3.
    - Checked by `scripts/check-concept.mjs` (Light): on a new site the `- light:` line carries the spreads, and an
      EVEN screen's "re-lit" or "kept even:".
 
-18. **A fix to one screen is chosen from versions judged side by side** (Tzvi, 27 Nov 2026: "Do 1 and 2").
-   - When: any change to the first screen, or to a section the judges marked under 3.5, once the site is built (and
-     the three first screens of 3aj.2 before it is).
-   - Build two or three versions of that screen (its own pages gen/board/v-a.html..., or `?v=b` read by the page),
-     each with everything that sits on it, and `node scripts/variants-sheet.mjs <out.jpg> <url A> <url B> [url C]`.
-     Two fresh judges rank them with `node scripts/judges.mjs --brief-variants`; the best goes in, taking what the
-     others did better. One change at a time, judged after each, is not used.
-   - Why: Clean Plus changed one thing a round for nine rounds; the daylight photo was undone by a white wash chosen
-     without being judged beside a darker panel or a quiet part of the photo.
-   - Checked by `gen/board/judged.md`: a "## Versions <screen>, <date>" heading with each version's line and "Best:".
 
-19. **One shared photo upgrade before the board** (Tzvi, 27 Nov 2026: "Do all 4 and rebuild the three screens", after Boxed Israel's three first screens stopped at wow 3.5).
-   - When: phase 4, when the owner's main product photo is in every first screen and is flat (EVEN under 3aj.17, or a
-     record shot with no light of its own). It sits beside 3aj.2 and 3aj.8, which keep every other paid picture until
-     after Tzvi's pick: this one is spent whichever screen he picks, so it is never money on a rejected option.
-   - The photo is re-lit (or one styled shot made from it) through `scripts/hf.py`, the price read from the API first,
-     at most a few credits, checked piece by piece beside the original (`scripts/product-match-sheet.py`), and the same
-     upgraded photo goes into all three screens. A set of photos shot the same way (one box, several fillings) is
-     re-lit together with one prompt so they still match.
-   - Why: every judge in both rounds called Boxed Israel's overhead box "a documentation photo" beside Levain's and
-     Milk Bar's lit food; two rounds of code lifted light from 2.5 to 3 and no further.
-   - Checked by: CONCEPT.md's `- light:` line names the re-lit file; docs/higgsfield-log.jsonl has the request.
+18. **A fix to one screen is chosen from versions judged side by side:** now in 3aj.30.
+
+19. **One shared photo upgrade before the board:** now in 3aj.17.
 
 20. **The three first screens are three real choices** (Tzvi, 27 Nov 2026: "Do all 4 and rebuild the three screens", after Boxed Israel's three first screens stopped at wow 3.5).
    - When: phase 4, every new site's three first screens.
@@ -3128,7 +3070,7 @@ is asked of a site published before 22 Nov 2026.
 21. **A judged first screen shows its event, never a stand-in** (Tzvi, 27 Nov 2026: "Do all 4 and rebuild the three screens", after Boxed Israel's three first screens stopped at wow 3.5).
    - When: phase 4, before any judge or Tzvi sees the three screens.
    - A screen whose event is a clip still to be made shows a still of its key frame (the moment the clip lands on, made
-     with the shared upgrade of 3aj.19 or one generated still, priced first), never a grey box with a caption. A code
+     with the shared upgrade of 3aj.17 or one generated still, priced first), never a grey box with a caption. A code
      event is built as it will run (a box that slides out and the next that slides in, not a hard cut).
    - Why: Boxed Israel's doorstep screen, the strongest idea, was judged from a grey box and a sentence.
    - Checked by `node scripts/check-three-apart.mjs <build>` (PLACEHOLDER).
@@ -3142,6 +3084,11 @@ is asked of a site published before 22 Nov 2026.
      `## Ideas on paper` part, before anything is built (27 Nov 2026: on Boxed Israel the paper scores came within half
      a point of the built ones, so paper is the cheap place to find the ceiling).
      gen/board/judged.md holds it under a `## Ideas on paper, <date>` heading with one `Judge:` line per idea.
+   - **A combination is scored beside its parents** (Tzvi, 28 Nov 2026: "do all 4"; the old 3aj.27): when two or more
+     first screens are merged into one (the judges often suggest it), the sketch of the mix and the built parents go to
+     one fresh judge together, and the mix is built only when it scores above its best parent (Boxed Israel's D, A's
+     seam with C's doorstep, scored 3.5 on paper and 3 to 3.5 built, below A alone at 4). Checked by eye: the
+     `## Ideas on paper` part names the parents' scores beside the mix.
    - Why: Boxed Israel's ideas were judged only after they were built, so their ceiling was found two rounds late.
    - Checked by `scripts/check-concept.mjs` (Paper): the heading and its lines in gen/board/judged.md.
 
@@ -3155,17 +3102,23 @@ is asked of a site published before 22 Nov 2026.
      of judging, found only after the screens were built.
    - Checked by `scripts/check-concept.mjs` (Weakest).
 
-24. **When the judges split, Tzvi decides** (Tzvi, 27 Nov 2026: "Do all 4", from Boxed Israel's four rounds of first-screen judging).
-   - When: the judging of the three first screens or the grey-box page (3aj.10), after a round in which every screen
-     is 3.5 or more, the two judges name different winners, and the newest round moved each screen's rating by half a
-     point or less. It sits beside 3aj.10 (fix under 4 and judge again): in that situation more rounds of code are
-     stopped, because the notes left are choices or paid steps, not faults.
-   - The newest part of gen/board/judged.md gets a `- split: <judge 1's pick> / <judge 2's pick>; <what is left and why
-     code cannot answer it>` line and a `Rating:` line with each screen's rating, and the board shows the split so Tzvi
-     picks knowing.
-   - Why: Boxed Israel's rounds three and four each took about twenty minutes and moved the screens half a point; the
-     judges then picked different winners.
-   - Checked by `scripts/check-concept.mjs` (Judged): a split part with every rating 3.5 or more passes.
+24. **When the judges split, or two rounds give the same rating, Tzvi decides** (Tzvi, 27 Nov 2026: "Do all 4", from Boxed Israel's four rounds of first-screen judging; 29 Nov 2026: "Do all 4", after Bawk Bawk's three site rounds at 3.5; folds the old 3aj.29).
+   - When, mock-ups: the judging of the three first screens or the grey-box page (3aj.10), after a round in which every
+     screen is 3.5 or more, the two judges name different winners, and the newest round moved each screen's rating by
+     half a point or less. It sits beside 3aj.10 (fix under 4 and judge again): in that situation more rounds of code are
+     stopped, because the notes left are choices or paid steps, not faults. The newest part of gen/board/judged.md gets a
+     `- split: <judge 1's pick> / <judge 2's pick>; <what is left and why code cannot answer it>` line and a `Rating:` line
+     with each screen's rating, and the board shows the split so Tzvi picks knowing.
+   - When, the built site: phase 9, judging the built site (3aj.4), once two rounds in a row give the same `Rating:`
+     under 4 (the two never judge the same round). The newest part of gen/board/judged.md gets `- plateau: <rating> twice;
+     notes left: <the notes both rounds gave>`, and Tzvi is asked whether the next round changes the structure those
+     notes name (often a part he chose) or he sees the site first. No third round of code before his answer.
+   - Why: Boxed Israel's rounds three and four each took about twenty minutes and moved the screens half a point, and the
+     judges then picked different winners; Bawk Bawk's site rounds 1 to 3 each gave 3.5, and the third repeated the
+     second's notes and took about 25 minutes.
+   - Checked by `scripts/check-concept.mjs` (Judged): a split part with every rating 3.5 or more passes; by eye for the
+     `- plateau:` line in judged.md and the question in the chat.
+
 
 25. **The owner is asked for a short phone video of the real hand-over** (Tzvi, 27 Nov 2026: "Do all 4", from Boxed Israel's four rounds of first-screen judging).
    - When: phase 1, the one message to the owner, every business whose product is handed over or used (a box at a
@@ -3184,16 +3137,17 @@ is asked of a site published before 22 Nov 2026.
      screen 4 and 4, first of the five.
    - Checked by `scripts/check-concept.mjs` (Calibration): a `## Calibration` part in gen/board/judged.md.
 
-27. **A combination is scored on paper beside its parents** (Tzvi, 28 Nov 2026: "do all 4", after Boxed Israel's blind calibration).
-   - When: phase 4, whenever two or more first screens are merged into one (the judges often suggest it).
-   - The sketch of the mix and the built parents go to one fresh judge together; the mix is built only when it scores
-     above its best parent. This extends 3aj.22.
-   - Why: Boxed Israel's D (A's seam with C's doorstep) scored 3.5 on paper and 3 to 3.5 built, below A alone at 4.
-   - Checked by eye: the `## Ideas on paper` part names the parents' scores beside the mix.
+27. **A combination is scored on paper beside its parents:** now in 3aj.22.
 
-28. **How phones get a film is asked with the first board** (Tzvi, 28 Nov 2026: "do all 4", after Boxed Israel's blind calibration).
-   - When: phase 4, any site whose blueprint says film=yes, in the same message as the three first screens. It moves
-     3aa.26's question earlier, so no clip waits on it.
+28. **How phones get a film is asked with the first board, and planned with the film** (Tzvi, 13 Nov 2026 "never decide it alone"; 28 Nov 2026: "do all 4", after Boxed Israel's blind calibration; the one home of the question, folding the old 3aa.24 and 3aa.26).
+   - What: before the first paid still or clip of a film, Tzvi is asked in plain words how phones get it (tall 9:16 clips at
+     their get_cost credits, or the whole width on the ground, free), and his answer is written in his own words, never
+     decided alone. `gen/chain.json` has a `phone_plan` line saying how phones get the film and whose choice it was;
+     `clipchain.py make` refuses a chain without a `phone_plan` that quotes him. The film brief has
+     `Phones asked: <date>, Tzvi: "<answer>"`; the film gate refuses any paid video without it. Gremier's phone screens were
+     60 percent empty only after all clips were paid for.
+   - When: phase 4, any site whose blueprint says film=yes, in the same message as the three first screens (and the motion
+     steps, 3h), so no clip waits on it.
    - Tzvi's answer is quoted on CONCEPT.md's `- phones:` line and copied to the film brief's "Phones asked:" line.
    - Why: Boxed Israel's hand-over clip waited for this one answer after its stills were made.
    - Checked by `scripts/check-concept.mjs` (Phones), film sites only, once a first screen is picked.
@@ -3206,24 +3160,25 @@ is asked of a site published before 22 Nov 2026.
      never shows and no act runs, without his quoted yes; WIDE: at 390 or 768 wide the page is ever wider than the
      screen, the element that sticks out named, as Homespread's act halves made a phone page 547 wide).
 
-29. **Two site rounds at the same rating, Tzvi is asked before a third** (Tzvi, 29 Nov 2026: "Do all 4", after Bawk Bawk's three site rounds at 3.5).
-   - When: phase 9, judging the built site (3aj.4), once two rounds in a row give the same `Rating:` under 4. It
-     carries 3aj.24 (the first screens and the grey-box page) over to the finished site; the two never judge the same round.
-   - The newest part of gen/board/judged.md gets `- plateau: <rating> twice; notes left: <the notes both rounds gave>`,
-     and Tzvi is asked whether the next round changes the structure those notes name (often a part he chose) or he
-     sees the site first. No third round of code before his answer.
-   - Why: Bawk Bawk's site rounds 1 to 3 each gave 3.5; the third repeated the second's notes and took about 25 minutes.
-   - Checked by eye: the `- plateau:` line in judged.md and the question in the chat.
+29. **Two site rounds at the same rating, Tzvi is asked before a third:** now in 3aj.24.
 
-30. **A version goes in only if it beats the page's own scores** (Tzvi, 29 Nov 2026: "Do all 4", after Clean Plus's versions round).
-   - When: every "## Versions" round of 3aj.18 once the whole site has been judged at least once.
+30. **A change to one screen is chosen from versions judged side by side, and goes in only if it beats the page's own scores** (Tzvi, 27 Nov 2026: "Do 1 and 2"; 29 Nov 2026: "Do all 4", after Clean Plus's versions round; folds the old 3aj.18).
+   - When: any change to the first screen, or to a section the judges marked under 3.5, once the site is built (and the
+     three first screens of 3aj.2 before it is); the page-score test below once the whole site has been judged at least once.
+   - Build two or three versions of that screen (its own pages gen/board/v-a.html..., or `?v=b` read by the page), each
+     with everything that sits on it, and `node scripts/variants-sheet.mjs <out.jpg> <url A> <url B> [url C]`. Two fresh
+     judges rank them with `node scripts/judges.mjs --brief-variants`; the best goes in, taking what the others did
+     better. One change at a time, judged after each, is not used.
    - The version judges score on the whole-page scale (`judges.mjs --brief-variants` gives it). The best version goes in
      only if its light and its wow are both above the medians of the page's last judging in review.md. If none is,
      none goes in: the screen needs a new idea or a new picture, not another arrangement of the same parts.
-   - judged.md's "Best:" line is followed by `Beats page: light 4 > 3, wow 4 > 3` or `Beats page: no`.
-   - Why: Clean Plus's navy word card won its side-by-side round with wow 4, then scored wow 3 on the whole page, a
-     round spent on a change that looked better only beside two weaker versions.
+   - judged.md has a "## Versions <screen>, <date>" heading with each version's line and "Best:", followed by
+     `Beats page: light 4 > 3, wow 4 > 3` or `Beats page: no`.
+   - Why: Clean Plus changed one thing a round for nine rounds; the daylight photo was undone by a white wash chosen
+     without being judged beside a darker panel or a quiet part of the photo, and its navy word card won its side-by-side
+     round with wow 4, then scored wow 3 on the whole page.
    - Checked by `scripts/check-concept.mjs` (Versions): a "## Versions" part with no "Beats page:" line.
+
 
 31. **A service business with no photos of its own gets a photo plan with a person or a finished result** (Tzvi, 29 Nov 2026: "Do all 4", after Clean Plus's versions round).
    - When: phase 6 of any service business (cleaning, repairs, moving, care...) whose owner sent no photos of the work.
@@ -3251,7 +3206,7 @@ is asked of a site published before 22 Nov 2026.
 33. **The whole page plan is judged on paper, with the real photos and the playbook** (Tzvi, 29 Nov 2026: "can we have the judges put in their opinion before things are built").
    - When: phase 5, the grey-box page (3aj.10's page plan), every site started from 29 Nov 2026. It changes what that
      page holds and what its judges are given; 3aj.10's gate (the newest judging 4 or more) still applies to it.
-   - The page plan uses the owner's real photos (re-lit, 3aj.19) wherever they will be used and grey only for pictures
+   - The page plan uses the owner's real photos (re-lit, 3aj.17) wherever they will be used and grey only for pictures
      still to be made, so the judges can see the notes grey boxes hide (a dim photo, a boxed product).
    - Two fresh judges are given `node scripts/judge-lessons.mjs --brief-plan`: the usual brief, the playbook's top
      lessons, and a request for one line per section naming the lessons it misses. Each section that misses one is
@@ -3347,12 +3302,7 @@ the study of all 27 videos, with frames, is `docs/inspo/videos-ruben-stom-2026-1
 end). Every video is sponsored and every demo is a portfolio or a made-up brand, so these are taken as methods, never
 as his credit prices or model verdicts. Frames below are in that folder.
 
-1. **End frame first.** Each clip's end still is made first, and its prompt names the room the words need ("clear
-   sky above the roof for the headline"); the start still is made from it. A clip where only light, smoke or steam
-   moves says so in its prompt: "static locked-off camera, nothing moves except the light". In 13 of the 27 videos
-   (part A; videos 4, 5, 6, 10, 11 and 13 lean on it most). Frames: `V16Yhbu2eKg-arrival-end-frame-empty-sky.png`
-   (the end frame of video 5, empty sky left for the words), `LYZbx1PYzfA-nula-fully-lit-end-frame.png` (video 24).
-   Checked by LOOK: each clip's end still and its prompt in the brief. A site with no film has none.
+1. **End frame first:** now in 3h.19.3. Checked by LOOK: each clip's end still and its prompt in the brief; a site with no film has none.
 
 2. **A scroll film lands softly.** At its end, the playback rate eases down onto a sharp resting frame with no
    motion blur. Never a hard stop, and never a pause that reads as a freeze ("reads as a bug", video 11). Frames:
@@ -3411,7 +3361,7 @@ a site published before 25 Nov 2026 (rule-dates.mjs).
 
 1. **A camera rough before a paid clip whose camera travels** (Kyle Skelly; Matt Penny's Blender MCP). When a clip's
    camera moves through or round something (a fly-through, an orbit, a push through a window or door), and so not
-   for a locked-off camera (3al.1) or a plain slow push:
+   for a locked-off camera (3h.19.3) or a plain slow push:
    - Before the clip is paid for, the move is made as grey shapes with a keyframed camera and rendered as a short,
      low-quality video at the clip's length and shape: `gen/board/rough-<step>.mp4`. Blender or three.js (section 8,
      job 4). Free.
@@ -3426,7 +3376,7 @@ a site published before 25 Nov 2026 (rule-dates.mjs).
 2. **The subject makes room for the words** (Kyle Skelly's samurai site, `mvfo3pUiCCA-character-film-hero.png`). When
    a film plays behind feature words, the film is planned so the subject stands on one half while a feature's words
    sit on the other, and crosses to the other half for the next feature, so film and words read as one picture, never
-   words laid over a busy frame. Each step's end still (3al.1) names which half is left clear. Checked by LOOK: the
+   words laid over a busy frame. Each step's end still (3h.19.3) names which half is left clear. Checked by LOOK: the
    opening scrolled to each feature, laptop and phone (on a phone the words may sit under the subject instead).
 
 3. **A tweaks panel on the design board** (R3am.3): once Tzvi has picked a first screen (3aj.2), that screen and the part C home page load `scrollcraft/starter/tweaks.js`, copied into `gen/board/` (never published). Every custom property of `:root` becomes a control, and "Copy values" gives the changed lines as a `:root` block that the builder pastes into site.css. Checked by LOOK. Details: scrollcraft/starter/README.md.
@@ -3595,9 +3545,7 @@ cannot take them back. Rule 4 is a design rule, held to sites first published fr
    web basics, says the offer, look, five, keyboard, small text) and on a pass writes gen/board/plan-structure.txt.
    Every failure is fixed on the grey boxes before the judges are briefed; a fix made after the judging means the plan
    is judged again. Why: Homespread's plan was judged four times on paper, then 21 checks failed on the finished site,
-   and the fixes for three of them (the offer line straight under the headline, three facts under the button, three
-   sections in a row the same height) moved the opening and a section the judges had already scored, so the judged
-   plan was no longer the built page. Checked by `scripts/check-concept.mjs` (Structure): the file exists, and its day is
+   and their fixes moved the opening and a section the judges had already scored. Checked by `scripts/check-concept.mjs` (Structure): the file exists, and its day is
    not after the newest dated judging in judged.md (the paper plan, 3aj.33, or the grey-box page's own, 3aj.10).
 2. **A fresh checker confirms the plan lines before they count** (universal). When: after the sections are built, after
    the motion, after the phone pass and at the finish, before the next stage starts. A Sonnet subagent that did not
@@ -3607,9 +3555,8 @@ cannot take them back. Rule 4 is a design rule, held to sites first published fr
    is fixed (a plan line that changed on purpose is rewritten to what was built, with why) and the checker looks again
    at those lines only, in a newer file. A line "not on this site" is proved by site-has and needs no checker. Why:
    Homespread's 333 plan lines were written up front and ticked by the builder alone; two fresh checkers at the end
-   found 107 untrue (31 of 113 in the stages up to the opening, 76 of 220 in the rest), among them shop bugs no script had
-   caught: the sold-out package could be added to the basket, a Friday-only bakery accepted any weekday, the footer's
-   WhatsApp link was wa.me/0534600753 (it opens nothing), and an order ended with no summary. Checked by
+   found 107 untrue, among them shop bugs no script had caught (a sold-out package could be added to the basket, a
+   Friday-only bakery accepted any weekday, the footer's WhatsApp link opened nothing). Checked by
    `scripts/blueprint.mjs --done`, and `--rules` writes an unconfirmed line to RULES.md as todo, so check-rules fails.
 3. **Each first screen goes to Tzvi with its ceiling** (universal; with the three first screens, before his pick). When:
    the three first screens are on part B of the board. Each screen's `- judges want: <screen>:` line (3aj.34), and its
@@ -3618,8 +3565,8 @@ cannot take them back. Rule 4 is a design rule, held to sites first published fr
    `judges.mjs --brief` asks the judges of first screens for a `Film:` line. A screen whose judges say yes, on a build
    that can have no clips (Tzvi's cap on paid pictures, or film=no), says beside it on the board, in one line, that it
    needs a film to reach a 4. Why: Homespread's judges asked, in both rounds of the finished site, for a scroll-led film
-   of the loaf being cut, which his cap of four pictures ruled out, and its phone photo share was measured only after
-   his pick. Both set the build's ceiling and both could be known before he chose. Checked by check-concept (Ceiling)
+   the cap of four pictures ruled out, and its phone photo share was measured only after his pick; both set the
+   ceiling and could be known before he chose. Checked by check-concept (Ceiling)
    on the - judges want: lines; the board itself by LOOK.
 4. **Every section that sells is led by pictures of what it sells** (universal for shops; how is site-specific). When: a
    home-page section after the opening where products are added to the basket. It shows what it sells in pictures:
@@ -3915,45 +3862,26 @@ kosher-appropriate in every image: no meat with cheese or cream, no
 shellfish, no pork.
 
 
-**The product hero shot** (Tzvi, 22 Oct 2026, after 16 advertising product photos: "do you see a pattern or a rule you can make for showing products ... we should make this a rule"; pictures in docs/inspo/product-shots-2026-10-22/). Every main product picture (a hero, a size or flavour photo, a product card, when it is a styled shot (3ag.1); a shop-ready or re-lit card photo stays on its plain ground) is set up the way those adverts are:
+**The product hero shot, and the brief that gets it right the first time** (Tzvi, 22 Oct 2026, after 16 advertising product photos: "do you see a pattern or a rule you can make for showing products ... we should make this a rule"; pictures in docs/inspo/product-shots-2026-10-22/. 24 Oct 2026, after the Bun Intended bun took two tries: "make a rule that will help us get it right the first time so we dont waste credits and waste time"). **When:** every main product picture (a hero, a size or flavour photo, a product card, when it is a styled shot (3ag.1); a shop-ready or re-lit card photo stays on its plain ground) and every paid generation of one. Before the first credit is spent, write `gen/<name>-brief.md` in the build and check it against these, then generate once:
 1. **One product, the hero.** Large, centred or on the thirds, pin sharp, seen at eye level or a little below, turned slightly (three-quarter), never flat from straight above unless every picture in the set is.
 2. **It stands on something from its own world.** A stone, a block of wood, moss, a rock, marble, a board: a plinth that lifts it off the ground. Never floating in empty space, unless its ingredients float with it.
 3. **Its own ingredients around it.** The props say what is inside: mint leaves round a mint cream, cinnamon and vanilla round an amber perfume, pineapple slices round a pineapple drink, honey round a honey balm. For our food: the raw fruit beside a platter, coffee beans and cream by a coffee jar, cinnamon sticks by a bun. Only what is really in it.
 4. **One colour story.** The background is a soft gradient of the product's own colour (or its complement), and the props share that palette. No second loud colour.
 5. **One light.** A warm key light from the side or behind, a soft glow or rim on the edges, soft shadows; the background softly out of focus.
 6. **Still or caught mid-air, one or the other.** A calm still life for luxury, care and gifts; ingredients or a splash frozen mid-air for energy (drinks, snacks). Never both in one picture.
-7. **The product is theirs, exactly.** Their real item, edited from their own photo (relit, set on the plinth, props and background added round it), never redrawn from words. Check every piece against their photo; redo any that changed (the Small platter lost its pineapple crown on the first try, 22 Oct). **The reference is a close crop of that one item**, never the whole photo of several, and the prompt names the item's own traits to keep (its shape, colour, glaze, how it was made) and changes only the camera, light and setting. Never words that idealise it ("perfectly centred", "a clearly readable spiral", "crisp neat lines"): the generator makes it look like a stock photo instead of theirs. Bun Intended, 24 Oct: the whole box photo plus a prompt written for the page's design gave a paler, flatter, perfect-spiral bun in a square tray; a crop of their bun and "keep it exactly as it is, only change the camera" gave theirs. Show it beside their photo before using it.
-8. **A set shares one scene** (the rule above): every size or flavour gets the same plinth, props, light and angle.
+7. **The product is theirs, exactly.** Their real item, edited from their own photo (relit, set on the plinth, props and background added round it), never redrawn from words.
+   - **Cut the reference first:** a close crop of the one item to show (their exact bun, platter, board), saved beside the brief, never the whole photo of several items.
+   - **Describe what the crop shows:** write the item's own traits as they are (shape, height, colour, how it is rolled, poured or cut, topping, container, how many); the prompt keeps all of them, word for word.
+   - **Change only what the page needs:** the camera angle, the light, the setting. Say "keep it exactly as it is, only change ..." and name the change.
+   - **No idealising or design words:** never "perfect", "perfectly centred", "neat", "symmetrical", "clearly readable", "crisp lines", or what the page will do with it; they make the generator draw a stock photo instead of theirs. Bun Intended, 24 Oct: the whole box photo plus a prompt written for the page's design gave a paler, flatter, perfect-spiral bun in a square tray; a crop of their bun and "keep it exactly as it is, only change the camera" gave theirs.
+   - **Compare before showing:** put the result beside their photo and check each trait; any that changed is fixed in one redo that names only that trait (the Small platter lost its pineapple crown on the first try, 22 Oct). Then show Tzvi the pair.
+8. **A set shares one scene, and is a full scene** (the rule above: one shoot). Every size or flavour gets the same plinth, props, light and angle, in the same places and at the same height in every picture, so only the product changes; a bigger size looks bigger on the same plinth. Two to four props from the business's own world round the product (for a cholent kit: two marrow bones, a small dish of pearl barley, a linen napkin), never one lonely prop on an empty table (Tzvi, 12 Nov 2026, on L.A. Cholent's tubs: "i dont like how its just one bone on the side its too empty", and "consistency is key and the different sizes arent in the same position"). Start from one layout sketch for the whole set (the boxes for plinth, product and props) and give it to every generation. If other shots of this business exist, reuse their setting and light lines word for word. **The first shot of a set is the scene for the rest:** pass it as the second reference ("the first image is the product, the second is the scene") rather than describing the scene again in words (that drifted every time); its flaws copy too, so it is approved before the rest are made. **Keep their camera:** a photo taken from straight above stays overhead for the whole set (tilting it made a bun and a tub stand on their edge); a side photo stays at eye level.
+9. **The owner's photo goes on the item it shows.** A photo of one size or flavour is used only for that one; when the owner does not say which it is, ask before building with it (11 Nov 2026: a photo of the Kiddush tub was put on the Large card).
+10. **Their words are pasted, never generated** (24 Oct, the hero-shot run: the tub read 50GRAM, then 60GRAM; a lid had the wrong phone number twice; "Stir wall"; invented tag words). Read every word on the result at full size against their photo. When any word differs, cut their real label from their photo and paste it on in code (perspective-free when the label faces the camera); a second generation to fix small print failed three times out of three. **2k from the first try:** the default 1K made every small label unreadable and cost a redo; 2k costs little more (price from get_cost). **Too small to edit:** under about 500 px, or a label that cannot be read in their photo, ask the owner for a photo (message-to-owner.md) instead of generating (the 239 px gift boxes came back with invented tags and a different bowl).
+11. **Stills before video.** A still is checked and approved before a clip, which costs several times more (price from get_cost), and the clip starts from that approved still (3h.19).
+12. **Log it, and look first.** The brief keeps the reference, the exact prompt, the model and the result, so the next shot for that business reuses what worked. Look for their photos before saying there is none: owner photos are often only in the main checkout (src/owner, untracked), not in a fresh worktree; search there and in their listing before asking.
 
 Prompt shape that gives this (one line each, reused word for word across a set): the product and its plinth; the ingredients round it; the background colour; the light; the camera (eye level, three-quarter, shallow depth); "photorealistic advertising product photography, sharp product, no text added".
-
-
-9. **A full scene, the same on every card** (Tzvi, 12 Nov 2026, on L.A. Cholent's tubs with one marrow bone beside
-   each: "i dont like how its just one bone on the side its too empty", and "consistency is key and the different
-   sizes arent in the same position"). Two to four props from the business's own world round the product (for a
-   cholent kit: two marrow bones, a small dish of pearl barley, a linen napkin), never one lonely prop on an empty
-   table. Across a set, the plinth, the props and the product sit in the same places and at the same height in every
-   picture, so only the product changes; a bigger size looks bigger on the same plinth. Start from one layout sketch
-   for the whole set (the boxes for plinth, product and props) and give it to every generation.
-10. **The owner's photo goes on the item it shows.** A photo of one size or flavour is used only for that one; when the
-   owner does not say which it is, ask before building with it (11 Nov 2026: a photo of the Kiddush tub was put on
-   the Large card).
-
-**Right the first time, before any paid generation** (Tzvi, 24 Oct 2026, after the Bun Intended bun took two tries: "make a rule that will help us get it right the first time so we dont waste credits and waste time"). Before the first credit is spent, write `gen/<name>-brief.md` in the build and check it against these, then generate once:
-1. **The reference is cut first**: a close crop of the one item to show (their exact bun, platter, board), saved beside the brief. Never their whole photo of several items.
-2. **Describe what the crop shows**: look at the crop and write the item's own traits as they are (shape, height, colour, how it is rolled, poured or cut, topping, container, how many). The prompt keeps all of them, word for word.
-3. **Change only what the page needs**: the camera angle, the light, the setting. Say "keep it exactly as it is, only change ..." and name the change.
-4. **No idealising or design words**: never "perfect", "neat", "symmetrical", "clearly readable", "crisp lines", or what the page will do with it. Those make a stock photo.
-5. **Match the set**: if other shots of this business exist, reuse their setting and light lines word for word (point 8 above).
-6. **Stills before video**: a still is checked and approved before a clip, which costs several times more (price from get_cost), and the clip starts from that approved still.
-7. **Compare before showing**: put the result beside their photo and check each trait from step 2; any that changed is fixed in one redo that names only that trait. Then show Tzvi the pair.
-8. **Log it**: the brief keeps the reference, the exact prompt, the model and the result, so the next shot for that business reuses what worked.
-9. **Their words are pasted, never generated** (24 Oct, the hero-shot run: the tub read 50GRAM, then 60GRAM; a lid had the wrong phone number twice; "Stir wall"; invented tag words). Read every word on the result at full size against their photo. When any word differs, cut their real label from their photo and paste it on in code (perspective-free when the label faces the camera); a second generation to fix small print failed three times out of three.
-10. **2k from the first try**: the default 1K made every small label unreadable and cost a redo; 2k costs little more (price from get_cost).
-11. **The first shot of a set is the scene for the rest**: pass it as the second reference ("the first image is the product, the second is the scene") rather than describing the scene again in words (that drifted every time). Its flaws copy too, so it is approved before the rest are made.
-12. **Keep their camera**: a photo taken from straight above stays overhead for the whole set (tilting it made a bun and a tub stand on their edge); a side photo stays at eye level.
-13. **Too small to edit**: under about 500 px, or a label that cannot be read in their photo, ask the owner for a photo (message-to-owner.md) instead of generating (the 239 px gift boxes came back with invented tags and a different bowl).
-14. **Look for their photos before saying there is none**: owner photos are often only in the main checkout (src/owner, untracked), not in a fresh worktree; search there and in their listing before asking.
 
 
 **AI images and video** (Higgsfield). Tzvi, 23 Sep 2026: owners should be

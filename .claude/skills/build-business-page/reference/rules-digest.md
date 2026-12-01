@@ -41,21 +41,21 @@ Sections (line each starts on; read with that offset):
 - 1314: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
 - 1330: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
 - 1347: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1442: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1455: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1477: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1499: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1522: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1542: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1549: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1561: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1578: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1592: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1604: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1612: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1645: 5a. Design and story (from rules 5a, 5b and 8)
-- 1675: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1698: 3a. (cont.) Look through it, fix it, then show it
+- 1448: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1461: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1483: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1505: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1528: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1548: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1555: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1567: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1584: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1598: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1610: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1618: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1651: 5a. Design and story (from rules 5a, 5b and 8)
+- 1681: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1704: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1192,11 +1192,11 @@ reads AI (3w.3); light it in words as a food shoot is lit (3w.4) and the backgro
 fast things sharp (3w.6); the camera slow and steady (3w.7); whatever must be in the picture is in the start
 picture (3w.8). **The prompt shape (3w.9):** shot length, lens, camera path, light, the one action and the second
 it lands, texture words, "Do not" lines; start from a proven prompt in docs/prompts/README.md. **Spend on the
-pictures, generate the clip once (3w.10):** stills made right first, one clip at full quality, simple motion in
+pictures, generate the clip once (now 3h.19):** stills made right first, one clip at full quality, simple motion in
 code, a nearly-right clip trimmed not remade, and the brief's "## Clip plan" written before the first clip
 (film-gate refuses without it); two tries at most; two or more clips of an unproven move: one first, checked, then the rest. A refused close-up gets a step back, not new words (3w.11);
 biting and chewing are not solved (3w.12). **On the page:** the scrub ends where the motion ends (3w.13); the
-film's last frame is the next section's picture (3w.14). **Places and materials (3w.15):** a generated place or
+film's last frame is the next section's picture (3w.14). **Places and materials (now 3h.21.4):** a generated place or
 material is checked beside a real photograph at full size before any clip ("## Looks real" in the brief).
 
 ## 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
@@ -1347,6 +1347,11 @@ New sites only.
 ## 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
 
 Full text: reference/full-rules.md section 3aj. Not asked of a site published before 22 Nov 2026.
+**The judging ladder** (the order, cheapest first; 3aj.4 is how every judge scores): 1 ideas on paper, one fresh judge,
+4 or changed (items 22, 27, with the blind references, 26); 2 the three first screens and the grey-box page, two judges
+with the real photos, 4 and no area under 3.5, showpiece full size and structure notes fixed on the grey boxes (10, 12,
+16, 33, 35; 24 when they split); 3 the board, Tzvi picks with the judges' wants and the ceiling beside each (8, 34); 4 the
+built site, two judges (4 below), a changed screen from versions (18, 30), two equal rounds and Tzvi is asked (29).
 1. Each REFERENCES.md picture an idea cites says `Take:` and `Skip:` (check-ideas).
 2. Before the rest of the site, three first screens are made as plain HTML, one per reference: same fonts, words and photos,
    grey boxes for pictures to be generated, and each is a different opening type that fits the business
@@ -1374,7 +1379,7 @@ Full text: reference/full-rules.md section 3aj. Not asked of a site published be
    all three).
 8. One design board a build: `gen/board/index.html`, one artifact, the same link, on CONCEPT.md's `- board:` line.
    Parts: A references, B three first screens, C the grey-box page and the film sketch (with its scroll timeline and
-   each scroll effect's start, midpoint and end, 3al.5), D the film as stills (end stills first, 3al.1). Tzvi says
+   each scroll effect's start, midpoint and end, 3al.5), D the film as stills (end stills first, 3h.19.3). Tzvi says
    yes four times: first screen, page plan and sketch (`- page plan: Tzvi: "..."`), film as stills, finished site.
    Pictures are paid for after yes 1, clips after yes 3 (check-concept).
 
@@ -1384,8 +1389,8 @@ Full text: reference/full-rules.md section 3aj. Not asked of a site published be
    Tzvi sees them; under 4 is fixed first. gen/board/judged.md, newest judging 4 or more (check-concept, Judged).
 11. A picture with words on it: its brief says where the words sit and on what, a quiet area or their own panel, so
    no shade hides its light (CONCEPT.md `- words on pictures:`, check-concept).
-12. The showpiece is drawn full size, with its motion, in the grey-box page the judges score.
-13. The reviewer is given Tzvi's quoted yeses and the every-site parts; repeating one is "PASS (Tzvi chose: ...)".
+12. The showpiece is drawn full size, with its motion, in the grey-box page the judges score (in 3aj.10).
+13. The reviewer is given Tzvi's quoted yeses and the every-site parts; repeating one is "PASS (Tzvi chose: ...)" (in 3r.2).
    (10 to 13: Tzvi, 23 Nov 2026; sites started after.)
 14. Each first screen's photo is measured with check-light-pool.py beside the two top sites' before the board; a dimmer
     one is re-lit, replaced or shown with both numbers (CONCEPT.md `- light:`, check-concept, Light).
@@ -1415,16 +1420,17 @@ Full text: reference/full-rules.md section 3aj. Not asked of a site published be
     from leading (a crop, a styled hero shot, another box as hero), given to the ideas writer (check-concept, Weakest).
 24. When every screen is 3.5 or more, the two judges pick different winners and the last round moved each by half a
     point or less, stop: `- split:` and `Rating:` lines in judged.md, the split on the board, Tzvi decides (Judged).
+    The same for two site rounds at one rating (item 29, now in 3aj.24).
 25. The owner message asks for a 10 to 20 second phone video of their hand giving the product over or using it.
     (23 to 25: Tzvi, 27 Nov 2026, from Boxed Israel's four rounds.)
 26. Before fixing toward 4, two fresh judges score the two top sites and our three screens blind as stills; the
     references' median wow is the target (judged.md `## Calibration`, check-concept, Calibration).
-27. A mix of first screens is scored on paper beside its built parents and built only when it beats the best parent.
+27. A mix of first screens is scored on paper beside its built parents and built only when it beats the best parent (in 3aj.22).
 28. Film sites ask how phones get the film with the first board; `- phones:` quotes Tzvi (check-concept, Phones). Since 1 Dec 2026 any scroll effect (travelling object, story act, scroll film): `- phones:` says what a phone gets, and "nothing" or "as it is" needs his quoted yes (check-concept Phones; check-travel PHONE, and WIDE for a page wider than a phone or tablet).
     (26 to 28: Tzvi, 28 Nov 2026, from Boxed Israel's calibration.)
 29. Phase 9: two site rounds in a row at the same Rating under 4, stop: a `- plateau:` line in judged.md and Tzvi is
     asked before a third round (Tzvi, 29 Nov 2026, Bawk Bawk's three rounds at 3.5).
-30. A version goes in only if its light and wow beat the page's last judged medians; "Beats page:" under "Best:".
+30. A version goes in only if its light and wow beat the page's last judged medians; "Beats page:" under "Best:" (3aj.30 now also holds item 18's versions method).
 31. A service business with no photos: `- photo plan:` at phase 6, first picture a person at work or a finished result.
     (30 and 31: Tzvi, 29 Nov 2026, from Clean Plus.)
 32. The judges' playbook: `judge-lessons.mjs --top` goes to the ideas writer, CONCEPT.md answers each with
@@ -1651,7 +1657,7 @@ the same rules: section 3c is its Part 10, and its Part 1 is section 2 here.
   product being chosen); stock only from one photographer's series, never
   cut-outs mixed from many. Check the contact sheet; food stays
   kosher-appropriate. Full text: `reference/full-rules.md` §8.
-- **The product hero shot** (Tzvi, 22 Oct 2026): every main product picture is one product, large and sharp, at eye level, turned slightly, standing on a plinth from its own world (stone, wood, marble, moss), with its own real ingredients round it, one colour story with a soft gradient background, one warm side or back light, either still or caught mid-air. The product is theirs, edited from their photo, never redrawn; a set shares one scene. Full rule and prompt shape: rules doc section 8.
+- **The product hero shot** (Tzvi, 22 Oct 2026): every main product picture is one product, large and sharp, at eye level, turned slightly, standing on a plinth from its own world (stone, wood, marble, moss), with its own real ingredients round it, one colour story with a soft gradient background, one warm side or back light, either still or caught mid-air. The product is theirs, edited from their photo, never redrawn; a set shares one scene. Before any paid generation a brief holds the cut crop, its traits (kept word for word) and only the camera, light or setting changed, and the result is compared beside their photo. Full rule and prompt shape: rules doc section 8.
 - Find what the business actually has before choosing a look; the page is
   built around the one thing that is really theirs.
 - **The product performs, not the camera.** Motion shows what they sell; no zooming for its own sake (a camera that follows the product's journey is fine, 3h).
