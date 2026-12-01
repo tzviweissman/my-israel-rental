@@ -678,3 +678,19 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - Kept: website help card Pause orders opens the tapped business (7eafda0b); booking status page shows Remind me only for a listing with a business, matching the server's 404 (79c633d9); ended deal no longer says "On your site now", same day rule as page_edits.live_deal (c2333257); no occasion reminder for a hidden business, same `active` default as public_business (2f90354f); Remind me chips 44px (d00b92cc); site deal "Code" button 44px (e5290742).
 - Dropped: nothing. Each fix read against the code it depends on and none is already on main.
 - Checked: test-i18n-parity all passed; check-pages-scripts 101 checked, 0 broken; both locale files import (217 keys each, websiteHelp.dealEnded in both); occasion_reminders.py compiles; mir-deal.js parses. Not run: pytest (the sandbox Python crashes loading cryptography), frontend build and renders (no app node_modules).
+
+## Code review of 30 Nov 2026 (claude/exciting-bell-9c4vdm)
+- [High] Prices: "choose up to N" products saved before 30 Nov with a price on their choices are now charged product price plus every chosen choice's price; until 30 Nov those choice prices were ignored (old help text and model comment said so). A 115 platter with three 115 choices now totals 460 on the order form, the starter shop and the server (`orders.py:2528` choice_line, from adc83e21). The website reader fills choice prices with each variant's full price. First seen 30 Nov 2026 (2026-11-30-site-audit.md). Needs Tzvi: check live listings with `picks` and priced options, then clear those prices or mark the old ones.
+- Still open, 30 Nov: test-i18n-parity's same 3 checks; 29 Nov deal code and reminder year lines (code untouched today).
+
+## UI audit of 1 Dec 2026 (claude/sweet-knuth-75xbg9)
+- [Medium] Order page: "choose up to N" products with paid choices showed "from" the cheapest extra (an ₪80 platter read "from ₪5"), EN and HE (`PriceKind.jsx:23`). First seen 1 Dec 2026 (2026-12-01-ui-audit.md). Fixed 1 Dec, 13d0f8bb on claude/sweet-knuth-75xbg9; carried as f62e62b3 on claude/audit-merge-n0he24.
+- [Low] Order page: choice and free-side chips 40px (`OrderPage.jsx:539,559`). First seen 1 Dec 2026. Fixed 1 Dec, 3a954efd on claude/sweet-knuth-75xbg9; carried as 09e33a95 on claude/audit-merge-n0he24.
+- [Low] Hebrew order page: "1 כלולים" for one included pick or side (`he.js` order.pickMore, order.sidesIncluded). First seen 1 Dec 2026. Fixed 1 Dec, a19b8c18 on claude/sweet-knuth-75xbg9; carried as 13ff28b7 on claude/audit-merge-n0he24.
+- [Low] Listing editor, product extras: new boxes 38 to 42px (`ProductExtras.jsx:11`). First seen 1 Dec 2026. Fixed 1 Dec, 9e6149e3 on claude/sweet-knuth-75xbg9; carried as e1184392 on claude/audit-merge-n0he24.
+- Still open, 1 Dec: Cakes by Tova shop tablet portrait (clipped.mjs still reports both cuts at 768x1024); Clean Plus phone contrast; "Edit your page" twice; Pause orders summary sign; test-i18n-parity's same 3 checks.
+
+## Audit follow-up of 1 Dec 2026 (claude/audit-merge-n0he24)
+- Carried: every commit of "Audit fixes 2026-11-30" (#35), rebuilt on main a36aff1a. Two conflicts: `page_edits.py` (kept both main's picks fields and the audit's product description); `orders.py` "Pick up to N" Hebrew refusal superseded by main's `choice_line`, which now raises it in English only (the "Pick a choice" Hebrew refusal is kept).
+- Kept new: f62e62b3, 09e33a95, 13ff28b7, e1184392 (UI audit 1 Dec). Dropped: nothing.
+- Still open: `choice_line` refusals ("Pick up to N", "Choose up to N sides") are English on a Hebrew order page.
