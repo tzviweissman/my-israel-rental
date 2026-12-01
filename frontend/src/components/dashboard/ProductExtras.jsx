@@ -8,7 +8,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Plus, Trash2, ChevronDown, ChevronUp } from 'lucide-react';
 
-const box = 'px-3 py-2 rounded-lg border bg-white text-sm';
+const box = 'px-3 py-2 min-h-[44px] rounded-lg border bg-white text-sm';
 const boxStyle = { borderColor: 'var(--brand-border)' };
 
 /** Tidy for saving: numbers as numbers, empty rows dropped. */
