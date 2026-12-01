@@ -48,6 +48,24 @@ def new_site() -> bool:
     except Exception:
         return False
     return not out or int(out[-1]) >= 1795910400  # 2026-11-29 00:00 UTC
+def concept_warning() -> None:
+    """Every build run says how many concept steps are still open (check-concept), so they are done while building,
+    not found at the commit check days later (Bawk Bawk, 30 Nov 2026: its commit was refused for 25 open steps after
+    the builder work was done). One line; silent when the concept is ready or node is missing. Run from the build folder."""
+    import os
+    import subprocess
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+    try:  # by the folder's name from the repo, as the commit check runs it; it reports on stderr
+        r = subprocess.run(['node', 'scripts/check-concept.mjs', os.path.basename(os.getcwd())], cwd=root, capture_output=True,
+                           text=True, timeout=60, encoding='utf-8', errors='replace')
+    except Exception:
+        return
+    open_steps = [l for l in (r.stdout + r.stderr).splitlines() if l.startswith('- ')]
+    if r.returncode and open_steps:
+        print(f'concept: {len(open_steps)} step(s) still open, the commit check will refuse this site until they are done '
+              f'(node scripts/check-concept.mjs {os.path.basename(os.getcwd())}). First: {open_steps[0][2:][:140]}')
+
+
 @dataclass
 class Contact:
     kind: str
@@ -96,6 +114,8 @@ class Site:
     def __post_init__(self):
         self.og_base = f'https://myisraelrental.com/pages/{self.slug}/assets/'
         if self.load_ahead is None: self.load_ahead = new_site()
+        concept_warning()
+
 
     def head(self, page: str, title: str, desc: str, og: str) -> str:
         t, d = escape(title), escape(desc)
