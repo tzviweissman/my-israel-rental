@@ -12,58 +12,58 @@ Sections (line each starts on; read with that offset):
 - 512: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
 - 629: 0b. The build order, learned from the last builds (Tzvi, 15 Oct 2026)
 - 776: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
-- 841: 3g. From the six design videos (Tzvi, 14 Oct 2026)
-- 1016: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after a video of a fruit-juice site, PULP)
-- 1316: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
-- 1355: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
-- 1470: 3k. A website, not a page (Tzvi, 19 Oct 2026)
-- 1549: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
-- 1581: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
-- 1608: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
-- 1657: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
-- 1694: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
-- 1768: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
-- 1793: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
-- 1830: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
-- 1947: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026; replaces "sections change worlds" of 21 Oct)
-- 1970: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
-- 2047: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
-- 2131: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 2248: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 2344: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 2369: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 2409: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 2702: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
-- 2729: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
-- 2797: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
-- 2814: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2860: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
-- 2899: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2932: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2981: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 3065: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 3136: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3580: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3620: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3718: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3793: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3877: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3939: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3951: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3979: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 4044: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 4103: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 4141: 4. What is reported to the owner instead (content gaps)
-- 4150: 5. How to write
-- 4199: 5a. Lessons from the practice pages
-- 4230: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4279: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4296: 6. Playbooks for the most common businesses
-- 4423: 7. Choosing the three options (automatic page builder only)
-- 4447: 8. Photos, video and the tools
-- 4678: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4748: 9. The scroll sections: what the practice pages become
-- 4784: 10. Open decisions (need Tzvi)
+- 833: 3g. From the six design videos (Tzvi, 14 Oct 2026)
+- 1008: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after a video of a fruit-juice site, PULP)
+- 1291: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
+- 1327: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
+- 1442: 3k. A website, not a page (Tzvi, 19 Oct 2026)
+- 1521: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
+- 1553: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
+- 1580: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
+- 1629: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
+- 1666: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
+- 1740: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
+- 1765: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
+- 1797: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
+- 1914: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
+- 1937: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
+- 1988: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
+- 2042: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
+- 2159: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 2224: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 2249: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 2289: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 2521: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
+- 2545: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
+- 2552: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
+- 2569: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
+- 2613: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
+- 2651: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2684: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2730: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2809: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 2874: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3314: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3343: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3406: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3440: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3488: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3541: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3553: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3584: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3649: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3678: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3716: 4. What is reported to the owner instead (content gaps)
+- 3725: 5. How to write
+- 3770: 5a. Lessons from the practice pages
+- 3801: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3859: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3873: 6. Playbooks for the most common businesses
+- 3877: 7. Choosing the three options (automatic page builder only)
+- 3881: 8. Photos, video and the tools
+- 4088: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4100: 9. The scroll sections: what the practice pages become
+- 4104: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -786,15 +786,7 @@ its a bit bland there isnt many affects".
    *entering* the screen. Check: capture the effect at 0, 25, 50, 75 and
    100 percent on a laptop, a short laptop and a phone; in every frame the
    whole subject is visible and the effect is visibly mid-way where it should be.
-2. **Every page fills its effect budget, not just its limit.** Before
-   building, write in CONCEPT.md (3q): one signature moment (staged in steps and held
-   where it fits 1280x650, otherwise playing as the page scrolls without
-   holding the screen, 3a; either way it is the page's signature and peak,
-   5a.7); the opening's arrival; the five moments of the motion line
-   (3e.16c); any picked treatment that moves (3ai); and quiet touches
-   (sections ease in, buttons react to hover and press, tiles lift). No number
-   of accents is asked (changed 22 Nov 2026). Then tick each one off on the
-   captured frames. One effect on an otherwise still page is a draft.
+2. **Every page fills its effect budget, not just its limit.** Before building, CONCEPT.md (3q) lists the page's moments: one signature moment (staged in steps and held where it fits 1280x650, otherwise playing as the page scrolls without holding the screen, 3a; either way it is the page's signature and peak, 5a.7), the opening's arrival, the five moments of the motion line (3e.16c), any picked treatment that moves (3ai) and quiet touches (sections ease in, buttons react, tiles lift); then each is ticked off on the captured frames. What is counted, with floors and ceilings, is one table in 3ai.1. One effect on an otherwise still page is a draft.
 3. **A held stage fits with everything fixed around it** (fit and cut-off checks:
    3a). Its height is the
    screen minus the sticky header and minus the phone's bottom bar, so the
@@ -1051,7 +1043,7 @@ out to the jar, with a new line of huge words over each scene.
    draws the film as a sequence of sharp frames on a canvas (or a near
    lossless video) sized to the screen; never shrink it, mask its edges or
    squeeze it into a column.
-5. **Chapter lines.** Two to six words, over the film (small and at an edge, see 3h.9 and 5b.3), a new line for
+5. **Chapter lines.** Two to six words, over the film (small and at an edge when the film is the detailed thing to look at, 5b.3), a new line for
    each scene, in the owner's words and facts; this amends the 3a rule
    "Nothing moves without a reason" (a clip behind text holds still) for the
    film opening only: the line follows 5b.3, measured at the film's brightest
@@ -1104,27 +1096,10 @@ out to the jar, with a new line of huge words over each scene.
    shoot, sharp at the size shown: never a small crop from a screenshot
    blown up.
 
-11. **Light it bright from the start, then measure** (Tzvi, 16 Oct 2026:
-   "at first it was too dark so i dont want similar issues by future builds").
-   The Brown Box film was prompted for "a rich deep brown-black background" and
-   came out averaging 19 out of 100; it had to be graded up afterwards. So:
-   prompts ask for bright, warm, soft light with the subject fully lit and a
-   mid-tone or light ground (golden, cream, sky), never "dark", "black" or
-   "moody" as the default for a film (a staged opening still follows 3aa.33); a dark ground only when the business's own look is
-   dark, and then the subject is still lit. Check every film and every set of
-   generated stills with `scripts/brightness.py` before it goes on a page:
-   middle third at least 33, whole frame at least 22, average at least 30
-   (out of 100); a product dark by nature (acai, chocolate) is lit and set on a
-   lighter ground rather than pushed until it turns milky. Under that, grade up (ffmpeg eq=gamma) or regenerate. Then
-   look at it on a phone screen in daylight, not only on a laptop.
-   Seen in the Christian Peverelli video (16 Oct 2026): the sites that look
-   expensive light the subject itself, not just the room. A light-blue studio
-   ground with a fully lit orange car, or a pale ground with a glowing amber
-   object; where a section is dark, the photo inside it is bright and sharp, with
-   a neon or warm rim line on the floor. Dark never means the subject is dim. Even the dark sites in the five videos
-   (a coffee pour, a perfume, a car) keep the subject brighter than everything
-   around it (3i.1). **This item is the single home for brightness**: 3h.3,
-   3h.9 and 3i.1 point here.
+11. **Light it bright from the start, then measure, unless the site's look is dark** (Tzvi, 16 Oct 2026: "at first it was too dark so i dont want similar issues by future builds"; 1 Dec 2026: "dark can be allowed if it's a dark theme; there shouldn't be one look across every site"). **This item is the single home for brightness**: 3h.3, 3h.9 and 3i.1 point here. When it applies, by the site's look (BRAND.md `- look:`), measured on 455 designs in `docs/inspo/motionsites-2026-11-29/motion.tsv` (1 Dec 2026): dark grounds go with the look family, not the business type (dark-studio is dark in 92 of 100, tech-data 24 of 31; quiet-minimal 54 of 55, soft-gradient 51 of 54, warm-editorial 35 of 37 and playful-hand-drawn 26 of 32 are light; food-shop designs lean light 36 to 15).
+    - **A site whose look is dark** (dark-studio, tech, a night or glow concept): dark grounds are allowed, a film may fall to near black (3aa.33.5), `brightness.py` does not fail its frames, and the subject is still lit and brighter than everything round it.
+    - **Every other look:** the film's ground stays mid-tone or light (golden, cream, sky), prompts ask for bright, warm, soft light with the subject fully lit, never "dark", "black" or "moody" as the default. Check every film and set of generated stills with `scripts/brightness.py` before it goes on a page: middle third at least 33, whole frame at least 22, average at least 30 (out of 100); a product dark by nature (acai, chocolate) is lit and set on a lighter ground. Under that, grade up (ffmpeg eq=gamma) or regenerate, then look at it on a phone screen in daylight.
+    - Never one look across all sites. Stills use `check-light-pool.py` (3aa.33); a still approved on a dark look follows the dark bullet. Why: the Brown Box film was prompted for "a rich deep brown-black background" and averaged 19 of 100; the sites that look expensive light the subject itself (Christian Peverelli video, 16 Oct 2026).
 12. **One look per product, everywhere on the page** (Tzvi, 17 Oct 2026, on
    Chicken Munch: "the chicken types dont look accurate like the poppers for
    example in the full box look different than when choosing each type",
@@ -1334,10 +1309,7 @@ frame; full notes in docs/ui-videos/notes/sites-2026-10-16.md.
    (or behind) the headline so the two read as one picture; a product may
    carry through several sections as the page scrolls. Only if `readable.mjs` still
    passes on the covered letters; never over the action (3i.8).
-5. **One colour family per section, with one or two hard breaks**: each
-   section's ground matches its product (peach, red, cream) instead of one
-   tone all the way down, the product chosen there; the home page still keeps 3ag.3's grounds (two, three at
-   most); one or two bold bands reset attention.
+5. **A section may take its product's colour**: only inside a marked room (`data-worlds`, 3aq.1, the single home of grounds); one or two bold bands reset attention.
 6. **Floating cut-out tiles**: rounded tiles holding their ingredients or
    products, tilted 6 to 12 degrees around a heading or menu, drifting a
    little with the scroll; all from one shoot.
@@ -1803,12 +1775,7 @@ builder's head drift, and the builder then graded its own work (the same
 cause as 3n and 3q). So every rule that can be measured is a script, and
 the rest is looked at by someone who did not build it:
 
-1. **Scripts on every page of the site**: check-build runs every script on every page (3a), among them
-   `clipped.mjs`, `readable.mjs`, `scripts/check-fits.mjs` (fits the screen at the six sizes
-   of 3p.6; no photo shown past 1.35 times its size),
-   `scripts/check-fingerprints.mjs`, `scripts/check-concept.mjs`.
-   `publish-page.mjs` refuses a new page that fails check-fits,
-   check-fingerprints or check-concept.
+1. **Scripts on every page of the site**: check-build runs them all (3a); publish-page refuses a new page that fails check-fits (the six sizes of 3p.6; no photo shown past 1.35 times its size), check-fingerprints or check-concept.
 2. **An independent review**: a Sonnet subagent that did not build the page
    uses it at laptop and phone size against `docs/page-review-checklist.md`
    (consistency, things respond the way they look, every choice under its
@@ -1944,7 +1911,7 @@ docs/ui-videos/HOW-TO-WATCH.md. Every change a video shows becomes a line in a b
 table, and every line is then checked against every page we are building, fixed or marked not
 relevant, the same day.
 
-## 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026; replaces "sections change worlds" of 21 Oct)
+## 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
 
 Tzvi, after we gave every site Moto Card's dark full-bleed look: "go through [Awwwards' Sites of the Day] to see how different business categories make websites ... because not all websites look like the moto one." Study, with screenshots of every site and 3 to 5 points per business of ours: docs/inspo/awwwards-anatomy-2026-10-22/ (food, shops, events-sports-homes, services) and docs/inspo/moto-card-2026-10-21/.
 
@@ -1952,7 +1919,7 @@ Tzvi, after we gave every site Moto Card's dark full-bleed look: "go through [Aw
 
 | Category | Our sites | Ground and colour | Pictures | How it sells | Type and density |
 |---|---|---|---|---|---|
-| `food-shop` (food and drink sold as products) | The Whipped Cup, Bun Intended, Chicken Munch, L.A. Cholent, The Brown Box, LS Fruit Platter, Blazin' Boards | Bright or warm, light ground; colour changes **per product** (each flavour, box or size brings its own colour room), not per section. A darker warm ground only for a premium dark brand (Blazin' Boards). | The packed product as a product hero shot or a clean cut-out on a flat colour; lifestyle photos only in the story band. | You can buy from the first screen: "Order" in the bar, and every product card carries photo, name, size or servings, price and an Add button. Ingredients, allergens and kosher in small type. | One loud heavy family, or one thin serif; short text. A founder or kitchen story band mid-page with the owner's real photo. |
+| `food-shop` (food and drink sold as products) | The Whipped Cup, Bun Intended, Chicken Munch, L.A. Cholent, The Brown Box, LS Fruit Platter, Blazin' Boards | Bright or warm, light ground; colour changes **per product** (each flavour, box or size brings its own colour room inside a `data-worlds` section, 3aq.1; the page's grounds stay two), not per section. A darker warm ground only for a premium dark brand (Blazin' Boards). | The packed product as a product hero shot or a clean cut-out on a flat colour; lifestyle photos only in the story band. | You can buy from the first screen: "Order" in the bar, and every product card carries photo, name, size or servings, price and an Add button. Ingredients, allergens and kosher in small type. | One loud heavy family, or one thin serif; short text. A founder or kitchen story band mid-page with the owner's real photo. |
 | `place` (bakery counter, cafe, restaurant, venue) | Lechem Emek | One ground for the whole page (3 of 5 real sites), warm or moody. | Atmosphere: the room, dishes on the table, the people; framed or round, full-bleed only at the top. | "Order" or "Reserve" always in the bar; hours, address, phone and map near the top; the menu as a plain text list with prices. | Serif headings, more text than a shop. |
 | `fashion-shop` (clothes, gifts, products to browse) | RS Modest Activewear, The Gift Boutique | White or beige throughout, at most one accent colour. | Product grid on or just below the first screen (3 to 4 across), studio shots on one plain ground; one or two lifestyle photos for mood; an occasion row for gifts. | Name, size and price under each item, sold-out shown honestly; small button in the bar repeated at the product; a "how it works" strip and FAQ (delivery, returns). | Sans or thin serif, small calm type, airy. Shop address and hours before the footer. |
 | `beauty` (nails, hair, wigs, care) | Elisheva, Michal Simkin | Warm cream or white throughout. | Close-ups of real work (hands, hair), photos inside the cream rather than alternating full screens; the owner's portrait beside her own words. | "Book" fixed in the top bar all the way down; treatments as rows or image pairs with "from" price and duration; a booking page with a date picker. | Thin large serif, tiny labels, one paragraph per section. |
@@ -1999,39 +1966,13 @@ uses into its own site.css and site.js and swaps in its own colours.
    everything is simply there (`data-arrive="0..4"` and `html.arrive-go`, kit.css).
    `scripts/check-arrival.mjs` fails a home page without a film whose first screen is the same at 0.1 s
    and at 2 s, and one whose headline or button is still not there at 2.5 s.
-6. **Depth on laptops** (m491R3ewNgE): where the first screen shows separate pieces (cut-out products,
-   scattered ingredients, balloons), each moves at its own speed as the page scrolls: sharp near pieces
-   faster (`data-depth` 1.1 to 1.25), soft far ones slower (0.8 to 0.9), each shadow with its piece.
-   Laptops with a mouse only; phones and motion off stay still. Never on a whole photo.
-7. **One rotating word in the headline** (DCwh7SIfWL4), at most one per site: a word changes among three
-   or four of the owner's real occasions or products every 2.4 seconds on a soft pill ("Cakes for
-   birthdays / weddings / Shabbat"); the sentence reads right with every word; screen readers hear the
-   whole list; motion off shows the first word. Not on a first screen that already has moving words
-   (a film's chapter lines).
-8. **A small tilted label over section headings** (m491R3ewNgE), as one site's own repeated touch: two
-   to four words, its accent colour, turned 3 to 5 degrees, its shape from the business's world (a price
-   tag, a stamp, a ribbon). A unique touch (3p), so never the same shape on two sites; written in
-   fingerprints.json.
-9. **Question cards** (ncQUil5c2Gw): each question is a rounded card; its "+" in a small accent circle
-   turns into "x"; the answer opens inside the same card, its height growing smoothly; several can be
-   open at once; built on `<details>` so it works by keyboard and without JS.
-10. **Branches beside a map** (m491R3ewNgE), only for a business with two or more places to buy or
-    collect: the list (name, street, town, what is there) beside a simple map in the site's colours with
-    numbered pins; on a laptop the map stays while the list scrolls, on a phone the map sits above it.
+6 to 10. **Page pieces, each a choice for a new site** (kit.css, kit.js; tried on kit/test.html): depth on laptops (`data-depth`), one rotating word in the headline (at most one per site, never on a first screen that already has moving words), a tilted label over section headings (a unique touch, 3p, in fingerprints.json), question cards on `<details>`, branches beside a map (only for two or more places). Description of each: scrollcraft/starter/kit/README.md, "3u items 6 to 10". Never on a whole photo; laptops only for depth; motion off shows the plain version.
 
-**How a site is built**
 11. **The whole page is right before the film goes in** (5QM78yqpONI): the site is built and passes its
     checks with a still picture where the film will be; only then the film goes in and the checks run
     again, so one thing changes at a time (0b step 6a).
-12. **New motion is tried on a test page first** (ncQUil5c2Gw): any moving piece not already in the kit
-    is built on its own small page with buttons that fire each state (add, remove, open, close, replay)
-    and watched at 4 fps or more before it goes into a site; then it joins the kit. Before it is built, the
-    rules it touches are looked up (search this file for what it is: review, button, photo, video, menu, price)
-    and named in a comment at the top of its test section, so a clash is found on paper (Tzvi, 30 Nov 2026: "Do
-    all 3", after a customer-video row was planned as a swiping row against 3ab.2). It joins the kit only when
-    `node scripts/check-kit.mjs <its section id>` passes (no script error, no sideways scroll, no words under a
-    picture, phone taps 44 px and no zoom on tap, check-overlap and check-reviews-open on the test page) and its
-    pictures from that check, at laptop and phone size, have been looked at.
+12. **A new piece of motion is tried on its own test page, and joins the kit only when `node scripts/check-kit.mjs <its section id>` passes.** Before it is built, the rules it touches are looked up in the rulebook and named in a comment at the top of its test section, so a clash is found on paper. Method and what the check covers: scrollcraft/starter/kit/README.md, "3u.12".
+
 13. **Every build ends with "Not done yet" and "For your call"** (m491R3ewNgE, QUI6Ug4cHnE): the report
     to Tzvi says what the site does not do yet (waiting for the owner's photos, FAQ or figures; links
     that go nowhere yet) and at most two judgement calls we made that he may want otherwise. Kept in the
@@ -2088,37 +2029,7 @@ hand-drawn circle and underline (15) taken out after seeing it. Do not bring tho
     the three (proof touches the button, 3b.2). The class is `btn-facts`; `.facts` was already used for
     product facts on six sites. Check: scripts/check-facts.mjs (R3v.14).
 
-**Layouts to choose from (7).** Pick by what the business has, never the same layout twice in a row on a
-page. They are in scrollcraft/starter/kit/kit.css, tried on kit/test.html.
-- **bento**: boxes of mixed sizes with the key one biggest and first. Suits shops, beauty, events.
-- **zigzag steps**: a picture and the words change sides each step, labelled "Step 1". Suits services,
-  events, rentals ("how booking works"). It is one of the few places two lanes are right; one left edge
-  (3s.4) still holds inside each lane.
-- **callouts**: one product in the middle, its true facts around it. Needs a clean product shot.
-- **pic-facts**: a picture beside four short facts. Suits rentals, salons, trainers.
-- **peek-row**: a row of cards whose last one is cut off at the edge, swiped sideways. It says there are
-  more. Suits flavours, rooms, past events.
-
-**Effects to choose from, never on every site** (Tzvi: "there are many other mouse and scroll affects we
-can choose from"). They join the kit pieces of 3u, the effects library and docs/inspo as options. A site
-takes the ones that suit its business, never the same set as the site built before it, within the
-budget of 3h.20.
-8. **Light on the cards** (`.glow-cards`): a soft light follows the mouse across a row of price or
-   treatment cards and the borders glow, the neighbours' too. Mouse only, plain on a phone, best on a dark
-   ground. Salons, trainers, home services; wrong for photo menus.
-9. **Fanned photos** (`.fan`): five or more of the owner's own photos under the headline, spread by the
-   mouse; on a phone they spread once in view. Salons, decorators, trainers.
-10. **Rolling letters** (`.roll`): the letters of a link or button roll up on hover. Hebrew rolls word by
-    word. Any category.
-11. **Circle reveal** (`.iris`): a second photo opens in a circle where the mouse enters; a tap on a
-    phone. Before and after, closed and open. Galleries.
-12. **Curtain between pages** (`.curtain`, kit.js): slabs of the brand colour sweep up on a link to
-    another of the site's pages, and the next page opens as they leave. Never for #spots, new tabs, other
-    sites or downloads; links work normally without JS or with motion off. Multi-page sites only.
-13. **Picture buttons** (`.chips[data-for]` and `.swap`): buttons on the first screen change the big
-    picture (Cakes / Boxes / Platters, Hair / Nails, rooms).
-16. **Statement band** (`.statement`): one big line in the owner's words between groups of sections, the
-    business's own words drifting slowly behind it. A pause, short, never holding the scroll.
+**Layouts and effects to choose from, never the same set as the site built just before, and within the budget of 3h.20** (kit.css, kit.js, test.html): layouts bento, zigzag steps, callouts, pic-facts, peek-row; effects glow cards, fanned photos, rolling letters, circle reveal, curtain between pages (multi-page sites only), picture buttons, statement band. What each is and where it suits: scrollcraft/starter/kit/README.md, "3v".
 
 Every piece respects reduced motion and has a phone version. Copy only the pieces a site uses from
 kit.css and kit.js into its site.css and site.js, with the site's colour tokens.
@@ -2251,29 +2162,16 @@ Four videos: a list of 38 inspiration galleries, a flashlight hero, a 3D product
 frames and the gallery list are in `docs/inspo/videos-2026-11-04/`. Items 1 to 4 are options a shop site
 picks from by what the business has. Items 5 and 6 are occasional touches. Item 7 is on every paid site.
 
-1. **The product you can turn.** A shop with one main item may let the visitor turn it: a 3D model, dragged
-   or swiped round, with up to four small dots on its parts, each opening one line of the owner's own facts
-   (the hashgacha, what is inside, the size). The model is made from the owner's photo, through the API
-   (Higgsfield API rule, cost checked first), and compared beside that photo before it stays; it looks
-   the same as the item in the film and tiles. Two buttons turn it too. It loads after the page, and with
-   no script or reduced motion it is their photo. The dots are 44 px to tap. ("Turn it over. Look
-   closer.", video 3.)
-2. **Numbers that count.** A real number the business wants to impress with (five-star ratings, clients
-   served, years, pieces in a box, minutes to deliver) may count up once when it is reached, ending on the
-   exact figure; the figure is in the page's text, so with no script or reduced motion it simply shows.
-   Never a number we made up or rounded, and never a price, least of all one on the high side: a price
-   does not count up (Tzvi, 29 Nov 2026, Clean Plus). (Video 3.)
+1. **The product you can turn** (an option for a shop with one main item): a 3D model made from the owner's photo through the API with the cost checked first, compared beside the photo before it stays, the same look as the film and tiles, up to four 44 px dots each opening one of the owner's own facts; with no script or reduced motion it is their photo. How it is made (3x.11): scrollcraft/starter/README.md, "Making a product to turn".
+
+2. **Numbers that count** (a choice): only a real number the business wants to impress with (ratings, clients, years, pieces) may count up once, ending on the exact figure that is in the page's text. Never a number we made up or rounded, and never a price: a price does not count up (Tzvi, 29 Nov 2026, Clean Plus). Description: kit README, "3x.2".
+
 3. **Tabs that change one panel in place.** For sizes or packages, tabs change the picture, price and
    facts in one panel that does not move (3s.27). (Video 3.)
 4. **Choices side by side.** Where the owner has two or more sizes or packages, each is a card with its
    picture, price and the same measures in the same order, so they compare at a glance (3j, 3l). (Video 3.)
-5. **A light that follows the visitor**, only for a business whose own world is dark (a night tour, a
-   bar, candles): the opening photo is dim and a soft light follows the mouse, with a button to turn it
-   off. On a phone, and with reduced motion, the light sweeps once by itself, then the photo is lit. It
-   never dims the words or the main button. This is a cursor effect 8a.4 allows, as a unique
-   touch. (Video 2.)
-6. **One sentence that lights up as you read**, word by word from grey to ink as it scrolls past: at most
-   one per site, and not on the site built just before. It is common on AI-built sites. (Video 4.)
+5 and 6. **Occasional touches** (choices): a light that follows the visitor, only for a business whose own world is dark, never dimming the words or the main button; one sentence that lights up as you read, at most one per site and not on the site built just before. Description: kit README, "3x.5 and 3x.6".
+
 7. **A brand kit before the first picture.** Every paid build keeps `BRAND.md` in its folder, written
    and shown to Tzvi before any picture is generated: the colours (each with its use; for a shop the button
    colour is the product's own, with the photo it came from, 3g.19), the two fonts,
@@ -2305,23 +2203,10 @@ power-design web rulebook, notes in the same folder):
 10. **The price stays in view while the form is filled.** On a laptop the prices or the running total sit
     beside the order or booking form. On a phone a total line sits above the send button. (Video 3, the
     booking section.)
-11. **Making a product to turn** (3x.1), from the 3D site's build file:
-    - **Suitability first.** Use 3D only for a solid, opaque item: a box, a cake, a jar, a bottle, a
-      board. Thin or see-through parts (strings, balloons, glass, wire, hair, foliage), people and places
-      get the film instead.
-    - **The source picture.** Made from the owner's photo: the whole item, a three-quarter view, on a
-      plain mid-grey ground with even light. A long, thin item gets a side view.
-    - **Two candidates, reviewed.** Make two, from two 3D models, through the API with the cost checked
-      first. Look at each from four angles. Keep one only if its outline matches the photo, the key detail
-      is crisp, the back and base are believable, nothing of the ground is fused on, and no letters are
-      smeared on it. If neither passes, use the photo.
-    - **Lights.** Two or three light buttons named for the business's own world ("Kitchen light",
-      "Shabbat table"), each checked for readable words.
-    - **On a phone.** The drag area keeps `touch-action: pan-y`, so a swipe up or down still scrolls. A dot
-      hides when its side turns away.
-12. **A thin progress line** may run down the edge of a long single page (six screens or more). It is 2
-    to 3 px, in the accent colour, hidden from screen readers, and never over the menu bar or the phone
-    bar. (Video 3.)
+11. **Making a product to turn** (3x.1): 3D only for a solid, opaque item; two candidates made through the API with the cost checked first and each looked at from four angles; if neither passes, use the photo. Method: scrollcraft/starter/README.md, "Making a product to turn".
+
+12. **A thin progress line** (a choice) may run down the edge of a long single page (six screens or more), 2 to 3 px, never over the menu bar or the phone bar. Description: kit README, "3x.12".
+
 13. **One type scale and one spacing scale** (Tzvi, 4 Nov 2026: "look at power-design-web too and add what
     helps"; its sections on the 8-point grid and the modular type scale). Every text size is a step of one
     scale: the starter's `--t-1` to `--t5`, a ratio of 1.25 from a 17 px body, with the display steps growing
@@ -2329,12 +2214,7 @@ power-design web rulebook, notes in the same folder):
     both, and nothing is sized in between. A page shows at most 10 text sizes (check-web-basics SCALE;
     measured 4 Nov: Bake away had 14, The Whipped Cup 22, a starter page 5). Display names hidden from
     screen readers do not count.
-14. **Gift cards are bought on the page** (Tzvi, 5 Nov 2026: "add gift card purchases straight from the page and
-    not through a separate link"). Every paid site has `SITE.gift_section()` and `gift.js` on its order page. The
-    section stays hidden until the owner switches gift cards on in the dashboard, so turning them on later needs
-    no rebuild. The buyer never leaves the page or signs in. When it is sent, the section says how to pay and
-    shows the owner's own payment links; the card goes out once the business confirms payment. It uses only the
-    amounts, note and links the owner set. Standard business pages open the same order in place.
+14. **Gift cards are bought on the page** (Tzvi, 5 Nov 2026: "add gift card purchases straight from the page and not through a separate link"). Every paid site has `SITE.gift_section()` and `gift.js` on its order page, hidden until the owner switches gift cards on; the buyer never leaves the page or signs in; it uses only the amounts, note and links the owner set (R3x.14). How it works: scrollcraft/starter/README.md, "Gift cards".
 
 **Sources.** The galleries in the notes (Godly for scrolling videos of whole sites, Hover States for what
 buttons and pictures do, Unsection for single sections, Commerce Cream for shops on a phone, and the rest)
@@ -2413,8 +2293,7 @@ when nothing but a small part of the screen moves". Then, with six scroll sites 
 `docs/inspo/videos-2026-11-12/`) and the Pinterest coffee site (`docs/inspo/pinterest-coffee-2026-11-11/`): "Do you see
 how in each of these videos everything connects its one smooth story?", and "not every build needs the separate
 frames". These are built by the starter where it can (`opening_slides`, `slides.js`, `clipchain.py`) and asked once in
-the blueprint where it cannot, so they are made right, not caught afterwards. Not asked of a site published before
-12 Nov 2026 (rule-dates.mjs).
+the blueprint where it cannot, so they are made right, not caught afterwards. 
 
 1. **The whole screen moves.** A scroll-led opening changes the whole screen as the product's journey (the camera
    travels, the product crosses it, the layout grows), never a small change on a still: a jar filling in one corner
@@ -2431,8 +2310,8 @@ the blueprint where it cannot, so they are made right, not caught afterwards. No
 4. **The same objects.** Whatever carries the product (the jar, the bottle, the coffee) stays the same object from the
    first frame to the last; nothing is swapped for a new one between scenes.
 5. **Huge words in the clear space.** One or two words per step (Grind, Steep, Serve), big, in the clear part of the
-   picture, with at most one short line under them. The step's own word is never a small label; a small chapter line at an edge
-   (3h.5) may sit with it.
+   picture, with at most one short line under them, when the film has one calm area and one subject (5b.3 says when
+   words are huge and when they are small chapter lines, 3h.5). The step's own word is never a small label.
 6. **Slow and few.** One subject, large, each step held for about a screen of scrolling before the next comes in
    (`slides.js` hold and push); three to five steps.
 7. **Pinterest and our own library on every build.** Pinterest is searched as well as Inspo, Mobbin, 21st and
@@ -2529,66 +2408,18 @@ part where one exists, so it is there without being remembered.
 19. **Every number from its source.** A saving is worked out from the live prices of the same thing bought in the
     smallest size (6 litres, 5 litres, 15 litres of the same coffee); a price changed in the dashboard reaches every card,
     saving and total on the page.
-20. **The words fit the scene.** Every big word, step word or line shown with a scene names what is happening in that
-    scene, at that moment (Tzvi, 12 Nov 2026: "it shouldnt say cold by the beans because that hasnt nothing to do with
-    that step"). The beans going into the grinder say GRIND, the grounds falling into cold water say COLD, the glass
-    filling says SERVE; a word about a later step never stands on an earlier one, and a word drawn into a still belongs
-    to that still's step. Each clip step in `gen/chain.json` carries a `word` line, the word and what in the scene it
-    names ("none" for a step without one); `clipchain.py make` refuses a step without it.
-21. **Look at the start picture before any clip.** The `frame` line is a plan, not proof: the still itself is looked at
-    edge by edge before it is sent, and nothing the film is about (the top of the grinder where the beans go in) touches
-    or crosses an edge (12 Nov 2026: the grinder's top was cut off and it started already apart, so it never came
-    apart). Each step's `start_seen` line says what touches each edge; `clipchain.py make` refuses a new clip without it.
-22. **The start picture is the before.** A clip shows its step's action happening, so its start still shows the moment
-    before it: the grinder whole before it comes apart, the glass empty before it fills (12 Nov 2026: the grinder was drawn
-    already apart, so the film never showed it come apart). `start_seen` says what the start shows before the action;
-    `clipchain.py make` refuses a new clip whose line does not.
-23. **Nothing under a fall.** When the story goes on downward (grounds falling into water, a drop into a cup), the still
-    has no floor, table or ground line under the falling thing; the model lands it there and piles it up (12 Nov 2026:
-    the grounds heaped on a floor the still had). Where one slips in, cut the clip before the landing, never keep it. `clipchain.py make` looks for one for free before every paid clip: a straight line across nearly the whole width in the lower half of the start picture is refused unless a `floor_ok` line says why it belongs (an ocean's waterline, the table in the business's own photo). The check runs on every start picture, so the last frame of each clip is checked before the next clip is paid
-    for. Every still prompt for a floating object ends with "an endless plain ground, no table, floor, shelf or horizon"
-    unless the plan wants one.
-    **A planned floor is welcome.** The rule is against a floor the model slipped in, never against one the story uses:
-    the floor of one scene becoming the ceiling of the next (Tzvi, 12 Nov 2026, a Wix Studio parallax site: the mountain
-    ground the figure stands on becomes the cave roof with icicles hanging down as you scroll into the next section,
-    "it looked professional"). Plan it as its own step, built in code as layers or as one clip planned from the start,
-    and give that step a `floor_ok` line ("the mountain ground becomes the cave's ceiling, the join between scenes").
-24. **The phone is planned with the film.** Before any clip, `gen/chain.json` says how phones get the film: tall 9:16
-    clips (their cost from get_cost) or the whole width on the ground, and whose choice that was. Gremier's review found
-    each phone screen about 60 percent empty only after all the clips were paid for. `clipchain.py make` refuses a chain
-    without a `phone_plan` line.
+20. **The words fit the scene.** Every big word, step word or line shown with a scene names what is happening in that scene at that moment (the beans going into the grinder say GRIND; a word about a later step never stands on an earlier one). Each clip step in `gen/chain.json` carries a `word` line (the word and what it names, or "none"); `clipchain.py make` refuses a step without it. Why: "it shouldnt say cold by the beans" (Tzvi, 12 Nov 2026).
+21. **Look at the start picture before any clip.** The still is looked at edge by edge before it is sent, and nothing the film is about touches or crosses an edge (the grinder's top was cut off, so it never came apart). `start_seen` says what touches each edge; `clipchain.py make` refuses a new clip without it.
+22. **The start picture is the before.** A clip shows its step's action happening, so its start still shows the moment before it (the grinder whole, the glass empty). `start_seen` says what the start shows before the action; `clipchain.py make` refuses a clip whose line does not.
+23. **Nothing under a fall.** When the story goes on downward, the start still has no floor, table or ground line under the falling thing, or the model lands and piles it up; a still prompt for a floating object ends "an endless plain ground, no table, floor, shelf or horizon" unless the plan wants one. Where one slips in, cut the clip before the landing; `clipchain.py make` looks for one for free before every paid clip. **A planned floor is welcome**: the floor of one scene becoming the ceiling of the next (Wix Studio parallax, 12 Nov 2026) is its own step, built in code as layers or as one clip planned from the start, with a `floor_ok` line.
+24. **The phone is planned with the film.** Before any clip, `gen/chain.json` says how phones get the film (tall 9:16 clips, price from get_cost, or the whole width on the ground) and whose choice it was; `clipchain.py make` refuses a chain without a `phone_plan` line. Gremier's phone screens were 60 percent empty only after all clips were paid for.
 25. **Starter defaults for what reviews kept finding.** A plain link in running text is in the site's ink and
     underlined, never the browser's blue (Aaron, on tan); anything a link jumps to stops clear of the fixed menu bar
     (Aaron's booking steps scrolled under it). Both are in `scrollcraft/starter/site.css`; a build keeps them.
-26. **Phones are always asked before any generation** (Tzvi, 13 Nov 2026: "make a rule so phones are always asked before
-    generating"). Before the first paid still or clip of a film, ask Tzvi in plain words how phones get it: tall 9:16
-    clips (their get_cost credits) or the whole width on the cream ground (free, about a third of the screen), and write
-    his answer in his own words. Never decide it alone, never "for now": Gremier's phones were given the wide film on
-    cream without asking, and five more clips (60 credits, 78 with a remake) were made a day later. The film brief has
-    the line `Phones asked: <date>, Tzvi: "<his answer>"` and the film gate refuses any paid video without it;
-    `clipchain.py make` refuses a `phone_plan` that does not quote him. Ask it in the same message as the motion steps
-    (3h, confirm motion before generating), so it costs no extra round.
-27. **Each clip did what its step promised** (Tzvi, 14 Nov 2026, Gremier's phone film: "it shows the coffee dropping twice
-    and theres no whirlpool"). check-clip measures smoothness, not whether the step happened: the phone Steep clip moved
-    smoothly, passed by eye, and never turned the sea brown or made the whirlpool. Before the next clip is paid for, the
-    last one's final frame (`<name>-last.png`) is looked at full size and the step gets an `end_seen` line saying what it
-    shows against its `frame` line ("the whole brown whirlpool in the middle, edge to edge"). If the step did not happen,
-    that clip is remade, never patched by the next. Every new clip also lands on a planned end still (`end` in
-    chain.json), made first and looked at full size, so the model has to land there (Tzvi, 15 Nov 2026: "if you had a
-    reference to create off of would that help prevent mistakes?"; the Grind clip remade without one lost the ocean and
-    became a thin sheet of water on cream). Only a step that may truly end anywhere says why in an `end_free` line.
-    `clipchain.py make` refuses the next clip without these; `make --dry` runs every check and stops before paying.
-28. **What is moving at a join stops in its own clip** (same day: slide 2 ended mid-pour, so the next clip poured on and the
-    drop was seen twice). A chained clip starts on the last frame of the one before, so whatever is still moving there (a
-    falling stream, a turning whirl) carries on unless the step says when it stops. Each new step has a `carries` line:
-    what is still moving in its start picture and by when it stops ("the falling grounds: the last lands by 1 s"), or
-    "nothing"; its prompt says it too. `clipchain.py make` refuses a new step without it.
-29. **The first event plays as the page opens** (Tzvi, 14 Nov 2026: "i dont see the beans dropping"). A scroll-led film
-    stands on its first frame until the visitor scrolls, so an opening that starts with something happening (beans
-    pouring in) showed it frozen in mid-air. `kit.opening_slides(intro=<seconds>)` plays that much of the first clip by
-    itself, muted, then hands over to the scroll from that point (Gremier: 2.6, the beans in and the grinder opening);
-    `intro=0` when the first picture is already a still moment. The starter refuses an opening without `intro`. Never
-    added to a site already live.
+26. **Phones are always asked before any generation** (Tzvi, 13 Nov 2026). Before the first paid still or clip of a film, ask Tzvi in plain words how phones get it (tall 9:16 clips at their get_cost credits, or the whole width on the ground, free) and write his answer in his own words; never decide it alone. The film brief has `Phones asked: <date>, Tzvi: "<answer>"`; the film gate refuses any paid video without it and `clipchain.py make` refuses a `phone_plan` that does not quote him. Asked in the same message as the motion steps (3h); the one home of the question is 3aj.28.
+27. **Each clip did what its step promised** (Tzvi, 14 Nov 2026: "it shows the coffee dropping twice and theres no whirlpool"). check-clip measures smoothness, not whether the step happened. Before the next clip is paid for, the last one's final frame is looked at full size and the step gets an `end_seen` line; a step that did not happen is remade, never patched by the next. Every new clip lands on a planned end still (`end`), made first and looked at full size; only a step that may truly end anywhere says why in `end_free`. `clipchain.py make` refuses the next clip without these; `make --dry` runs every check and stops before paying.
+28. **What is moving at a join stops in its own clip.** Each new step has a `carries` line: what is still moving in its start picture and by when it stops ("the falling grounds: the last lands by 1 s"), or "nothing"; its prompt says it too; `clipchain.py make` refuses a step without it.
+29. **The first event plays as the page opens** (Tzvi, 14 Nov 2026: "i dont see the beans dropping"). A scroll-led film stands on its first frame until the visitor scrolls, so an opening that starts with something happening plays that much by itself: `kit.opening_slides(intro=<seconds>)`, muted, then the scroll takes over; `intro=0` when the first picture is already a still moment. The starter refuses an opening without `intro`.
 30. **Phones are checked as an iPhone, not only in Chrome** (Tzvi, 14 Nov 2026: "I can't see it on my phone"). The pour
     played in Chrome and stood still on his iPhone: Safari's engine loads no video data until a video is played, so a film
     moved only by seeking sits on its first frame. `node scripts/check-iphone.mjs <urls>` opens every page in WebKit as an
@@ -2596,20 +2427,8 @@ part where one exists, so it is there without being remembered.
     that should play on arrival and has not moved after 4 s. It runs in check-build and publish-page. Tried on all 25
     builds, 15 Nov 2026: only Bake Away fails (16 px wider than the screen), shown to Tzvi, not changed.
 
-31. **The cause is big enough for what it does** (Tzvi, 15 Nov 2026, Gremier: "the amount of coffee that falls doesnt
-    seem enough to turn all that water to coffee"). 3h.18 lists where each object comes from and ends; it never asked how
-    much of it there is, so one thin trickle of grounds turned a whole sea brown and every check passed. The brief has a
-    line `Enough: <each cause, its amount, and why that much does what the step shows>` ("a torrent as wide as the
-    burrs, pouring the whole clip, and a brown cloud reaching both sides before the sea turns"), and the prompt says the
-    amount in those words. The film gate refuses a paid clip until the brief has it.
-32. **The whole film is watched as one story before it reaches the page** (same day: the grounds still fell twice, over
-    the join from Grind to Cold, after every clip had passed on its own). Each check looked at one clip; nobody read the
-    film in order the way a visitor sees it. `clipchain.py story` puts every clip in order on one sheet
-    (`gen/world/story.jpg`, laptop and phone rows, 2 frames a second); someone who did not write the prompts (a Sonnet
-    reviewer) reads it beside the approved numbered steps and writes what happens: each event, in order, how many
-    times. Every step's event happens once, nothing falls or starts again over a join, and each cause is enough for its
-    effect (31). The answer goes in chain.json as `story_seen` with the clips' fingerprint, so a remade clip needs a new
-    reading; `clipchain.py encode` refuses until it matches.
+31. **The cause is big enough for what it does.** The brief has a line `Enough: <each cause, its amount, and why that much does what the step shows>`, and the prompt says the amount in those words (one thin trickle of grounds turned a whole sea brown). The film gate refuses a paid clip until the brief has it.
+32. **The whole film is watched as one story before it reaches the page.** `clipchain.py story` puts every clip in order on one sheet (`gen/world/story.jpg`, laptop and phone rows); someone who did not write the prompts (a Sonnet reviewer) reads it beside the approved steps and writes what happens, each event once, in order. Every step's event happens once, nothing falls or starts again over a join, each cause is enough (31). The answer goes in chain.json as `story_seen` with the clips' fingerprint; `clipchain.py encode` refuses until it matches.
 33. **The product is shot like a premium product photograph** (Tzvi, 18 and 19 Nov 2026, Burnt: "i like how in the
     inspo its dark around the wood so it makes it dramatic", "the angle of the wood made it look dramatic and premium
     ... not just a sky view of the board which is very plain", then of the first remake beside its inspo: "compare to
@@ -2630,8 +2449,8 @@ part where one exists, so it is there without being remembered.
     4. **Its thickness and one hero.** The product's side is seen (a board's thick edge, a ring's band, a cake's
        layers), so it looks heavy and real. One part (one cut, one stone, one pastry) is the sharpest and brightest
        thing in the picture; the focus is shallow and the far side soft.
-    5. **The ground falls off.** Beyond the product the ground goes quickly to near black, the clear space for the
-       words (3aa.5) in that dark. A bright brand (a white bakery, a cleaning service, a kids' shop) falls off only a
+    5. **The ground falls off.** On a site whose look is dark (3h.11) the ground beyond the product goes quickly to near black, the clear space
+       for the words (3aa.5) in that dark; on every other look (a white bakery, a cleaning service, a kids' shop) it falls off only a
        step, never to black.
     The brief has a `Shot:` line copied from the chosen inspo picture, naming its distance, angle, light direction,
     focus and hero, and the still prompt says the same in those words (Burnt: `low-hero` in gen/fire_stills.py, in the Burnt build). Before
@@ -2704,10 +2523,7 @@ part where one exists, so it is there without being remembered.
 From "I Studied 1000 Landing Pages" (ThrillX; notes and frames in `docs/inspo/videos-2026-11-12-landing-pages/`).
 Most of that video we already ask (3b.2 reassurance and proof beside the button, 3c.3 proof where the worry is, 3t the
 category's familiar layout, the ban on logo walls and invented counts); these four were new. His uplift figures are his
-agency's own and are not repeated anywhere. Not asked of a site published before 12 Nov 2026 (rule-dates.mjs). When
-the scripts first ran, three live sites would fail; they are left as they are unless Tzvi asks: Kasher My BnB ("How it
-works."), Michal Balloons ("מה אנחנו עושים") and L.A. Cholent (its reviews slide past in a moving ribbon).
-
+agency's own and are not repeated anywhere. 
 1. **Headings say the benefit.** A visitor reads only the headings, so each h1 to h3 says what they get on its own: "Hot
    cholent at your door by Friday noon", not "How it works"; "Three hours from order to your table", not "Our
    services". A heading that is only a section label ("How it works", "Our services", "About us", "What makes us
@@ -2728,71 +2544,10 @@ works."), Michal Balloons ("מה אנחנו עושים") and L.A. Cholent (its r
 
 ## 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
 
-Tzvi: "its these small subtle additions that change a website from good to great". Found in the sites and videos he
-sent and in our saved library (`docs/inspo/subtle-touches-2026-11-12.md`, every touch with the picture it was seen in;
-paths below are under `docs/inspo/`). They are a menu for new sites, never changes to a site already live
-(new-rules-spare-made-sites): a new site may pick the ones that fit its category and its story. No number is asked
-(changed 22 Nov 2026: "at least three" here, beside 3ai's "three at most", gave every site the same count). A touch
-that is there for looks is one of 3ai's three decorations and is named on CONCEPT.md's `- treatments:` line; one
-that only states a true fact (who models the size, the price beside the booking) does not count. A site does not
-take the same touches as the site built just before it. A touch
-that shows a fact uses only a true one: a quote as a sound wave only from a real recording, the local time and "Open now"
-only from the real hours, the size a model wears only when the owner says it, readouts only of true numbers (3i.3).
+Tzvi: "its these small subtle additions that change a website from good to great". A menu for new sites, never changes to a site already live: a new site may pick the touches that fit its category and story, none is required, and a site does not take the same touches as the site built just before it. A touch there for looks is one of 3ai's three decorations, named on CONCEPT.md's `- treatments:` line (3ai.1's table counts them); a touch that only states a true fact (who models the size, the price beside the booking) does not count. A touch that shows a fact uses only a true one: a quote as a sound wave only from a real recording, the local time and "Open now" only from the real hours, the size a model wears only when the owner says it, readouts only of true numbers (3i.3).
 
-1. **The ground changes colour with the product.** The whole background slides from purple to orange to green as the juice changes, so the colour itself tells you the scroll is moving. (`videos-2026-11-12/chroma-juice-chameleon.jpg`)
-2. **A thin progress line with a live number on the edge.** A fine line at the right edge fills as you scroll, with a small figure at its top that counts. It shows where you are without a bar across the page. (`videos-2026-11-04/mode-tabs-numbers.jpg` (right edge))
-3. **A line that draws itself.** A route traces round a track as you scroll, with three figures under it, so a fact is shown as a journey. (`videos-2026-11-07/f1-site-sections.jpg` ("This season, so far"))
-4. **A graph line climbs beside the counting number.** Two figures count while a stepped line rises between them, with the product ghosted behind. (`videos-2026-11-04/count-up-chart.jpg`)
-5. **The glow under the product changes with each choice.** Pick a mode and the light on the floor under the bike changes colour as well as the number. (`videos-2026-11-04/mode-tabs-numbers.jpg` and `turn-it-over-hotspots.jpg`)
-6. **One section flips from light to dark.** The page is pale, then a single section turns black with large white words, which resets the eye. (`videos-2026-11-12/find-real-estate-layout-motion.jpg` (rows 1 to 2))
-7. **The footer headline fills in.** A big sentence sits in the footer as a faint outline and becomes solid as you reach it, so the last screen has its own small event. (`videos-2026-11-04/footer-faded-headline.jpg`)
-8. **Options as big words with an arrow.** "Buy, Sell, Rent" are huge rows, each with a thin arrow, that slide as you scroll past. The choice is read in one second. (`videos-2026-11-12/find-real-estate-layout-motion.jpg` (rows 2 to 3))
-9. **A quote shown as a sound wave.** A customer's sentence sits beside a red wave and a play dot, so it feels spoken. Use only a real recording or leave it out. (`videos-2026-11-07/f1-site-sections.jpg` ("On the radio"))
-10. **Tiny readouts at the edges.** A small vertical label on the left and coordinates at the bottom (depth, place, number) make a site feel made for that world. (`videos-2026-11-04/flashlight-hero-sheet.jpg`)
-11. **A highlight paints behind a price on hover.** Hover a price and a block of colour wipes behind the figure while a ring follows the cursor. The price you are looking at is the one that lights. (`videos-2026-11-04/prices-beside-booking.jpg`)
-12. **The cursor becomes a round "View" bubble.** Over a row in a list the pointer turns into a labelled circle and a preview picture appears beside it. (`awwwards-categories-2026-10-18/mike-wilcock-1-hover-preview-list.webp`)
-13. **One signature button shape.** The main button has one clipped corner, the same on the menu button and the form button, so it reads as the brand's own. (`videos-2026-11-04/prices-beside-booking.jpg`)
-14. **A mode switch in the menu.** A small Auto, Morning, Day, Evening, Night control changes how the page looks and says "00:05 Night" beside the logo. (`awwwards-categories-2026-10-18/halcyon-lighting-1-lights-off-toggle.webp`)
-15. **Cookie wording in the brand's voice.** The notice says "Cookies, not umbrellas", with the two buttons the same size. A required box becomes a small smile. (`awwwards-categories-2026-10-18/blunt-umbrellas-1-product-hotspots.webp`)
-16. **The product ghosted behind the figures.** The bike sits faint and dark behind the big numbers, so the numbers never float on nothing. (`videos-2026-11-04/count-up-chart.jpg`)
-17. **A coloured top edge on the form card.** The booking form is a dark panel with one thin bright line along its top, which pulls the eye to where the action is. (`videos-2026-11-04/prices-beside-booking.jpg`)
-18. **A live local time and place in the menu bar.** "Manchester, UK / 21:50" sits centred in the header and ticks. For a local business it says someone is there now (use "Open now" only from real hours). (`awwwards-categories-2026-10-18/mike-wilcock-1-hover-preview-list.webp`)
-19. **One section peeks over the next.** A strip of products shows its tops above a full-bleed photo section, so the page feels layered, not stacked. (`awwwards-categories-2026-10-18/agnestoth-2-colour-dot-product.webp`)
-20. **Colour versions peek in a row.** The same bag in three colourways sits as a row of cut-off tops at the page edge, so you see there is a choice before you reach it. (`awwwards-categories-2026-10-18/agnestoth-2-colour-dot-product.webp`)
-21. **The next section's picture grows out of the last.** In the coffee site, the shop closes with the cup in the middle and the bags floating round it, so buying feels like the end of the story. (`pinterest-coffee-2026-11-11/pour-play-full-sheet.jpg` (last row))
-22. **The price sits beside the booking.** Two prices as thin rows on the left and the form on the right, so nobody asks the price after filling in. (`videos-2026-11-04/prices-beside-booking.jpg`)
-23. **Chapter counter in the corner.** Bottom right of each screen a small line reads "02 - Let the good stuff fall", bottom left "Skip to the blends", so the scroll has numbered chapters; in a film's chapters, with the chapter's words. (`videos-2026-11-08/bramble-chain.jpg`)
-24. **A start button as the gate.** One round red button reading "Start engine" sits between the two headline words and the screen waits for a press, so the first action is a small event; on a laptop, a phone opening plays by itself (3ac.1). (`awwwards-categories-2026-10-18/bmw-f3-1-start-button.webp`)
-25. **A small tag on the product picture.** A tiny pill ("Rich + tangy") sits in the corner of the bottle picture and the same words repeat in a "The feeling" row. (`videos-2026-11-08/bramble-chain.jpg` (bottom row))
-26. **A still ticker strip as a section divider.** A lime band of short phrases with stars separates the dark film from the pale shop. (`videos-2026-11-08/bramble-chain.jpg`)
-27. **Live depth and count readouts.** Bottom right, small grey lines ("Depth 2,840 m, Particles 290,863") sit beside a number made of dots. (`awwwards-categories-2026-10-18/junkbranding-1-particle-counter.webp`)
-28. **A small join card in the corner.** A white card with underlined fields, an arrow "Sign up" and a close mark sits bottom right over the photo, never a full-screen box. (`awwwards-categories-2026-10-18/estudio-niksen-1-shop-the-look.webp`)
-29. **Say who models the size.** "Mateo is 5'11 and is wearing size 1" sits under a Shop the look block, with four items each showing price and a Bestseller tag. (`awwwards-categories-2026-10-18/estudio-niksen-1-shop-the-look.webp`)
+The list of touches is in `docs/inspo/subtle-touches-2026-11-12.md` (touches 1 to 29, each with its picture) and in `docs/inspo/pinterest-touches-2026-11-12/README.md` (the Pinterest touches). Pick from there: a touch is a choice for a new site, counted under 3ai when it is a decoration, with true facts only (R3bb.1).
 
-More from Pinterest across industries (Tzvi, 12 Nov 2026: "the waves across the screen, the coffee grinder pulling apart, the pictures showing some other products near the coffee cup, the jellyfish is pulsing like a real jellyfish"; sheets and notes in `docs/inspo/pinterest-touches-2026-11-12/`):
-
-30. **The product is a letter of the word.** the can is the "o" of Apple, the ring the "O" of STONE, the necklace the "E" of JEWELLERY (pinterest-touches-2026-11-12/fruity-cider-can-is-a-letter.jpg)
-31. **The product is handled, not placed.** a lid lifts off and settles back, a tube turns and lands in its card, a grinder opens into its pieces (pinterest-touches-2026-11-12/vera-skincare-lid-lifts-ingredients-orbit.jpg)
-32. **Its world around it.** the ingredients, fruit or other products sit round it (aloe, moss, fruit slices, the syrups by the cup), named with small icons or thin leader lines (pinterest-touches-2026-11-12/moss-haircare-splash-leader-lines.jpg)
-33. **Each choice brings its own world.** switching flavour changes the ground colour, the pieces flying in and the big word together (pinterest-touches-2026-11-12/fruity-cider-can-is-a-letter.jpg)
-34. **Something alive.** a jellyfish pulses like a real one, a flower opens round the bottle, leaf shadows drift over the ground; real, slow, small (pinterest-touches-2026-11-12/nooomo-jellyfish-pulses-word-marquee.jpg)
-35. **Words on a circle.** a line about the product runs round it on a curved path and turns slowly (pinterest-touches-2026-11-12/byredo-perfume-dahlia-circling-words.jpg)
-36. **Taste or feel as shapes.** the tasting notes in paint splats, a texture swatch, a splash of the material (pinterest-touches-2026-11-12/lagunitas-ipa-sticky-bottle-splats.jpg)
-37. **The product stays while the page moves.** one bottle held in place as the sections pass under it, then the whole range lines up (pinterest-touches-2026-11-12/lagunitas-ipa-sticky-bottle-splats.jpg)
-38. **Turns between sections, lands in a new pose.** the product turns in the air from one section to the next and lands showing what the next words describe (pinterest-touches-2026-11-12/phone-3d-turns-between-sections.jpg)
-39. **Move in to the detail the words name.** the camera goes close to the knob, the clasp or the stitching while the words talk about it, then back out (pinterest-touches-2026-11-12/loop-recorder-zooms-to-detail.jpg)
-40. **Torn or shaped edges between sections.** a torn paper edge or a wave line instead of a straight cut (pinterest-touches-2026-11-12/drinks-torn-edge-plinths.jpg)
-41. **Plinths of different heights.** the range stands on plinths so the line-up has a rhythm (pinterest-touches-2026-11-12/drinks-torn-edge-plinths.jpg)
-42. **A choice wheel.** the options turn on a ring and the product changes with each (pinterest-touches-2026-11-12/ashclair-ring-is-the-o-stone-wheel.jpg)
-43. **What it is made of, close up.** each material as a large close-up swatch with its name (pinterest-touches-2026-11-12/halden-furniture-word-behind-materials.jpg)
-44. **Shaped photo frames.** arches for jewellery, round portholes for houses, with a small true fact under each (the coordinates of the villa) (pinterest-touches-2026-11-12/ornavillas-porthole-coordinates.jpg)
-45. **A hand offers the product.** a hand reaches in from the side holding it, so it is given, not shown (pinterest-touches-2026-11-12/vera-skincare-lid-lifts-ingredients-orbit.jpg)
-46. **The next card grows into the background.** a small card of the next place or product grows to fill the screen (pinterest-touches-2026-11-12/travel-card-grows-into-background.jpg)
-47. **Huge words slide behind.** a line of huge words moves across behind the product as you scroll (pinterest-touches-2026-11-12/nooomo-jellyfish-pulses-word-marquee.jpg)
-48. **End on how it arrives.** the last section shows the box or the delivery: "And deliver it to your doorstep" (pinterest-touches-2026-11-12/jewellery-necklace-is-the-e-box-ending.jpg)
-49. **Ghost titles that fill in.** each section title starts faint and fills in as it is reached (pinterest-touches-2026-11-12/zenith-realestate-ghost-words-counters.jpg)
-50. **Other versions as small thumbnails.** round thumbnails of the other colours or models beside the hero, which swap it (pinterest-touches-2026-11-12/axtra-chair-variant-thumbs.jpg)
-51. **One scene's floor is the next one's ceiling.** Scrolling down, the ground of the opening (a mountain, a table, the sand) rises and turns out to be the roof of the next scene (a cave with icicles, the inside of the cupboard), so the two sections join as one world (Wix Studio parallax, Tzvi 12 Nov 2026).
 
 ## 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
 
@@ -2823,9 +2578,7 @@ only what each site's fingerprint said about its nav and close. Real sites (the 
 have (Agrumea's floating jars, Delta's coffee quiz, Aventura's panel per service, floor plans for houses), jump the type
 size, and mix collages with edge-to-edge pictures. In the 17 Nov videos the winning car-parts redesign was built round the
 business's own job (a car whose parts open and label, a working part finder), and Kyle Skelly's expedition site got its
-signature section from the expeditions' own heights. Not asked of a site published before 17 Nov 2026 (rule-dates.mjs);
-when the scripts first ran, 15 live sites shared the starter's menu bar (and Michal Balloons and The Gift Boutique each
-other's), 14 a closing band, and 21 of 24 home pages had no rhythm. They are left as they are unless Tzvi asks.
+signature section from the expeditions' own heights. 
 
 1. **A signature body.** At least two sections after the opening take a form only this business could have, shaped by
    its own data or its main task: tap the rooms of a home to build a cleaning plan, a wall of before and after sliders of
@@ -2861,8 +2614,7 @@ screen by screen at 1280x800), which is the picture a review of 3ad starts from.
 
 Tzvi, from the 17 Nov videos: "make things go from one page into the next". Our sections all stop at a straight edge,
 so even with 3ad's rhythm the page reads as a stack of boxes. Real sites tie neighbouring parts together. Of the ways
-offered, Tzvi chose two. Not asked of a site published before 18 Nov 2026 (rule-dates.mjs); when the check first ran,
-only Aidy Yaniv and Clean Plus had anything across a line, and no site had an object that travels.
+offered, Tzvi chose two. 
 
 **Both are choices since 22 Nov 2026 (3ai.2), not asked of every site.** A site that picks one names it on the
 `- treatments:` line and marks it (`data-cross`, `data-travel`). check-seams judges only what the page marks.
@@ -2954,10 +2706,7 @@ them. The fixes, made on her site the same day, are the rule. Not asked of a sit
 2. **Products are shown big.** Wherever a product is sold with its price, it is a card led by its photo, at least
    200 px wide at a laptop: the photo, then the name and price, then its choices in its sheet (3ah.2). Never a small round thumbnail beside a
    list of words. Checked by `scripts/check-look.mjs` (SMALL).
-3. **Two grounds, taking turns.** The home page's sections use two grounds, three at most (colours within 12 RGB count
-   as one), and they alternate, light and dark: Tova's cream and her card's charcoal. Her page had six (cream, white
-   cards, ice blue, blush, charcoal, blush) and every section looked like a different site. Accent colours stay on
-   buttons and small marks. 3ad.3's two changes of ground still hold. Checked by `scripts/check-look.mjs` (GROUNDS).
+3. **Two grounds, taking turns.** Written once, in 3aq.1: two grounds per site, plus each product's own colour only inside its own room (`data-worlds`). Checked by `scripts/check-look.mjs` (GROUNDS).
 4. **The opening shows the product whole, with nothing laid over it.** The photo still fills the screen (3h.1, at
    least 70% picture), and the headline stands on the photo's own plain ground, never in a panel over the product:
    extend the photo on its plain side (`extend_photo.py`, 3c.12) so a laptop has the product whole at one side and
@@ -3033,14 +2782,9 @@ one of the judge's reasons. Not asked of a site published before 20 Nov 2026.
    Awwwards or Inspo, the pictures saved in the build or `docs/inspo/`) are studied and REFERENCES.md gets a
    `## Why they are a 5` part: at least five lines, each a thing they do that makes them a 5, and how this site will do
    it ("one headline and one button over one photo -> ..."). Fable's ideas step reads that part with this section.
-   At the review, until 3aj.4's two judges replaced it on 22 Nov 2026, a Sonnet judge that did not build the site rates it from 1 to 5 beside two real top
-   sites of its category, and review.md gets its line `Rating: N/5`. **The bar is 4** (Tzvi, 20 Nov 2026: "Change bar
-   to 4"): rated by the same judge, the real award-winning bakery sites on Awwwards scored 4 (Bernice Bakery) and 4.5
-   (Sonoma Bakery), the Pinterest designs 4 and 3.5, and nothing scored 5, so a 5 bar blocked every site. 5 is
-   "one of the best sites of its kind anywhere", 4 "clearly professional, better than most", 3 "a decent small-business
-   site". Anything under 4 is fixed and judged again before anyone sees the site. Checked by
-   `scripts/check-compared.mjs` (the part) and `scripts/check-build.mjs` and publish-page (the rating, when compare.jpg
-   exists).
+   The rating is 3aj.4's two judges: **the bar is 4** (Tzvi, 20 Nov 2026: "Change bar to 4"; the best real bakery sites
+   on Awwwards scored 4 and 4.5 and nothing scored 5). Checked by `scripts/check-compared.mjs` (the part) and
+   `scripts/check-build.mjs` and publish-page (the rating, when compare.jpg exists).
 
 8. **The opening is dramatic and premium** (Tzvi, 21 Nov 2026: "its way better we should always make it more like this.
    but maybe add a wow", after Cakes by Tova's opening was rebuilt from the Cake Truffle reference). The first screen is
@@ -3074,6 +2818,18 @@ together they made the page busy.
    pattern or texture, a drawn mark used as ornament, a travelling object, scallops under links or buttons. They are
    chosen with the page plan from the menu below and the references (3ag.6) and written in CONCEPT.md as
    `- treatments: <one>; <two>; <three>`. A fourth needs Tzvi's yes, written on the line as `(Tzvi OK, <date>)`.
+
+   **What is counted on a page, in one place** (Tzvi, 1 Dec 2026: "ok do that"; these count different things, so they do not clash; 3f.2 and 3bb point here):
+
+   | Counted | Floor or ceiling | Home | Check |
+   |---|---|---|---|
+   | Moments in the motion line (easing, controls, five planned moments) | a floor of 5, no ceiling | 3e.16c | `check-seams` / LOOK |
+   | Decorations beyond photos, grounds and type | a ceiling of 3, named on `- treatments:`, `touch:` first | 3ai.1 | check-compared TREATMENTS |
+   | Sections after the opening that hold the page while the scroll changes them | a ceiling of 3, each at most 1.6 screens | 3h.20 | `check-one-scroll.mjs` |
+   | Strips that move by themselves | a ceiling of 1, marked `data-strip` | 3an.4 | `check-award-body.mjs` STRIP |
+
+   A page fills its moments (one effect on an otherwise still page is a draft, 3f.2) and stays inside the ceilings.
+
 2. **The decorations are a menu, not a list to complete** (Tzvi, 22 Nov 2026: a site that followed every "each
    site has" rule had the same thirteen parts as the last one). Each new site picks three at most, from what its
    picked first screen and its references do (their `Take:` lines, 3aj.1), and names them on the `- treatments:`
@@ -3097,25 +2853,7 @@ together they made the page busy.
      closing the page, and a trail that follows the visitor (3an.8 to 3an.11);
    - the story that ends at the button: one device of theirs advancing a step a section, its last step the call to
      action (3ao.1);
-   - the sliced word: a giant word of theirs (their name, a product line) built from five level strips that slide in
-     from alternate sides as it arrives, broken apart as it leaves or re-formed when a tab picks it (`data-slice`,
-     `scrollcraft/starter/slice.js`; from the mushroom site Tzvi sent on 30 Nov 2026, "i like how the letters form and
-     unform"; Homespread's GRAINHAUS, dip names and HOMESPREAD); a backdrop word is aria-hidden and may sit behind a
-     travelling object, never behind words that are read;
-   - the ending is the opening run backwards: the page closes on the movement it opened with, played the other way,
-     from one clip (Homespread's halves close into the loaf in the opening, and the same clip backwards breaks it open on
-     their table at the end: one paid clip for both; from the DRIP bottle, whose cap comes off and goes back on,
-     30 Nov 2026);
-   - the story act: one stage pinned under the menu bar for a few screens while the object stays big in its middle and
-     each scene does one thing to it, with one giant word and one line a screen and each new ground grown as a circle
-     from under it (`scrollcraft/starter/act.js`; Homespread's crust, crumb, dips and Shabbos spread, 1 Dec 2026, after
-     Tzvi's six reference sites, `docs/inspo/videos-2026-11-30-flow`, and two judges who asked for the object as the
-     hero); laptop only, every word on it said again below;
-   - the thread object lands in every section down to the footer: it travels on after the opening and becomes part of
-     each section's own picture, landing on something in it, never only passing by, and is still there at the close
-     (Honey Lab's bee landing on the flower and then on the jar; the mushroom site's discs, which stay through every
-     scene; `docs/inspo/videos-2026-11-30-flow`, 1 Dec 2026); built with `starter/travel.js` stops that ride in each
-     picture, checked by check-travel;
+   - the sliced word (`data-slice`, `starter/slice.js`), the ending as the opening run backwards (one clip both ways), the story act (`starter/act.js`, laptop only, every word on it said again below) and the thread object landing in every section down to the footer (`starter/travel.js`, check-travel): description of each in scrollcraft/starter/kit/README.md, "3ai.2 menu items";
    - any other effect added for looks counts the same way (3u.6 to 3u.8, 3v.8, 3x.5, 3x.6, 3x.12, 3g.7).
    The one small touch of 3p.5 is the first of the three (decided 22 Nov 2026): when it is something the visitor sees
    (a pointer, a sweep, a mark), it is written first on the `- treatments:` line as `touch: <what>`, so a site has
@@ -3350,9 +3088,7 @@ is asked of a site published before 22 Nov 2026.
      the board, or planned for phase 6 when the pick decides which photo) or "kept even: <why>" (a flat colour-block
      studio look chosen on purpose, as Milk Bar's pie on red, which measures 1.0). Never a failure: a deliberate flat
      look the owner or Tzvi chose is not a defect.
-   - Why: Boxed Israel's overhead box on its blue measured 63, level with Levain (68) and Milk Bar (62), so 3aj.14
-     passed; both judges still called it flat in two rounds, and two rounds of code could not answer it. Its ground
-     measures 4.3; the same box with a warm light falling across it, 12.
+   - Why: Boxed Israel's overhead box on its blue measured 63, level with Levain (68) and Milk Bar (62), so 3aj.14 passed; both judges still called it flat in two rounds, and two rounds of code could not answer it.
    - Checked by `scripts/check-concept.mjs` (Light): on a new site the `- light:` line carries the spreads, and an
      EVEN screen's "re-lit" or "kept even:".
 
@@ -3509,9 +3245,7 @@ is asked of a site published before 22 Nov 2026.
    - At the end of phase 9, `node scripts/judge-lessons.mjs --add <build>` logs the site's judgings and rewrites the
      playbook; a note listed under "Not yet a theme" is filed under a theme or becomes one (its words in
      docs/judge-themes.json). Commit the three docs files with the build.
-   - Why: on 29 Nov 2026 the 52 judgings of five sites showed each site stuck at 3.5 for 3 to 8 rounds on the same
-     notes (dim photos, a small signature, rows of cards, a crowded opening); styling changes never moved the score,
-     changes to the photos, the structure or the event did.
+   - Why: on 29 Nov 2026 the 52 judgings of five sites showed each site stuck at 3.5 for 3 to 8 rounds on the same notes (dim photos, a small signature, rows of cards, a crowded opening); styling changes never moved the score, changes to the photos.
    - Checked by `scripts/check-concept.mjs` (Lessons).
 
 33. **The whole page plan is judged on paper, with the real photos and the playbook** (Tzvi, 29 Nov 2026: "can we have the judges put in their opinion before things are built").
@@ -3580,19 +3314,8 @@ is asked of a site published before 22 Nov 2026.
 ## 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
 
 Four things his test sites did that our rules did not ask for. Notes and frames: `docs/inspo/videos-2026-11-22/`.
-None is asked of a site published before 22 Nov 2026 (rule-dates.mjs).
 
-1. **Live art drawn in code, behind the words: a choice.** A field of lines or dots drawn on a canvas behind the
-   first screen or one section (`cwai-flow-field-hero.png`). It is on the menu of 3ai.2 and counts as one of the
-   three decorations. When picked:
-   - It is seeded from the business's name, so no two sites get the same pattern, and it uses only the site's own
-     colours (BRAND.md).
-   - It bends round the pointer on a device with a mouse (`hover: hover`) only. A phone gets fewer lines and no
-     pointer effect. Under reduced motion it is drawn once and holds still.
-   - It is `aria-hidden`, stops drawing when it is off screen, and the words over it still pass `readable.mjs`.
-   - It is never on the product photo, the prices or the order form (4).
-   - Planned on the `- treatments:` line. Checked by LOOK at laptop and phone with reduced motion on, plus
-     `readable.mjs` for the words. Free to make: code, no generation.
+1. **Live art drawn in code, behind the words: a choice** (3ai.2, one of the three decorations; R3ak.1). When picked: seeded from the business's name, only the site's own colours, bends round the pointer on a mouse device only (a phone gets fewer lines, reduced motion draws it once), `aria-hidden`, stops when off screen, never on the product photo, prices or the order form, and the words over it still pass `readable.mjs`. Planned on the `- treatments:` line; checked by LOOK at laptop and phone. Free: code, no generation.
 
 2. **A scroll timeline in every film plan.** For each scene of a scroll film, one line says where in the scroll it
    starts and ends (as a percent of the opening), what moves, and when its words come and go
@@ -3622,8 +3345,7 @@ None is asked of a site published before 22 Nov 2026 (rule-dates.mjs).
 Tzvi approved adding the lessons that apply to us. Ruben Stom builds animated sites with Claude and generated video;
 the study of all 27 videos, with frames, is `docs/inspo/videos-ruben-stom-2026-11-22/README.md` (parts A to J at its
 end). Every video is sponsored and every demo is a portfolio or a made-up brand, so these are taken as methods, never
-as his credit prices or model verdicts. Frames below are in that folder. None is asked of a site published before
-22 Nov 2026 (rule-dates.mjs).
+as his credit prices or model verdicts. Frames below are in that folder.
 
 1. **End frame first.** Each clip's end still is made first, and its prompt names the room the words need ("clear
    sky above the roof for the headline"); the start still is made from it. A clip where only light, smoke or steam
@@ -3668,41 +3390,7 @@ as his credit prices or model verdicts. Frames below are in that folder. None is
    the quality drops each time (13 videos; parts D and J; video 21 for the one-change rule). Checked by LOOK: the
    paragraph in BRAND.md and at the end of each prompt in the brief.
 
-7. **New choices for the menu.** These join the menu of 3ai.2, where they are listed: each counts as one of its
-   three, is chosen by the category fit of 3t, and is never required.
-   - **The split opening:** the business name splits along a hairline and opens into the hero photo (videos 2 and
-     1; `Op5kncXOL-A-split-intro-halves-opening.png`). Code only.
-     When it applies: every split opening, on every size. On a phone the halves stack top and bottom, so the product
-     is placed on the line itself and stands on both grounds there too, never wholly on one (Tzvi, 27 Nov 2026, Bawk
-     Bawk); `check-opening-photo.mjs` fails it as SPLIT.
-   - **The branching hero,** for a business with two offers: two clips from one start picture, one per half of the
-     screen (video 5; `V16Yhbu2eKg-branching-hero-two-halves.png`).
-   - **Layered parallax from one photo,** with the business name behind the subject; the layers are cut as
-     transparent PNGs (video 15; `OoRjBPxKN24-solenne-wordmark-behind-model.png`). Off on phones (8).
-   - **The video-to-layers handoff:** at its last frame the clip is swapped for the same picture as layers in the
-     same place and size, so the page can respond to the pointer (video 24).
-   - **The panel wipe:** a panel rises over a still picture; the picture itself does not move (video 27;
-     `MJojygFwGjA-panel-rises-wipes-over-image-labels-up.png`).
-   - **The light switch and the cursor flashlight,** only for a business whose story is light or mood (a restaurant,
-     a hotel, a lamp shop) (video 21; `SLnGJ9iezYo-sommers-toggle-dark-start.png`).
-   - **A custom cursor** (Tzvi, 22 Nov 2026, "add them to the menu"; The Whipped Cup's cloud pointer is the worked
-     example): a pointer drawn from the business's world. Its pointing spot is plain and sits where the eye expects
-     it, so buttons are as easy to hit as with the arrow; it becomes the normal text cursor in fields; laptops only
-     (phones have no cursor, so nothing depends on it); off under reduced motion if it moves on its own (video 26).
-   - **The photo sphere** (same day): a ball of the business's own photos that turns as you drag it, cards facing
-     the viewer, the logo inside (video 23; `mRYHgnnrCks-clares-photo-sphere-around-logo-a.png`). Only for a business whose work is many good photos
-     (events, decor, balloons); never on the shop or near prices; a plain grid of the same photos on phones and under
-     reduced motion.
-   - **Made by hand** (Tzvi, 23 Nov 2026, Burnt Meatboards: "Option b with hand setting it up like the inspo",
-     "Gloved"; Burnt is the worked example): when a film has to bring a product's pieces onto the scene (a board,
-     a cake, a bouquet, a tray), hands lay them into place in a few short moves instead of the pieces falling or
-     appearing. The hands reach in from the far side of the frame (from behind the table, like someone serving
-     across it), so they stay small and the product stays in view; each piece is seen as it touches down; each move
-     is one clip between two stills of the arrangement (made by lifting groups off the finished still with an image
-     edit, keeping only what the edit took away). Gloves (matte black for meat and grill) unless the owner's own
-     hands are filmed. Only for a business that makes things by hand; never as a decoration on a page that has no
-     film (pin `docs/inspo/pinterest-burnt-reveal-2026-11-23/08.jpg`; `docs/inspo/product-films-2026-10-21/platter-build-9.jpg`).
-   Checked by LOOK, and the count by check-compared TREATMENTS as for every decoration.
+7. **New choices for the menu** (3ai.2; each one of the three, chosen by the category fit of 3t, never required; R3al.7): split opening, branching hero, layered parallax from one photo (off on phones), video-to-layers handoff, panel wipe, light switch and cursor flashlight (only for a story of light or mood), a custom cursor (laptops only, its pointing spot plain, the text cursor in fields), the photo sphere (events and decor; a plain grid on phones and with reduced motion) and made by hand (only for a business that makes things by hand, with a film). **When a split opening is used, on every size:** on a phone the halves stack top and bottom and the product sits on the line, standing on both grounds, never wholly on one (Tzvi, 27 Nov 2026, Bawk Bawk); `check-opening-photo.mjs` fails it as SPLIT. Checked by LOOK and check-compared TREATMENTS. Description of each: kit README, "3al.7".
 
 8. **Restraint.** An intro (a screen shown before the page; not the opening's arrival, a film's first event or a phone opening's clock, which play on every visit) plays on the first visit only and lasts a few seconds. No intro or reveal on an
    information page: a menu, prices, the shop. Parallax is off on phones. A reveal on a busy page makes nothing
@@ -3731,9 +3419,7 @@ a site published before 25 Nov 2026 (rule-dates.mjs).
      pulls back through the window frame; 3 to 8 s: it tilts down 30 degrees onto the street".
    - The rough sits on part D of the design board (3aj.8) beside the film's stills, and Tzvi's yes to the film as
      stills covers it.
-   - Why: "you never really know what you're going to get"; the same move written only in words came back without
-     "the pacing or the dynamic camera moves that we want". Our stills (3h.6, 3al.1, 3al.5) show where a camera stands,
-     never how it travels, which is what a paid clip most often gets wrong.
+   - Why: "you never really know what you're going to get"; the same move written only in words came back without "the pacing or the dynamic camera moves that we want".
    - Checked by LOOK: the rough beside the clip, and each travelling step in `gen/chain.json` naming its rough. A film
      whose camera never travels has none.
 
@@ -3743,52 +3429,13 @@ a site published before 25 Nov 2026 (rule-dates.mjs).
    words laid over a busy frame. Each step's end still (3al.1) names which half is left clear. Checked by LOOK: the
    opening scrolled to each feature, laptop and phone (on a phone the words may sit under the subject instead).
 
-3. **A tweaks panel on the design board** (Chase AI's tweaks bar, `7FU98O0JLHs-tweaks-panel.png`; the same idea as Tae
-   Online HD's hand edits on the canvas). Once Tzvi has picked a first screen (3aj.2), that screen and the part C home
-   page load `scrollcraft/starter/tweaks.js`, copied into `gen/board/`. Every custom property of the site's `:root`
-   becomes a control (colours a picker, sizes a slider, fonts a text box that loads the named Google font), and "Copy
-   values" gives the changed lines as a `:root` block. Tzvi moves the sliders himself and sends the block back instead
-   of describing the change in words; the builder pastes it into site.css. `gen/` is never published, so the panel
-   never reaches a visitor. Why: corrections like "too zoomed" or "the heading should be heavier" took a round each,
-   and a slider settles them in one. Checked by LOOK: the panel on the picked first screen.
+3. **A tweaks panel on the design board** (R3am.3): once Tzvi has picked a first screen (3aj.2), that screen and the part C home page load `scrollcraft/starter/tweaks.js`, copied into `gen/board/` (never published). Every custom property of `:root` becomes a control, and "Copy values" gives the changed lines as a `:root` block that the builder pastes into site.css. Checked by LOOK. Details: scrollcraft/starter/README.md.
 
-4. **More choices for the menu** (3ai.2; each counts as one of the three decorations and is never required):
-   - **The labelled exploded view** (Kyle Skelly's VR headset, `mvfo3pUiCCA-exploded-product-on-scroll.png`; Matt
-     Penny's headphones, `aD9X6Lc3dVk-exploded-headphones-blender.png`): the product comes apart as the page scrolls
-     and each part is named with a real fact from the owner. Only for a product with real layers or parts (a layer
-     cake, a sandwich, a ring's stones, the parts a repair shop replaces). The parts and labels come from the owner's
-     own photos and words, never guessed. Never on prices or order controls (3ak.4), and not on the shop or menu pages
-     (3al.8).
-   - **The card that grows into the next film** (`mvfo3pUiCCA-card-grows-into-next-film.png`): a small clip in a
-     section grows to fill the screen and becomes the next scene. Only on a site with two or more films; the handoff
-     of 3ae.
-   - **The paper-cut scene drawn in code** (Matt Penny's Lemo Opuscar style, `aD9X6Lc3dVk-paper-cut-style.png`):
-     layered cut-paper shapes with one soft light, in the site's own colours, for a business with a story to tell (a
-     guide, a family bakery). Free; the same care as 3ak.1 (aria-hidden, still under reduced motion, never behind
-     prices).
-   A signature section may also take the form of **a chooser on two axes** (Nate Herk's "Find your drink",
-   `DByAR5Su1Yw-find-your-drink-map.png`), on a `- signature:` line of 3ad.1 like any other: the visitor drags a marker
-   onto a map whose axes are the business's own (strong to gentle, sweet to savoury) and the nearest real item shows
-   with its real prices and Add button. Only for a menu of eight or more items, each placed on the map from what the
-   owner says about it, never guessed.
-   Checked by LOOK, and the count by check-compared TREATMENTS as for every decoration.
+4. **More choices for the menu** (3ai.2; each one of the three decorations, never required; R3am.4): a labelled exploded view (only for a product with real layers or parts, labels from the owner's own words, never on prices or order controls, 3ak.4, or the shop and menu pages, 3al.8), a card that grows into the next film (a site with two or more films), a paper-cut scene drawn in code (aria-hidden, still under reduced motion, never behind prices), or a signature chooser on two axes (a menu of eight or more items placed from what the owner says). Checked by LOOK and check-compared TREATMENTS. Description: kit README, "3am.4".
 
-5. **Reviews that say what was ordered** (Nate Herk's coffee site, `DByAR5Su1Yw-reviews-with-their-order.png`; Tzvi, 25
-   Nov 2026: "do all 3"). An option for a new site whose business has our own reviews (written after a real order or
-   booking, 3 (cont.) item 5). `scrollcraft/starter/reviews.js` fills `<section id="our-reviews"
-   data-business="<id>">` from `/api/businesses/<id>/reviews`: a review written after a real site order shows
-   "Ordered: <the item names>" and an "Order this" link that puts the same items in the basket. The API sends the
-   item names only (no quantities, prices or customer details, `routes/reviews.py` `_attach_ordered`), and nothing is
-   ever shown or guessed for a Google review or one without an order. The section stays hidden until there is one
-   real review, so a new business never shows an empty box. Its look is written for the site (3ad.2). Checked by
-   LOOK: the section with the API on and off, laptop and phone; `tests/test_reviews_business.py` checks the API.
+5. **Reviews that say what was ordered** (an option for a new site whose business has our own reviews; R3am.5): `scrollcraft/starter/reviews.js` fills `<section id="our-reviews" data-business="<id>">` from `/api/businesses/<id>/reviews`; a review written after a real site order shows "Ordered: <item names>" and an "Order this" link; item names only, nothing shown or guessed for a Google review or a review without an order; the section stays hidden until there is one real review. Checked by LOOK with the API on and off, and `tests/test_reviews_business.py`.
 
-6. **Send the order to your phone** (Nate Herk's coffee site, `DByAR5Su1Yw-qr-send-order-to-phone.png`). Every new
-   shop or order page that ends by opening WhatsApp loads `scrollcraft/starter/qr.js` before `shop.js`. After "Send",
-   on a laptop (`hover: hover` and `pointer: fine`) only, the thank-you line also shows a QR code of the same
-   WhatsApp message, "No WhatsApp on this computer? Scan this with your phone", for people not signed in to WhatsApp
-   on their laptop. It is skipped for an order whose link is over 1,500 characters, too dense to scan. Phones never
-   see it. Checked by LOOK: send a test order on a laptop and scan the code with a phone.
+6. **Send the order to your phone** (R3am.6): every new shop or order page that ends by opening WhatsApp loads `scrollcraft/starter/qr.js` before `shop.js`; after Send, on a laptop only (`hover: hover`, `pointer: fine`), the thank-you line also shows a QR code of the same WhatsApp message; skipped when the link is over 1,500 characters; phones never see it. Checked by LOOK: a test order on a laptop, scanned with a phone.
 
 ## 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
 
@@ -3802,11 +3449,8 @@ times the middle, so 3ad.3's 1.6 stays), and their loaders, percent counters and
 studios and showcases) are a wait before the product that a shop should not copy. All four apply to new sites only
 (rule-dates.mjs).
 
-1. **The wheel scrolls with weight on a laptop** (30 of 40 winners use Lenis; none of ours did). The starter's
-   `site.js` eases the wheel to a target and moves the real scroll position, so `film.js` and every scroll listener
-   read it as before. Off on touch screens and with reduced motion; the keyboard, the scrollbar, links and pinch zoom
-   stay the browser's own; a wheel over a box that scrolls itself is left alone. A build keeps the starter's block;
-   `check-film-video.mjs` must still pass with it. Checked by `scripts/check-award-body.mjs` (SMOOTH).
+1. **The wheel scrolls with weight on a laptop** (30 of 40 winners use Lenis): the starter's `site.js` block, kept as it is; off on touch screens and with reduced motion; `check-film-video.mjs` must still pass with it. Checked by `scripts/check-award-body.mjs` (SMOOTH). Description: kit README, "3an.1".
+
 2. **No row of equal boxes for facts or steps** (none of the 37 has one; two of our three did: American Crust's
    delivery, payment and kosher cards, The Gift Boutique's three step cards and 3x3 photo grid). Facts and steps are
    ruled rows (a number or label, the name, one line), one fact per line in a band, or one item per screen; photos of
@@ -3814,10 +3458,8 @@ studios and showcases) are a wait before the product that a shop should not copy
    stay equal: a row of products reads as high-end because they match (§8). Checked by
    `scripts/check-award-body.mjs` (BOXES): three or more side-by-side siblings of the same size, each filled or
    bordered, or six or more equal photo tiles under 40% of the screen wide, unless they hold a price, an Add control or sit in `[data-products]`.
-3. **A choice (3ai.2): the next section slides over the last.** Marked `data-over`, the section rises over the one
-   before it as a sheet with a rounded top edge, or product panels stack one over the other as you scroll, each a
-   whole screen in its own colour (MyFrida's flavour panels, Polpharma, Grail, LPAS; about 8 of 37). On a phone it is a
-   plain stack. Counts as one of the three decorations. Checked by LOOK: scrolled slowly on a laptop and a phone.
+3. **A choice (3ai.2): the next section slides over the last** (`data-over`; panels stack on a laptop, a plain stack on a phone; one of the three decorations; checked by LOOK). Description: kit README, "3an.3".
+
 4. **One strip that moves by itself, at most** (16 of 40 winners: MyFrida's flavour words, Two26, Signal-A). Real
    facts only (stockists, delivery areas, flavours, the kosher line), slow, paused while the pointer or focus is on
    it, still under reduced motion, marked `data-strip`, and named on the `- treatments:` line as one of the three.
@@ -3840,39 +3482,8 @@ studios and showcases) are a wait before the product that a shop should not copy
    early for it; give the film one more screen of height). On a phone, where the film plays in one screen (3ac.1), and
    with reduced motion, it is a plain stack. Not counted as one of the three decorations of 3ai.2: it is how the film
    ends. Checked by `scripts/check-film-arrival.mjs` (CUT: on a laptop the film scrolls away with the next section).
-7. **A choice (3ai.2): the page lifts off its footer** (5 of 37). The closing giant name (3ai) sits in the footer
-   (`.foot` marked `data-lift`, right after `main`), which stays put while the page above it rises away, so the end
-   is revealed rather than scrolled to. Laptop only, the footer shorter than the screen; a plain footer on a phone.
-   Counts as one of the three decorations. Checked by LOOK: scrolled to the end on a laptop and a phone.
+7 to 11. **Choices (3ai.2), each one of the three decorations, laptop only, plain on a phone and with reduced motion**: 7 the page lifts off its footer (`.foot[data-lift]`); 8 the opening photo shrinks into a frame (`[data-shrink]`); 9 one colour panel per product line, colours from the products (3g.19), each line's photo made through `scripts/hf.py` with `product=` when the owner has one photo for all (Tzvi, 28 Nov 2026); 10 the same giant name opens and closes the page (`.giant`, the headline that says the offer stays on the first screen, 3g.18); 11 a trail of the business's own small mark down the margin (`data-trail`, checked by `scripts/check-award-body.mjs` TRAIL: a mark on words, a photo or a control on a laptop, or any mark on a phone or with reduced motion). Description of each: kit README, "3an.7 to 3an.11".
 
-8. **A choice (3ai.2): the opening photo shrinks into a frame** (Vineyard Hotel). As the visitor scrolls past the
-   opening, its full-screen photo or film's last picture scales down into a framed picture (a portrait or a rounded
-   card about a third of the screen) on the next section's ground, and the story or the first fact writes in beside or
-   under it. One picture, no generation needed; a laptop only, a plain photo then the text on a phone. Counts as one
-   of the three decorations. Built by the starter's `choices.js` and `site.css` (`[data-shrink]`).
-9. **A choice (3ai.2): one colour panel per product line** (MyFrida). A business with 3 to 6 lines (flavours, cakes,
-   cleaning types) shows each as a full-screen panel in its own colour, the same product photo or tub with that
-   line's own things around it, the name big, its price and Add on the panel; each panel wipes up over the last with a
-   curved or torn edge (3an.3's `data-over`). The colours come from the products themselves (3g.19), not a rainbow.
-   On a phone the panels stack. Counts as one of the three decorations. Built by the starter's `site.css`
-   (`.panels` of `.panel`, each with its own `--panel` colour). **Each line gets its own photo** (Tzvi, 28 Nov 2026):
-   when the owner has one photo for all the lines, each line's picture is made with `scripts/hf.py` (`product=`,
-   the owner's photo as Image 1, that line's own fruit, flavour or tools around it, on a ground of the panel's colour),
-   as MyFrida shows the same tub with different fruit; generated by the standing OK of section 8, checked against the
-   owner's photo piece by piece.
-10. **A choice (3ai.2): the same giant name opens and closes the page** (ESR). The business's name is set huge in the
-   opening (a third of the screen wide or more, the photo or film beside or under it) and comes back the same size,
-   face and colour as the closing name (3ai), so the page reads as one piece. The headline that says the offer stays
-   on the first screen (3g.18). Counts as one of the three decorations. Built with the starter's `.giant` class, the
-   same element in the opening and the footer.
-11. **A choice (3ai.2): a trail that follows the visitor** (House of Giants' footprints). A small mark of the business
-   (crumbs, paw prints, sparkles, the logo's own shape) appears one by one down the side of the page as the visitor
-   scrolls, and something of the business rises at the end (the product, the mascot). Marks are small, sit in the
-   margin, never cross words or a photo, laptop only, gone with reduced motion. Counts as one of the three
-   decorations, and as 3ae's object that travels with the visitor. Built by the starter's `choices.js`
-   (`<body data-trail="assets/<mark>.svg">`, `.trail-end` on what rises at the end), which skips any spot over words,
-   a photo, a control or a section with something sticky. Checked by `scripts/check-award-body.mjs` (TRAIL: a mark on
-   words, a photo or a control on a laptop; any mark on a phone or with reduced motion).
 
 ## 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
 
@@ -3880,17 +3491,8 @@ Ben AI's "Claude Design 2.0" and AI Labs on Leon Lin's Cook workflow; notes and 
 `docs/inspo/videos-2026-11-28/`. New sites only (`scripts/rule-dates.mjs`). The ad side of the same study is
 static-ad-rules section 29 (a numbered picker, three rows of risk, a storyboard sheet).
 
-1. **A choice (3ai.2): the story ends at the button** (Ben AI's own landing page, frames 6:12 and 6:26). The page's
-   one device advances one step a section as the visitor scrolls, and its last step is the call to action itself.
-   Ben's is a to-do list. Each section ticks one item, and the last screen reads "One task left." with "Join the
-   Accelerator" circled and the Join button under it. For a cleaner, a room checklist ticks off and its last line is
-   "Book us"; for a bakery, a box fills one slot a section and the last slot is the order button; for a mover, a
-   route passes its stops and the last stop is the quote. Every step is something the business really does or sells
-   (section 2, only the facts it may use), and the device is the business's own thing (3af.1, 3aj.15's thread), never a stock checklist icon.
-   **When:** after the opening, through the body. With a scroll film, the film keeps its own story (3aa.2) and the
-   device starts where the film ends. On a phone the steps read the same, one per section, with no pinning needed.
-   Counts as one of the three decorations, written on the `- treatments:` line as `story to button: <device>`; a
-   device drawn from their own mark (3af.1) still counts once, not as two.
+1. **A choice (3ai.2): the story ends at the button** (R3ao.1). When picked, after the opening and through the body: the page's one device (the business's own thing, 3af.1) advances one step a section and its last step is the call to action; every step is something the business really does or sells; with a scroll film the device starts where the film ends; on a phone one step per section; one of the three decorations, written `story to button: <device>`. Examples (a to-do list, a room checklist, a box filling, a route to the quote): kit README, "3ao.1".
+
 2. **Three options for the film's key moment** (Ben's product film, frame 15:55: Opening and Hero each with A, B
    and C, the chosen one tagged "IN FILM"). **When:** a site with a film (`when:film`), at build phase 6. The key
    moment (rules 3h.21.2) is shown on part D of the board as three stills, A, B and C, each with one line saying how
@@ -3956,8 +3558,11 @@ static-ad-rules section 29 (a numbered picker, three rows of risk, a storyboard 
    same main button, fill and corners, on each kind of ground (light, dark, photo; a button may turn light on a dark
    band or a photo, as 3g does over a hero). A booking, prices or order page is where it slips: a white or gold page
    on a cream site, a script font only on the order page, the main button blue on one navy band and white on
-   another. A section that changes colour on purpose (product worlds, 3aq.4) is marked `data-worlds` or
-   `data-own-ground`. Checked by `node scripts/check-one-look.mjs <build>` (every page, run by publish-page). Measured
+   another. **Grounds, the single home** (Tzvi, 1 Dec 2026: "ok do that"): the home page's sections use two grounds, three at most
+   (colours within 12 RGB count as one), alternating light and dark (Tova's cream and her card's charcoal; her six grounds made every
+   section look like a different site), four at most across the whole site; 3ad.3's two changes of ground still hold; accent colours stay on
+   buttons and small marks. **Each product's own colour (a section's ground matching its product, 3i.5, 3t food shops, 3af.4, 3aq.4) lives only
+   inside its own room**, a section marked `data-worlds` or `data-own-ground`, and never changes the grounds around it. Checked by check-look GROUNDS. Checked by `node scripts/check-one-look.mjs <build>` (every page, run by publish-page). Measured
    on 29 Nov 2026 over our 26 sites: see `docs/inspo/one-look-2026-11-29.md`.
 2. **The opening move is chosen, and judged beside where it came from** (universal; sites first published from 29 Nov
    2026). In build phase 2, `node scripts/unused-moves.mjs <category>` lists the opening moves our sites of the
@@ -4068,37 +3673,7 @@ are kit options, never defaults (5 to 8 from Jack Roberts, Nate Herk and Apple, 
    about doing a small thing consistently. Why: the Kalkbrenner site (Awwwards Site of the Day and Developer award)
    has few effects, but its text hover is on every link, its pixel dissolve at every big photo, and one rolling-number
    function counts the year, the gallery and the videos. Checked by check-concept (Detail); built by LOOK.
-3. **Photo in the name** (kit option; site-specific). The opening photo fills the screen, then shrinks into a slot
-   between the words of the business's name and keeps changing photo there (`.nameslot`, `.nameslot-pic` in
-   `scrollcraft/starter/kit`). For a short name with three or more strong photos of what it offers. From
-   paulkalkbrenner.net and Form Studio ("SHOW [photo] CASE").
-4. **Pixel dissolve** (kit option; site-specific). A full-bleed photo breaks into blocks of the next section's ground as
-   it leaves the screen (`.pixels[data-pixels]`, `--to: <next ground>`). A hand-over with no shared object, for a
-   business with nothing to pour or carry. A phone gets half the columns. From paulkalkbrenner.net.
-5. **Pinned inset photo** (kit option; site-specific). A full-bleed photo with its words over it holds still while the
-   words rise away and the photo draws in to a rounded inset, and the next words appear under it (`.inset`,
-   `.inset-pin`, `.inset-pic`, `.inset-over`, `.inset-under`). The photo is cut, never scaled, so it stays sharp. A
-   hand-over out of any big photo; the most repeated pattern in the second batch (Apple, and two other videos).
-6. **Cut-out tiles** (kit option; site-specific). Each service or product cut out with no ground of its own, on tiles
-   of one flat brand colour, the object breaking the tile's top edge and lifting on hover (`.cutouts`, `.cutout`,
-   `--tile`). A category grid that reads as one set. Needs real cut-outs of the owner's own products (a photo shot on
-   white can stand in: `.cutout.on-white`). From Jack Roberts' AnyVan site.
-7. **Customers' videos** (kit option; site-specific). Upright 9:16 clips customers sent the owner, the first name and
-   area under each, each playing muted while on screen, a round button for sound (`.reels`). They are reviews, so 3ab
-   holds: all in view (two side by side on a phone, never a swiping row), only clips the owner may show, the name the
-   owner was allowed to give. From AnyVan's "Word on the street" and Blaze Smith's shop videos.
-8. **Plan to real** (an opening move, the 15th; site-specific). The business's own plan becomes the finished thing as
-   you scroll: a cake drawing becomes the cake, a floor plan the cleaned room, a table plan the set hall. The best
-   version is a scroll film from a matched pair of stills (the plan, then the real thing made from it; 3ae). The code
-   version (`.plan-real`, `.pr-pin`, `.pr-real`, optional `.pr-plan`) builds the real photo up from the bottom over
-   the drawing, and draws a pencil sketch from the photo when no drawing is given. `unused-moves.mjs` lists it as
-   `plan-to-real`, with Nate Herk's architect site (a blueprint grows a steel frame, then becomes the tower) and
-   MotionSites' Rooftop Dining. The film is made as a matched pair (Jack Roberts' method): the finished picture first
-   (the owner's photo, or one made from it), then the plan made from that same picture ("the same view, as a pencil
-   drawing" or "as a blueprint"), so every line of the plan sits where the real thing will be; then one clip from
-   the plan as its first frame to the real picture as its last. When: choosing the opening of a maker's site (cakes,
-   events, cleaning, building, gardens), it is one of the options put forward, first when the owner has a real
-   drawing, plan or sketch of their own (none of our sites opens this way yet, 30 Nov 2026).
+3 to 8. **Kit options, never defaults, site-specific** (each on `scrollcraft/starter/kit/test.html`; from Jack Roberts, Nate Herk, Apple and paulkalkbrenner.net): photo in the name (`.nameslot`), pixel dissolve (`.pixels`), pinned inset photo (`.inset`), cut-out tiles (`.cutouts`), customers' videos (`.reels`; they are reviews, so 3ab holds: all in view, only clips the owner may show, the name the owner allowed) and plan to real (an opening move listed by `unused-moves.mjs` as `plan-to-real`, first when the owner has a real drawing or plan). Description of each: scrollcraft/starter/kit/README.md, "3as.3 to 3as.8".
 
 ## 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
 
@@ -4153,14 +3728,10 @@ quote" instead of a missing price, no reviews section instead of an empty one.
    and note wherever it works. We tidy; we don't replace their voice.
 2. **Specific over generic.** "Sourdough and challah in Beit Shemesh" beats "Quality
    baked goods". A sentence has to be about this business.
-3. **Headline formula: what the customer gets** (their result, in the owner's
-   words; Tzvi, 22 Oct 2026). At most 10 words (a ceiling: the first screen
-   follows 3g.13, with where the business is in the one short line or the
-   small label). The name is already on the page.
+3. **Headline: what the customer gets**, in the owner's words (3g.13 is the single home: ceilings, the line under it and the label). The name is already on the page.
 4. **The lede says the one thing a visitor needs to act.** How to order, by when,
    what a first visit costs, which areas they cover. One or two short sentences.
-5. **One emphasised word at most**, in the text colour, never the accent
-   colour. See 3g.3.
+5. **One emphasised word at most**, in the text colour (3g.3 is the home of accent).
 6. **Plain words.** Say it the way the owner would say it to a customer. No
    marketing voice, no exclamation marks, no long dashes.
 7. **Hebrew is written, not translated.** Natural Hebrew word order and phrasing,
@@ -4269,6 +3840,15 @@ What Blazin' Boards, Lechem Emek and Michal Simkin taught, in the order they mat
    `docs/inspo/photo-clear-sheet.png`, shows what fails and what passes. Rejected: counting every
    changed pixel (words on a plain sand ground failed Bun Intended), and checking only that the words
    are readable (that is how Elisheva's covered nails passed). 3a, 3e.12, 3g.8, 3h.5, 3h.9, 3t and 0b.7 point here.
+   - **Words over a film: big or small depends on the site and the film** (Tzvi, 1 Dec 2026: "depends on the site
+     and the film"; counted on 119 film designs in `docs/inspo/motionsites-2026-11-29/motion.tsv`).
+     **When the film has one calm area and one subject** (a sky, a gradient, a globe, a skyline, a fjord; 29 of
+     119): the word is part of the picture, huge, one or two words per step, nearly the frame's width, in the clear
+     space, set in code and interlocked with the object (3aa.5, 3aa.9; Freight Globe, Skyline Homes, Deepfrost,
+     Frostbound, Marea). **When the film itself is the detailed thing to look at** (floating islands, a store
+     walk-through, a close product, a fashion video; 53 of 119): small words at an edge or in a small glass card,
+     two to six words, at most a third of the screen's height, never on the action (3h.5, 3h.9; Moss Island,
+     Bangkok travel, Space Voyage, Virtual Store, Cosmos). The concept names which in CONCEPT.md.
 4. **No default "premium" palette** (warm cream with brass or oxblood) and no
    AI purple. The palette comes from their logo and photos.
 5. **No fake screenshots, no generic names or faces, no too-perfect numbers.**
@@ -4280,169 +3860,23 @@ What Blazin' Boards, Lechem Emek and Michal Simkin taught, in the order they mat
 
 Each is backed by several independent sources; the count is in brackets.
 
-1. **Repeat the promise that brought them** (4). If a flyer, a QR code or a listing
-   said "challah for Shabbat", the headline says "challah for Shabbat". Checked as
-   `congruency`.
-2. **Reassurance right beside the button** (5): see 3b.2.
-3. **What happens next as steps, not a paragraph** (4): "Order by Thursday, collect
+1. **What happens next as steps, not a paragraph** (4): "Order by Thursday, collect
    Friday morning".
-4. **One job per page** (4). One leading action; the rest visibly secondary.
-5. **Specific real numbers beat round ones and beat adjectives**, and never a range
+2. **One job per page** (4). One leading action; the rest visibly secondary.
+3. **Specific real numbers beat round ones and beat adjectives**, and never a range
    where one number exists. A total on a button only when it is real.
-6. **Friction that filters or invests helps; friction that taxes hurts.** Asking the
+4. **Friction that filters or invests helps; friction that taxes hurts.** Asking the
    event date helps a caterer; asking for an account before a question hurts.
-7. **Never the dark patterns**: see the `urgency` and `claims` rules (section 3).
+
+Repeating the promise that brought them is `congruency` (section 3); reassurance beside the button is 3b.2; the dark patterns are the `urgency` and `claims` rules (section 3).
 
 ## 6. Playbooks for the most common businesses
 
-The categories with the most businesses on the live site on 23 Sep 2026 (public
-pages: 48 services from 41 businesses; 165 rentals). The number in each heading is how many businesses offer that category. Each playbook says what a
-visitor is deciding, what leads the page, the proof that matters, the action, and
-the mistakes to avoid. The lead block and must-have blocks are checked
-(`playbook`); the rest guides the AI.
-
-Examples are illustrations for an imaginary business, never text to reuse.
-
-**Recipes** (24 Sep 2026): each playbook now names the page recipe it uses,
-from the category study of real sites in `docs/ai-page-builder-spec.md`
-("Category study (Inspo, Sep 2026)"). The recipes are data in
-`backend/utils/page_recipes.py`; the brief's `showing` picks one, and the
-playbook still decides what may lead. What the study found that holds for
-every category: the first screen answers the four questions in one tight
-stack, proof touches the main button, one solid button per screen, and with
-few photos the facts carry the page rather than a padded gallery.
-
-### Shops and products (16 businesses: bakeries, dips, boards, gifts)
-- **Deciding:** what it looks like, what it costs, whether it's kosher, how to get it.
-- **Lead:** the catalogue with photos and prices (`services`), or a photo gallery
-  when there are at least 3 photos. **Must have:** services.
-- **Proof:** kosher certificate (food only), reviews.
-- **Action:** order when there is a store listing, else message.
-- **Dials:** grid imagery, normal or loud prices unless premium.
-- **Avoid:** "fresh daily", "delivery" or "free delivery" unless they said so;
-  kosher without a certificate; hiding prices they gave us.
-- *Example headline:* "Sourdough and challah in Beit Shemesh".
-- **Recipe:** `catalogue`; a food shop with a kosher certificate gets `food`.
-  Study: the products come straight after one photo and one line, three to
-  eight of them in the first screen, under a plain heading. The size ladder
-  only when three products are measured.
-- **Custom site, a café or bakery with eight or more items:** try the two-axis
-  chooser of 3am.4 ("find your coffee", "find your cake") as one of the two
-  signature sections when its ideas are written (IDEAS.md), with axes from how the owner describes
-  the items. It is the one idea of the 25 Nov videos a visitor plays with
-  rather than only looks at (Nate Herk's "Find your drink",
-  `docs/inspo/videos-2026-11-25/DByAR5Su1Yw-find-your-drink-map.png`). An idea
-  to weigh, not a requirement; skipped when the owner cannot say how the items differ.
-
-### Personal care (5: hair, beauty, spa, therapy)
-- **Deciding:** results, trust with their body, who does it, how easy it is to book.
-- **Lead:** services with durations and prices, or their own photos. **Must have:** services.
-- **Proof:** reviews, years in business, verified.
-- **Action:** book.
-- **Dials:** calm: airy or balanced, quiet or normal prices.
-- **Avoid:** medical or result promises ("cures", "heals", "anti-aging results");
-  before/after images that aren't theirs.
-- **Recipe:** `services`. Study (booking-app profiles for salons): each
-  treatment as a compact row with its duration and price; the rating or a
-  credential touching the Book button.
-
-### Home services and repair (5: handymen, electricians, plumbers)
-- **Deciding:** can they fix my problem, how soon, do they cover my area, are they licensed.
-- **Lead:** the jobs they do (`services`, list) or the facts (areas, hours, licence).
-  **Must have:** services and facts.
-- **Proof:** licence number, years, reviews.
-- **Action:** message for a quote, or book.
-- **Dials:** balanced or packed, grotesque type, quiet prices on a quote brief.
-- **Avoid:** "24/7", "emergency", "same day" unless they said so; "licensed"
-  without a licence number; "insured".
-- **Recipe:** `services`, facts first. Study: with no photos, the sparsest
-  real handyman profiles still read as deliberate because the facts carry
-  them (licence, years, hours, languages) above a plain list of jobs. With
-  many jobs, the headline names two and says "and more".
-
-### Events and catering (4)
-- **Deciding:** the food, the kosher level, whether they do my size of event, the date.
-- **Lead:** their food photos (`gallery`, 3 or more) or the menus. **Must have:**
-  services and facts.
-- **Proof:** kosher certificate, reviews.
-- **Action:** message with the date, or book.
-- **Dials:** full-bleed imagery with a cover photo, normal prices.
-- **Avoid:** "any size event", guest counts, kosher level beyond the certificate.
-- **Recipe:** `food`, whatever `showing` says. Study: the headline names the
-  food, not a mission; the certificate sits as its own small band right
-  after the lead (our facts band, second) and in the proof line, never
-  crowding the button. No site studied showed kosher; organic and allergen
-  labels were the nearest pattern.
-
-### Cleaning services (3)
-- **Deciding:** what's included, the price, reliability, the area.
-- **Lead:** services with prices, or facts. **Must have:** services and facts.
-- **Proof:** reviews, verified, years.
-- **Action:** book.
-- **Avoid:** "insured", "background-checked", "eco products" unless they said so.
-- **Recipe:** `services`.
-
-### Health and fitness (2: trainers, classes)
-- **Deciding:** who the trainer is, the kind of sessions, where, when, the price.
-- **Lead:** services, or their own photos. **Must have:** services.
-- **Proof:** reviews, years, licence where relevant.
-- **Action:** book.
-- **Avoid:** weight-loss or health promises, medical words, body-image pressure.
-- **Recipe:** `services` (`one-thing` for a trainer with one session type).
-
-### Travel and tourism (2: guides, tours)
-- **Deciding:** the route, the language, how long, the price per person, a licensed guide.
-- **Lead:** photos (`gallery`, 3 or more) or the tours. **Must have:** services and facts.
-- **Proof:** licence number for "licensed guide", English among their languages, reviews.
-- **Action:** book or message.
-- **Avoid:** "licensed guide" without a licence; famous-landmark photos that
-  aren't theirs; group-size or "best views" claims.
-- **Recipe:** `one-thing` for one tour, `services` for several. Study: every
-  tour page shows what is included and the route as steps; we have no block
-  for either yet (spec, gap 4).
-
-### Rentals (165 listings: 104 long-term, 56 vacation)
-Not buildable yet: the block library has no property block (open decision 2).
-When it does:
-- **Deciding:** photos, price per night or month, location, availability, rules.
-- **Lead:** photos, then price and dates.
-- **Proof:** verified stays (the new reviews), verified owner.
-- **Action:** book or message.
-- **Avoid:** distances ("2 minutes from the Kotel") and "luxury" unless the owner
-  wrote them.
-- **Recipe:** `properties`, which today works only when a host's stays are
-  business listings. Study: every reference centres the units (photo, price
-  with its period, rating) and puts the host after them, with the host's
-  proof directly above "Message". The property block needs: photo, title,
-  price per night or month, rooms and size, stay type, one Message action.
-
-### Any other category
-- **Lead:** services, facts or gallery. **Must have:** services.
-- The hard rules and the writing rules apply unchanged.
+Builder-only: the playbooks (what leads the page, the proof, the action, the mistakes per category) now live in `docs/ai-page-builder-spec.md`, "Rulebook sections 6, 7, 9, 10", with their data in `backend/utils/page_recipes.py`. The lead block and must-have blocks are checked (`playbook`, R6.1). A hand build follows 3b, the category checklist.
 
 ## 7. Choosing the three options (automatic page builder only)
 
-This section is for the automatic page builder only. A hand build picks one
-direction itself, says why in one line, and puts no options page to Tzvi or the
-owner unless asked (3c.1, 8a), except the three first screens of 3aj.2.
-
-Give the owner a real choice between three directions, each true to the brief:
-
-1. **The brief taken straight:** the dials briefToTheme() would set, the playbook lead.
-2. **Photo-led:** when there are enough photos, a gallery or full-bleed lead;
-   otherwise a different lead from the playbook.
-3. **Words-led:** facts or services first, denser or quieter, a different type pairing.
-
-Each has its own headline. None breaks a hard rule. Built as
-`page_recipes.options()`: words-led takes the next type pairing, one step
-denser, and the services as a list.
-
-**Nothing the AI makes goes live on its own** (Tzvi, 23 Sep 2026). The pattern
-Shopify and Wix use: what the AI makes is a draft. The owner picks one of the
-three, previews it as a customer sees it on a phone and a laptop, and only a
-**Publish** button puts it on their page. The live page stays untouched until
-then. Every published version is kept, and one tap puts an earlier one back (P7g).
-Publish is offered only for a page that passes the check.
+The three directions and the Publish-draft rule are in `docs/ai-page-builder-spec.md`. A hand build picks one direction itself, says why in one line in CONCEPT.md, and puts no options page to Tzvi or the owner unless asked (3c.1, 8a), except the three first screens of 3aj.2 (R7.1).
 
 ## 8. Photos, video and the tools
 
@@ -4626,17 +4060,7 @@ look real, you don't see the texture spreading". How:
   7. **Check the frames for these before showing**: a contact sheet of the
      clip, looking for any step that happens off screen or by magic.
 
-**A page with a product list reads the shop** (Tzvi, 14 Oct 2026: owners mark
-items out of stock and back, and add or remove them, from the dashboard). Any
-designed page that lists products with prices wraps the list in
-`[data-mir-catalog]` with `data-mir-list` (the typed-in list, shown when live
-data is missing) and two templates, `data-mir-group` and `data-mir-item`
-(worked example: The Gift Boutique). The site then redraws it from their store
-products (`frontend/public/pages/mir-catalog.js`): sections from each
-product's section name, price ranges, and out of stock shown greyed with "Out
-of stock" and no link. Mark the wrapper `data-mir-skip` so the page editor
-leaves it to the shop. Load the products into their store listing (a dry run
-first) so the page and the dashboard agree from day one.
+**A page with a product list reads the shop** (Tzvi, 14 Oct 2026; same rule as 3m.2): any designed page that lists products with prices wraps the list in `[data-mir-catalog]` so the site redraws it from the shop's products (sections, price ranges, out of stock greyed with no link) and loads the products into the store listing, after a dry run. Attributes and the worked example: scrollcraft/starter/README.md.
 
 **The quickest way to order is the main button** (Tzvi, 14 Oct 2026: "it says
 see full collection on whatsapp but isnt that what the order page is for to
@@ -4649,21 +4073,7 @@ link, "Message us"), and the how-to-order steps describe the real path (choose
 on the order page, send it on WhatsApp, we confirm). When an order page is
 added to a page later, every one of these buttons is changed in the same edit.
 
-**Blender** (Tzvi, 23 Sep 2026), for three jobs:
-1. **Product motion from real items:** their own product turning or rolling as the
-   page scrolls, made from their photos or a quick scan.
-2. **Polishing generated video:** stabilising, timing to the scroll, clean edges.
-3. **Reusable 3D scenes** for the scroll sections in section 9, each made once to
-   our standard.
-4. **The camera rough** before a paid clip whose camera travels (3am.1, 25 Nov 2026): grey shapes and a keyframed
-   camera, rendered as a short low-quality video. Blender 5.3 was installed on 25 Nov 2026 (winget,
-   `BlenderFoundation.Blender`). `blender -b -P scrollcraft/starter/camera_rough.py -- plan.json` renders the rough
-   from a short plan (grey boxes, camera points with times) without opening Blender; the plan's shape is at the top
-   of that script. Never through Higgsfield's Blender plugin
-   or bridge: paid generation goes only through `scripts/hf.py`.
-
-No page reuses another business's scene as it is. Blender hasn't been used in the
-project yet, so the first jobs write their lessons here.
+**Blender** (Tzvi, 23 Sep 2026) is for product motion from real items, polishing generated video and reusable 3D scenes; the camera rough before a paid clip whose camera travels (3am.1) is `blender -b -P scrollcraft/starter/camera_rough.py -- plan.json` (Blender 5.3 installed 25 Nov 2026; the plan's shape is at the top of that script). Never through Higgsfield's Blender plugin: paid generation goes only through `scripts/hf.py`. Details: scrollcraft/starter/README.md, "Blender, the camera rough".
 
 **Mobbin and other references** are for studying how a category's pages work (the
 devices), not for copying a look (the mood). They are used at design time by hand,
@@ -4677,141 +4087,20 @@ capture. Check at the six sizes of 3p.6, in both languages (the short laptop,
 
 ## 8a. Ready-made components (21st.dev), added 7 Oct 2026
 
-21st.dev is a library of community React components (heroes, pricing, testimonials,
-FAQ, forms, galleries, shaders) built on Tailwind and shadcn/ui, the same stack as
-our frontend (`frontend/components.json`, shadcn "new-york", lucide icons). It is
-connected as the `21st` MCP connection with four tools: **inspiration** (browse
-existing components, writes nothing), **builder** (generates a new component),
-**refiner** (improves one of ours) and **logo search**.
+21st.dev (the `21st` MCP connection: inspiration, builder, refiner, logo search) is used by us at build time, never at page time, never fetched for visitors. How it is searched on every page is 3g.17 (one study a build); a piece chosen from it is rebuilt in plain CSS in the business's colours and named with its source (3c.1). The effects library (`~/.claude/skills/build-business-page/examples/effects-library/index.html`, 35 options in five palettes) is a shelf of pieces already tested, never a replacement for the search; B5, the button that flips to show the price, flips on a laptop only (3ak.4). Full text, usage and what it is for first: scrollcraft/starter/README.md, "8a".
 
-**Where it fits.** The AI does not write code per business: it fills a brief that
-our fixed v3 sections render (`components/pagebuilder/v3/`). So 21st is used by us,
-at build time, to add or improve a section type, never at page time and never
-fetched for visitors. Standalone scroll pages (plain HTML) can use it only as a
-reference, since its output is React.
-
-**On every page, not only for new section types** (Tzvi, 7 Oct 2026). Search
-21st beside Inspo and Mobbin for the page's sections and effects (Buttons,
-Calls to action, Cards, Features, Testimonials, Pricing); the fresh-search rule
-is 3g.17. For a plain HTML page the chosen piece is rebuilt in plain CSS from
-its code, in the business's colours, with nothing loaded from outside. The
-builder chooses and names the choice and its source (3c.1). An options page
-(several versions side by side) is made only when Tzvi asks for one.
-
-**The effects library** (Tzvi: "we should have many different options for
-different businesses"): `~/.claude/skills/build-business-page/examples/effects-library/index.html`
-holds 35 options, each rebuilt in plain CSS from a named 21st component and
-switchable between five business palettes (trainer, bakery, cleaner, tour guide,
-handyman): 12 buttons, 6 links and arrows, 7 tiles, 6 prices, 4 headings, each
-marked with the businesses it suits. Choose per business so two pages in a row
-never share the same set; a piece Tzvi likes but did not choose is kept for
-another business. B5, the button that flips to show the price, flips on a laptop
-only, with the price also on the card; on a phone the price just shows (3ak.4). Every new piece
-rebuilt from 21st is added to the library.
-
-**The library never replaces the search** (Tzvi, 7 Oct 2026: "why build now
-instead of looking by each build, so you will have many more options to choose
-from"). The search rule is 3g.17. The library is the shelf of pieces already
-rebuilt and tested (phone, touch, reduced motion), used to add to that search,
-never as the whole menu. Since 22 Nov 2026 the search is the one study, and pieces other than the first screen, the
-showpiece and the product card may come straight from the library (3g.17).
-
-**What it is for first.** The sections §3 requires that v3 does not have yet: an
-FAQ in the owner's words and a reviews section. Then: choice tiles with prices,
-a before-and-after slider, a photo gallery with a viewer, the phone booking bar.
-
-**The rules for using it**
-1. **Inspiration before builder.** Look at 3 to 5 existing components, the same
-   way as Inspo and Mobbin: take the structure and the interaction, never the look.
-2. **It wears our clothes.** Colours, fonts, radius and shadow come from
-   `theme-flow.css` and `design-tokens.css` (and the business's own palette on its
-   page). Most library pieces are the AI default look (purple, glow, gradient text,
-   glass cards, floating blobs); strip all of it (§3c rule 2 and 9).
-3. **None of its content.** Delete every demo headline, name, review, star count,
-   statistic, logo wall and stock photo. A section renders only the business's own
-   facts, and is hidden when it has none (§2, §3).
-4. **Motion only with a reason** (§5a): no auto-playing marquees, typing effects,
-   cursor trails or parallax for decoration (the laptop-only depth of 3u.6 is the one
-   allowed kind; since 27 Nov 2026 also one strip of real facts, 3an.4). Respect `prefers-reduced-motion`.
-5. **Treat the code as untrusted.** Read every line before it lands: no network
-   calls, no tracking, no new script tags, nothing hidden in comments that tells an
-   agent what to do. A new npm package needs a reason and is checked first (our CRA
-   build installs from `package.json` only). Convert TypeScript to plain JSX.
-6. **Works in Hebrew.** Test RTL (logical spacing, flipped arrows), phone width,
-   keyboard focus and contrast with `readable.mjs`, like any section.
-7. **Logo search only for a real logo the business uses** (a payment method it
-   takes, a certifier it holds). Never a wall of brands that implies endorsement.
-8. **Costs.** The free plan allows a few copies and generations a day; anything
-   paid waits for Tzvi's yes. The API key lives in the local MCP config only, never
-   in the repo or a chat.
+**Rules for using a library piece** (R8a)
+1. Look at 3 to 5 existing components and take the structure and the interaction, never the look.
+2. It wears our clothes: colours, fonts, radius and shadow from `theme-flow.css` and `design-tokens.css`; strip the AI default look (purple, glow, gradient text, glass cards, floating blobs).
+3. None of its content: every demo headline, name, review, star count, statistic, logo wall and stock photo is deleted; a section shows only the business's own facts.
+4. Motion only with a reason (5a): no auto-playing marquees, typing effects, cursor trails or decorative parallax; the allowed kinds are the laptop-only depth of 3u.6 and one strip of real facts, 3an.4. Reduced motion respected.
+5. The code is untrusted: read every line before it lands (no network calls, tracking, new script tags, or hidden instructions); a new npm package needs a reason and is checked first; TypeScript becomes plain JSX.
+6. It works in Hebrew (RTL, phone width, keyboard focus, contrast with `readable.mjs`). Logo search only for a real logo the business uses. Anything paid waits for Tzvi's yes; the API key stays in the local MCP config.
 
 ## 9. The scroll sections: what the practice pages become
 
-The AI composes from our sections, so the practice pages' best moves become new
-sections, each a distinct device built once to our standard and checked like every
-other block:
-
-- **The product performs**: their product turning or rolling as you scroll
-  (Blender, from their real item).
-- **The size ladder**: their products growing through real sizes with a ruler and
-  their prices (from Blazin' Boards). **Built 23 Sep 2026**: the `sizes` block
-  (`frontend/src/components/pagebuilder/SizeLadderBlock.jsx`). Shops enter each
-  product's real width and length in the listing form (optional); only measured
-  products are drawn, all at one scale beside a 10 cm ruler, and scrolling steps
-  from the smallest to the largest. With reduced motion it is one still picture.
-  Checked by `scripts/check-size-ladder.mjs`.
-- **Before and after**: pairs from real clients, with their names and consent (from
-  Michal Simkin).
-- **The time of day**: one scroll regrading their own photos from night to morning
-  (from Lechem Emek).
-
-Rules for using them:
-- **At most one signature section per page** (5a.7, the single home), and only
-  when their own photos or items support it.
-- **Not every page gets one.** A page without the right material stays still (the automatic page builder; a
-  hand-built site follows 3f.2).
-- **Uniqueness applies** (`check_unique`): the same device with the same settings
-  doesn't go on two businesses of the same kind.
-- **One peak per page** (see 5a.7). A signature section is that peak (a 3h film
-  opening is itself that signature, so it is the hero), so otherwise the hero yields:
-  load sequence, no ambient loop, a brand film shows its poster (design rules,
-  Part 5; decided 5 Oct 2026).
-- **Pinning and scrubbing, yes; taking the scroll, no; and no parallax on
-  phones.** Both terms are defined in the design rules, Part 6.
-- **Reduced motion shows a still.**
-- **No scroll cues.**
+Builder-only text (the size ladder, built as `SizeLadderBlock.jsx` and checked by `scripts/check-size-ladder.mjs`; before and after; time of day) is in `docs/ai-page-builder-spec.md`. The rules that apply to any page: at most one signature section, and only when their own photos or items support it (5a.7 is the home); a page without the right material stays still, and a hand-built site follows 3f.2 (R9.1); reduced motion shows a still; no scroll cues.
 
 ## 10. Open decisions (need Tzvi)
 
-1. **Hebrew and English on one page.** The page design holds hero text in one
-   language only, so today a bilingual page means two designs. Recommended: give
-   the headline, accent and lede a Hebrew twin in the design, so the AI writes both
-   and each is checked in its own language.
-2. **Rentals.** There's no property block, so the rentals playbook waits. Adding
-   one is the next block to build if rental owners are meant to use the builder.
-3. **Blocks the playbooks want and don't have:** a reviews block (the verified
-   reviews), a price list or menu block, a short FAQ. Add them as owners ask (P6,
-   phase 4).
-4. (Removed 22 Oct 2026: the first-screen limits are ceilings under 3g.13, so
-   the open question about the 10-word headline is closed.)
-5. **Approved AI media.** To use enhanced photos and illustrations, the page design
-   needs a new kind of image reference that points only at media the owner has
-   approved. (Since 8 Oct 2026 generated images may go anywhere on the page, so it
-   no longer has to tell the two kinds apart.) Until then AI media can't appear on
-   a page built by the page builder; hand-built pages already use it.
-6. **Before and after consent.** Decided (Tzvi, 23 Sep 2026): for now the owner is
-   asked, once per pair, whether the client pictured agreed to their photos being
-   used. No pair appears without that yes.
-7. **Which scroll section first.** Decided (Tzvi delegated, 23 Sep 2026): **the size
-   ladder**. It runs on what a shop already enters (its options, prices and photos),
-   needs no 3D production, and shops are the most common business on the site. It
-   needs one new optional field, the real size of each option, because the ladder
-   draws to scale and a scale nobody measured would be invented. Product motion
-   comes second, once the first Blender jobs have set the method.
-8. **Gaps from the category study** (spec, "Category study"). Two found only
-   by previewing: a hero with no photo draws nothing, so a new business with
-   no photos loses its headline while the check passes (proposed: a `plain`
-   hero variant, the most worth building); and the page header already
-   prints the description the hero's lede would repeat. The rest extend
-   decisions 1 to 3: the property block's fields, steps or what's included,
-   a menu, reviews as a block, a button on each service row.
+Moved with the builder sections to `docs/ai-page-builder-spec.md`.

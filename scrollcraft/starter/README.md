@@ -184,3 +184,268 @@ control for every `:root` value (colours, sizes, fonts; a Google font typed in i
   `.rv-stars`, `.rv-text`, `.rv-by`, `.rv-ordered` and `.rv-again` for the site.
 - `qr.js` (every new WhatsApp order page): load it before `shop.js`. After Send on a laptop, the thank-you line shows a
   QR of the same WhatsApp message to scan with the phone.
+
+## Making a product to turn (3x.11)
+
+11. **Making a product to turn** (3x.1), from the 3D site's build file:
+    - **Suitability first.** Use 3D only for a solid, opaque item: a box, a cake, a jar, a bottle, a
+      board. Thin or see-through parts (strings, balloons, glass, wire, hair, foliage), people and places
+      get the film instead.
+    - **The source picture.** Made from the owner's photo: the whole item, a three-quarter view, on a
+      plain mid-grey ground with even light. A long, thin item gets a side view.
+    - **Two candidates, reviewed.** Make two, from two 3D models, through the API with the cost checked
+      first. Look at each from four angles. Keep one only if its outline matches the photo, the key detail
+      is crisp, the back and base are believable, nothing of the ground is fused on, and no letters are
+      smeared on it. If neither passes, use the photo.
+    - **Lights.** Two or three light buttons named for the business's own world ("Kitchen light",
+      "Shabbat table"), each checked for readable words.
+    - **On a phone.** The drag area keeps `touch-action: pan-y`, so a swipe up or down still scrolls. A dot
+      hides when its side turns away.
+
+## 3x.14 gift cards
+
+14. **Gift cards are bought on the page** (Tzvi, 5 Nov 2026: "add gift card purchases straight from the page and
+    not through a separate link"). Every paid site has `SITE.gift_section()` and `gift.js` on its order page. The
+    section stays hidden until the owner switches gift cards on in the dashboard, so turning them on later needs
+    no rebuild. The buyer never leaves the page or signs in. When it is sent, the section says how to pay and
+    shows the owner's own payment links; the card goes out once the business confirms payment. It uses only the
+    amounts, note and links the owner set. Standard business pages open the same order in place.
+
+## 3am.3 tweaks panel
+
+3. **A tweaks panel on the design board** (Chase AI's tweaks bar, `7FU98O0JLHs-tweaks-panel.png`; the same idea as Tae
+   Online HD's hand edits on the canvas). Once Tzvi has picked a first screen (3aj.2), that screen and the part C home
+   page load `scrollcraft/starter/tweaks.js`, copied into `gen/board/`. Every custom property of the site's `:root`
+   becomes a control (colours a picker, sizes a slider, fonts a text box that loads the named Google font), and "Copy
+   values" gives the changed lines as a `:root` block. Tzvi moves the sliders himself and sends the block back instead
+   of describing the change in words; the builder pastes it into site.css. `gen/` is never published, so the panel
+   never reaches a visitor. Why: corrections like "too zoomed" or "the heading should be heavier" took a round each,
+   and a slider settles them in one. Checked by LOOK: the panel on the picked first screen.
+
+## 3am.5 reviews that say what was ordered
+
+5. **Reviews that say what was ordered** (Nate Herk's coffee site, `DByAR5Su1Yw-reviews-with-their-order.png`; Tzvi, 25
+   Nov 2026: "do all 3"). An option for a new site whose business has our own reviews (written after a real order or
+   booking, 3 (cont.) item 5). `scrollcraft/starter/reviews.js` fills `<section id="our-reviews"
+   data-business="<id>">` from `/api/businesses/<id>/reviews`: a review written after a real site order shows
+   "Ordered: <the item names>" and an "Order this" link that puts the same items in the basket. The API sends the
+   item names only (no quantities, prices or customer details, `routes/reviews.py` `_attach_ordered`), and nothing is
+   ever shown or guessed for a Google review or one without an order. The section stays hidden until there is one
+   real review, so a new business never shows an empty box. Its look is written for the site (3ad.2). Checked by
+   LOOK: the section with the API on and off, laptop and phone; `tests/test_reviews_business.py` checks the API.
+
+## 3am.6 send the order to your phone
+
+6. **Send the order to your phone** (Nate Herk's coffee site, `DByAR5Su1Yw-qr-send-order-to-phone.png`). Every new
+   shop or order page that ends by opening WhatsApp loads `scrollcraft/starter/qr.js` before `shop.js`. After "Send",
+   on a laptop (`hover: hover` and `pointer: fine`) only, the thank-you line also shows a QR code of the same
+   WhatsApp message, "No WhatsApp on this computer? Scan this with your phone", for people not signed in to WhatsApp
+   on their laptop. It is skipped for an order whose link is over 1,500 characters, too dense to scan. Phones never
+   see it. Checked by LOOK: send a test order on a laptop and scan the code with a phone.
+
+## Blender, the camera rough (moved from rulebook section 8)
+
+**Blender** (Tzvi, 23 Sep 2026), for three jobs:
+1. **Product motion from real items:** their own product turning or rolling as the
+   page scrolls, made from their photos or a quick scan.
+2. **Polishing generated video:** stabilising, timing to the scroll, clean edges.
+3. **Reusable 3D scenes** for the scroll sections in section 9, each made once to
+   our standard.
+4. **The camera rough** before a paid clip whose camera travels (3am.1, 25 Nov 2026): grey shapes and a keyframed
+   camera, rendered as a short low-quality video. Blender 5.3 was installed on 25 Nov 2026 (winget,
+   `BlenderFoundation.Blender`). `blender -b -P scrollcraft/starter/camera_rough.py -- plan.json` renders the rough
+   from a short plan (grey boxes, camera points with times) without opening Blender; the plan's shape is at the top
+   of that script. Never through Higgsfield's Blender plugin
+   or bridge: paid generation goes only through `scripts/hf.py`.
+
+No page reuses another business's scene as it is. Blender hasn't been used in the
+project yet, so the first jobs write their lessons here.
+
+## A page with a product list reads the shop (moved from rulebook section 8)
+
+**A page with a product list reads the shop** (Tzvi, 14 Oct 2026: owners mark
+items out of stock and back, and add or remove them, from the dashboard). Any
+designed page that lists products with prices wraps the list in
+`[data-mir-catalog]` with `data-mir-list` (the typed-in list, shown when live
+data is missing) and two templates, `data-mir-group` and `data-mir-item`
+(worked example: The Gift Boutique). The site then redraws it from their store
+products (`frontend/public/pages/mir-catalog.js`): sections from each
+product's section name, price ranges, and out of stock shown greyed with "Out
+of stock" and no link. Mark the wrapper `data-mir-skip` so the page editor
+leaves it to the shop. Load the products into their store listing (a dry run
+first) so the page and the dashboard agree from day one.
+
+## 8a. 21st.dev components (moved from rulebook section 8a, 1 Dec 2026)
+
+
+21st.dev is a library of community React components (heroes, pricing, testimonials,
+FAQ, forms, galleries, shaders) built on Tailwind and shadcn/ui, the same stack as
+our frontend (`frontend/components.json`, shadcn "new-york", lucide icons). It is
+connected as the `21st` MCP connection with four tools: **inspiration** (browse
+existing components, writes nothing), **builder** (generates a new component),
+**refiner** (improves one of ours) and **logo search**.
+
+**Where it fits.** The AI does not write code per business: it fills a brief that
+our fixed v3 sections render (`components/pagebuilder/v3/`). So 21st is used by us,
+at build time, to add or improve a section type, never at page time and never
+fetched for visitors. Standalone scroll pages (plain HTML) can use it only as a
+reference, since its output is React.
+
+**On every page, not only for new section types** (Tzvi, 7 Oct 2026). Search
+21st beside Inspo and Mobbin for the page's sections and effects (Buttons,
+Calls to action, Cards, Features, Testimonials, Pricing); the fresh-search rule
+is 3g.17. For a plain HTML page the chosen piece is rebuilt in plain CSS from
+its code, in the business's colours, with nothing loaded from outside. The
+builder chooses and names the choice and its source (3c.1). An options page
+(several versions side by side) is made only when Tzvi asks for one.
+
+**The effects library** (Tzvi: "we should have many different options for
+different businesses"): `~/.claude/skills/build-business-page/examples/effects-library/index.html`
+holds 35 options, each rebuilt in plain CSS from a named 21st component and
+switchable between five business palettes (trainer, bakery, cleaner, tour guide,
+handyman): 12 buttons, 6 links and arrows, 7 tiles, 6 prices, 4 headings, each
+marked with the businesses it suits. Choose per business so two pages in a row
+never share the same set; a piece Tzvi likes but did not choose is kept for
+another business. B5, the button that flips to show the price, flips on a laptop
+only, with the price also on the card; on a phone the price just shows (3ak.4). Every new piece
+rebuilt from 21st is added to the library.
+
+**The library never replaces the search** (Tzvi, 7 Oct 2026: "why build now
+instead of looking by each build, so you will have many more options to choose
+from"). The search rule is 3g.17. The library is the shelf of pieces already
+rebuilt and tested (phone, touch, reduced motion), used to add to that search,
+never as the whole menu. Since 22 Nov 2026 the search is the one study, and pieces other than the first screen, the
+showpiece and the product card may come straight from the library (3g.17).
+
+**What it is for first.** The sections §3 requires that v3 does not have yet: an
+FAQ in the owner's words and a reviews section. Then: choice tiles with prices,
+a before-and-after slider, a photo gallery with a viewer, the phone booking bar.
+
+**The rules for using it**
+1. **Inspiration before builder.** Look at 3 to 5 existing components, the same
+   way as Inspo and Mobbin: take the structure and the interaction, never the look.
+2. **It wears our clothes.** Colours, fonts, radius and shadow come from
+   `theme-flow.css` and `design-tokens.css` (and the business's own palette on its
+   page). Most library pieces are the AI default look (purple, glow, gradient text,
+   glass cards, floating blobs); strip all of it (§3c rule 2 and 9).
+3. **None of its content.** Delete every demo headline, name, review, star count,
+   statistic, logo wall and stock photo. A section renders only the business's own
+   facts, and is hidden when it has none (§2, §3).
+4. **Motion only with a reason** (§5a): no auto-playing marquees, typing effects,
+   cursor trails or parallax for decoration (the laptop-only depth of 3u.6 is the one
+   allowed kind; since 27 Nov 2026 also one strip of real facts, 3an.4). Respect `prefers-reduced-motion`.
+5. **Treat the code as untrusted.** Read every line before it lands: no network
+   calls, no tracking, no new script tags, nothing hidden in comments that tells an
+   agent what to do. A new npm package needs a reason and is checked first (our CRA
+   build installs from `package.json` only). Convert TypeScript to plain JSX.
+6. **Works in Hebrew.** Test RTL (logical spacing, flipped arrows), phone width,
+   keyboard focus and contrast with `readable.mjs`, like any section.
+7. **Logo search only for a real logo the business uses** (a payment method it
+   takes, a certifier it holds). Never a wall of brands that implies endorsement.
+8. **Costs.** The free plan allows a few copies and generations a day; anything
+   paid waits for Tzvi's yes. The API key lives in the local MCP config only, never
+   in the repo or a chat.
+
+## clipchain.py, 3aa.20 (moved from the rulebook, 1 Dec 2026)
+
+20. **The words fit the scene.** Every big word, step word or line shown with a scene names what is happening in that
+    scene, at that moment (Tzvi, 12 Nov 2026: "it shouldnt say cold by the beans because that hasnt nothing to do with
+    that step"). The beans going into the grinder say GRIND, the grounds falling into cold water say COLD, the glass
+    filling says SERVE; a word about a later step never stands on an earlier one, and a word drawn into a still belongs
+    to that still's step. Each clip step in `gen/chain.json` carries a `word` line, the word and what in the scene it
+    names ("none" for a step without one); `clipchain.py make` refuses a step without it.
+
+## clipchain.py, 3aa.21 (moved from the rulebook, 1 Dec 2026)
+
+21. **Look at the start picture before any clip.** The `frame` line is a plan, not proof: the still itself is looked at
+    edge by edge before it is sent, and nothing the film is about (the top of the grinder where the beans go in) touches
+    or crosses an edge (12 Nov 2026: the grinder's top was cut off and it started already apart, so it never came
+    apart). Each step's `start_seen` line says what touches each edge; `clipchain.py make` refuses a new clip without it.
+
+## clipchain.py, 3aa.22 (moved from the rulebook, 1 Dec 2026)
+
+22. **The start picture is the before.** A clip shows its step's action happening, so its start still shows the moment
+    before it: the grinder whole before it comes apart, the glass empty before it fills (12 Nov 2026: the grinder was drawn
+    already apart, so the film never showed it come apart). `start_seen` says what the start shows before the action;
+    `clipchain.py make` refuses a new clip whose line does not.
+
+## clipchain.py, 3aa.23 (moved from the rulebook, 1 Dec 2026)
+
+23. **Nothing under a fall.** When the story goes on downward (grounds falling into water, a drop into a cup), the still
+    has no floor, table or ground line under the falling thing; the model lands it there and piles it up (12 Nov 2026:
+    the grounds heaped on a floor the still had). Where one slips in, cut the clip before the landing, never keep it. `clipchain.py make` looks for one for free before every paid clip: a straight line across nearly the whole width in the lower half of the start picture is refused unless a `floor_ok` line says why it belongs (an ocean's waterline, the table in the business's own photo). The check runs on every start picture, so the last frame of each clip is checked before the next clip is paid
+    for. Every still prompt for a floating object ends with "an endless plain ground, no table, floor, shelf or horizon"
+    unless the plan wants one.
+    **A planned floor is welcome.** The rule is against a floor the model slipped in, never against one the story uses:
+    the floor of one scene becoming the ceiling of the next (Tzvi, 12 Nov 2026, a Wix Studio parallax site: the mountain
+    ground the figure stands on becomes the cave roof with icicles hanging down as you scroll into the next section,
+    "it looked professional"). Plan it as its own step, built in code as layers or as one clip planned from the start,
+    and give that step a `floor_ok` line ("the mountain ground becomes the cave's ceiling, the join between scenes").
+
+## clipchain.py, 3aa.24 (moved from the rulebook, 1 Dec 2026)
+
+24. **The phone is planned with the film.** Before any clip, `gen/chain.json` says how phones get the film: tall 9:16
+    clips (their cost from get_cost) or the whole width on the ground, and whose choice that was. Gremier's review found
+    each phone screen about 60 percent empty only after all the clips were paid for. `clipchain.py make` refuses a chain
+    without a `phone_plan` line.
+
+## clipchain.py, 3aa.26 (moved from the rulebook, 1 Dec 2026)
+
+26. **Phones are always asked before any generation** (Tzvi, 13 Nov 2026: "make a rule so phones are always asked before
+    generating"). Before the first paid still or clip of a film, ask Tzvi in plain words how phones get it: tall 9:16
+    clips (their get_cost credits) or the whole width on the cream ground (free, about a third of the screen), and write
+    his answer in his own words. Never decide it alone, never "for now": Gremier's phones were given the wide film on
+    cream without asking, and five more clips (60 credits, 78 with a remake) were made a day later. The film brief has
+    the line `Phones asked: <date>, Tzvi: "<his answer>"` and the film gate refuses any paid video without it;
+    `clipchain.py make` refuses a `phone_plan` that does not quote him. Ask it in the same message as the motion steps
+    (3h, confirm motion before generating), so it costs no extra round.
+
+## clipchain.py, 3aa.27 (moved from the rulebook, 1 Dec 2026)
+
+27. **Each clip did what its step promised** (Tzvi, 14 Nov 2026, Gremier's phone film: "it shows the coffee dropping twice
+    and theres no whirlpool"). check-clip measures smoothness, not whether the step happened: the phone Steep clip moved
+    smoothly, passed by eye, and never turned the sea brown or made the whirlpool. Before the next clip is paid for, the
+    last one's final frame (`<name>-last.png`) is looked at full size and the step gets an `end_seen` line saying what it
+    shows against its `frame` line ("the whole brown whirlpool in the middle, edge to edge"). If the step did not happen,
+    that clip is remade, never patched by the next. Every new clip also lands on a planned end still (`end` in
+    chain.json), made first and looked at full size, so the model has to land there (Tzvi, 15 Nov 2026: "if you had a
+    reference to create off of would that help prevent mistakes?"; the Grind clip remade without one lost the ocean and
+    became a thin sheet of water on cream). Only a step that may truly end anywhere says why in an `end_free` line.
+    `clipchain.py make` refuses the next clip without these; `make --dry` runs every check and stops before paying.
+
+## clipchain.py, 3aa.28 (moved from the rulebook, 1 Dec 2026)
+
+28. **What is moving at a join stops in its own clip** (same day: slide 2 ended mid-pour, so the next clip poured on and the
+    drop was seen twice). A chained clip starts on the last frame of the one before, so whatever is still moving there (a
+    falling stream, a turning whirl) carries on unless the step says when it stops. Each new step has a `carries` line:
+    what is still moving in its start picture and by when it stops ("the falling grounds: the last lands by 1 s"), or
+    "nothing"; its prompt says it too. `clipchain.py make` refuses a new step without it.
+
+## clipchain.py, 3aa.29 (moved from the rulebook, 1 Dec 2026)
+
+29. **The first event plays as the page opens** (Tzvi, 14 Nov 2026: "i dont see the beans dropping"). A scroll-led film
+    stands on its first frame until the visitor scrolls, so an opening that starts with something happening (beans
+    pouring in) showed it frozen in mid-air. `kit.opening_slides(intro=<seconds>)` plays that much of the first clip by
+    itself, muted, then hands over to the scroll from that point (Gremier: 2.6, the beans in and the grinder opening);
+    `intro=0` when the first picture is already a still moment. The starter refuses an opening without `intro`. Never
+    added to a site already live.
+
+## clipchain.py, 3aa.31 (moved from the rulebook, 1 Dec 2026)
+
+31. **The cause is big enough for what it does** (Tzvi, 15 Nov 2026, Gremier: "the amount of coffee that falls doesnt
+    seem enough to turn all that water to coffee"). 3h.18 lists where each object comes from and ends; it never asked how
+    much of it there is, so one thin trickle of grounds turned a whole sea brown and every check passed. The brief has a
+    line `Enough: <each cause, its amount, and why that much does what the step shows>` ("a torrent as wide as the
+    burrs, pouring the whole clip, and a brown cloud reaching both sides before the sea turns"), and the prompt says the
+    amount in those words. The film gate refuses a paid clip until the brief has it.
+
+## clipchain.py, 3aa.32 (moved from the rulebook, 1 Dec 2026)
+
+32. **The whole film is watched as one story before it reaches the page** (same day: the grounds still fell twice, over
+    the join from Grind to Cold, after every clip had passed on its own). Each check looked at one clip; nobody read the
+    film in order the way a visitor sees it. `clipchain.py story` puts every clip in order on one sheet
+    (`gen/world/story.jpg`, laptop and phone rows, 2 frames a second); someone who did not write the prompts (a Sonnet
+    reviewer) reads it beside the approved numbered steps and writes what happens: each event, in order, how many
+    times. Every step's event happens once, nothing falls or starts again over a join, and each cause is enough for its
+    effect (31). The answer goes in chain.json as `story_seen` with the clips' fingerprint, so a remade clip needs a new
+    reading; `clipchain.py encode` refuses until it matches.

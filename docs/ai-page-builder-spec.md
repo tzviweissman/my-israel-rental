@@ -1177,3 +1177,230 @@ Codebase questions still open: the full section-component inventory that becomes
 the block library, whether any field can hold a composition document, the existing
 Anthropic call pattern to follow, and whether any quota or credit system exists
 anywhere today.
+
+## Rulebook sections 6, 7, 9, 10 (moved from docs/page-generation-rules.md, 1 Dec 2026)
+
+These four sections are for the automatic page builder, which is not switched on. Moved whole, nothing reworded. The rulebook keeps a stub for each.
+
+### 6. Playbooks for the most common businesses
+
+The categories with the most businesses on the live site on 23 Sep 2026 (public
+pages: 48 services from 41 businesses; 165 rentals). The number in each heading is how many businesses offer that category. Each playbook says what a
+visitor is deciding, what leads the page, the proof that matters, the action, and
+the mistakes to avoid. The lead block and must-have blocks are checked
+(`playbook`); the rest guides the AI.
+
+Examples are illustrations for an imaginary business, never text to reuse.
+
+**Recipes** (24 Sep 2026): each playbook now names the page recipe it uses,
+from the category study of real sites in `docs/ai-page-builder-spec.md`
+("Category study (Inspo, Sep 2026)"). The recipes are data in
+`backend/utils/page_recipes.py`; the brief's `showing` picks one, and the
+playbook still decides what may lead. What the study found that holds for
+every category: the first screen answers the four questions in one tight
+stack, proof touches the main button, one solid button per screen, and with
+few photos the facts carry the page rather than a padded gallery.
+
+### Shops and products (16 businesses: bakeries, dips, boards, gifts)
+- **Deciding:** what it looks like, what it costs, whether it's kosher, how to get it.
+- **Lead:** the catalogue with photos and prices (`services`), or a photo gallery
+  when there are at least 3 photos. **Must have:** services.
+- **Proof:** kosher certificate (food only), reviews.
+- **Action:** order when there is a store listing, else message.
+- **Dials:** grid imagery, normal or loud prices unless premium.
+- **Avoid:** "fresh daily", "delivery" or "free delivery" unless they said so;
+  kosher without a certificate; hiding prices they gave us.
+- *Example headline:* "Sourdough and challah in Beit Shemesh".
+- **Recipe:** `catalogue`; a food shop with a kosher certificate gets `food`.
+  Study: the products come straight after one photo and one line, three to
+  eight of them in the first screen, under a plain heading. The size ladder
+  only when three products are measured.
+- **Custom site, a café or bakery with eight or more items:** try the two-axis
+  chooser of 3am.4 ("find your coffee", "find your cake") as one of the two
+  signature sections when its ideas are written (IDEAS.md), with axes from how the owner describes
+  the items. It is the one idea of the 25 Nov videos a visitor plays with
+  rather than only looks at (Nate Herk's "Find your drink",
+  `docs/inspo/videos-2026-11-25/DByAR5Su1Yw-find-your-drink-map.png`). An idea
+  to weigh, not a requirement; skipped when the owner cannot say how the items differ.
+
+### Personal care (5: hair, beauty, spa, therapy)
+- **Deciding:** results, trust with their body, who does it, how easy it is to book.
+- **Lead:** services with durations and prices, or their own photos. **Must have:** services.
+- **Proof:** reviews, years in business, verified.
+- **Action:** book.
+- **Dials:** calm: airy or balanced, quiet or normal prices.
+- **Avoid:** medical or result promises ("cures", "heals", "anti-aging results");
+  before/after images that aren't theirs.
+- **Recipe:** `services`. Study (booking-app profiles for salons): each
+  treatment as a compact row with its duration and price; the rating or a
+  credential touching the Book button.
+
+### Home services and repair (5: handymen, electricians, plumbers)
+- **Deciding:** can they fix my problem, how soon, do they cover my area, are they licensed.
+- **Lead:** the jobs they do (`services`, list) or the facts (areas, hours, licence).
+  **Must have:** services and facts.
+- **Proof:** licence number, years, reviews.
+- **Action:** message for a quote, or book.
+- **Dials:** balanced or packed, grotesque type, quiet prices on a quote brief.
+- **Avoid:** "24/7", "emergency", "same day" unless they said so; "licensed"
+  without a licence number; "insured".
+- **Recipe:** `services`, facts first. Study: with no photos, the sparsest
+  real handyman profiles still read as deliberate because the facts carry
+  them (licence, years, hours, languages) above a plain list of jobs. With
+  many jobs, the headline names two and says "and more".
+
+### Events and catering (4)
+- **Deciding:** the food, the kosher level, whether they do my size of event, the date.
+- **Lead:** their food photos (`gallery`, 3 or more) or the menus. **Must have:**
+  services and facts.
+- **Proof:** kosher certificate, reviews.
+- **Action:** message with the date, or book.
+- **Dials:** full-bleed imagery with a cover photo, normal prices.
+- **Avoid:** "any size event", guest counts, kosher level beyond the certificate.
+- **Recipe:** `food`, whatever `showing` says. Study: the headline names the
+  food, not a mission; the certificate sits as its own small band right
+  after the lead (our facts band, second) and in the proof line, never
+  crowding the button. No site studied showed kosher; organic and allergen
+  labels were the nearest pattern.
+
+### Cleaning services (3)
+- **Deciding:** what's included, the price, reliability, the area.
+- **Lead:** services with prices, or facts. **Must have:** services and facts.
+- **Proof:** reviews, verified, years.
+- **Action:** book.
+- **Avoid:** "insured", "background-checked", "eco products" unless they said so.
+- **Recipe:** `services`.
+
+### Health and fitness (2: trainers, classes)
+- **Deciding:** who the trainer is, the kind of sessions, where, when, the price.
+- **Lead:** services, or their own photos. **Must have:** services.
+- **Proof:** reviews, years, licence where relevant.
+- **Action:** book.
+- **Avoid:** weight-loss or health promises, medical words, body-image pressure.
+- **Recipe:** `services` (`one-thing` for a trainer with one session type).
+
+### Travel and tourism (2: guides, tours)
+- **Deciding:** the route, the language, how long, the price per person, a licensed guide.
+- **Lead:** photos (`gallery`, 3 or more) or the tours. **Must have:** services and facts.
+- **Proof:** licence number for "licensed guide", English among their languages, reviews.
+- **Action:** book or message.
+- **Avoid:** "licensed guide" without a licence; famous-landmark photos that
+  aren't theirs; group-size or "best views" claims.
+- **Recipe:** `one-thing` for one tour, `services` for several. Study: every
+  tour page shows what is included and the route as steps; we have no block
+  for either yet (spec, gap 4).
+
+### Rentals (165 listings: 104 long-term, 56 vacation)
+Not buildable yet: the block library has no property block (open decision 2).
+When it does:
+- **Deciding:** photos, price per night or month, location, availability, rules.
+- **Lead:** photos, then price and dates.
+- **Proof:** verified stays (the new reviews), verified owner.
+- **Action:** book or message.
+- **Avoid:** distances ("2 minutes from the Kotel") and "luxury" unless the owner
+  wrote them.
+- **Recipe:** `properties`, which today works only when a host's stays are
+  business listings. Study: every reference centres the units (photo, price
+  with its period, rating) and puts the host after them, with the host's
+  proof directly above "Message". The property block needs: photo, title,
+  price per night or month, rooms and size, stay type, one Message action.
+
+### Any other category
+- **Lead:** services, facts or gallery. **Must have:** services.
+- The hard rules and the writing rules apply unchanged.
+
+### 7. Choosing the three options (automatic page builder only)
+
+This section is for the automatic page builder only. A hand build picks one
+direction itself, says why in one line, and puts no options page to Tzvi or the
+owner unless asked (3c.1, 8a), except the three first screens of 3aj.2.
+
+Give the owner a real choice between three directions, each true to the brief:
+
+1. **The brief taken straight:** the dials briefToTheme() would set, the playbook lead.
+2. **Photo-led:** when there are enough photos, a gallery or full-bleed lead;
+   otherwise a different lead from the playbook.
+3. **Words-led:** facts or services first, denser or quieter, a different type pairing.
+
+Each has its own headline. None breaks a hard rule. Built as
+`page_recipes.options()`: words-led takes the next type pairing, one step
+denser, and the services as a list.
+
+**Nothing the AI makes goes live on its own** (Tzvi, 23 Sep 2026). The pattern
+Shopify and Wix use: what the AI makes is a draft. The owner picks one of the
+three, previews it as a customer sees it on a phone and a laptop, and only a
+**Publish** button puts it on their page. The live page stays untouched until
+then. Every published version is kept, and one tap puts an earlier one back (P7g).
+Publish is offered only for a page that passes the check.
+
+### 9. The scroll sections: what the practice pages become
+
+The AI composes from our sections, so the practice pages' best moves become new
+sections, each a distinct device built once to our standard and checked like every
+other block:
+
+- **The product performs**: their product turning or rolling as you scroll
+  (Blender, from their real item).
+- **The size ladder**: their products growing through real sizes with a ruler and
+  their prices (from Blazin' Boards). **Built 23 Sep 2026**: the `sizes` block
+  (`frontend/src/components/pagebuilder/SizeLadderBlock.jsx`). Shops enter each
+  product's real width and length in the listing form (optional); only measured
+  products are drawn, all at one scale beside a 10 cm ruler, and scrolling steps
+  from the smallest to the largest. With reduced motion it is one still picture.
+  Checked by `scripts/check-size-ladder.mjs`.
+- **Before and after**: pairs from real clients, with their names and consent (from
+  Michal Simkin).
+- **The time of day**: one scroll regrading their own photos from night to morning
+  (from Lechem Emek).
+
+Rules for using them:
+- **At most one signature section per page** (5a.7, the single home), and only
+  when their own photos or items support it.
+- **Not every page gets one.** A page without the right material stays still (the automatic page builder; a
+  hand-built site follows 3f.2).
+- **Uniqueness applies** (`check_unique`): the same device with the same settings
+  doesn't go on two businesses of the same kind.
+- **One peak per page** (see 5a.7). A signature section is that peak (a 3h film
+  opening is itself that signature, so it is the hero), so otherwise the hero yields:
+  load sequence, no ambient loop, a brand film shows its poster (design rules,
+  Part 5; decided 5 Oct 2026).
+- **Pinning and scrubbing, yes; taking the scroll, no; and no parallax on
+  phones.** Both terms are defined in the design rules, Part 6.
+- **Reduced motion shows a still.**
+- **No scroll cues.**
+
+### 10. Open decisions (need Tzvi)
+
+1. **Hebrew and English on one page.** The page design holds hero text in one
+   language only, so today a bilingual page means two designs. Recommended: give
+   the headline, accent and lede a Hebrew twin in the design, so the AI writes both
+   and each is checked in its own language.
+2. **Rentals.** There's no property block, so the rentals playbook waits. Adding
+   one is the next block to build if rental owners are meant to use the builder.
+3. **Blocks the playbooks want and don't have:** a reviews block (the verified
+   reviews), a price list or menu block, a short FAQ. Add them as owners ask (P6,
+   phase 4).
+4. (Removed 22 Oct 2026: the first-screen limits are ceilings under 3g.13, so
+   the open question about the 10-word headline is closed.)
+5. **Approved AI media.** To use enhanced photos and illustrations, the page design
+   needs a new kind of image reference that points only at media the owner has
+   approved. (Since 8 Oct 2026 generated images may go anywhere on the page, so it
+   no longer has to tell the two kinds apart.) Until then AI media can't appear on
+   a page built by the page builder; hand-built pages already use it.
+6. **Before and after consent.** Decided (Tzvi, 23 Sep 2026): for now the owner is
+   asked, once per pair, whether the client pictured agreed to their photos being
+   used. No pair appears without that yes.
+7. **Which scroll section first.** Decided (Tzvi delegated, 23 Sep 2026): **the size
+   ladder**. It runs on what a shop already enters (its options, prices and photos),
+   needs no 3D production, and shops are the most common business on the site. It
+   needs one new optional field, the real size of each option, because the ladder
+   draws to scale and a scale nobody measured would be invented. Product motion
+   comes second, once the first Blender jobs have set the method.
+8. **Gaps from the category study** (spec, "Category study"). Two found only
+   by previewing: a hero with no photo draws nothing, so a new business with
+   no photos loses its headline while the check passes (proposed: a `plain`
+   hero variant, the most worth building); and the page header already
+   prints the description the hero's lede would repeat. The rest extend
+   decisions 1 to 3: the property block's fields, steps or what's included,
+   a menu, reviews as a block, a button on each service row.
+
