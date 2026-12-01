@@ -40,22 +40,22 @@ Sections (line each starts on; read with that offset):
 - 1300: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
 - 1312: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
 - 1328: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1343: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1433: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1446: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1468: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1490: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1513: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1533: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1540: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1550: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1567: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1581: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1596: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1604: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1637: 5a. Design and story (from rules 5a, 5b and 8)
-- 1667: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1690: 3a. (cont.) Look through it, fix it, then show it
+- 1345: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1435: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1448: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1470: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1492: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1515: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1535: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1542: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1552: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1569: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1583: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1598: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1606: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1639: 5a. Design and story (from rules 5a, 5b and 8)
+- 1669: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1692: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1334,7 +1334,9 @@ list to complete** (22 Nov 2026): pick from what the picked first screen and the
 (3ae.1), a travelling object (3ae.2), a drawn mark (3af.1), loose photos (3af.3), colour cards (3af.4), a card over
 an edge (3z.1), live art in code (3ak.1), the openings and effects of 3al.7, a custom cursor and the photo sphere among them, and of 3am.4 (by category fit), a 3bb touch that
 is there for looks, the sliced word (`data-slice`, starter/slice.js) and the ending as the opening run backwards (one
-clip played both ways; 30 Nov 2026). One not picked is `n/a: not picked (treatments)`. Not counted:
+clip played both ways; 30 Nov 2026), the story act (a pinned stage of scenes round the object, starter/act.js) and the
+thread object landing in every section to the footer (Honey Lab's bee, the mushroom site's discs;
+docs/inspo/videos-2026-11-30-flow; 1 Dec 2026). One not picked is `n/a: not picked (treatments)`. Not counted:
 the owner's note (3af.2), a touch that only states a true fact, plain labels above headings. Still asked of every
 new site: order flow, basket, menu bar, footer, three facts, two signature sections (the showpiece may be one), the
 rhythm, the one touch (3p.5), which counts as the first of the three when it is something seen and is written first on the treatments line, and every honesty, phone, speed and accessibility rule. check-compared TREATMENTS.

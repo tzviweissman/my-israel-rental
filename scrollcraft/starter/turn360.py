@@ -14,7 +14,7 @@ From a build's gen/ script (paid, the price is read from the API first):
     turn360.make_clip(BUILD / 'assets/cut/loaf.webp', HERE / 'turn.mp4', what='sourdough loaf with a wheat-ear score',
                       why='<site>: 360 turn of the loaf for the travelling object', product='<business>/<item>')
 Free, from the repo:
-    backend/.venv/Scripts/python scrollcraft/starter/turn360.py frames <clip.mp4> <out dir> [--size 640] [--once]
+    backend/.venv/Scripts/python scrollcraft/starter/turn360.py frames <clip.mp4> <out dir> [--size 640] [--once] [--fix]
     prints the frame count and size (the canvas's width, height and data-frame-h) and any SHAPE lines, and writes
     <out dir>/box.json: the frames' box in the clip's own pixels (x0, y0, x1, y1, clip_w, clip_h) and the frames' count
     and size (n, w, h), which is how a page lays one clip's frames exactly on another's (a hand-over)
@@ -27,6 +27,18 @@ Frames are picked at even steps of the movement, never of the clip's time: Kling
 last frames of a turn move a third as much as the middle ones and the loaf all but stopped once a turn (Tzvi, 30 Nov
 2026: "its not turning smoothly"). How far it has moved is the change between frames; the step is the biggest single
 one, so no frame is used twice (a repeated frame is a pause).
+
+Edges (1 Dec 2026, after Homespread's halves showed a light rim on its dark act ground): a cut from a light ground keeps
+a line of that ground round the object, invisible on a light page and a halo on a dark one. Every cut is measured:
+FRINGE when its outer edge is much lighter than the object just inside it, in the worst of 8 sectors round it (the
+owner's own cut-outs measured 0 to +26, a flour-dusted crust the highest; Kling frames on light grey +64 to +114; the
+limit is 40), SOFT when a frame of a clip is under 40% of the clip's median
+sharpness (blur in the clip; look at it, nothing removes it; how sharp a turn looks varies with the side facing, so
+only frames far below the clip's middle count). --fix takes the edge in by 1 px and feathers it 0.7 px (as Homespread's
+half-*-e.webp were made), again up to 4 px while it is still lighter. For loose cut-outs:
+    backend/.venv/Scripts/python scrollcraft/starter/turn360.py edges <file or folder> [--fix]
+    prints each file's edge and sharpness; --fix writes <name>-e.<ext> beside each, the original kept
+From a build's own frames script: turn360.edge_notes(cuts) gives the lines, turn360.fix_edge(rgba) the fixed cut.
 """
 import json
 import shutil
@@ -101,6 +113,76 @@ def _steps(pngs):
     return np.array([np.abs(small[i] - small[i - 1]).mean() for i in range(1, len(small))])
 
 
+_K = np.ones((3, 3), np.uint8)
+FRINGE, SOFT = 40, .4
+
+
+def _lum(rgba):
+    im = np.asarray(rgba.convert("RGBA")).astype(np.float32)
+    return im[..., 3] / 255, (im[..., :3] @ np.array([.299, .587, .114], np.float32)).astype(np.float32)
+
+
+def edge_score(rgba):
+    """How much lighter the cut's outer edge (its outer 2 px) is than the object 3 to 8 px inside it, 0 to 255, in the
+    worst of 8 sectors round its middle: a rim on one side only (where a light backdrop leaked) is not averaged away.
+    A product whose real edge is lighter than its middle (a white plate, a frosted rim) reads high too: look before
+    fixing; --fix writes copies, the originals stay."""
+    import cv2
+    a, L = _lum(rgba)
+    obj = (a > .5).astype(np.uint8)
+    edge = (a > .1) & (cv2.erode(obj, _K, iterations=2) == 0)
+    inside = (cv2.erode(obj, _K, iterations=3) > 0) & (cv2.erode(obj, _K, iterations=8) == 0)
+    if not edge.any() or not inside.any():
+        return 0.0
+    ys, xs = np.nonzero(obj); cy, cx = ys.mean(), xs.mean()
+    Y, X = np.mgrid[:L.shape[0], :L.shape[1]]
+    sector = ((np.arctan2(Y - cy, X - cx) + np.pi) / (2 * np.pi) * 8).astype(int) % 8
+    worst = None
+    for k in range(8):
+        e, i = edge & (sector == k), inside & (sector == k)
+        if e.sum() >= 20 and i.sum() >= 20:
+            v = float(L[e].mean() - L[i].mean()); worst = v if worst is None else max(worst, v)
+    return worst if worst is not None else float(L[edge].mean() - L[inside].mean())
+
+
+def sharpness(rgba):
+    """The spread of the Laplacian inside the object, away from its edge: low is soft."""
+    import cv2
+    a, L = _lum(rgba)
+    core = cv2.erode((a > .5).astype(np.uint8), _K, iterations=4) > 0
+    return float(cv2.Laplacian(L, cv2.CV_32F)[core].var()) if core.any() else 0.0
+
+
+def fix_edge(rgba, most=4):
+    """The edge taken in 1 px and feathered 0.7 px, again (up to `most` px) while it still measures lighter (Homespread's
+    closing frames needed 4)."""
+    import cv2
+    out = rgba.convert("RGBA")
+    for _ in range(most):
+        a = cv2.erode(np.asarray(out.getchannel("A")), _K, iterations=1)
+        out = out.copy(); out.putalpha(Image.fromarray(a).filter(ImageFilter.GaussianBlur(.7)))
+        if edge_score(out) <= FRINGE:
+            break
+    return out
+
+
+def edge_notes(cuts, frames=True):
+    """FRINGE lines for a set of cuts, and SOFT lines when they are frames of one clip (loose cut-outs of different
+    things are not compared for sharpness)."""
+    lines, n = [], len(cuts)
+    fr = [k for k, c in enumerate(cuts) if edge_score(c) > FRINGE]
+    if fr:
+        lines.append(f"FRINGE: {len(fr)} of {n} cuts have an edge lighter than the object inside it (first at {fr[0]}): a halo "
+                     "on a dark ground; run with --fix")
+    sh = [sharpness(c) for c in cuts]
+    mid = float(np.median(sh)) if sh else 0
+    soft = [k for k, v in enumerate(sh) if v < SOFT * mid] if frames and n > 2 and mid > 0 else []
+    if soft:
+        lines.append(f"SOFT: {len(soft)} of {n} frames are under {SOFT:.0%} of the clip's median sharpness (first at {soft[0]}): look at them; "
+                     "blur in the clip cannot be cut away")
+    return lines
+
+
 def turn_range(pngs, steps=None, edge=.15):
     """The frames where it moves: clips hold still for a moment at each end (Homespread's: 12 frames at the start)."""
     if len(pngs) < 3:
@@ -153,9 +235,11 @@ def shape_check(cuts, last):
     return lines
 
 
-def cut_frames(clip, outdir, size=640, once=False):
+def cut_frames(clip, outdir, size=640, once=False, fix=False):
     """The movement at even steps, cut out and cropped to one box, as outdir/00.webp... and outdir/box.json. A turn
-    (once=False) is checked for shape; a movement that stops (once=True) is not. Returns (count, width, height, lines)."""
+    (once=False) is checked for shape; a movement that stops (once=True) is not; every frame's edge and sharpness are
+    measured, and with fix its edge is taken in (fix_edge). Returns (count, width, height, lines, notes): lines are SHAPE
+    problems, notes the FRINGE and SOFT lines (after the fix, when fixed)."""
     tmp = Path(tempfile.mkdtemp())
     subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), str(tmp / "%03d.png")], check=True)
     pngs = sorted(tmp.glob("*.png"))
@@ -166,6 +250,9 @@ def cut_frames(clip, outdir, size=640, once=False):
     picks = [first + k for k in even_picks(steps[first:last], closes=not once)]
     cut = lambda i: _cut(np.asarray(Image.open(pngs[i]).convert("RGB")).astype(np.float32), multi=once)  # noqa: E731
     cuts = [cut(i) for i in picks]
+    if fix:
+        cuts = [fix_edge(c) for c in cuts]
+    notes = edge_notes(cuts, frames=not once)   # a closing clip's pieces move, so its sharpness is not compared
     back = None if once else cut(last)   # the turn's last frame is the first view again: kept only to check that it closes
     boxes = [c.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox() for c in cuts]
     if None in boxes:
@@ -181,7 +268,7 @@ def cut_frames(clip, outdir, size=640, once=False):
     (out / "box.json").write_text(json.dumps({"x0": box[0], "y0": box[1], "x1": box[2], "y1": box[3], "clip_w": cw,
                                               "clip_h": ch, "n": len(cuts), "w": f.size[0], "h": f.size[1]}))
     shutil.rmtree(tmp, ignore_errors=True)
-    return len(cuts), f.size[0], f.size[1], ([] if once else shape_check(cuts, back))
+    return len(cuts), f.size[0], f.size[1], ([] if once else shape_check(cuts, back)), notes
 
 
 def _self_test():
@@ -215,7 +302,7 @@ def _self_test():
             d.ellipse((60 - gap, 70, 160 - gap, 170), fill=(190, 140, 80)); d.ellipse((160 + gap, 70, 260 + gap, 170), fill=(190, 140, 80))
             im.save(tmp / f"{k:03d}.png")
         subprocess.run(["ffmpeg", "-v", "error", "-framerate", "24", "-i", str(tmp / "%03d.png"), "-pix_fmt", "yuv420p", str(tmp / "c.mp4")], check=True)
-        n, w, h, lines = cut_frames(tmp / "c.mp4", tmp / "out", 200, once=True)
+        n, w, h, lines, _ = cut_frames(tmp / "c.mp4", tmp / "out", 200, once=True)
         box = json.loads((tmp / "out" / "box.json").read_text())
         webps = sorted((tmp / "out").glob("*.webp"))
         pieces = lambda f: __import__("cv2").connectedComponents((np.asarray(Image.open(f).getchannel("A")) > 127).astype(np.uint8))[0] - 1  # noqa: E731
@@ -224,9 +311,20 @@ def _self_test():
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     ok = ok and cut_ok
+    # edges: a disc cut from a light ground with a light rim is FRINGE until fixed; a blurred copy is SOFT
+    disc = Image.new("RGBA", (200, 200), (0, 0, 0, 0)); d = ImageDraw.Draw(disc)
+    d.ellipse((20, 20, 180, 180), fill=(235, 232, 226, 255)); d.ellipse((22, 22, 178, 178), fill=(120, 70, 30, 255))   # a 2 px rim
+    for k in range(50, 150, 6):
+        d.line((k, 50, k, 150), fill=(90, 50, 20, 255), width=2)   # texture well inside, so sharpness means something
+    rim, fixed = edge_score(disc), edge_score(fix_edge(disc))
+    blur = disc.filter(ImageFilter.GaussianBlur(3))
+    soft = edge_notes([disc, disc, blur])
+    loose = edge_notes([disc, disc, blur], frames=False)
+    edge_ok = rim > FRINGE >= fixed and any(x.startswith("SOFT") for x in soft) and not edge_notes([fix_edge(disc)] * 2) and not any(x.startswith("SOFT") for x in loose)
+    ok = ok and edge_ok
     print("self-test: passes a turning egg, fails a swelling one; even steps through an eased clip; a closing clip cut with "
-          "--once keeps both halves, ends joined and writes box.json" if ok
-          else f"self-test FAILED: {good} / {bad} / even {even} / cut {cut_ok}")
+          "--once keeps both halves, ends joined and writes box.json; a light rim is FRINGE until --fix, a blurred frame SOFT" if ok
+          else f"self-test FAILED: {good} / {bad} / even {even} / cut {cut_ok} / edges {edge_ok} (rim {rim:.0f}, fixed {fixed:.0f}, {soft})")
     sys.exit(0 if ok else 1)
 
 
@@ -234,10 +332,30 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["--self-test"]:
         _self_test()
+    if a and a[0] == "edges" and len(a) >= 2:
+        src = Path(a[1])
+        if not src.exists():
+            sys.exit(f"turn360 edges: {src} does not exist")
+        files = sorted(src.glob("*.webp")) + sorted(src.glob("*.png")) if src.is_dir() else [src]
+        # a file ending in -e is skipped only when it is the fixed copy of one beside it
+        files = [f for f in files if not (f.stem.endswith("-e") and f.with_name(f.stem[:-2] + f.suffix).exists())]
+        if not files:
+            sys.exit(f"turn360 edges: no .webp or .png cut-outs in {src}")
+        cuts = [Image.open(f).convert("RGBA") for f in files]
+        for f, c in zip(files, cuts):
+            print(f"{f.name}: edge {edge_score(c):+.0f} (a fringe is over {FRINGE}), sharpness {sharpness(c):.0f}")
+        notes = edge_notes(cuts, frames=all(f.stem.isdigit() for f in files))   # numbered: one clip's frames
+        if "--fix" in a:
+            for f, c in zip(files, cuts):
+                g = fix_edge(c); g.save(f.with_name(f.stem + "-e" + f.suffix), quality=90)
+                print(f"  {f.stem}-e{f.suffix}: edge {edge_score(g):+.0f}")
+        print("\n".join(notes) or "edges: clean")
+        sys.exit(1 if notes and "--fix" not in a else 0)
     if len(a) < 3 or a[0] != "frames":
         sys.exit(__doc__)
     size = int(a[a.index("--size") + 1]) if "--size" in a else 640
-    n, w, h, lines = cut_frames(a[1], a[2], size, once="--once" in a)
+    n, w, h, lines, notes = cut_frames(a[1], a[2], size, once="--once" in a, fix="--fix" in a)
     print(f"{n} frames, {w}x{h}: <canvas data-travel width=\"{w}\" height=\"{round(h * 1.15)}\" data-frame-h=\"{h}\">, count {n}")
     print("\n".join(lines) or ("shape: not checked (a movement that stops, --once)" if "--once" in a else "shape: it keeps its height and the turn closes"))
+    print("\n".join(notes) or "edges: clean")
     sys.exit(1 if lines else 0)

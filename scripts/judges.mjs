@@ -25,6 +25,9 @@
  *   node scripts/judges.mjs --brief-variants    the brief for ranking versions of one screen (scripts/variants-sheet.mjs, 3aj.18)
  *   node scripts/judges.mjs --ad-brief          the brief for an ad's judges (ad rule A29.4; ad-blueprint.mjs reads their file)
  *   node scripts/judges.mjs --headline-brief    the brief for the judges who pick an ad's headline (A2.11 with A29.4)
+ *   node scripts/judges.mjs --refs <folder> <page url> [--owner "<words>"|<file>] [--out <dir>]
+ *                                               one round against the owner's references: records our page, contact-sheets
+ *                                               each reference video, writes brief.md and judge-1.md / judge-2.md to send
  *   node scripts/judges.mjs <build-folder>      prints the rating and the feedback state; exit 1 on a problem.
  *   node scripts/judges.mjs <file.md>           rates one judging file, such as gen/board/judged.md (rules 3aj.10).
  */
@@ -270,7 +273,70 @@ function showParts(j) {
   for (const a of j.alike || []) console.log(`alike (fix, not a cap): ${a}`);
 }
 
+// One round against references the owner sent (Tzvi, 30 Nov 2026, after six screen recordings of other sites: "compare
+// with the videos i sent until we are at a similar standard"; that round was run by hand, this makes it one command):
+// our page recorded with watch-site.mjs, each reference video as a contact sheet (2 frames a second, 6 across), a brief
+// that adds the references and the owner's words to the judge brief and its anchors, and two judge prompts to hand to
+// two fresh Sonnet subagents (each scores alone; then node scripts/judges.mjs <their two Judge: lines in a .md>).
+async function refsRound(args) {
+  const { spawnSync } = await import('node:child_process');
+  const os = await import('node:os');
+  const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : null; };
+  let owner = opt('--owner'); const out = path.resolve(opt('--out') || path.join(os.tmpdir(), `judge-refs-${Date.now()}`));
+  const [refs, url] = args;
+  if (!refs || !url || !fs.existsSync(refs) || !fs.statSync(refs).isDirectory()) {
+    console.error('usage: node scripts/judges.mjs --refs <folder of reference pictures or videos> <page url> [--owner "<words>"|<file>] [--out <dir>]'); process.exit(2);
+  }
+  if (owner && fs.existsSync(owner)) owner = fs.readFileSync(owner, 'utf8');
+  fs.mkdirSync(path.join(out, 'refs'), { recursive: true });
+  // the references: pictures as they are, videos as one sheet each
+  const sheets = [];
+  for (const f of fs.readdirSync(refs).sort()) {
+    const src = path.join(refs, f), ext = path.extname(f).toLowerCase();
+    if (['.jpg', '.jpeg', '.png', '.webp'].includes(ext)) { sheets.push(src); continue; }
+    if (!['.mp4', '.webm', '.mov', '.mkv'].includes(ext)) continue;
+    const probe = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'json', src], { encoding: 'utf8' });
+    let dur = 10, tall = false;
+    try { const j = JSON.parse(probe.stdout); dur = parseFloat(j.format.duration) || 10; tall = j.streams[0].height > j.streams[0].width; } catch { /* keep the guess */ }
+    // two frames a second, in sheets of 4 rows (24 frames, 12 s) so the words on them stay readable when a judge opens
+    // one; a phone recording is tall, so 6 across at 300 wide, a laptop one 4 across at 480
+    const across = tall ? 6 : 4, per = across * 4, n = Math.min(120, Math.max(across, Math.ceil(dur * 2)));
+    for (let k = 0, part = 1; k < n; k += per, part++) {
+      const ss = (k / 2).toFixed(2), len = (Math.min(per, n - k) / 2).toFixed(2), rows = Math.ceil(Math.min(per, n - k) / across);
+      const dst = path.join(out, 'refs', `${path.parse(f).name}-sheet${n > per ? `-${part}` : ''}.jpg`);
+      const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', ss, '-t', len, '-i', src, '-vf', `fps=2,scale=${tall ? 300 : 480}:-2,tile=${across}x${rows}`, '-frames:v', '1', dst]);
+      if (r.status === 0) sheets.push(dst); else console.error(`judges --refs: could not make sheet ${part} of ${f}`);
+    }
+  }
+  if (!sheets.length) { console.error(`judges --refs: no pictures or videos in ${refs}`); process.exit(2); }
+  // our page, recorded the same way the references were watched
+  console.log(`recording ${url} (watch-site.mjs, a few minutes)...`);
+  const w = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'watch-site.mjs'), path.join(out, 'ours'), url], { stdio: 'inherit', cwd: ROOT });
+  if (w.status !== 0) { console.error('judges --refs: watch-site.mjs failed; nothing written'); process.exit(1); }
+  const ours = fs.readdirSync(path.join(out, 'ours')).filter((f) => /\.(jpg|png|json)$/.test(f)).map((f) => path.join(out, 'ours', f));
+  const brief = `${JUDGE_BRIEF}${anchorList()}
+
+This round also has the owner's own references: the sites he sent as the standard to reach (one contact sheet per
+recording, two frames a second, in reading order, or a picture). Open every one. Besides the scale above, say for
+each reference whether our site is at a similar standard (better, level, worse) and why, in one line each:
+"Refs: <name> level, <name> worse (why), ..." after the Versus: line. Then name what the references do that ours does
+not (how one scene flows into the next, where the words sit, how the object moves) in your bullets.
+${owner ? `\nThe owner's words about this round, his own:\n${owner.trim()}\n` : ''}
+The references:
+${sheets.map((s) => `- ${s}`).join('\n')}
+
+Our site (${url}), recorded: the opening, the mouse and the scroll as sheets, and what follows or moves (summary.json):
+${ours.map((s) => `- ${s}`).join('\n')}
+`;
+  fs.writeFileSync(path.join(out, 'brief.md'), brief);
+  for (const k of [1, 2]) fs.writeFileSync(path.join(out, `judge-${k}.md`), `You are judge ${k} of 2. Work alone: you will not see the other judge.\n`
+    + 'Open every file named below with the Read tool before you score, then answer exactly as the brief says.\n\n' + brief);
+  console.log(`\nbrief: ${path.join(out, 'brief.md')}\njudge prompts (send each to its own fresh Sonnet subagent):\n  ${path.join(out, 'judge-1.md')}\n  ${path.join(out, 'judge-2.md')}`);
+  console.log(`then: put their two answers in one .md and run node scripts/judges.mjs <that file>`);
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
+  if (process.argv[2] === '--refs') { await refsRound(process.argv.slice(3)); process.exit(0); }
   if (process.argv[2] === '--brief') { console.log(JUDGE_BRIEF + anchorList()); process.exit(0); }
   if (process.argv[2] === '--brief-plan') { console.log(PLAN_BRIEF); process.exit(0); }
   if (process.argv[2] === '--brief-variants') { console.log(VARIANTS_BRIEF); process.exit(0); }

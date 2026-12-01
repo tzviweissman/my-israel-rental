@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Act test (rules 3ai menu: the story act)</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  header.t { position: fixed; top: 0; left: 0; right: 0; height: 68px; background: #fff; z-index: 10; display: flex; align-items: center; padding: 0 24px; }
+  .open, .next { height: 100svh; display: grid; place-items: center; font: 400 3rem/1 serif; }
+  .open { background: #F2EFE8; } .next { background: #3D2416; color: #F4E9D8; position: relative; }
+  .next .photo { position: absolute; right: 6vw; top: 20%; width: 34vw; height: 50%; outline: 1px dashed #F4E9D8; }
+  .obj { position: fixed; z-index: 4; width: 22vh; height: 22vh; border-radius: 50%; background: #b5651d; translate: -50% -50%; pointer-events: none; }
+  .bowl { width: 8vw; height: 14%; border-radius: 0 0 50% 50%; background: #e8d9b0; top: 80%; }
+  .pair { left: 40%; top: 45%; width: 20vw; height: 22%; background: #d9a066; border-radius: 40%; }
+</style>
+</head>
+<body>
+<header class="t">Shop</header>
+<main>
+  <section class="open">The opening</section>
+  <section class="story-act" aria-hidden="true">
+    <div class="act-st">
+      <div class="act-piece bowl" data-act-in="1.3,1.45" data-act-out="2.6,3" style="left:30%"></div>
+      <div class="act-piece bowl" data-act-in="1.45,1.6" data-act-out="2.6,3" style="left:62%"></div>
+      <div class="act-piece pair" data-act-in="2,2.2"></div>
+    </div>
+  </section>
+  <section class="next" id="next">The next section<div class="photo"></div></section>
+  <section class="open">The end</section>
+</main>
+<div class="obj" aria-hidden="true"></div>
+<script src="slice.js"></script>
+<script src="act.js"></script>
+<script>
+  var act = Act({ el: document.querySelector('.story-act'), bar: 'header',
+    scenes: [{ to: 1, ground: '#F2EFE8', ink: '#111827', word: 'GRAINHAUS', line: 'A crisp golden crust' },
+             { to: 2, ground: '#3D2416', ink: '#F4E9D8', word: 'GRAINHAUS', line: 'and a soft, airy crumb' },
+             { to: 3, ground: '#4A5B2A', ink: '#fff', word: 'Five dips', line: 'No sugar added.', side: 'right' }],
+    handover: { piece: '.pair', to: '#next .photo', at: 3, over: .9 } });
+  // the stand-in object holds the stage's middle while the act is pinned (travel.js does this on a real page)
+  var obj = document.querySelector('.obj');
+  (function hold() { if (act && act.SH) { var c = act.centre(), t = act.t(); obj.style.left = c.x + 'px'; obj.style.top = c.y + 'px'; obj.style.opacity = t > -.3 && t < 3 ? 1 : 0; } requestAnimationFrame(hold); })();
+</script>
+</body>
+</html>

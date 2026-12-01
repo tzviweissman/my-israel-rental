@@ -302,7 +302,12 @@ Prices are read with `get_cost` at the time, never from memory.
    `## Why they are a 5`, only if the page changed since phase 7, and bring REFERENCES.md's `## Compared` up to
    Also make the side-pane strip, `node scripts/screen-strip.mjs <url> <build>/gen/screens-narrow.jpg --size 1000x700`, and give it to
    judges 1 and 2 beside screens.jpg (Tzvi, 29 Nov 2026: a layout that looked right at 1440 was wrong in his side pane).
-   date (§3ag). Two Sonnet judges, each given only the brief `node scripts/judges.mjs --brief` prints
+   date (§3ag). When Tzvi sends references of his own (screen recordings or pictures of sites he wants the site to
+   reach), the round is one command: `node scripts/judges.mjs --refs <folder of them> <page url> --owner "<his words>"`
+   records our page (watch-site.mjs), makes each video a contact sheet, and writes brief.md and judge-1.md / judge-2.md
+   with the anchors, his references and his words; send each to its own fresh Sonnet subagent, put their two answers
+   in one .md and rate it with `node scripts/judges.mjs <file>` (30 Nov 2026, Homespread: "compare with the videos i
+   sent until we are at a similar standard", run by hand that day). Two Sonnet judges, each given only the brief `node scripts/judges.mjs --brief` prints
    (the look, never reviews or how much content; seven areas with wow), compare.jpg, the build's kept inspo and
    Pinterest pictures and
    that did not build it score layout, light, colour, type, detail and motion from compare.jpg and the preview's

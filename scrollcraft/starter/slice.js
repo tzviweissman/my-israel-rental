@@ -5,13 +5,17 @@
 //   data-slice          builds as it scrolls in, and is whole once all of it is on the screen (or the page has ended)
 //   data-slice="inout"  also breaks apart again as it leaves the top of the screen
 //   data-slice="on"     builds each time it gains the class "on" (a tab's word), not with the scroll
+//   data-slice="manual" cut, then left to the page's own script, which sets --slp (act.js's words)
+// window.Slice(el) cuts one more word the same way (act.js builds its words after the page); it is null under
+// reduced motion, when every word stands whole.
 // Plain words only (no links or buttons inside: the strips copy it). The word stays readable to screen readers; give
 // it aria-hidden="true" when the same words are said elsewhere (a backdrop word). Under reduced motion it stands whole.
 // CSS in site.css (.sliced; --slp is how far it has built, 0 to 1).
 (function () {
-  var all = document.querySelectorAll('[data-slice]');
-  if (!all.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  [].forEach.call(all, function (el) {
+  window.Slice = null;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cut = function (el) {
+    if (el.classList.contains('sliced')) return;
     var h = el.innerHTML, out = '<span class="sl-z">' + h + '</span>';
     for (var i = 0; i < 5; i++) out += '<span class="sl" aria-hidden="true" style="--d:' + (i % 2 ? 1 : -1) + ';clip-path:inset(' + (i * 20 - .4) + '% -3% ' + ((4 - i) * 20 - .4) + '% -3%)">' + h + '</span>';
     el.innerHTML = out; el.classList.add('sliced');
@@ -22,8 +26,11 @@
         el.style.setProperty('--slp', '0'); void el.offsetWidth; el.style.removeProperty('--slp');
       }).observe(el, { attributes: true, attributeFilter: ['class'] });
     }
-  });
-  var live = [].filter.call(all, function (el) { return el.dataset.slice !== 'on'; }), ticking = false;
+  };
+  window.Slice = cut;
+  var all = document.querySelectorAll('[data-slice]');
+  [].forEach.call(all, cut);
+  var live = [].filter.call(all, function (el) { return el.dataset.slice !== 'on' && el.dataset.slice !== 'manual'; }), ticking = false;
   if (!live.length) return;
   var follow = function () {
     ticking = false;

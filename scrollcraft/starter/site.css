@@ -551,3 +551,15 @@ body:not(.no-js) #order.is-empty .osteps, body:not(.no-js) #order.is-empty .form
 .sliced .sl { position: absolute; inset: 0; box-sizing: border-box; padding: inherit; pointer-events: none;
   transform: translateX(calc(var(--d) * (1 - var(--slp)) * 34vw)); opacity: calc(var(--slp) * 1.6); }
 .sliced.sl-on { --slp: 0; } .sliced.sl-on.on { --slp: 1; transition: --slp 700ms var(--out, cubic-bezier(.22, 1, .36, 1)); }
+
+/* the story act (act.js; rules 3ai menu): one stage sticks under the menu bar for the act's screens, its scenes' grounds
+   stacked, each new one grown as a circle by act.js; laptop only and off under reduced motion (act.js sets
+   .story-act-on). Named story-act: .act is the button row on many of our sites */
+.story-act { display: none; }
+.story-act-on .story-act { display: block; position: relative; height: calc(var(--act-sh, 100svh) * var(--act-len, 6)); }
+.act-st { position: sticky; top: var(--top-h, 0); height: calc(100svh - var(--top-h, 0)); }   /* not clipped: a piece may leave it (the hand-over) */
+.act-g { position: absolute; inset: 0; }
+.act-w { position: absolute; left: var(--gutter); top: 16%; margin: 0; font: 400 min(15vw, 22svh)/.8 var(--font-head); letter-spacing: -.02em; white-space: nowrap; }
+.act-l { position: absolute; right: var(--gutter); top: 12%; width: min(30ch, 32vw); margin: 0; text-align: right; font: 400 var(--t3, 1.6rem)/1.08 var(--font-head); }
+.act-g.right .act-w { left: auto; right: var(--gutter); } .act-g.right .act-l { right: auto; left: var(--gutter); text-align: left; }
+.act-piece { position: absolute; z-index: 5; opacity: 0; pointer-events: none; }

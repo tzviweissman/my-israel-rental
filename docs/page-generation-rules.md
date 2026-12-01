@@ -42,28 +42,28 @@ Sections (line each starts on; read with that offset):
 - 2930: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
 - 2979: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 3063: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 3124: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3540: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3580: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3678: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3753: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3837: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3899: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3911: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3939: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 4004: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 4063: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 4104: 4. What is reported to the owner instead (content gaps)
-- 4113: 5. How to write
-- 4162: 5a. Lessons from the practice pages
-- 4193: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4242: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4259: 6. Playbooks for the most common businesses
-- 4386: 7. Choosing the three options (automatic page builder only)
-- 4410: 8. Photos, video and the tools
-- 4641: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4711: 9. The scroll sections: what the practice pages become
-- 4747: 10. Open decisions (need Tzvi)
+- 3134: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3550: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3590: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3688: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3763: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3847: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3909: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3921: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3949: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 4014: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 4073: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 4114: 4. What is reported to the owner instead (content gaps)
+- 4123: 5. How to write
+- 4172: 5a. Lessons from the practice pages
+- 4203: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4252: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4269: 6. Playbooks for the most common businesses
+- 4396: 7. Choosing the three options (automatic page builder only)
+- 4420: 8. Photos, video and the tools
+- 4651: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4721: 9. The scroll sections: what the practice pages become
+- 4757: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3104,6 +3104,16 @@ together they made the page busy.
      from one clip (Homespread's halves close into the loaf in the opening, and the same clip backwards breaks it open on
      their table at the end: one paid clip for both; from the DRIP bottle, whose cap comes off and goes back on,
      30 Nov 2026);
+   - the story act: one stage pinned under the menu bar for a few screens while the object stays big in its middle and
+     each scene does one thing to it, with one giant word and one line a screen and each new ground grown as a circle
+     from under it (`scrollcraft/starter/act.js`; Homespread's crust, crumb, dips and Shabbos spread, 1 Dec 2026, after
+     Tzvi's six reference sites, `docs/inspo/videos-2026-11-30-flow`, and two judges who asked for the object as the
+     hero); laptop only, every word on it said again below;
+   - the thread object lands in every section down to the footer: it travels on after the opening and becomes part of
+     each section's own picture, landing on something in it, never only passing by, and is still there at the close
+     (Honey Lab's bee landing on the flower and then on the jar; the mushroom site's discs, which stay through every
+     scene; `docs/inspo/videos-2026-11-30-flow`, 1 Dec 2026); built with `starter/travel.js` stops that ride in each
+     picture, checked by check-travel;
    - any other effect added for looks counts the same way (3u.6 to 3u.8, 3v.8, 3x.5, 3x.6, 3x.12, 3g.7).
    The one small touch of 3p.5 is the first of the three (decided 22 Nov 2026): when it is something the visitor sees
    (a pointer, a sweep, a mark), it is written first on the `- treatments:` line as `touch: <what>`, so a site has
