@@ -694,3 +694,8 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - Carried: every commit of "Audit fixes 2026-11-30" (#35), rebuilt on main a36aff1a. Two conflicts: `page_edits.py` (kept both main's picks fields and the audit's product description); `orders.py` "Pick up to N" Hebrew refusal superseded by main's `choice_line`, which now raises it in English only (the "Pick a choice" Hebrew refusal is kept).
 - Kept new: f62e62b3, 09e33a95, 13ff28b7, e1184392 (UI audit 1 Dec). Dropped: nothing.
 - Still open: `choice_line` refusals ("Pick up to N", "Choose up to N sides") are English on a Hebrew order page.
+
+## Code review of 1 Dec 2026 (claude/exciting-bell-h268va)
+- [Low] Sign-up: a signed-out person whose replacement logo fails to upload gets the business saved with logo address "~gone~" (`CreateGig.jsx:402-415` sendKeptPhotos; the blanking line never runs). Rare: the logo box shows signed out only when a logo is already set. First seen 1 Dec 2026 (2026-12-01-site-audit.md). Fix: blank `bizLogo` when it comes back as the marker.
+- Verified 1 Dec: new sign-up (photos kept on the phone, password at Publish) works end to end in the local copy.
+- Still open, 1 Dec: 30 Nov High (old choice prices now added); `choice_line` English refusals; 29 Nov deal code and reminder year; test-i18n-parity's same 3 checks.
