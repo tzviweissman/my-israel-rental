@@ -118,7 +118,7 @@ const DRAFT_LAYOUT = 2;
 
 const CreateGig = () => {
   const { t, i18n } = useTranslation();
-  const { token, user } = useContext(AuthContext);
+  const { token, user, login } = useContext(AuthContext);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   // Restored together with the answers: bringing someone back to step 1
@@ -230,10 +230,9 @@ const CreateGig = () => {
     if (file) uploadLogo(file);
   };
   const uploadLogo = async (file) => {
-    if (needAccount('uploadLogo', file)) return;
     setLogoUploading(true);
     try {
-      setBizLogo(await uploadOneFile(file, API, token));
+      setBizLogo(token ? await uploadOneFile(file, API, token) : (await sendPhotos([file]))[0].url);
     } catch (err) {
       toast.error(err?.message || t('businesses.logoFailed', 'Could not upload that image'));
     } finally {
@@ -280,7 +279,12 @@ const CreateGig = () => {
     area: '',
   });
 
-  useFormDraft('create-gig', { form, step, layout: DRAFT_LAYOUT, bizName, bizLogo }, !submitted);
+  // A blob: address (a photo kept on the phone) is dead after a reload, so drafts never keep one.
+  const noBlobs = (v) => JSON.parse(JSON.stringify(v, (k, x) => {
+    if (Array.isArray(x)) return x.filter((u) => !String(u).startsWith('blob:'));
+    return typeof x === 'string' && x.startsWith('blob:') ? '' : x;
+  }));
+  useFormDraft('create-gig', noBlobs({ form, step, layout: DRAFT_LAYOUT, bizName, bizLogo }), !submitted);
 
   // "Find your business" first (plan phase 1): a new sign-up sees only the finders (Google, their accounts,
   // an ad) until one fills the form in or they skip. Not when the form already has a start: a restored draft,
@@ -330,7 +334,7 @@ const CreateGig = () => {
     const timer = setTimeout(() => {
       axios.put(`${API}/marketplace/signup-draft/${id}`, {
         email: saveTo, lang: (document.documentElement.lang || '').startsWith('he') ? 'he' : 'en',
-        data: { form, step, layout: DRAFT_LAYOUT, bizName, bizLogo },
+        data: noBlobs({ form, step, layout: DRAFT_LAYOUT, bizName, bizLogo }),
       }).catch(() => { /* the copy on this device still has it */ });
     }, 1500);
     return () => clearTimeout(timer);
@@ -341,6 +345,70 @@ const CreateGig = () => {
      is not a stale copy still holding no token. */
   const [askAccount, setAskAccount] = useState(false);
   const pending = useRef(null);
+
+  /* PHOTOS WAIT ON THE PHONE (Tzvi, 1 Dec 2026: the account sheet popped up
+     at the first photo, after the person had already given their email).
+     Signed out, a picked photo becomes a local blob: address shown in the
+     form, its File kept here; Publish asks for the password once, then
+     sendKeptPhotos uploads them all. Drafts never save a blob: address
+     (noBlobs), since it is dead after a reload: those photos are picked
+     again. */
+  /* The account from the email already given: only a password is asked.
+     An email that already has an account signs in with the same password. */
+  const [password, setPassword] = useState('');
+  const [making, setMaking] = useState(false);
+  const makeAccount = async (e) => {
+    e.preventDefault();
+    if (password.length < 6) {
+      toast.error(t('auth.passwordTooShort', 'Password must be at least 6 characters.'));
+      return;
+    }
+    setMaking(true);
+    const creds = { email: email.trim(), password };
+    try {
+      let res;
+      try {
+        res = await axios.post(`${API}/auth/register`, {
+          ...creds, role: 'provider', name: (bizName.trim() || form.title.trim() || creds.email.split('@')[0]).slice(0, 80),
+        });
+      } catch (err) {
+        if (err?.response?.data?.detail !== 'Email already registered') throw err;
+        res = await axios.post(`${API}/auth/login`, creds);
+      }
+      login(res.data.token, res.data.user);
+    } catch (err) {
+      toast.error(err?.response?.status === 401
+        ? t('wizard.passwordWrong', 'This email already has an account, and that is not its password.')
+        : apiErrorMessage(err, t('wizard.accountFailed', 'Could not make the account. Try again.'), t));
+    } finally {
+      setMaking(false);
+    }
+  };
+  const keptFiles = useRef(new Map());
+  const sendPhotos = async (files) => {
+    if (token) return uploadFilesFast(files, API, token, () => {});
+    if (!keptFiles.current.size) toast(t('wizard.photosKept', 'Your photos stay on this phone until you publish.'));
+    return files.map((f) => {
+      const url = URL.createObjectURL(f);
+      keptFiles.current.set(url, f);
+      return { url };
+    });
+  };
+  const sendKeptPhotos = async (data) => {
+    const json = JSON.stringify(data);
+    const urls = [...keptFiles.current.keys()].filter((u) => json.includes(u));
+    if (!urls.length) return data;
+    const results = await uploadFilesFast(urls.map((u) => keptFiles.current.get(u)), API, token, () => {});
+    const failed = results.filter((r) => !r?.url).length;
+    if (failed) toast.error(t('wizard.someFailed', { count: failed, defaultValue: '{{count}} photos did not upload' }));
+    const GONE = '~gone~';
+    const swap = Object.fromEntries(urls.map((u, i) => [u, results[i]?.url || GONE]));
+    return JSON.parse(json, (k, v) => {
+      if (Array.isArray(v)) return v.filter((x) => x !== GONE);
+      if (v === GONE) return '';
+      return typeof v === 'string' && v in swap ? swap[v] : v;
+    });
+  };
   const needAccount = (name, ...args) => {
     if (token) return false;
     // Copy picked photos NOW. A FileList is live: every photo input resets
@@ -412,7 +480,6 @@ const CreateGig = () => {
   // Upload one or more images to a specific tier's local `images` array.
   // Reuses the same Cloudinary fast-upload path as the gig-wide gallery.
   const uploadTierImages = async (i, files) => {
-    if (needAccount('uploadTierImages', i, files)) return;
     const arr = Array.from(files || []).filter((f) => f.type.startsWith('image/'));
     if (!arr.length) return;
     const current = form.tiers[i]?.images || [];
@@ -421,7 +488,7 @@ const CreateGig = () => {
       return;
     }
     try {
-      const results = await uploadFilesFast(arr, API, token, () => {});
+      const results = await sendPhotos(arr);
       const good = results.filter((r) => r.url && !r.error);
       const failed = results.filter((r) => !r.url || r.error);
       if (failed.length) {
@@ -468,7 +535,6 @@ const CreateGig = () => {
   // item twice just to show a second photo of it.
   const MAX_PRODUCT_PHOTOS = 6;
   const uploadProductImage = async (i, files) => {
-    if (needAccount('uploadProductImage', i, files)) return;
     const chosen = Array.from(files || []).filter(Boolean);
     if (!chosen.length) return;
     const existing = productPhotos(form.products[i]);
@@ -478,7 +544,7 @@ const CreateGig = () => {
       return;
     }
     try {
-      const results = await uploadFilesFast(chosen.slice(0, room), API, token, () => {});
+      const results = await sendPhotos(chosen.slice(0, room));
       const urls = results.map((r) => r?.url).filter(Boolean);
       if (!urls.length) {
         // Say WHY. Cloudinary's own message ("File size too large",
@@ -511,7 +577,6 @@ const CreateGig = () => {
   // business already has these pictures in one album; this takes the lot
   // and gives back a row per picture, with the photo already on it.
   const addProductsFromPhotos = async (files) => {
-    if (needAccount('addProductsFromPhotos', files)) return;
     const chosen = Array.from(files || []).filter(Boolean);
     if (!chosen.length) return;
     const blanks = form.products.filter(productIsBlank).length;
@@ -522,7 +587,7 @@ const CreateGig = () => {
     }
     setBulkPhotos(true);
     try {
-      const results = await uploadFilesFast(chosen.slice(0, room), API, token, () => {});
+      const results = await sendPhotos(chosen.slice(0, room));
       const urls = results.map((r) => r?.url).filter(Boolean);
       if (!urls.length) {
         toast.error(results.find((r) => r?.error)?.error || t('wizard.uploadFailed', 'Upload failed'));
@@ -994,7 +1059,8 @@ const CreateGig = () => {
     || (form.tiers || []).some((tr) => (tr.images || []).length);
 
   const submit = async () => {
-    if (needAccount('submit')) return;
+    const formNow = form;
+    const bizLogoNow = bizLogo;
     if (!hasAnyPhoto()) {
       // Stopped here as well as on the server so the reason arrives
       // before the save, not as a failure after it.
@@ -1002,8 +1068,16 @@ const CreateGig = () => {
         'Add at least one photo - a listing without one is very hard to book.'));
       return;
     }
+    if (needAccount('submit')) return;
     setSaving(true);
     try {
+      // Photos picked before the account existed upload now (the outer form and logo are shadowed on purpose).
+      const { form, bizLogo } = await sendKeptPhotos({ form: formNow, bizLogo: bizLogoNow });
+      if (keptFiles.current.size) {
+        setForm(form);
+        setBizLogo(bizLogo);
+        keptFiles.current.clear();
+      }
       const payload = {
         gig_type: form.gig_type,
         title: form.title,
@@ -1699,11 +1773,29 @@ const CreateGig = () => {
               <p className="text-sm text-gray-600 mb-4">
                 {t('wizard.accountBody', 'Make a free account so we can keep your photos and publish your page. Everything you filled in stays.')}
               </p>
+              {emailOk && (
+                <form onSubmit={makeAccount} className="mb-4" data-testid="wizard-account-password">
+                  <label htmlFor="wizard-password" className="block text-sm text-gray-800 mb-1">
+                    {t('wizard.passwordFor', { defaultValue: 'Choose a password for {{email}}', email: email.trim() })}
+                  </label>
+                  <input id="wizard-password" type="password" autoComplete="new-password" minLength={6} required
+                    value={password} onChange={(e) => setPassword(e.target.value)}
+                    className="w-full border border-[var(--brand-border)] rounded-lg px-3 py-2 text-base" data-testid="wizard-password-input" />
+                  <button type="submit" disabled={making} className="w-full mt-3 min-h-[44px] rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60" style={{ background: 'var(--action, #000)', color: 'var(--action-ink, #fff)' }} data-testid="wizard-password-save">
+                    {making && <Loader2 size={16} className="animate-spin" />}
+                    {t('wizard.passwordSave', 'Save and continue')}
+                  </button>
+                  <p className="text-xs text-gray-500 mt-2">
+                    {t('wizard.passwordTerms', 'By continuing you agree to our')}{' '}
+                    <a href="/terms" target="_blank" rel="noreferrer" className="underline">{t('wizard.terms', 'terms')}</a>.
+                  </p>
+                </form>
+              )}
               <GoogleSignInButton intentRole="provider" />
-              <a href={`/signup?role=provider&redirect=${encodeURIComponent('/businesses/add')}${emailOk ? `&email=${encodeURIComponent(email.trim())}` : ''}`}
+              {!emailOk && <a href={`/signup?role=provider&redirect=${encodeURIComponent('/businesses/add')}${emailOk ? `&email=${encodeURIComponent(email.trim())}` : ''}`}
                 className="block mt-3 text-center text-sm font-semibold text-[var(--gold)] underline" data-testid="wizard-account-email">
                 {t('wizard.accountEmail', 'Use my email instead')}
-              </a>
+              </a>}
               <button type="button" onClick={() => { setAskAccount(false); pending.current = null; }}
                 className="block w-full mt-3 text-center text-sm text-gray-600" data-testid="wizard-account-later">
                 {t('wizard.accountLater', 'Not now, keep filling in')}
