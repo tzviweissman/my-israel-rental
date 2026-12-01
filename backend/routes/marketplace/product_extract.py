@@ -225,15 +225,19 @@ async def extract_products(
             item = {"photo_box": box, "page": page}
             row["image"] = await keep(pages, item, page_tiles=page_tiles) if images else None
             looks[id(row)] = item.get("look")
-    # Nearly the same picture on 5 or more items is the shop's logo standing in for a photo: no photo is better.
+    # Nearly the same picture on 5 or more items is the shop's logo standing in for a photo. It stays: the owner put
+    # it there, and The TX Spread wanted his logo on the items he has no photo of (1 Dec 2026; until then it was
+    # dropped, and he added it back by hand six times). The items share the first upload of it.
     # 5, not fewer: Bawk Bawk Chicken's one grilled-chicken photo is on 4 items, its logo on about 25 (23 Nov 2026).
-    # ponytail: 4 bits of 64 apart is "nearly the same"; a shop showing one real photo on 5+ items loses it.
+    # ponytail: 4 bits of 64 apart is "nearly the same".
     near = lambda a, b: sum(x != y for x, y in zip(a, b)) <= 4  # noqa: E731
     all_looks = [v for v in looks.values() if v]
+    logo_url = {}
     for row in products:
         mine = looks.get(id(row))
-        if mine and sum(1 for v in all_looks if near(mine, v)) >= 5:
-            row["image"] = None
+        if mine and row["image"] and sum(1 for v in all_looks if near(mine, v)) >= 5:
+            key = next((k for k in logo_url if near(k, mine)), mine)
+            row["image"] = logo_url.setdefault(key, row["image"])
     logger.info("[product-extract] user=%s rows=%d pages=%d photos=%d", user["user_id"], len(products), len(images),
                 sum(1 for r in products if r["image"]))
     return {"products": products}
