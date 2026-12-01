@@ -29,33 +29,33 @@ Sections (line each starts on; read with that offset):
 - 1176: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
 - 1187: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
 - 1204: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 1218: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 1225: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 1237: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 1248: 3bb. Small touches (Tzvi, 12 Nov 2026)
-- 1260: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
-- 1267: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
-- 1280: 3ae. One part leads into the next (Tzvi, 18 Nov 2026)
-- 1295: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
-- 1306: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
-- 1318: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
-- 1334: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1351: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1452: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1465: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1487: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1509: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1532: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1552: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1559: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1571: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1588: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1606: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1618: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1626: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1659: 5a. Design and story (from rules 5a, 5b and 8)
-- 1689: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1712: 3a. (cont.) Look through it, fix it, then show it
+- 1220: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 1227: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 1239: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 1250: 3bb. Small touches (Tzvi, 12 Nov 2026)
+- 1262: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
+- 1269: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
+- 1282: 3ae. One part leads into the next (Tzvi, 18 Nov 2026)
+- 1297: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
+- 1308: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
+- 1320: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
+- 1336: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
+- 1353: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1454: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1467: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1489: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1511: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1534: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1554: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1561: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1573: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1590: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1608: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1620: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1628: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1661: 5a. Design and story (from rules 5a, 5b and 8)
+- 1691: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1714: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1214,6 +1214,8 @@ chosen from real sites of the category); **web basics on every page** (3x.8: ski
 rings, labelled fields; check-web-basics); a request form that writes its summary as you fill it (3x.9); the price
 stays in view while the form is filled (3x.10); a thin progress line only on long pages (3x.12); one type scale
 and one spacing scale (3x.13); gift cards bought on the page (3x.14).
+One theme is never quiet (3x.7, 1 Dec 2026): a loud signature event, huge type, whole screens of its colours, idle
+life and pointer reactions on every screen; a plan calm everywhere is redrawn before it is shown.
 
 ## 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
 
