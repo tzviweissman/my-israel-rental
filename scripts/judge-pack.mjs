@@ -23,6 +23,9 @@ const dir = process.argv[2];
 if (!dir || !fs.existsSync(dir)) { console.error('usage: node scripts/judge-pack.mjs <build folder>'); process.exit(2); }
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..');
 const base = `${process.env.CHECK_BASE || 'http://127.0.0.1:8993'}/${path.basename(path.resolve(dir))}/`;
+// the home page itself: a server answers the folder with index.html, a file:// base (CHECK_BASE=file:///<repo>/scrollcraft/builds,
+// when the preview servers are taken) shows a blank folder listing, which judges then score as a blank opening (Bawk Bawk, 1 Dec 2026)
+const home = base.startsWith('file:') ? base + 'index.html' : base;
 const cfg = fs.existsSync(path.join(dir, 'judge.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'judge.json'), 'utf8')) : {};
 const out = path.join(dir, 'judge');
 fs.rmSync(out, { recursive: true, force: true });
@@ -75,7 +78,7 @@ for (const [w, h] of [[1366, 800], [390, 844]]) {
     const raf = window.requestAnimationFrame; window.requestAnimationFrame = (cb) => raf((t) => cb(t * r));
   }, RATE);
   const shots = [];
-  await p.goto(base, { waitUntil: 'commit' });
+  await p.goto(home, { waitUntil: 'commit' });
   await cdp.send('Animation.setPlaybackRate', { playbackRate: RATE });
   // from 0.4 s: at 0.1 s every entrance is mid-way, a moment no visitor sees, and both judges marked it a glitch
   // (Cakes by Tova, 25 Nov 2026)
@@ -130,7 +133,7 @@ await browser.close();
 {
   const sels = cfg.closeups || ['.btn-facts', '.fb', 'footer .fgrid'];
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1366, height: 800 } });
-  await p.goto(base, { waitUntil: 'load', timeout: 60000 });
+  await p.goto(home, { waitUntil: 'load', timeout: 60000 });
   await p.waitForTimeout(3500);
   for (const [i, sel] of sels.entries()) {
     const el = p.locator(sel).first();
@@ -147,12 +150,12 @@ await browser.close();
 }
 for (const s of cfg.sections || []) {
   const o = path.join(out, `section-${s.replace(/[^\w-]/g, '_')}.jpg`);
-  run('section-shot.mjs', base, s, o, '--size', '1366x800', '--size', '390x844');
+  run('section-shot.mjs', home, s, o, '--size', '1366x800', '--size', '390x844');
   made.push(o.replace('.jpg', '-1366x800.jpg'), o.replace('.jpg', '-390x844.jpg'));
 }
 for (const [a, b] of cfg.motion || []) {
   const o = path.join(out, `scroll-${a}-to-${b}.jpg`.replace(/[^\w.-]/g, '_'));
-  run('scroll-frames.mjs', base, a, b, o);
+  run('scroll-frames.mjs', home, a, b, o);
   made.push(o);
 }
 // self-check before any judge sees it (25 Nov 2026: two rounds running, judges were misled by the pack, not the site:
