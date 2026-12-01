@@ -1524,6 +1524,7 @@ const he = {
         accountLater: 'לא עכשיו, להמשיך למלא',
         photosKept: 'התמונות נשמרות בטלפון הזה עד שתפרסמו.',
         passwordFor: 'בחרו סיסמה עבור {{email}}',
+        passwordAgain: 'הקלידו אותה שוב',
         passwordSave: 'שמירה והמשך',
         passwordTerms: 'בהמשך אתם מסכימים',
         terms: 'לתנאי השימוש',

@@ -1526,6 +1526,7 @@ const en = {
         accountLater: 'Not now, keep filling in',
         photosKept: 'Your photos stay on this phone until you publish.',
         passwordFor: 'Choose a password for {{email}}',
+        passwordAgain: 'Type it again',
         passwordSave: 'Save and continue',
         passwordTerms: 'By continuing you agree to our',
         terms: 'terms',

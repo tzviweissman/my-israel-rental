@@ -356,11 +356,16 @@ const CreateGig = () => {
   /* The account from the email already given: only a password is asked.
      An email that already has an account signs in with the same password. */
   const [password, setPassword] = useState('');
+  const [password2, setPassword2] = useState('');
   const [making, setMaking] = useState(false);
   const makeAccount = async (e) => {
     e.preventDefault();
     if (password.length < 6) {
       toast.error(t('auth.passwordTooShort', 'Password must be at least 6 characters.'));
+      return;
+    }
+    if (password2 !== password) {
+      toast.error(t('auth.passwordMismatch', 'Passwords do not match'));
       return;
     }
     setMaking(true);
@@ -1781,6 +1786,12 @@ const CreateGig = () => {
                   <input id="wizard-password" type="password" autoComplete="new-password" minLength={6} required
                     value={password} onChange={(e) => setPassword(e.target.value)}
                     className="w-full border border-[var(--brand-border)] rounded-lg px-3 py-2 text-base" data-testid="wizard-password-input" />
+                  <label htmlFor="wizard-password2" className="block text-sm text-gray-800 mt-3 mb-1">
+                    {t('wizard.passwordAgain', 'Type it again')}
+                  </label>
+                  <input id="wizard-password2" type="password" autoComplete="new-password" required
+                    value={password2} onChange={(e) => setPassword2(e.target.value)}
+                    className="w-full border border-[var(--brand-border)] rounded-lg px-3 py-2 text-base" data-testid="wizard-password2-input" />
                   <button type="submit" disabled={making} className="w-full mt-3 min-h-[44px] rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60" style={{ background: 'var(--action, #000)', color: 'var(--action-ink, #fff)' }} data-testid="wizard-password-save">
                     {making && <Loader2 size={16} className="animate-spin" />}
                     {t('wizard.passwordSave', 'Save and continue')}
