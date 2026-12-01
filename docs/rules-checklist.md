@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 192: 3. Sections and worlds
-- 356: 4. Photos and media
-- 387: 5. Prices and savings
-- 410: 6. Order and booking flow
-- 437: 7. Motion
-- 469: 8. Phone
-- 484: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 491: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 502: 9. Finish
-- 507: Retired
+- 359: 4. Photos and media
+- 390: 5. Prices and savings
+- 413: 6. Order and booking flow
+- 440: 7. Motion
+- 472: 8. Phone
+- 487: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 494: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 505: 9. Finish
+- 510: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -349,6 +349,9 @@ R3at.1 | Builds first judged from 30 Nov 2026: every section in - sections: has 
 R3at.2 | Builds first judged from 30 Nov 2026: each section starts from the nearest entry of `node scripts/section-library.mjs` adapted to the business (- ready: library:<id>) before a starter piece; every section all judges scored 4 or more is added at the end of the build | 3at.2 | script: check-concept (Ready); `section-library.mjs --add` at phase 10
 R3at.3 | Judgings dated from 1 Dec 2026: each judge was given the anchors (judges.mjs --brief lists them) and its Versus: line is kept in judged.md | 3at.3 | script: `node scripts/judges.mjs <build>`
 R3at.4 | A new look rule or check is proposed only for a lesson not marked weak in docs/judge-lessons.md; a weak one is answered with a scene, a library section or a kit change | 3at.4 | EYE: the How we can do better points
+R3au.1 | Judgings from 1 Dec 2026 made by hand (not judge-pack): judge-fresh passed on the pictures the judges got, none older than the page | 3au.1 | script: `node scripts/judge-fresh.mjs <pictures> <page.html> [--only ...]`
+R3au.2 | Judgings of a home page from 1 Dec 2026: the judges got the page every half screen at a laptop and a phone size and scored the hand-overs | 3au.2 | script: `node scripts/judge-pack.mjs <build>` writes flow-laptop.jpg and flow-phone.jpg; by hand, `screen-strip.mjs --flow`
+R3au.3 | If route.js is used: the drawing changes with every section, stays whole on screen and clear of the words, and the page reads the same without it on phones | 3au.3 | LOOK on the flow sheet; n/a if the site does not use route.js
 R3u.8 | A tilted label over headings, if used, is this site's own shape from its world and in fingerprints.json, never another site's | 3u.8 | LOOK: its "label" in fingerprints.json differs from every other site's; n/a if none
 R3u.9 | Questions are rounded cards on `<details>`, "+" in an accent circle turning into "x", the answer opening smoothly inside the card | 3u.9 | LOOK: open two on a phone; n/a if no questions section
 R3u.10 | A business with two or more places has its list beside a map in the site's colours with numbered pins, the map held on a laptop and above the list on a phone | 3u.10 | LOOK; n/a with one place or none

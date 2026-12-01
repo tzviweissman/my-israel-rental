@@ -13,5 +13,7 @@ This site: {about}. Your pictures are in {folder} (open every one with the Read 
   in red with its time after the address is opened (the very first frame can be blank: the page has not painted yet).
   The phone sheet is eight narrow phone screens side by side, not one wide banner. Judge motion from these and the
   scroll frames.
+- `flow-laptop.jpg` and `flow-phone.jpg`: the home page every half screen, top to bottom, each tile labelled with how
+  far down the page it is. Judge from these how each section hands over to the next.
 - `section-*.jpg`: single sections on a laptop and a phone, at real size.
 - `scroll-*.jpg`: frames of what moves while scrolling between two sections.

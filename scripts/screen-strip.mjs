@@ -9,14 +9,19 @@
  *   node scripts/screen-strip.mjs <url> <out.jpg> [max screens, default 16] [--size 1000x700]
  *   --size: a narrower window (1000x700 is a side pane); the judges get both (Tzvi, 29 Nov 2026: the Clean Plus phone
  *   looked wrong in his side pane and no judge had seen that width)
+ *   --flow: the whole page every half screen instead (default up to 40 tiles), so the judges see how each section hands
+ *   over to the next (rules 3au.2, 1 Dec 2026: Boxed Israel's per-section stills hid two screens of empty ground and a
+ *   map uncovered and flooded in the same half screen; only a half-screen sheet showed them). Tiles are labelled with
+ *   how far down the page they are, and nothing is cut where a section starts.
  */
 import fs from 'node:fs';
 import { chromium } from 'playwright';
 
 const rest = process.argv.slice(2), si = rest.indexOf("--size"), SIZE = si >= 0 ? rest.splice(si, 2)[1] : "1280x800";
-const [url, out, maxArg] = rest.filter((a) => a !== "--consent");
+const FLOW = rest.includes("--flow");
+const [url, out, maxArg] = rest.filter((a) => a !== "--consent" && a !== "--flow");
 if (!url || !out) { console.error('usage: node scripts/screen-strip.mjs <url> <out.jpg> [max screens]'); process.exit(2); }
-const MAX = Number(maxArg) || 16, [W, H] = SIZE.split("x").map(Number), cols = 4, tw = 480, th = 300;
+const MAX = Number(maxArg) || (FLOW ? 40 : 16), [W, H] = SIZE.split("x").map(Number), cols = 4, tw = 480, th = 300;
 // the preview server must answer before any browser starts (26 Nov 2026: a stopped server crashed three runs in ways
 // that looked like faults in the tools)
 if (/^https?:/i.test(url)) { try { await fetch(url, { signal: AbortSignal.timeout(8000) }); } catch { console.error(`${url} does not answer: start the preview server first (node scripts/serve-builds.mjs 8991)`); process.exit(2); } }
@@ -85,7 +90,9 @@ const found = await p.evaluate((H) => {
   for (const s of out) { const last = ys[ys.length - 1]; if (!ys.length || (s.y - last.y > 120 && s.end > last.y + H)) ys.push(s); }
   return { barH, ys };
 }, H);
-const { barH, ys: stops } = found;
+const { barH } = found;
+const flowYs = FLOW ? await p.evaluate((H) => { const max = document.documentElement.scrollHeight - innerHeight, o = []; for (let y = 0; y <= max; y += H / 2) o.push({ y: Math.round(y), start: Math.round(y) }); return o; }, H) : null;
+const stops = flowYs || found.ys;
 const n = Math.min(MAX, stops.length);
 const pick = stops.length <= MAX ? stops : Array.from({ length: n }, (_, i) => stops[Math.round((i * (stops.length - 1)) / (n - 1))]);
 // each screen is cut where the next one starts, so a short section at the bottom of one screen and the top of the
@@ -96,7 +103,7 @@ for (const [i, { y, start, more }] of pick.entries()) {
   await p.evaluate((y) => window.scrollTo(0, y), y);
   // and every later screen once what its scroll started has finished (26 Nov 2026, main: Clean Plus's map was taken
   // before its route had drawn); 600 ms first so scroll-started animations exist
-  await p.waitForTimeout(600); await settle(7000);
+  if (FLOW) await p.waitForTimeout(450); else { await p.waitForTimeout(600); await settle(7000); }
   // every picture on the screen shown before the shot (Cakes by Tova, 23 Nov 2026: two card photos not yet drawn read as
   // "empty tiles" to both judges); up to 8 s, then the shot is taken as it is
   await p.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 8000)), Promise.all([...document.images].filter((i) => {
@@ -110,13 +117,13 @@ for (const [i, { y, start, more }] of pick.entries()) {
   // the screen before ends there, so no section shows a cut-off half in two tiles (24 Nov 2026: judges read a cut closing
   // band and a stray "Where Jerusalem" line that were the sheet's cuts)
   const skip = start > y ? Math.min(H - 120, start + barH - y) : 0, upTo = i + 1 < pick.length ? Math.min(H, pick[i + 1].start + barH - y) : H;
-  const part = skip > 0 || (upTo < H - 40 && upTo > barH + 80);
+  const part = !FLOW && (skip > 0 || (upTo < H - 40 && upTo > barH + 80));
   const clip = part ? { x: 0, y: skip, width: W, height: Math.max(80, upTo - skip) } : undefined;
   shots.push({ b: (await p.screenshot({ type: 'jpeg', quality: 70, clip })).toString('base64'), h: part ? Math.round((clip.height * th) / H) : th, more });
 }
 const sheet = await browser.newPage({ viewport: { width: cols * (tw + 8) + 8, height: Math.ceil(n / cols) * (th + 8) + 8 } });
 await sheet.setContent(`<body style="margin:0;padding:4px;background:#111;display:flex;flex-wrap:wrap">${shots.map((s, i) =>
-  `<div style="position:relative;margin:4px;width:${tw}px;height:${th}px;background:#222"><img src="data:image/jpeg;base64,${s.b}" style="width:${tw}px;height:${s.h}px;display:block">${s.h < th - 30 ? `<i style="display:block;padding:8px 10px;font:italic 12px sans-serif;color:#888">not the page: this screen was cut where the next one starts</i>` : ''}<b style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#fff;background:#000a;padding:1px 5px">${i + 1}${s.more ? ' · same section as before, scrolled further (anything pinned stays put)' : ''}</b></div>`).join('')}</body>`);
+  `<div style="position:relative;margin:4px;width:${tw}px;height:${th}px;background:#222"><img src="data:image/jpeg;base64,${s.b}" style="width:${tw}px;height:${s.h}px;display:block">${s.h < th - 30 ? `<i style="display:block;padding:8px 10px;font:italic 12px sans-serif;color:#888">not the page: this screen was cut where the next one starts</i>` : ''}<b style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#fff;background:#000a;padding:1px 5px">${i + 1}${FLOW ? ` · ${(pick[i].y / H).toFixed(1)} screens down` : s.more ? ' · same section as before, scrolled further (anything pinned stays put)' : ''}</b></div>`).join('')}</body>`);
 await sheet.screenshot({ path: out, type: 'jpeg', quality: 80, fullPage: true });
 await browser.close();
 console.log(`${out}: ${n} screens of ${url}`);

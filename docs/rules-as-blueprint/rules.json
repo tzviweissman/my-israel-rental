@@ -4440,6 +4440,36 @@
    "built_by": "the How we can do better points after each build look the lesson up first",
    "confirmed_by": "judge-lessons.mjs marks weak lessons",
    "status": "built"
+  },
+  {
+   "id": "R3au.1",
+   "rule": "Judgings from 1 Dec 2026 made by hand (not judge-pack): no picture the judges get is older than the page",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "node scripts/judge-fresh.mjs <pictures> <page.html> before the judges start",
+   "confirmed_by": "judge-fresh.mjs",
+   "status": "built"
+  },
+  {
+   "id": "R3au.2",
+   "rule": "Judgings of a home page from 1 Dec 2026: the judges get the page every half screen at a laptop and a phone size and score how each section hands over",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "judge-pack.mjs (flow-laptop.jpg, flow-phone.jpg); screen-strip.mjs --flow by hand",
+   "confirmed_by": "the judges' brief (judges.mjs, docs/judge-brief.md)",
+   "status": "built"
+  },
+  {
+   "id": "R3au.3",
+   "rule": "Kit option: the product's own line drawing on a route down the left edge, changing per section (route.js)",
+   "how": [
+    "EYE"
+   ],
+   "built_by": "scrollcraft/starter/route.js, chosen at the page plan",
+   "confirmed_by": "LOOK on the flow sheet",
+   "status": "built"
   }
  ]
 }

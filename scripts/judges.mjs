@@ -53,6 +53,9 @@ Our owner's standing rules: never suggest anything that breaks them. A price nev
 the business wants to impress with, like ratings or clients served, may count). No long dashes in any text. Prices show only
 in the business's own currency. A customer never signs in to order or review. When you are given a second strip made at
 1000 wide (screens-narrow.jpg, a side pane), judge it too: at that width nothing may sit on top of anything else.
+When you are given a sheet of the page every half screen (flow-*.jpg), judge from it how each section hands over to the
+next: a screen of empty ground, a hard edge where nothing carries across, or a section that starts as a new block counts
+against layout and motion; something of the section before still on screen as the next arrives counts for them.
 Judge size and scale only from the full-size screens (one picture per screen, at the real phone or laptop width),
 never from a contact sheet, where every screen is shrunk and everything reads as too small.
 The pictures are stills taken after each screen has finished arriving; a still cannot show motion, so judge motion

@@ -563,3 +563,16 @@ body:not(.no-js) #order.is-empty .osteps, body:not(.no-js) #order.is-empty .form
 .act-l { position: absolute; right: var(--gutter); top: 12%; width: min(30ch, 32vw); margin: 0; text-align: right; font: 400 var(--t3, 1.6rem)/1.08 var(--font-head); }
 .act-g.right .act-w { left: auto; right: var(--gutter); } .act-g.right .act-l { right: auto; left: var(--gutter); text-align: left; }
 .act-piece { position: absolute; z-index: 5; opacity: 0; pointer-events: none; }
+
+/* route.js (rules 3au.3, 1 Dec 2026): the product's own line drawing on a winding route down the left edge, laptops
+   only. Ink on light grounds, --route-light on dark ones; each site moves the drawing's parts per [data-state]. */
+.route-ride { --route-gutter: 150px; position: fixed; left: 0; top: 0; bottom: 0; width: 150px; z-index: 15; pointer-events: none; color: var(--ink, #111); opacity: 0; transition: color .2s, opacity .6s; display: none; }
+@media (min-width: 1025px) { .route-ride { display: block; } }
+.route-ride.on { opacity: 1; }
+.route-ride.dark { color: var(--route-light, #FFF3E2); }
+.route-line { position: absolute; left: 36px; top: 12vh; height: 80vh; width: 60px; overflow: visible; }
+.route-line path { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 7 9; vector-effect: non-scaling-stroke; opacity: .45; }
+.route-obj { position: absolute; left: 0; top: 0; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 4px; will-change: transform; }
+.route-obj svg { width: 96px; height: auto; overflow: visible; }
+.route-obj svg :is(path, circle, rect, line, ellipse) { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; transition: transform .7s cubic-bezier(.34, 1.4, .5, 1), opacity .4s; }
+.route-word { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }

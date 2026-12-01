@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>route.js test</title>
+<link rel="stylesheet" href="site.css">
+<style>
+/* the starter's test page for route.js: four sections, a drawn box that opens, gets a stamp and a note */
+body { margin: 0; font-family: system-ui, sans-serif; }
+section { min-height: 120vh; padding: 20vh 0 0 var(--g, 150px); box-sizing: border-box; }
+section h2 { font-size: 64px; margin: 0; }
+#a { background: #F7F1E8; } #b { background: #1E3A46; color: #fff; } #c { background: #CEBAA6; } #d { background: #F7F1E8; }
+.route-ride .lid { transform-origin: 24px -13px; } .route-ride[data-state="open"] .lid { transform: rotate(-118deg); }
+.route-ride .in, .route-ride .stamp, .route-ride .note { opacity: 0; }
+.route-ride[data-state="open"] .in, .route-ride[data-state="sealed"] .stamp, .route-ride[data-state="note"] .note { opacity: 1; }
+</style></head><body>
+<div class="route-ride" data-route aria-hidden="true">
+ <svg class="route-line" viewBox="0 0 60 1000" preserveAspectRatio="none"><path d="M30,0 C20,110 40,230 30,340 S20,560 30,670 S40,880 30,1000"/></svg>
+ <div class="route-obj"><svg viewBox="-34 -40 68 72">
+  <g class="in"><circle cx="-9" cy="1" r="5"/><circle cx="3" cy="1" r="5"/></g>
+  <path d="M-22 -6h44v24h-44z"/><circle class="stamp" cx="0" cy="6" r="7"/>
+  <path class="lid" d="M-24 -13h48v7h-48z"/><path class="note" d="M10 -30l20 4-4 16-20-4z"/>
+ </svg><span class="route-word"></span></div>
+</div>
+<section id="a"><h2>Sent.</h2></section>
+<section id="b"><h2>Opened.</h2></section>
+<section id="c"><h2>Sealed.</h2></section>
+<section id="d"><h2>With a note.</h2></section>
+<script src="route.js"></script>
+<script>Route({ el: document.querySelector('[data-route]'), beats: [
+ { id: 'a', word: 'Sent', state: 'closed' }, { id: 'b', word: 'Opened', state: 'open', dark: true },
+ { id: 'c', word: 'Sealed', state: 'sealed' }, { id: 'd', word: 'Delivered', state: 'note' }] });</script>
+</body></html>

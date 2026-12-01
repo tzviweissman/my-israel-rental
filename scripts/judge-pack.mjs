@@ -41,6 +41,14 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort()) {
   if (f === 'index.html') fs.copyFileSync(strip, path.join(dir, 'screens.jpg'));
 }
 
+// the home page every half screen, laptop and phone, so the judges see each hand-over between sections, which the
+// screen strip (cut where each section starts) never shows (rules 3au.2, 1 Dec 2026)
+if (fs.existsSync(path.join(dir, 'index.html'))) for (const [n, size] of [['flow-laptop', '1280x800'], ['flow-phone', '390x844']]) {
+  const o = path.join(out, `${n}.jpg`);
+  run('screen-strip.mjs', base + 'index.html', o, '--flow', '--size', size);
+  made.push(o);
+}
+
 // beside the two best of its kind
 const ref = fs.readFileSync(path.join(dir, 'REFERENCES.md'), 'utf8');
 const names = [...((/^## Compared\b[\s\S]*?(?=^## |(?![\s\S]))/m.exec(ref) || [''])[0]).matchAll(/[\w.-]+\.(?:jpe?g|png|webp)/g)].map((m) => m[0]).filter((n) => n !== 'screens.jpg' && n !== 'compare.jpg');
