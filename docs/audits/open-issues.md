@@ -699,3 +699,9 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - [Low] Sign-up: a signed-out person whose replacement logo fails to upload gets the business saved with logo address "~gone~" (`CreateGig.jsx:402-415` sendKeptPhotos; the blanking line never runs). Rare: the logo box shows signed out only when a logo is already set. First seen 1 Dec 2026 (2026-12-01-site-audit.md). Fix: blank `bizLogo` when it comes back as the marker.
 - Verified 1 Dec: new sign-up (photos kept on the phone, password at Publish) works end to end in the local copy.
 - Still open, 1 Dec: 30 Nov High (old choice prices now added); `choice_line` English refusals; 29 Nov deal code and reminder year; test-i18n-parity's same 3 checks.
+
+## UI audit of 2 Dec 2026 (claude/sweet-knuth-7n4ym8)
+- [Medium] Cakes by Tova Shop, tablets 761 to ~1000 wide: "Gift from abroad" switch off screen, words column 82 to 210px (`cakes-by-tova/site.css:541-543` with `:1742`, from 97d7f465). First seen 2 Dec 2026 (2026-12-02-ui-audit.md). Supersedes the 30 Nov tablet line; open, needs a site change and republish.
+- [Low] Sign-up password boxes 42px (`CreateGig.jsx:1788,1794`). First seen 2 Dec 2026 (2026-12-02-ui-audit.md). Fixed bb327ecc (audit ead0597d).
+- [Low] Sign-up photo note said "on this phone" on laptops and implied photos survive a reload (`wizard.photosKept`). First seen 2 Dec 2026 (2026-12-02-ui-audit.md). Fixed 7922fa71 (audit 319900bf).
+- Still open, 2 Dec: Clean Plus phone contrast; "Edit your page" twice; Pause orders summary sign; test-i18n-parity's same 3 checks.
