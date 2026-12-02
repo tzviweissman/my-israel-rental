@@ -85,20 +85,130 @@
     var own = input.closest('label, .field'), opt = own && own.querySelector('.hint');
     if (opt) opt.remove();
     if (!input.value) input.value = stored();
+    phoneEl = phone;
+    countryBox(phone);
+    phone.addEventListener('blur', function () { withCountry(); phoneSays(); });
+    phone.addEventListener('input', function () { if (phoneNote && !phoneNote.hidden) phoneSays(); });
     input.addEventListener('input', function () {
       clearBad();
       try { sessionStorage.setItem(KEY, input.value.trim()); } catch (e) { /* the box still holds it */ }
     });
   }
   function clearBad() { var b = document.querySelector('.mir-err'); if (b) b.remove(); }
+
+  /* THE PHONE NEEDS ITS COUNTRY (American Crust, 2 Dec 2026). A US number typed without +1 (9295676525) cannot be
+     placed in a country, so the order save was refused and the business got no email, only the WhatsApp message.
+     The same rules as the server's (backend/utils/whatsapp_link.py normalize_whatsapp_number): a + or 00, an Israeli
+     0..., 972 and 9 digits, or 9 digits starting with 5. Anything else is asked about under the field, with a one-tap
+     "+1" for a 10-digit number (the commonest case: an American here), and the send waits until it is fixed.
+     scripts/check-phone-kind.mjs keeps this in step with the server. */
+  function phoneKind(raw) {
+    var t = String(raw || '').trim(), d = t.replace(/\D/g, '');
+    if (!d) return 'empty';
+    if (/^[+]/.test(t) || /^00/.test(d)) return d.replace(/^00/, '').length >= 8 ? 'ok' : 'unclear';
+    if (/^0/.test(d) || (/^972/.test(d) && d.length === 12) || (d.length === 9 && d[0] === '5')) return 'ok';
+    return d.length === 10 && /^[2-9]/.test(d) ? 'us' : 'unclear';
+  }
+  var phoneEl = null, phoneNote = null;
+  function phoneSays() {
+    var k = phoneKind(fullPhone());
+    if (k === 'ok' || k === 'empty') { if (phoneNote) phoneNote.hidden = true; return true; }
+    if (!phoneNote) {
+      phoneNote = line('mir-phone', 'color:#b42318;font-weight:600;grid-column:1/-1;flex-basis:100%;width:100%', '');
+      phoneNote.setAttribute('role', 'alert');
+      phoneNote.setAttribute('data-testid', 'mir-phone-country');
+      var w = shell(phoneEl);
+      w.parentNode.insertBefore(phoneNote, w.nextSibling);
+      phoneNote.addEventListener('click', function (ev) {
+        if (!ev.target.closest || !ev.target.closest('[data-a=plus1]')) return;
+        if (countrySel) countrySel.value = '1'; else phoneEl.value = '+1 ' + phoneEl.value.trim();
+        phoneEl.dispatchEvent(new Event('input', { bubbles: true }));
+        phoneSays(); phoneEl.focus();
+      });
+    }
+    var h = he();
+    // Redrawn only when what it says changes: the tap on "Add +1" blurs the phone box first, and a redraw then
+    // would replace the button under the finger.
+    if (phoneNote.dataset.k === k + h && !phoneNote.hidden) return false;
+    phoneNote.dataset.k = k + h;
+    phoneNote.innerHTML = k === 'us'
+      ? (h ? 'זה מספר אמריקאי? ' : 'Is this a US number? ')
+        + '<button type="button" data-a="plus1" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;min-height:44px">' + (h ? 'הוספת 1+' : 'Add +1') + '</button>'
+        + (h ? ' אחרת, הוסיפו את קידומת המדינה.' : ' If not, add your country code.')
+      : (h ? 'הוסיפו קידומת מדינה, למשל 1+ לארה"ב, או 0 בתחילת מספר ישראלי.' : 'Add your country code, for example +1 for the US, or a 0 at the start of an Israeli number.');
+    phoneNote.hidden = false;
+    return false;
+  }
+  /* A country box in front of the phone (Tzvi, 2 Dec 2026: "have a country code box with a drop down"). The code is
+     only ever in the box, never twice ("make sure they can't have 2 country codes"): a number typed with its own +code
+     moves the code into the box. Israel is the default and changes nothing (0... or 5... is already Israeli). The full
+     number is written into the field only for the moment of sending, so the page's own WhatsApp message and the
+     saved order both carry it, then the field shows the local number again. */
+  var COUNTRIES = [['972', 'IL'], ['1', 'US/CA'], ['44', 'UK'], ['33', 'FR'], ['61', 'AU'], ['27', 'ZA'], ['32', 'BE'],
+    ['31', 'NL'], ['49', 'DE'], ['7', 'RU'], ['380', 'UA'], ['54', 'AR'], ['55', 'BR'], ['52', 'MX']];
+  var countrySel = null;
+  function countryBox(phone) {
+    if (countrySel) return;
+    var sel = document.createElement('select');
+    sel.setAttribute('aria-label', he() ? 'קידומת מדינה' : 'Country code');
+    sel.setAttribute('data-testid', 'mir-phone-cc');
+    COUNTRIES.forEach(function (c) { var o = document.createElement('option'); o.value = c[0]; o.textContent = c[1] + ' +' + c[0]; sel.appendChild(o); });
+    var row = document.createElement('span');
+    row.style.cssText = 'display:flex;gap:8px;align-items:stretch;width:100%';
+    phone.parentNode.insertBefore(row, phone);
+    row.appendChild(sel); row.appendChild(phone);
+    var cs = getComputedStyle(phone);
+    ['height', 'minHeight', 'padding', 'border', 'borderRadius', 'background', 'color', 'font', 'boxSizing'].forEach(function (k) { sel.style[k] = cs[k]; });
+    sel.style.flex = 'none'; sel.style.width = 'auto'; sel.style.paddingInlineEnd = '6px'; sel.style.fontSize = '16px';
+    phone.style.flex = '1'; phone.style.minWidth = '0'; phone.style.width = 'auto';
+    phone.setAttribute('dir', 'ltr');
+    sel.addEventListener('change', function () { withCountry(); if (phoneNote && !phoneNote.hidden) phoneSays(); });
+    countrySel = sel;
+  }
+  // A typed +code (or 00code) goes into the box; the field keeps the rest.
+  function withCountry() {
+    if (!countrySel) return;
+    var t = phoneEl.value.trim(), d = t.replace(/\D/g, '');
+    if (!/^[+]/.test(t) && !/^00/.test(d)) return;
+    d = d.replace(/^00/, '');
+    var hit = COUNTRIES.map(function (c) { return c[0]; }).filter(function (c) { return d.indexOf(c) === 0; })
+      .sort(function (a, b) { return b.length - a.length; })[0];
+    if (!hit) return;
+    countrySel.value = hit;
+    phoneEl.value = d.slice(hit.length);
+  }
+  // The number as it is sent: the box's code in front of the field, unless the field already carries one.
+  function fullPhone() {
+    var t = phoneEl.value.trim(), d = t.replace(/\D/g, '');
+    if (!d || !countrySel || countrySel.value === '972' || /^[+]/.test(t) || /^00/.test(d)) return t;
+    return '+' + countrySel.value + ' ' + d.replace(/^0+/, '');
+  }
+  var shownPhone = null;
   function refuse(e) {
+    if (phoneEl && phoneEl.offsetParent) {
+      withCountry();
+      if (!phoneSays()) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        phoneEl.scrollIntoView({ block: 'center' }); phoneEl.focus();
+        return;
+      }
+    }
     if (!input || !input.offsetParent || EMAIL.test(input.value.trim())) return;
     e.preventDefault(); e.stopImmediatePropagation();
     clearBad();
     input.parentNode.insertBefore(line('mir-err', 'color:#b42318;font-weight:600', T().bad), input.nextSibling);
     input.focus();
   }
+  // Last in line on the way out: the page's own handler reads the full number, then the field shows the local one again.
+  function sendFull(e) {
+    if (e.defaultPrevented || !phoneEl || !phoneEl.offsetParent) return;
+    var full = fullPhone();
+    if (full === phoneEl.value.trim()) return;
+    shownPhone = phoneEl.value; phoneEl.value = full;
+    setTimeout(function () { if (shownPhone != null) { phoneEl.value = shownPhone; shownPhone = null; } }, 0);
+  }
   document.addEventListener('submit', refuse, true);
+  document.addEventListener('submit', sendFull, true);
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest(SEND)) refuse(e);
   }, true);
@@ -112,6 +222,10 @@
     try {
       var body = JSON.parse(opts.body);
       if (!body[key] && email()) { body[key] = email(); opts = Object.assign({}, opts, { body: JSON.stringify(body) }); }
+      // a page that read the phone after the send moment still sends it with the box's code
+      if (phoneEl && body.customer_phone && body.customer_phone === phoneEl.value.trim() && fullPhone() !== body.customer_phone) {
+        body.customer_phone = fullPhone(); opts = Object.assign({}, opts, { body: JSON.stringify(body) });
+      }
     } catch (e) { /* sent as the page wrote it */ }
     var sent = realFetch.call(window, url, opts);
     saving = sent.then(function (r) { return r.ok ? r.clone().json() : null; }).catch(function () { return null; });

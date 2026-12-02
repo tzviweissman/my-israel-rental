@@ -3,7 +3,7 @@
 // Crust, which each wrote it by hand. Copy into the build and include it after site.js.
 //
 // Markup (the section is tall, its stage sticks while the frames scrub):
-//   <section class="film" id="film" data-frames="150" data-src="assets/film" data-marks="0.4,0.59">
+//   <section class="film" id="film" data-frames="150" data-src="/pages/bake-away/assets/film" data-marks="0.4,0.59">
 //     <div class="stage"><canvas aria-hidden="true"></canvas> ...words, button... </div>
 //   </section>
 // CSS: .film { height: 380vh; position: relative }  .film .stage { position: sticky; top: 0; height: 100svh;
@@ -17,7 +17,7 @@
 (function () {
   [].forEach.call(document.querySelectorAll('.film[data-frames]'), function (film) {
     var cv = film.querySelector('canvas'); if (!cv) return;
-    var cx = cv.getContext('2d'), N = +film.dataset.frames, src = film.dataset.src || 'assets/film';
+    var cx = cv.getContext('2d'), N = +film.dataset.frames, src = film.dataset.src || '/pages/bake-away/assets/film';
     var marks = (film.dataset.marks || '').split(',').filter(Boolean).map(Number);
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var kind = innerWidth <= 760 ? 'm' : 'd', imgs = new Array(N), p = 0, raf = 0;

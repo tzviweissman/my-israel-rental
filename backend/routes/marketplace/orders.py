@@ -2883,8 +2883,11 @@ async def place_website_order(gig_id: str, payload: WebsiteOrderIn, request: Req
         city_label = next((a["label"] for a in _areas_out(biz) if a["slug"] == payload.city), payload.city or "")
         address = f"{payload.address}, {city_label}".strip(", ") if city_label and city_label.lower() not in payload.address.lower() else payload.address
 
+    # A number we cannot place in a country (a US 10-digit number typed without +1) is kept as typed, not refused:
+    # refusing lost the whole order, so the business got no email, only the customer's WhatsApp (American Crust,
+    # 2 Dec 2026). Texts to it are skipped (utils/sms.py checks again); the owner sees it in the order as typed.
     phone_e164 = normalize_whatsapp_number(payload.customer_phone) if payload.customer_phone else None
-    if not phone_e164 and payload.table is None:
+    if not phone_e164 and payload.table is None and len("".join(c for c in payload.customer_phone or "" if c.isdigit())) < 7:
         raise HTTPException(status_code=400, detail="Please enter a mobile number with the leading 0 or a country code")
     answers = check_answers(biz, "order", payload.answers)
 

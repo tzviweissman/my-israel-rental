@@ -225,7 +225,7 @@
   function pickup() { return document.querySelector('input[name=ful]:checked').value === 'pickup'; }
   function total() { return MirCode.after(goods()); }
   function goods() { var t = 0; for (var k in q) t += q[k] * BA.unit(k); return t; }
-  function fee() { if (pickup() || !goods()) return 0; var s = st(); if (s.free_over && total() >= Number(s.free_over)) return 0; return Number(s.delivery_fee || 0); }
+  function fee() { if (pickup() || !goods()) return 0; if (window.MirCode && MirCode.freeDelivery && MirCode.freeDelivery()) return 0; var s = st(); if (s.free_over && total() >= Number(s.free_over)) return 0; return Number(s.delivery_fee || 0); }
   function feeSaid() { var s = st(); return fee() ? money(fee()) : (s.delivery_fee != null || (s.free_over && total() >= Number(s.free_over))) ? 'free' : 'confirmed on WhatsApp'; }
   function grand() { return total() + fee(); }
   // the city the server wants: none for a business that serves the whole country, else the one area it lists

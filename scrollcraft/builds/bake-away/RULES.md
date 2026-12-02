@@ -238,3 +238,5 @@ R3v.14 pass: From ₪16 a doughnut, Delivery in Jerusalem, Cash, bit or bank tra
 <!-- 14 Nov 2026: the "Added" pop-up is heard by screen readers but not shown: on a phone it covered the page heading; the - n + on the product and the basket bar show the add. Nothing else changed. -->
 
 <!-- 15 Nov 2026: shop layout merged onto the new order form (fee and minimum from the listing); rules looked at again. -->
+
+Re-checked 2026-12-02: free-delivery code now takes the delivery fee off the page's total and WhatsApp message (one line in fee()); nothing else changed
