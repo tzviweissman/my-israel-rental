@@ -35,27 +35,27 @@ Sections (line each starts on; read with that offset):
 - 1250: 3bb. Small touches (Tzvi, 12 Nov 2026)
 - 1262: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
 - 1269: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
-- 1282: 3ae. One part leads into the next (Tzvi, 18 Nov 2026)
-- 1297: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
-- 1308: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
-- 1320: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
-- 1336: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1353: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1458: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1471: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1496: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1518: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1541: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1561: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1568: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1580: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1597: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1615: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1627: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1635: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1668: 5a. Design and story (from rules 5a, 5b and 8)
-- 1698: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1721: 3a. (cont.) Look through it, fix it, then show it
+- 1282: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026; one journey for every new site, 2 Dec 2026)
+- 1302: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
+- 1313: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
+- 1325: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
+- 1341: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
+- 1358: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1463: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1476: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1501: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1523: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1546: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1566: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1573: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1585: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1602: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1620: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1632: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1640: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1673: 5a. Design and story (from rules 5a, 5b and 8)
+- 1703: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1726: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1279,9 +1279,14 @@ a collage of different sizes (check-rhythm). (4) Before layout, name each sectio
 its category in the anatomy study, on a `- sections:` line in `## Body`; no slot names. Publish writes screens.jpg
 (the home page screen by screen) to start the review from. New sites only.
 
-## 3ae. One part leads into the next (Tzvi, 18 Nov 2026)
+## 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026; one journey for every new site, 2 Dec 2026)
 
-Full text: reference/full-rules.md section 3ae. Our sections all stop at a straight edge. Both are choices from the
+Full text: reference/full-rules.md section 3ae. Our sections all stopped at a straight edge, each starting from
+nothing. (3) **Every new site is one journey** (universal for sites made from 2 Dec 2026): CONCEPT.md `## Body` has
+`- journey: <travel, world or grow>: <what>, from <first section> to <last>` (travel: one object goes down with you;
+world: one scroll-led picture or film the sections sit on; grow: one picture grows from a card into the next scene and
+shrinks back into the next section's cards), and each section says `from <section>: <what carries>`. Led by the
+scroll, never played once. Not counted as a decoration. check-concept (Journey). (1) and (2) are choices from the
 menu of 3ai, judged only when the page marks them.
 (1) One of the business's own pictures or objects, marked `data-cross`, sits across the line between two home
 sections, 48 px into each. (2) One object of the business's own, marked `data-travel` and planned on a
