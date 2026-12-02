@@ -1,0 +1,90 @@
+// A clean video of a page or site idea, to send to the owner: full quality, no cursor, no test moves.
+//
+//   node scripts/record-owner-video.mjs <url> [--out name] [--laptop|--phone|--both] [--type "<selector>=<text>"]
+//        [--scroll "<selector>"] [--scroll-ms 7000] [--wait 5000] [--hold 2500]
+//
+// What it does, in order: opens the page and lets its opening play (--wait ms); if --type is given, clears that field
+// and types the text one letter at a time; then scrolls slowly and evenly (eased, --scroll-ms) to the end of the
+// --scroll element, or to the end of the page; holds (--hold ms) and fades out. --both (the default) makes
+// <name>-laptop.mp4 (1440x900) and <name>-phone.mp4 (390x844 at 2x, a touch phone, upright), because most owners
+// watch on a phone and the page lays itself out differently there.
+//
+// Why not Playwright's own video: it is low quality and runs at about 25 frames a second. This takes Chrome's own
+// repaints (screencast) with their real times and joins them at 30 a second, so motion plays at true speed.
+// The graphics card is switched on: without it a canvas page measured 9 frames a second and looked broken when it
+// was not (Spelled Out, Boxed Israel, 2 Dec 2026). Headless only; a visible window cannot start from Claude's shell.
+// A live-site visit adds " mir-check" to the browser name, so it is not counted as a visitor.
+import { createRequire } from 'module';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import { execFileSync } from 'child_process';
+import { fileURLToPath } from 'url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const { chromium, devices } = createRequire(path.join(root, 'package.json'))('playwright');
+
+const argv = process.argv.slice(2);
+const url = argv.find(a => /^https?:|^file:/.test(a));
+const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
+const flag = k => argv.includes('--' + k);
+if (!url) { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(0, 9).join('\n')); process.exit(1); }
+const name = opt('out', 'owner-video').replace(/\.mp4$/, '');
+const kinds = flag('laptop') ? ['laptop'] : flag('phone') ? ['phone'] : ['laptop', 'phone'];
+const WAIT = +opt('wait', 5000), HOLD = +opt('hold', 2500), SCROLL_MS = +opt('scroll-ms', 7000);
+const typeArg = opt('type', null), scrollSel = opt('scroll', null);
+
+const browser = await chromium.launch({ headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
+for (const kind of kinds) {
+  const phone = kind === 'phone';
+  const base = phone ? { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 } : { viewport: { width: 1440, height: 900 } };
+  const ua = (base.userAgent || (await browser.newPage().then(async p => { const u = await p.evaluate(() => navigator.userAgent); await p.close(); return u; }))) + ' mir-check';
+  const context = await browser.newContext({ ...base, userAgent: ua });
+  const pg = await context.newPage();
+  const cdp = await context.newCDPSession(pg);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'owner-video-'));
+  const times = [];
+  cdp.on('Page.screencastFrame', async f => {
+    fs.writeFileSync(path.join(dir, String(times.length).padStart(5, '0') + '.jpg'), Buffer.from(f.data, 'base64'));
+    times.push(f.metadata.timestamp);
+    try { await cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }); } catch {}
+  });
+  const W = base.viewport.width * (base.deviceScaleFactor || 1), H = base.viewport.height * (base.deviceScaleFactor || 1);
+  await pg.goto('about:blank');
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: W, maxHeight: H });
+  await pg.goto(url, { waitUntil: 'load' });
+  const firstPageFrame = times.length;               // frames before this are the blank tab
+  await pg.waitForTimeout(WAIT);
+  if (typeArg) {
+    const [sel, ...rest] = typeArg.split('='), text = rest.join('=');
+    await pg.click(sel); await pg.waitForTimeout(500);
+    await pg.fill(sel, ''); await pg.dispatchEvent(sel, 'input'); await pg.waitForTimeout(900);
+    for (const c of text) { await pg.keyboard.type(c); await pg.waitForTimeout(500); }
+    await pg.waitForTimeout(2600);
+    await pg.evaluate(() => document.activeElement && document.activeElement.blur());
+  }
+  await pg.evaluate(([sel, D]) => new Promise(done => {
+    const el = sel && document.querySelector(sel);
+    const end = el ? el.getBoundingClientRect().top + scrollY + el.offsetHeight - innerHeight : document.documentElement.scrollHeight - innerHeight;
+    const from = scrollY, t0 = performance.now();
+    (function f() {
+      const u = Math.min(1, (performance.now() - t0) / D), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      scrollTo(0, from + (end - from) * e); u < 1 ? requestAnimationFrame(f) : done();
+    })();
+  }), [scrollSel, SCROLL_MS]);
+  await pg.waitForTimeout(HOLD);
+  await cdp.send('Page.stopScreencast');
+  await context.close();
+
+  const ts = times.slice(firstPageFrame), list = [];
+  ts.forEach((t, i) => { list.push(`file '${path.join(dir, String(i + firstPageFrame).padStart(5, '0') + '.jpg').replace(/\\/g, '/')}'`, `duration ${((ts[i + 1] ?? t + .04) - t).toFixed(4)}`); });
+  fs.writeFileSync(path.join(dir, 'list.txt'), list.join('\n'));
+  const len = ts.at(-1) - ts[0], out = path.resolve(`${name}-${kind}.mp4`);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'),
+    '-vf', `fps=30,scale=trunc(iw/2)*2:trunc(ih/2)*2,fade=t=out:st=${Math.max(0, len - .8).toFixed(2)}:d=0.8,format=yuv420p`,
+    '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-movflags', '+faststart', '-an', out]);
+  fs.rmSync(dir, { recursive: true, force: true });
+  const gaps = ts.slice(1).map((t, i) => t - ts[i]);
+  console.log(`${kind}: ${out}  ${len.toFixed(1)} s, ${ts.length} repaints (${Math.round(ts.length / len)} a second while recording; a still page sends none), longest gap ${Math.round(Math.max(...gaps) * 1000)} ms`);
+}
+await browser.close();
