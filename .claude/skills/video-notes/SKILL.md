@@ -88,6 +88,11 @@ rate, heading sizes, what pins) before turning a pattern into a rule: on 27 Nov 
 (our headings too small) was wrong once measured. Put our own work through the same tools beside them, so the
 comparison is like for like.
 
+**An award is read from the award's own page, never from a list or a video.** Before calling a site a winner, open
+its page on the award's site and copy the status and score as written (2 Dec 2026: two of the "Sites of the Day" in
+`docs/inspo/awwwards-2026-11-27` were an Honorable Mention and a Nominee, found only when their jury scores were
+looked up).
+
 **Mark every claim** as measured, frame-verified (name the sheet and time) or narration only.
 
 **Keep it:** frames worth keeping go to `docs/inspo/<topic-date>/` under descriptive names, with a README of the

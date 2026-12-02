@@ -10,6 +10,12 @@ captured at 1440x900 (0.8, 2.5 and 5 s after load, then a frame every ~0.8 scree
 (five phone screens), and its code was read for what it is built with. Three of our own live sites were captured the
 same way for comparison (`sheets/ours-*`).
 
+**Correction, 2 Dec 2026.** Not every site here is a Site of the Day. Nine were checked on their own Awwwards pages:
+Odyssée, ESR Bespoke, Two26 Studio, Pragen Hatlen, Sweet Tape, Forge Automotive and Spyker Cars are (jury scores 7.24
+to 7.39 out of 10; three of them are in `docs/judge-juries.json`); The Vineyard Hotel is an Honorable Mention and
+MyFrida a Nominee, with no jury score. The other 28 have not been checked. What repeats below still holds as "sites
+Awwwards lists", not as "what wins".
+
 - `sheets/<site>-desktop.webp`, `sheets/<site>-phone.webp`: contact sheets, read left to right.
 - `sites.md`: per site, the opening, every section in order, type and colour, effects, menu and footer, phone,
   the one memorable idea and how a local business could borrow it (four readers, ten sites each).

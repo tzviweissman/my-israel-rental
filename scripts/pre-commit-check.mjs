@@ -58,6 +58,16 @@ if (merging && git('rev-parse', '-q', '--verify', `${merging}^{commit}`).status 
   }
   if (missing.length) { console.error(`Commit refused:\n${missing.join('\n')}`); process.exit(1); }
 }
+// a staged script holds no control character (2 Dec 2026: three scripted text replaces in one day turned "\b" into a
+// backspace and "\n" into a line break inside judges.mjs and check-feel.mjs; one still parsed, and only matched nothing)
+{
+  const odd = [];
+  for (const f of staged.filter((x) => /\.(mjs|js|jsx|py)$/.test(x))) {
+    const at = git('show', `:${f}`).stdout.split('\n').findIndex((l) => /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(l));
+    if (at >= 0) odd.push(`${f} line ${at + 1}`);
+  }
+  if (odd.length) { console.error(`Commit refused: a control character (a "\\b" or "\\n" a scripted edit turned into the real thing) in ${odd.join(', ')}. Fix the line with the Edit tool, then git add it again.`); process.exit(1); }
+}
 const builds = new Set(), live = new Set();
 for (const f of staged) {
   let m = f.match(/^scrollcraft\/builds\/([^/]+)\/(.+)$/);
