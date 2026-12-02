@@ -705,3 +705,9 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - [Low] Sign-up password boxes 42px (`CreateGig.jsx:1788,1794`). First seen 2 Dec 2026 (2026-12-02-ui-audit.md). Fixed bb327ecc (audit ead0597d).
 - [Low] Sign-up photo note said "on this phone" on laptops and implied photos survive a reload (`wizard.photosKept`). First seen 2 Dec 2026 (2026-12-02-ui-audit.md). Fixed 7922fa71 (audit 319900bf).
 - Still open, 2 Dec: Clean Plus phone contrast; "Edit your page" twice; Pause orders summary sign; test-i18n-parity's same 3 checks.
+
+## Code review of 2 Dec 2026 (claude/exciting-bell-h4twan)
+- [Low] Discount codes: "once per customer" and "first-time customers only" codes are not enforced when the phone is typed without a country code (a US number without +1), because those checks use the normalised phone and it is now empty; before 2 Dec such an order was refused outright (`orders.py:2889` keeps the order since ca5922b7; `discounts.py:216-219`). First seen 2 Dec 2026 (2026-12-02-site-audit.md). Open, touches discounts so not fixed by an audit.
+- [Low] Designed order pages: an Israeli landline typed as "+972 2 555 1234" has its +972 moved into the country box, then the send is stopped with "Add your country code" and cannot be passed without retyping it with a 0 (`mir-order.js` fullPhone sends the field bare when the box is Israel). First seen 2 Dec 2026 (2026-12-02-site-audit.md). Open.
+- [Low] Docs drift: CLAUDE.md says `remove-worktree --stale --yes` runs only after Tzvi has seen the list (preview servers, other sessions), but `disk-check.ps1` now runs it daily with `--idle 3` (e6d0d01a). First seen 2 Dec 2026. Needs Tzvi to say which stands.
+- Still open, 2 Dec: 30 Nov High (old "choose up to N" choice prices now added; `choice_line` untouched); `choice_line` English refusals; 29 Nov deal code and reminder year; 1 Dec "~gone~" logo; test-i18n-parity's same 3 checks.
