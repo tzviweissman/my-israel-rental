@@ -392,7 +392,7 @@ const CreateGig = () => {
   const keptFiles = useRef(new Map());
   const sendPhotos = async (files) => {
     if (token) return uploadFilesFast(files, API, token, () => {});
-    if (!keptFiles.current.size) toast(t('wizard.photosKept', 'Your photos stay on this phone until you publish.'));
+    if (!keptFiles.current.size) toast(t('wizard.photosKept', 'Your photos wait on this device until you publish, so keep this page open.'));
     return files.map((f) => {
       const url = URL.createObjectURL(f);
       keptFiles.current.set(url, f);
