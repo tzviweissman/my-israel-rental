@@ -1,0 +1,287 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- MyIsraelRental moving ad, "the sign-up rush" (docs/ads/blueprints/myisraelrental-signup-moving.md; plan by Fable 5.2,
+     brief from Tzvi 1 Dec 2026). 15 s, a story in scenes (M11): our real sign-up box takes American Crust, then six made-up
+     businesses faster and faster; the AI design agent builds American Crust's real page block by block and its film plays;
+     then an award-winning site for each kind of business typed, one jump each, each on its own colour; then all of them
+     fan out under "Make your ideas a REALITY." The award sites are other companies' work, shown as the standard ("Get a
+     website like these."), never as ours. Started from the kit (A10.9); all code and captures, nothing generated.
+     Record: RECORD_LEN=15 node scripts/record-moving-ad.mjs docs/ads/gen/myisraelrental-signup-moving myisraelrental-signup-moving
+     Check:  backend/.venv/Scripts/python scripts/check-moving-ad.py docs/ads/myisraelrental-signup-moving.mp4 -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@1,600&family=Manrope:wght@400;500;700;800&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;background:#111}
+#ad{position:relative;width:1080px;height:1920px;overflow:hidden;background:#167AB8;font-family:Manrope,sans-serif;color:#fff}
+.l{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#word{position:absolute;left:0;right:0;top:330px;height:190px;display:flex;align-items:center;justify-content:center;
+  font:170px/1 Anton,sans-serif;white-space:nowrap;z-index:5}
+#h1{position:absolute;left:0;right:0;top:246px;text-align:center;font:italic 600 84px/1 'Playfair Display',serif;opacity:0;z-index:5}
+#h2{position:absolute;left:0;right:0;top:340px;text-align:center;font:250px/1 Anton,sans-serif;letter-spacing:4px;opacity:0;z-index:5}
+#h3{position:absolute;left:0;right:0;top:1362px;text-align:center;font:italic 600 46px/1 'Playfair Display',serif;opacity:0;z-index:5}
+/* the phone screen as a card: 1080x1920 inside, drawn at 0.7 */
+#phone{position:absolute;left:0;top:0;width:1080px;height:1920px;border-radius:60px;overflow:hidden;background:#F7F7F4;
+  transform-origin:50% 50%;box-shadow:0 60px 120px #0006,0 0 0 10px #ffffff22;z-index:3}
+#phone > *{position:absolute}
+#form{left:0;top:0;width:1080px;height:1920px}
+#typed{left:127px;top:1424px;font:400 44.3px/44px Manrope,sans-serif;color:#111827;white-space:nowrap}
+#caret{left:127px;top:1420px;width:3px;height:52px;background:#111827}
+#xbtn{left:880px;top:1400px;width:100px;height:92px}
+.chip{left:92px;height:98px;padding:0 34px 0 22px;border-radius:49px;background:#fff;display:flex;align-items:center;gap:18px;
+  box-shadow:0 14px 34px #0f2a4a33,0 0 0 2px #e6e8eb;font:800 44px/1 Manrope,sans-serif;color:#111827;white-space:nowrap}
+.chip i{width:58px;height:58px;border-radius:50%;background:#1F8A50;display:grid;place-items:center;color:#fff;font:800 36px/1 Manrope;font-style:normal}
+.chip b{font-weight:500;color:#2E7D4F;font-size:40px}
+/* American Crust's page, built block by block */
+#acbg{left:0;top:0;width:1080px;height:1920px;background:#141414}
+.blk{left:0;width:1080px;background-image:url(ac.png);background-size:1080px 1920px}
+.sk{left:0;width:1080px;overflow:hidden}
+.sk div{position:absolute;border-radius:22px;background:linear-gradient(90deg,#2a2a2a 0,#3d3d3d 50%,#2a2a2a 100%);background-size:200% 100%}
+#film{left:0;top:188px;width:1080px;height:817px;object-fit:cover;object-position:50% 50%}
+/* the AI design agent at work */
+#agent{position:absolute;left:96px;top:1230px;width:888px;padding:34px 40px 38px;box-sizing:border-box;border-radius:36px;
+  background:#0F172Aee;box-shadow:0 30px 80px #0008,0 0 0 2px #ffffff1a;z-index:6;opacity:0}
+#agent .t{display:flex;align-items:center;gap:16px;font:800 40px/1 Manrope}
+#agent .dot{width:22px;height:22px;border-radius:50%;background:#7CC4F0;box-shadow:0 0 24px #7CC4F0}
+#agent .s{margin-top:20px;font:500 34px/1.2 Manrope;color:#CBD5E1;white-space:nowrap}
+#agent .bar{margin-top:26px;height:16px;border-radius:8px;background:#ffffff1f;overflow:hidden}
+#agent .fill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#167AB8,#7CC4F0,#B9A2FF,#7CC4F0,#167AB8);background-size:300% 100%}
+#agent .pc{position:absolute;right:40px;top:38px;font:800 36px/1 Manrope;color:#7CC4F0}
+/* award sites, laptop shape */
+.site{position:absolute;left:0;top:0;width:1000px;height:625px;border-radius:28px;overflow:hidden;transform-origin:50% 50%;
+  box-shadow:0 50px 100px #0007,0 0 0 6px #ffffff26;z-index:3;opacity:0}
+.site img{width:100%;height:100%;display:block}
+#logo{position:absolute;left:48px;top:1462px;width:132px;height:132px;border-radius:28px;background:#0F2A4A;object-fit:contain;padding:18px;box-sizing:border-box;z-index:7}
+#foot{position:absolute;left:208px;top:1458px;width:620px;z-index:7}
+#foot .n{font-weight:800;font-size:42px}
+#foot .s{font-weight:700;font-size:34px;margin-top:12px}
+#foot .u{font-weight:700;font-size:32px;margin-top:12px;opacity:.92}
+#qr{position:absolute;left:868px;top:1452px;width:164px;height:164px;background:#fff;border-radius:14px;padding:8px;box-sizing:border-box;z-index:7}
+#qr img{width:100%;height:100%}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="mbA" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur id="mbAg" stdDeviation="0 0"/></filter>
+  <filter id="mbB" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur id="mbBg" stdDeviation="0 0"/></filter>
+</defs></svg>
+<div id="ad">
+  <div id="bgA" class="l"></div><div id="bgB" class="l"></div>
+  <div id="word">SIGN UP.</div>
+  <div id="h1">Make your ideas a</div>
+  <div id="h2">REALITY.</div>
+  <div id="h3">Get a website like these.</div>
+  <div id="phone">
+    <img id="form" src="form.png" alt="">
+    <div id="scrim" style="left:0;top:640px;width:1080px;height:500px;background:#F7F7F4;opacity:0"></div><div id="typed"></div><div id="caret"></div><img id="xbtn" src="x.png" alt="">
+    <div id="acbg"></div>
+    <img id="film" src="clip/0001.jpg" alt="">
+  </div>
+  <div id="spot" style="position:absolute;left:20px;top:756px;width:1200px;height:288px;border-radius:30px;z-index:4;pointer-events:none"></div>
+  <div id="hook" style="position:absolute;left:0;right:0;top:330px;text-align:center;font:150px/0.95 Anton,sans-serif;color:#fff;z-index:5">WHAT'S YOUR<br><span style="color:#7CC4F0">BUSINESS?</span></div>
+  <div id="flash" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0;z-index:8;pointer-events:none"></div>
+  <div id="agent"><div class="t"><span class="dot"></span>AI design agent</div><div class="s"></div>
+    <div class="bar"><div class="fill"></div></div><div class="pc"></div></div>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+window.AD = {"name":"MyIsraelRental","lines":["Add your business, free"],"link":"myisraelrental.com","logo":"logo-mark.png","logoText":false};  // the mark is buildings, no letters
+K.foot();
+const $ = (id) => document.getElementById(id);
+const BLUE = '#167AB8';
+const PH = $('phone');
+// ---- the names, and when each is typed (s: start, e: last letter, f: flies to its chip) -------------------------------
+const NAMES = ['American Crust', 'Bright Smile Dental', 'Alpine Spa Hotel', 'Golden Tomato Foods', 'Two Brothers Movers'];
+const TYPE = [];
+// each name is typed faster than the last, and every one is finished and held whole in the box before it is sent
+{ let s = -0.18; const dur = [1.3, 0.6, 0.42, 0.3, 0.22], hold = [0.35, 0.2, 0.16, 0.14, 0.12];
+  NAMES.forEach((n, i) => { TYPE.push({ n, s, e: s + dur[i], f: s + dur[i] + hold[i] }); s = TYPE[i].f + 0.03; }); }
+const ZOOM_OUT = TYPE[0].f;                   // the first name is sent: the camera crash-zooms out of the box
+const T_BUILD = TYPE[TYPE.length - 1].f + 0.12;                   // about 3.9 s: the AI design agent starts
+const T_READY = T_BUILD + 1.3;                       // American Crust's page is whole and its film plays
+const T_SITES = T_READY + 1.6;                      // the first award site whips in
+const SITE_LEN = 1.2;   // long enough to see each site (Tzvi 1 Dec 2026: 'moves through them too quickly')
+const SITES = [   // each plays 2.4 s of the live site's own best moment, recorded 1 Dec 2026, at double speed
+  { k: 'dental', word: 'DENTIST.', bg: '#E9E7E3', ink: '#111827', clip: 30 },   // aventuradentalarts.com: patients' faces play in the hero
+  { k: 'hotel', word: 'SPA HOTEL.', bg: '#5B1A2A', ink: '#fff', clip: 30 },     // schlosshotel-kitzbuehel.com: the snowy hotel gives way to its spa
+  { k: 'food', word: 'FOOD BRAND.', bg: '#00C46A', ink: '#111827', clip: 30 },  // lajoya-foods.com: the cans burst out round the name
+  { k: 'movers', word: 'MOVERS.', bg: '#0B0B12', ink: '#fff', clip: 30 },       // unitedcarriers.com: the globe turns, every route lit
+];
+const LAST = SITES.length - 1;
+const T_FAN = T_SITES + SITES.length * SITE_LEN;     // about 9.6 s: everything fans out, the headline lands
+const T_HOLD = T_FAN + 0.6;
+// a fixed, uneven rhythm of keys, so typing reads as a person's
+const jit = (i) => 0.72 + 0.56 * ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
+const shown = (ty, t) => {
+  if (t < ty.s) return '';
+  const n = ty.n.length, w = [...ty.n].map((c, i) => jit(i) * (c === ' ' ? 1.6 : 1)), tot = w.reduce((a, b) => a + b, 0);
+  let acc = 0, k = 0; const x = K.cl((t - ty.s) / (ty.e - ty.s)) * tot;
+  while (k < n && acc + w[k] <= x + 1e-9) acc += w[k++];
+  return ty.n.slice(0, k);
+};
+// ---- chips: one per name sent, piled above the box --------------------------------------------------------------------
+const chips = NAMES.map((n) => {
+  const el = document.createElement('div'); el.className = 'chip';
+  el.innerHTML = `<i>&#10003;</i><span></span><b>signed up</b>`; el.querySelector('span').textContent = n;
+  PH.insertBefore(el, $('acbg')); return el;
+});
+// ---- American Crust's page in blocks (rows of ac.png): each shows first as a shimmering grey shape, then for real ----
+const BLOCKS = [[0, 188], [188, 1005], [1040, 1180], [1200, 1420], [1470, 1660], [1700, 1880]];
+const SHAPES = [[[40, 50, 90, 90], [150, 70, 300, 50], [870, 50, 170, 90]], [[0, 0, 1080, 817]], [[40, 30, 860, 100]],
+  [[40, 20, 1000, 40], [40, 85, 960, 40], [40, 150, 700, 40]], [[40, 30, 440, 130]], [[40, 20, 900, 36], [40, 90, 500, 36]]];
+const blk = BLOCKS.map(([a, b], i) => {
+  const real = document.createElement('div'); real.className = 'blk';
+  Object.assign(real.style, { top: a + 'px', height: (b - a) + 'px', backgroundPosition: `0 ${-a}px` });
+  const sk = document.createElement('div'); sk.className = 'sk'; Object.assign(sk.style, { top: a + 'px', height: (b - a) + 'px' });
+  SHAPES[i].forEach(([x, y, w, h]) => { const d = document.createElement('div');
+    Object.assign(d.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); sk.appendChild(d); });
+  PH.appendChild(real); PH.appendChild(sk);
+  return { real, sk };
+});
+PH.appendChild($('film'));
+const STATUS = ['Reading American Crust', 'Choosing colours and fonts', 'Laying out the page', 'Adding the photos and film'];
+// ---- the award sites --------------------------------------------------------------------------------------------------
+SITES.forEach((s) => { const el = document.createElement('div'); el.className = 'site';
+  el.innerHTML = `<img src="sites/${s.clip ? s.k + '/01' : s.k}.jpg" alt="">`; $('ad').appendChild(el); s.el = el; });
+// where everything sits on the last frame
+// the top two pass behind REALITY.'s letters, American Crust's card stands in front of its feet (type and photo interlock)
+const FAN = [[215, 690, -7], [865, 690, 7], [205, 1130, 5], [875, 1130, -5]];
+// ---- helpers ----------------------------------------------------------------------------------------------------------
+let wordNow = null;
+const word = (txt, ink, k, op = 1) => {
+  const w = $('word');
+  if (txt !== wordNow) { w.textContent = txt; w.style.fontSize = '170px'; const s = Math.min(1, 980 / w.scrollWidth);
+    w.style.fontSize = Math.floor(170 * s) + 'px'; wordNow = txt; }
+  Object.assign(w.style, { color: ink, opacity: op, transform: `scale(${1.3 - 0.3 * K.outBack(K.cl(k))})` });
+};
+const place = (el, cx, cy, w, h, s, r, blurId, blur) => {
+  el.style.transform = `translate(${cx - w / 2}px, ${cy - h / 2}px) rotate(${r}deg) scale(${s})`;
+  if (blurId) { $(blurId + 'g').setAttribute('stdDeviation', `${blur.toFixed(1)} 0`); el.style.filter = blur > 0.5 ? `url(#${blurId})` : 'none'; }
+};
+const flood = (from, to, k, cx = 540, cy = 1000) => {
+  $('bgA').style.background = from; $('bgB').style.background = to;
+  $('bgB').style.clipPath = `circle(${K.outCubic(K.cl(k)) * 2300}px at ${cx}px ${cy}px)`;
+};
+// ---- the frame at time t ----------------------------------------------------------------------------------------------
+window.render = async (t) => {
+  // ground and the beat's word
+  if (t < T_READY) flood(BLUE, BLUE, 1);
+  else if (t < T_SITES) flood(BLUE, '#FDB225', K.at(t, T_READY, 0.5));
+  else if (t < T_FAN) {
+    const i = Math.min(SITES.length - 1, Math.floor((t - T_SITES) / SITE_LEN)), k = K.at(t, T_SITES + i * SITE_LEN, 0.18);
+    $('bgA').style.background = i ? SITES[i - 1].bg : '#FDB225'; $('bgB').style.background = SITES[i].bg;
+    $('bgB').style.clipPath = `inset(0 0 0 ${(1 - K.outCubic(k)) * 100}%)`;    // the colour comes in with the site, from the right
+  } else flood(SITES[LAST].bg, BLUE, K.at(t, T_FAN, 0.5));
+  if (t < ZOOM_OUT + 0.2) word('SIGN UP.', '#fff', 0, 0);
+  else if (t < T_BUILD) word('SIGN UP.', '#fff', K.at(t, ZOOM_OUT + 0.2, 0.2));
+  else if (t < T_READY) word('BUILDING.', '#fff', K.at(t, T_BUILD, 0.22));
+  else if (t < T_SITES + 0.13) word('READY.', '#111827', K.at(t, T_READY, 0.22));
+  else if (t < T_FAN) { const i = Math.min(LAST, Math.floor((t - T_SITES - 0.13) / SITE_LEN));   // lands with its card
+    word(SITES[i].word, SITES[i].ink, K.at(t, T_SITES + i * SITE_LEN + 0.13, 0.16)); }
+  else word(SITES[LAST].word, '#fff', 1, 1 - K.at(t, T_FAN, 0.2));
+
+  // the box: whose name is being typed, the caret, the clear button
+  const cur = TYPE.find((ty) => t < ty.f) || null;
+  const txt = cur ? shown(cur, t) : '';
+  $('typed').textContent = txt;
+  const tw = $('typed').getBoundingClientRect().width / 0.7 / (PH._s || 1);
+  $('caret').style.left = (127 + ($('typed').offsetWidth) + 2) + 'px';
+  const typing = cur && t >= cur.s && t <= cur.e + 0.05;
+  $('caret').style.opacity = t >= T_BUILD ? 0 : (typing || Math.floor(t * 2.6) % 2 === 0 ? 1 : 0);
+  $('xbtn').style.opacity = txt ? 1 : 0;
+  // a clean patch over the email card once names start piling there, so each chip reads on a plain ground
+  $('scrim').style.opacity = K.at(t, TYPE[0].e, 0.2) * (1 - K.at(t, T_BUILD, 0.25));
+  // each sent name lifts out of the box as a chip and lands on the pile; older chips are pushed up and fade
+  TYPE.forEach((ty, i) => {
+    const el = chips[i], k = K.at(t, ty.f, 0.2);       // leaves the box once the name is whole and held
+    if (t < ty.f || t >= T_READY) { el.style.opacity = 0; return; }
+    const sent = TYPE.filter((x) => t >= x.f).length - 1;     // how many sent after this one
+    const depth = sent - i, slotY = 1150 - 120 * (depth + 1);  // four show, newest lowest
+    const y = 1400 + (slotY - 1400) * K.outBack(k);
+    const fadeOut = t >= T_BUILD ? 1 - K.at(t, T_BUILD, 0.25) : 1;
+    el.style.top = y + 'px';
+    el.style.opacity = Math.min(1, k * 3) * (depth > 3 ? 0 : 1) * fadeOut;
+    el.style.transform = `scale(${0.85 + 0.15 * K.outBack(k)}) rotate(${(i % 2 ? 1 : -1) * 1.5 * (1 - k)}deg)`;
+  });
+
+  // the AI design agent: the form gives way to American Crust's page, block by block
+  const bk = K.at(t, T_BUILD, T_READY - T_BUILD);                        // 0 to 1 over the build
+  $('acbg').style.opacity = K.at(t, T_BUILD, 0.2);
+  blk.forEach((b, i) => {
+    const appear = K.at(t, T_BUILD + 0.08 + i * 0.07, 0.15);            // the grey shape drops in, top down
+    const real = K.at(t, T_BUILD + 0.55 + i * 0.13, 0.2);                // then the real block replaces it
+    b.sk.style.opacity = appear * (1 - real);
+    b.sk.style.transform = `translateY(${(1 - K.outCubic(appear)) * 40}px)`;
+    b.sk.querySelectorAll('div').forEach((d) => { d.style.backgroundPosition = `${200 - ((t * 1.6 + i * 0.2) % 1) * 300}% 0`; });
+    b.real.style.opacity = real;
+    if (i === 1) $('film').style.opacity = real;
+  });
+  await K.clip($('film'), t, { from: T_READY, fps: 60 / 1.6, frames: 60 });  // the film plays its bake to the brag, sped up
+  const ag = $('agent');
+  ag.style.opacity = K.at(t, T_BUILD + 0.05, 0.2) * (1 - K.at(t, T_READY - 0.1, 0.2));
+  ag.style.transform = `translateY(${(1 - K.outCubic(K.at(t, T_BUILD + 0.05, 0.25))) * 60 + K.at(t, T_READY - 0.1, 0.2) * 60}px)`;
+  ag.querySelector('.s').textContent = `Working on your site · ${STATUS[Math.min(3, Math.floor(bk * 4))]}`;
+  const pc = Math.round(K.inOut(bk) * 100);
+  ag.querySelector('.fill').style.width = pc + '%';
+  ag.querySelector('.fill').style.backgroundPosition = `${-t * 160}% 0`;
+  ag.querySelector('.pc').textContent = pc + '%';
+  ag.querySelector('.dot').style.opacity = 0.45 + 0.55 * Math.abs(Math.sin(t * 7));
+
+  // the phone card: still while typing, a breath while it builds, a push in when ready, whipped off left by the first site
+  let px = 540, py = 1232, ps = 0.7, pr = 0, pb = 0;
+  // frame one is a close-up: the box fills the screen and the name is typed in huge letters, the camera creeping in;
+  // on Enter it whips back to the whole sign-up page with a blur, and the name flies out as the first chip
+  { const Z = 2.75 - 0.25 * K.cl(t / ZOOM_OUT), k = K.outBack(K.at(t, ZOOM_OUT, 0.34)), blur = Math.sin(Math.PI * K.at(t, ZOOM_OUT, 0.34));
+    const cx0 = 80 - (127 - 540) * Z, cy0 = 900 - (1446 - 960) * Z;
+    if (t < ZOOM_OUT + 0.34) { ps = Z + (0.7 - Z) * k; px = cx0 + (540 - cx0) * k; py = cy0 + (1232 - cy0) * k; pb = blur * 26; } }
+  if (t >= T_BUILD && t < T_SITES) { const k = K.at(t, T_READY, 0.5); ps = 0.7 + 0.012 * K.outBack(k); }
+  if (t >= T_SITES) { const k = K.at(t, T_SITES, 0.18); px = 540 - 1150 * K.inOut(k); pb = Math.sin(Math.PI * k) * 60; ps = 0.712; }
+  if (t >= T_FAN) { const k = K.outBack(K.at(t, T_FAN + 0.12, 0.42)); px = -620 + (540 + 620) * k; py = 870; ps = 0.712 + (0.3 - 0.712) * Math.min(1, k);
+    pb = Math.sin(Math.PI * K.at(t, T_FAN + 0.12, 0.42)) * 50; }
+  const drift = K.at(t, T_FAN + 0.5, 0.5);   // on the end frame the sites float gently while the words and QR hold (M8)
+  py += Math.sin(t * 1.2) * 6 * drift;
+  place(PH, px, py, 1080, 1920, ps, pr, 'mbA', pb);
+  // the opening is lit like a stage: all dark but the box, which glows; on Enter the light bursts and the hook flies off
+  { const off = K.at(t, ZOOM_OUT, 0.1), pulse = 0.5 + 0.5 * Math.sin(t * 6);
+    $('spot').style.boxShadow = `0 0 0 3000px rgba(6,12,26,${0.9 * (1 - off)}), 0 0 ${50 + 30 * pulse}px ${10 + 8 * pulse}px rgba(124,196,240,${0.9 * (1 - off)})`;
+    $('spot').style.transform = `scale(${1 + 0.02 * K.cl(t / ZOOM_OUT)})`;
+    const hk = $('hook'); hk.style.opacity = 1 - off; hk.style.transform = `translateY(${-160 * K.outCubic(off)}px) scale(${1 + 0.3 * off})`;
+    $('flash').style.opacity = 0.75 * Math.sin(Math.PI * K.at(t, ZOOM_OUT, 0.18)); }
+  PH.style.borderRadius = (60 / Math.max(1, ps / 0.7)) + 'px';
+  PH.style.opacity = t >= T_SITES + 0.18 && t < T_FAN + 0.1 ? 0 : 1;
+
+  // the award sites: each whips in from the right as the last whips out to the left, with a small overshoot
+  for (const [i, s] of SITES.entries()) {
+    const t0 = T_SITES + i * SITE_LEN;
+    let x = 1700, y = 952, sc = 1, r = 0, b = 0, op = 0;
+    if (t >= t0 && t < T_FAN) {
+      const kin = K.at(t, t0, 0.18), kout = i < LAST ? K.at(t, t0 + SITE_LEN, 0.18) : 0;
+      x = 1640 - 1100 * K.outBack(kin) - 1150 * K.inOut(kout);
+      sc = 1 + 0.06 * K.outCubic(K.at(t, t0 + 0.12, SITE_LEN));
+      r = (1 - kin) * 4 - kout * 4;
+      b = Math.sin(Math.PI * kin) * 70 + Math.sin(Math.PI * kout) * 70;
+      op = kout >= 1 ? 0 : 1;
+    }
+    if (t >= T_FAN) {   // back from wherever they went, into the fan; the last one is still on screen and settles into it
+      const k = K.at(t, T_FAN + i * 0.035, 0.45), e = K.outBack(k);
+      const [fx, fy, fr] = FAN[i], sx = i === LAST ? 540 : (i % 2 ? 1700 : -620), sy = i === LAST ? 952 : fy;
+      x = sx + (fx - sx) * e; y = sy + (fy - sy) * e; sc = (i === LAST ? 1.06 : 0.38) + (0.38 - (i === LAST ? 1.06 : 0.38)) * Math.min(1, e);
+      r = fr * e; b = i === LAST ? 0 : Math.sin(Math.PI * k) * 50; op = 1;
+      x += Math.sin(t * 1.3 + i) * 8 * drift; y += Math.cos(t * 1.1 + i * 2) * 7 * drift; r += Math.sin(t * 0.9 + i) * 0.8 * drift;
+    }
+    if (s.clip) { const n = t >= T_FAN ? 1 : 1 + Math.floor(K.at(t, t0 + 0.16, SITE_LEN - 0.12) * (s.clip - 1));
+      const src = `sites/${s.k}/${String(n).padStart(2, '0')}.jpg`, img = s.el.querySelector('img');
+      if (!img.src.endsWith(src)) { img.src = src; await img.decode().catch(() => {}); } }
+    s.el.style.opacity = op; s.el.style.zIndex = 3 + i;
+    place(s.el, x, y, 1000, 625, sc, r, i % 2 ? 'mbB' : 'mbA', b);
+  }
+  PH.style.zIndex = t >= T_FAN ? 20 : 3;
+
+  // the end: the headline, its small line, the foot and QR (whole by 9.9 s, so the QR holds over 3 s)
+  const hk = K.at(t, T_FAN + 0.1, 0.3);
+  $('h1').style.opacity = hk; $('h1').style.transform = `translateY(${(1 - K.outCubic(hk)) * -30}px)`;
+  $('h2').style.opacity = K.at(t, T_FAN + 0.18, 0.1);
+  $('h2').style.transform = `scale(${1.3 - 0.3 * K.outBack(K.at(t, T_FAN + 0.18, 0.3))})`;
+  $('h3').style.opacity = K.at(t, T_FAN + 0.35, 0.25);
+  K.footIn(t, T_FAN - 0.1);
+  $('logo').style.opacity = K.at(t, T_FAN - 0.1, 0.4);
+};
+window.LIVING = [0, 520, 1080, 1345];   // the floating fan; the headline's small line, foot and QR sit outside it
+window.TIMES = { T_BUILD, T_READY, T_SITES, T_FAN, T_HOLD };
+</script></body></html>

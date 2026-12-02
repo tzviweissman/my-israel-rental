@@ -4,7 +4,7 @@
 
 Why: check-ad-designs measures the ad maker's own videos, but a hand-made one (L.A. Cholent's, 16 Nov 2026) was
 timed by hand, and its first cut held still for 0.8 seconds against the 1.5 the rules ask. This reads every frame
-and fails a video that is not H.264 at 1080 wide, runs outside 5 to 10 seconds, opens on an empty ground, hardly
+and fails a video that is not H.264 at 1080 wide, runs outside 5 to 18 seconds, opens on an empty ground, hardly
 moves, holds still under 1.5 or over 3.5 seconds at the end, or whose QR code is not found, does not open a link, or is still
 for 3 seconds or less."""
 import subprocess
@@ -60,8 +60,8 @@ def check(path):
         bad.append(f"{codec} {w}x{h}, not H.264 1080 wide (A10.4)")
     fs, fps = frames(path)
     dur = len(fs) / fps
-    if not 5 <= dur <= 10:
-        bad.append(f"{dur:.1f} seconds, not about 6 (A10.4)")
+    if not 5 <= dur <= 18:
+        bad.append(f"{dur:.1f} seconds, not 5 to 18 (A10.4, M11)")
     first = fs[0].astype(np.int16)
     busy = (np.abs(first - first[0, 0]).sum(axis=2) > 30).mean()
     if busy < 0.04:

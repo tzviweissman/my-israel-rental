@@ -124,7 +124,7 @@ draws the words, the colour wipes, the drops of cut-outs, the logo and the QR.
 
 ## M11. Length
 
-6 to 10 seconds (8 is our default). A GIF has no length limit of its own; the limits are where it is shown: Google
+6 to 10 seconds (8 is our default). A story told in several scenes (a sign-up, then the result, then the end line) may run to 18 seconds, set with RECORD_LEN; each scene still needs time to be seen (Tzvi, 1 Dec 2026). A GIF has no length limit of its own; the limits are where it is shown: Google
 display animations stop at 30 seconds and 150 KB; Facebook, Instagram and WhatsApp turn GIFs into video, so send the
 MP4 where a video is taken and keep the GIF (540 wide) for chats.
 
