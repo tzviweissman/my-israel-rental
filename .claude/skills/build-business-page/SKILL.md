@@ -101,8 +101,8 @@ FEEDBACK.md first. Before he sees a part, the free scripts for that part have pa
 
 Prices are read with `get_cost` at the time, never from memory.
 
-0. **Set up and fetch (free).** A new worktree of origin/main (§0b.1a), then `node scripts/setup-worktree.mjs`
-   inside it. `scrollcraft/starter/fetch_business.py`: the real slug from the live record, every photo on one
+0. **Set up and fetch (free).** A new worktree of origin/main (§0b.1a), then `node scripts/setup-worktree.mjs
+   --site <slug>` inside it (keeps this site's pictures and videos; a copy leaves out other sites'). `scrollcraft/starter/fetch_business.py`: the real slug from the live record, every photo on one
    numbered sheet. Read everything they already told us; never re-ask it (§2, §0b.1). Read the last lines
    (`record_facts.py`): what the order form must send and what to ask first (§0b.1b). Create FEEDBACK.md with
    `- none yet` (§3aj.6). `node scripts/blueprint.mjs <build>`, then `--has film=yes|no <build>`. Answer yes when any idea could be a film. It is

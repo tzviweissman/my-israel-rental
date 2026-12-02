@@ -39,11 +39,29 @@ run(['read-tree', head], env);
 execFileSync('git', ['update-index', '--index-info'], { input: entries.map((e) => e.line).join('\n') + '\n', env: { ...process.env, ...env } });
 
 // Named files whose disk copy differs from the staged copy: the staged copy goes on disk while the checks run.
+// Each disk copy is first saved to a file, not only memory (2 Dec 2026: putting one back hit a locked file, the
+// script died, and another session's edits were gone until a twin copy was found). The file is deleted only
+// once the disk copy is back.
 const backups = [];
+const saved = path.join(run(['rev-parse', '--git-common-dir']), 'commit-staged-only-backup');
 for (const f of changed) {
   if (!run(['diff', '--name-only', '--', f])) continue;
-  backups.push([f, fs.readFileSync(f)]);
+  const buf = fs.readFileSync(f);
+  const keep = path.join(saved, f);
+  fs.mkdirSync(path.dirname(keep), { recursive: true });
+  fs.writeFileSync(keep, buf);
+  backups.push([f, buf, keep]);
   fs.writeFileSync(f, execFileSync('git', ['show', `:${f}`]));
+}
+// Put a disk copy back, retrying a few times (Windows: an editor or checker may hold the file for a moment).
+function putBack(f, buf, keep) {
+  for (let i = 0; i < 20; i += 1) {
+    try { fs.writeFileSync(f, buf); fs.rmSync(keep, { force: true }); return true; } catch {
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
+    }
+  }
+  console.error(`COULD NOT PUT BACK ${f}: its disk copy (other sessions' edits) is saved at ${keep}; copy it back by hand.`);
+  return false;
 }
 let ok = false;
 try {
@@ -52,7 +70,7 @@ try {
   execFileSync('git', ['commit', '-m', msg], { stdio: 'inherit', env: { ...process.env, ...env } });
   ok = true;
 } catch (e) { if (/HEAD moved/.test(e.message)) console.error(e.message); } finally {
-  for (const [f, buf] of backups) fs.writeFileSync(f, buf);
+  for (const [f, buf, keep] of backups) putBack(f, buf, keep);
   fs.rmSync(tmpIndex, { force: true });
 }
 if (!ok) { console.error('commit refused; files and index are as they were'); process.exit(1); }

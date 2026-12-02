@@ -11,59 +11,59 @@ Sections (line each starts on; read with that offset):
 - 378: 3c. From the design and persuasion study (Tzvi, 7 Oct 2026)
 - 496: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
 - 613: 0b. The build order, learned from the last builds (Tzvi, 15 Oct 2026)
-- 753: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
-- 810: 3g. From the six design videos (Tzvi, 14 Oct 2026)
-- 980: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after a video of a fruit-juice site, PULP)
-- 1292: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
-- 1328: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
-- 1443: 3k. A website, not a page (Tzvi, 19 Oct 2026)
-- 1522: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
-- 1554: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
-- 1581: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
-- 1630: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
-- 1667: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
-- 1741: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
-- 1766: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
-- 1803: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
-- 1920: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
-- 1943: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
-- 1994: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
-- 2048: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 2121: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 2203: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 2228: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 2268: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 2499: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
-- 2523: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
-- 2530: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
-- 2547: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2591: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
-- 2647: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2680: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2723: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2801: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 2867: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3332: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3361: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3427: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3461: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3509: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3562: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3574: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3605: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3667: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3716: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3754: 4. What is reported to the owner instead (content gaps)
-- 3763: 5. How to write
-- 3808: 5a. Lessons from the practice pages
-- 3839: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3897: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3911: 6. Playbooks for the most common businesses
-- 3915: 7. Choosing the three options (automatic page builder only)
-- 3919: 8. Photos, video and the tools
-- 4107: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4119: 9. The scroll sections: what the practice pages become
-- 4123: 10. Open decisions (need Tzvi)
+- 754: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
+- 811: 3g. From the six design videos (Tzvi, 14 Oct 2026)
+- 981: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after a video of a fruit-juice site, PULP)
+- 1293: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
+- 1329: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
+- 1444: 3k. A website, not a page (Tzvi, 19 Oct 2026)
+- 1523: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
+- 1555: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
+- 1582: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
+- 1631: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
+- 1668: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
+- 1742: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
+- 1767: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
+- 1804: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
+- 1921: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
+- 1944: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
+- 1995: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
+- 2049: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
+- 2122: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 2204: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 2229: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 2269: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 2500: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
+- 2524: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
+- 2531: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
+- 2548: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
+- 2592: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
+- 2648: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2681: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2724: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2802: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 2868: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3333: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3362: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3428: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3462: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3510: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3563: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3575: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3606: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3668: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3717: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3755: 4. What is reported to the owner instead (content gaps)
+- 3764: 5. How to write
+- 3809: 5a. Lessons from the practice pages
+- 3840: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3898: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3912: 6. Playbooks for the most common businesses
+- 3916: 7. Choosing the three options (automatic page builder only)
+- 3920: 8. Photos, video and the tools
+- 4108: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4120: 9. The scroll sections: what the practice pages become
+- 4124: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -643,7 +643,8 @@ clips only after his yes to the film as stills (3aa.35); one design board a buil
 1a. **Start in a fresh copy of the latest main** (Tzvi, 16 Nov 2026, from Clean Plus: the local main was 86
    commits behind and held other sessions' unfinished work, so publishing needed a clean copy made halfway
    through). Before fetching the record: `git fetch origin` and `git worktree add ../mir-<slug> -b site-<slug>
-   origin/main`, then `node scripts/setup-worktree.mjs` inside it (it links the packages and turns the checks on;
+   origin/main`, then `node scripts/setup-worktree.mjs --site <slug>` inside it (it links the packages, keeps this site's pictures
+   and videos while leaving out other sites', and turns the checks on;
    without them no commit or push check runs there), and build and publish only there. Other sessions' changes in the main checkout are never committed with a site, and the
    checks run against the rules as they are on main that day.
 1b. **The record says what the form must send and what to ask first** (Tzvi, 16 Nov 2026, from Clean Plus: the
