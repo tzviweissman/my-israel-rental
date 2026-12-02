@@ -11,3 +11,17 @@ const cases = { '9295676525': 'us', '+1 929 567 6525': 'ok', '0529295676': 'ok',
   '972529295676': 'ok', '0044 7911 123456': 'ok', '7911123456': 'us', '12345678': 'unclear', '19295676525': 'unclear', '': 'empty' };
 for (const [n, want] of Object.entries(cases)) assert.equal(k(n), want, `${n}: ${k(n)}, want ${want}`);
 console.log(`phoneKind: ${Object.keys(cases).length} numbers as expected`);
+
+// A site's order page that adds up a delivery fee AND has the code box must let a free-delivery code take the fee off
+// (Sarala, 2 Dec 2026: the message said free delivery and still charged ₪25). check-rules passes the site folder.
+const site = process.argv[2];
+if (site) {
+  const dir = fs.existsSync(site) ? site : `scrollcraft/builds/${site}`;
+  for (const f of fs.readdirSync(dir).filter((f) => /\.(html|js)$/.test(f))) {
+    const s = fs.readFileSync(`${dir}/${f}`, 'utf8');
+    if (/function fee\(/.test(s) && /mir-code|MirCode/.test(s) && !/MirCode\.freeDelivery/.test(s)) {
+      console.error(`${f}: fee() ignores a free-delivery code; add: if (window.MirCode && MirCode.freeDelivery && MirCode.freeDelivery()) return 0;`);
+      process.exitCode = 1;
+    }
+  }
+}

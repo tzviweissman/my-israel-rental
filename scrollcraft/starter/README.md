@@ -246,6 +246,10 @@ control for every `:root` value (colours, sizes, fonts; a Google font typed in i
    on their laptop. It is skipped for an order whose link is over 1,500 characters, too dense to scan. Phones never
    see it. Checked by LOOK: send a test order on a laptop and scan the code with a phone.
 
+## The phone and delivery on an order form (2 Dec 2026)
+
+Nothing to build: the server adds `public/pages/mir-order.js` to any page with a `type="tel"` box, and it puts a country dropdown (Israel first) in front of the phone, sends the full number, and refuses a number it cannot place. Keep the phone a plain `<input type="tel">`; never add a country box of the page's own, or there are two. A page that adds up its own delivery fee next to the code box (`mir-code`) starts `fee()` with `if (window.MirCode && MirCode.freeDelivery && MirCode.freeDelivery()) return 0;` so a free-delivery code takes the fee off; check-rules fails a page without it (`scripts/check-phone-kind.mjs`).
+
 ## Blender, the camera rough (moved from rulebook section 8)
 
 **Blender** (Tzvi, 23 Sep 2026), for three jobs:

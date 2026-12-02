@@ -29,6 +29,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { newerRules } from './rule-dates.mjs';
 import { contradicted } from './site-has.mjs';
 
@@ -159,6 +160,10 @@ if (newest.t > rulesTime + 2000) problems.push(`RULES.md is older than ${path.re
 
 // a rule left out as "not on this site (film: no)" while the files show one was skipped, not n/a (10 Nov 2026)
 for (const w of contradicted(dir, fs.readFileSync(rulesFile, 'utf8'))) problems.unshift(w);   // first, so it is never cut off the list
+
+// the order pages' phone check agrees with the server, and a free-delivery code takes the fee off (2 Dec 2026)
+const phone = spawnSync(process.execPath, [fileURLToPath(new URL('./check-phone-kind.mjs', import.meta.url)), dir], { encoding: 'utf8' });
+if (phone.status) problems.unshift('check-phone-kind: ' + (phone.stderr || phone.stdout).trim().split('\n')[0]);
 
 const name = path.basename(dir);
 console.log(`${name}: ${items.length} rules in the checklist`);
