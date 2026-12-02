@@ -43,27 +43,27 @@ Sections (line each starts on; read with that offset):
 - 2705: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 2783: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 2848: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3291: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3320: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3386: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3420: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3468: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3521: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3533: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3564: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3626: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3675: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3713: 4. What is reported to the owner instead (content gaps)
-- 3722: 5. How to write
-- 3767: 5a. Lessons from the practice pages
-- 3798: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3856: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3870: 6. Playbooks for the most common businesses
-- 3874: 7. Choosing the three options (automatic page builder only)
-- 3878: 8. Photos, video and the tools
-- 4066: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4078: 9. The scroll sections: what the practice pages become
-- 4082: 10. Open decisions (need Tzvi)
+- 3313: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3342: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3408: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3442: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3490: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3543: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3555: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3586: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3648: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3697: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3735: 4. What is reported to the owner instead (content gaps)
+- 3744: 5. How to write
+- 3789: 5a. Lessons from the practice pages
+- 3820: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3878: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3892: 6. Playbooks for the most common businesses
+- 3896: 7. Choosing the three options (automatic page builder only)
+- 3900: 8. Photos, video and the tools
+- 4088: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4100: 9. The scroll sections: what the practice pages become
+- 4104: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2900,6 +2900,13 @@ is asked of a site published before 22 Nov 2026.
      screen>` or `Remember: nothing`. When most judges answer nothing, the site does not pass, whatever its rating:
      the opening needs one idea of the business's own before the rest is polished. Applies to judgings from 28 Nov
      2026; one with no `Remember:` lines is not held to it.
+   - **The idea as each judge reads it** (Tzvi, 2 Dec 2026: "Yes, build them", from the Awwwards jury skill, whose
+     critic is told nothing of the plan). Before scoring, and before opening the anchors, each judge writes `Idea:
+     <the one idea of this site as read from its own pictures>` or `Idea: unclear`. No judge is told the plan, the
+     showpiece or what the builder meant: judge.json's `about` says only what the business is and sells.
+     `judges.mjs <build>` prints the judges' ideas above CONCEPT.md's `## Chosen` line, and the builder says in
+     review.md whether they match; when most judges answer unclear, the site or the board does not pass. One with no `Idea:`
+     lines is not held to it.
    - **The scale is set by scored pictures** (Tzvi, 30 Nov 2026: "do all 4", after 25 judgings of built sites topped
      out at 3.61 and Clean Plus scored exactly 3.5 fourteen rounds running through real changes). The judge pack
      carries `docs/judge-anchors/` (anchors.json: a 5, a 4 and a 3, each with where its score came from; the 3 is
@@ -2914,6 +2921,16 @@ is asked of a site published before 22 Nov 2026.
      screens of empty ground. A judging made by hand (a grey-box page, a board) first passes `node
      scripts/judge-fresh.mjs <pictures> <page.html> [--only ...]`, no picture older than the page: its judges had
      scored two screens cut from the page two days before.
+   - **How it scrolls on a phone is measured, and caps motion** (Tzvi, 2 Dec 2026: "Yes, build them"; Homespread was
+     judged 4.0 from stills while its phone drew 8 to 12 pictures a second). `node scripts/check-feel.mjs <home page>`
+     scrolls the page with thumb flicks on a phone-sized Chrome with the graphics chip on and the processor slowed
+     four times, counts the frames that came late on each screen, and prints one `Feel:` line: SMOOTH, ROUGH (on the
+     worst screen three frames in ten very late, 20 pictures a second or fewer), SLOW (six in ten) or UNMEASURED.
+     judge-pack runs it and puts the line in BRIEF.md; each judge copies it, and it is kept in review.md.
+     `judges.mjs` holds the motion score at 3.75 for ROUGH and 3.5 for SLOW. Applies to a built site judged from
+     3 Dec 2026 (review.md), which must have the line; a board or a plan has none. The limits sit just above what real Sites of the
+     Day read (`docs/judge-juries.json`: Odyssée 18% and ESR Bespoke 19% very late on their worst screen, Homespread
+     25%), so ROUGH means rougher than an award site; Sweet Tape, a Site of the Day, reads SLOW at 97%.
    - **Each section is scored too:** a `Sections: menu 3.5, special 3.25, ...` line per judge, from the pack's
      section pictures; `scripts/judges.mjs` prints the medians weakest first, and the next round starts on the
      weakest section.
@@ -2925,7 +2942,12 @@ is asked of a site published before 22 Nov 2026.
      records his words and the number they mean on the scale (5 is one of the best of its kind anywhere, 4 is clearly
      professional, 3 is a decent small-business site). The average gap over the last five entries, never above 0, is
      added to every later rating, once there are three entries or more (30 Nov 2026: one verdict on one site took
-     0.42 off every site). In the Cook loop's words, "the user's estimate is the truth".
+     0.42 off every site). In the Cook loop's words, "the user's estimate is the truth". Beside his verdicts,
+     `docs/judge-juries.json` keeps what two of our fresh judges gave real Awwwards Sites of the Day, with the same
+     brief and anchors and not told what they were, next to the real jury's score out of 10 (2 Dec 2026: Odyssée
+     4.23, Sweet Tape 4.39 and ESR Bespoke 4.16, where the juries gave 7.38, 7.36 and 7.31). `judges.mjs` prints the
+     average under every rating, so a 4 is read as it is: a quarter point under a Site of the Day. It changes no
+     rating and no judge is shown it. Add a row when a new award site is studied.
    - Checked by `scripts/judges.mjs`, which check-build and publish-page run.
 
 5. **Colour against the inspo, measured.** `scripts/inspo-beside.py` also compares each still with its inspo picture

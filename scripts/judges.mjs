@@ -30,6 +30,11 @@
  *                                               each reference video, writes brief.md and judge-1.md / judge-2.md to send
  *   node scripts/judges.mjs <build-folder>      prints the rating and the feedback state; exit 1 on a problem.
  *   node scripts/judges.mjs <file.md>           rates one judging file, such as gen/board/judged.md (rules 3aj.10).
+ *   node scripts/judges.mjs --self-test         checks the rating rules on made-up judgings (the Feel cap, Idea lines)
+ *
+ * From 2 Dec 2026 (Tzvi: "Yes, build them", from the Awwwards jury skill): each judge writes "Idea:" before scoring,
+ * the phone's measured scroll ("Feel:", scripts/check-feel.mjs) caps motion, and every rating is printed beside what
+ * the same judges gave real Sites of the Day (docs/judge-juries.json).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -73,7 +78,12 @@ Score seven areas from 1 to 5:
   layout (composition, rhythm, variety between sections), light (depth, photography, light and shadow),
   colour, type, detail (finish, craft, small touches), motion (effects and how things move and react),
   wow (unique, memorable, eye-catching: would someone remember this site tomorrow and show it to a friend?).
-Answer with one line first, exactly:
+When you are given a line that starts "Feel:", it is how the page scrolled on a phone, measured: motion is never
+above 3.75 for a page measured ROUGH, never above 3.5 for one measured SLOW, however good the stills look. Copy that
+line into your answer, word for word.
+Before you score, and before you open the anchors, answer with one line first, exactly:
+Idea: <the one idea of this site as you read it from its own pictures, in under fifteen words>, or "Idea: unclear"
+then one line exactly:
 Judge: layout N, light N, colour N, type N, detail N, motion N, wow N
 then one line exactly: Versus: anchor-5 better|level|worse, anchor-4 better|level|worse, anchor-3 better|level|worse
 then, when you are given section-*.jpg pictures, one line scoring each section on the same ladder (its look overall),
@@ -145,7 +155,7 @@ export function anchorList() {
     + rows.map((a) => `- ${path.join(dir, a.file)}: ${a.score}, ${a.what}`).join('\n');
 }
 // judgings dated from this day must keep each judge's Versus: line, the proof the anchors were open (3aj.4)
-const SINCE_VERSUS = Date.UTC(2026, 11, 1);
+const SINCE_VERSUS = Date.UTC(2026, 11, 1), SINCE_FEEL = Date.UTC(2026, 11, 3);
 const median = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 export function calibration() {
@@ -158,7 +168,20 @@ export function calibration() {
   } catch { return 0; }
 }
 
-export function judgeReview(text) {
+// Our judges held against real juries (2 Dec 2026; the Awwwards jury skill scored recent Sites of the Day with its own
+// critic and kept the gap). docs/judge-juries.json: [{"date","site","url","jury": 7.38, "judged": 4.4, "feel"}], each
+// an Awwwards Site of the Day scored by two of our fresh judges with the same brief and anchors, not told what it is.
+// Printed beside every rating; it changes no rating and no judge is shown it.
+export function juries() {
+  try {
+    const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'judge-juries.json'), 'utf8')).filter((r) => r.judged && r.jury);
+    if (!rows.length) return null;
+    const avg = (k) => Math.round(rows.reduce((s, r) => s + r[k], 0) / rows.length * 100) / 100;
+    return { n: rows.length, judged: avg('judged'), jury: avg('jury') };
+  } catch { return null; }
+}
+
+export function judgeReview(text, opts = {}) {
   const lines = [...text.matchAll(/^Judge\s*\d+\s*:(.*)$/gim)];
   // the newest judging only: the lines after the last heading that holds a Judge line
   const last = text.lastIndexOf('\n## ', lines.length ? lines[lines.length - 1].index : 0);
@@ -175,16 +198,28 @@ export function judgeReview(text) {
   const versus = (text.slice(Math.max(0, last)).match(/^[-*\s]*Versus\s*\d*\s*:.*anchor-5/gim) || []).length;
   if (when >= SINCE_VERSUS && versus < judges.length) return { why: `the newest judging has ${versus} "Versus: anchor-5 .., anchor-4 .., anchor-3 .." line(s) for ${judges.length} judges: give each judge the anchors (judges.mjs --brief lists them) and keep each judge's Versus: line (3aj.4)` };
   const med = Object.fromEntries(areas.map((a) => [a, median(judges.map((j) => j[a]))]));
+  const now_ = text.slice(Math.max(0, last));
+  // the phone's measured scroll caps motion (2 Dec 2026: Homespread scored 4.0 from stills while its phone drew 8 to
+  // 12 pictures a second). The line is check-feel.mjs's own, kept in the judging; a built site judged from this day
+  // must have one (opts.built: review.md, never a board or a plan)
+  // every judge copies the line; the worst one said counts, so one judge's slip cannot lift the cap
+  const feels = [...now_.matchAll(/^[-*\s]*Feel\s*\d*\s*:\s*(SMOOTH|ROUGH|SLOW|UNMEASURED)\b.*$/gim)];
+  const feel = ['SLOW', 'ROUGH', 'SMOOTH', 'UNMEASURED'].map((v) => feels.find((m) => m[1].toUpperCase() === v)).find(Boolean) || [];
+  if (opts.built && when >= SINCE_FEEL && !feel[1]) return { why: `the newest judging has no "Feel:" line: run node scripts/check-feel.mjs <the home page> (judge-pack does, and puts it in BRIEF.md) and keep its line in review.md (3aj.4)` };
+  // ponytail: neither cap goes under the 3.5 floor, so a reading taken on a busy computer lowers a rating and never
+  // blocks a site by itself; make SLOW 3 once the readings have matched phones in hand a few times
+  const cap = { ROUGH: 3.75, SLOW: 3.5 }[(feel[1] || '').toUpperCase()];
+  const capped = cap < med.motion ? `motion ${med.motion} held at ${cap}: the phone measured ${feel[1]}` : '';
+  if (capped) med.motion = cap;
   const off = calibration();
   const rating = Math.round((areas.reduce((s, a) => s + med[a], 0) / areas.length + off) * 100) / 100;
-  const low = areas.filter((a) => med[a] + off < 3.5);
+  const low = areas.filter((a) => med[a] + off < 3.5 && !(a === 'motion' && capped));   // a held motion score lowers the rating; it is not also the weak area
   const said = Number((/^Rating:\s*(\d(?:\.\d+)?)\s*\/\s*5/m.exec(text) || [])[1]);
   const why = rating < 4 ? `rated ${rating} of 5 after calibration ${off.toFixed(2)} (areas ${areas.map((a) => `${a} ${med[a]}`).join(', ')}): fix the lowest and judge again until 4 (3aj.4)`
     : low.length ? `${low.join(', ')} under 3.5 after calibration: one weak area cannot hide behind the rest (3aj.4)`
     : !(Math.abs(said - rating) < 0.06) ? `review.md's "Rating:" line must say ${rating}/5 (median per area, calibration ${off.toFixed(2)})` : '';
   // what a visitor would retell about the first screen (Tzvi, 28 Nov 2026, from Cakes by Tova: ten rounds of polish
   // left a forgettable opening at 3.4). Judgings from before this line was asked have none and are not held to it.
-  const now_ = text.slice(Math.max(0, last));
   const tell = (now_.match(/^Remember\s*:.*$/gim) || []).map((l) => l.replace(/^Remember\s*:\s*/i, '').trim());
   // each section on the same ladder (30 Nov 2026): the median per section, weakest first, so a round fixes the section
   // that drags the site down instead of guessing from one blended number
@@ -195,7 +230,13 @@ export function judgeReview(text) {
   const blank = tell.filter((t) => /^(?:nothing|none|-|).?$/i.test(t)).length;
   const forget = tell.length >= 2 && blank * 2 > tell.length
     ? `${blank} of ${tell.length} judges would remember nothing of the first screen: give the opening one idea of the business's own before polishing the rest (3aj.4)` : '';
-  return { why: why || forget, rating, med, off, tell, sections, alike };
+  // the idea as each judge read it, written before scoring and before any plan is seen (2 Dec 2026, from the Awwwards
+  // jury skill's blind critic): the builder sets it beside CONCEPT.md's "## Chosen"; most judges unclear is a fail
+  const ideas = (now_.match(/^[-*\s]*Idea\s*\d*\s*:.*$/gim) || []).map((l) => l.replace(/^[-*\s]*Idea\s*\d*\s*:\s*/i, '').trim());
+  const vague = ideas.filter((t) => /^(?:unclear|nothing|none|-|).?$/i.test(t)).length;
+  const noIdea = ideas.length >= 2 && vague * 2 > ideas.length
+    ? `${vague} of ${ideas.length} judges could not say what the site's idea is from its pictures: the plan's idea does not reach the screen (3aj.4)` : '';
+  return { why: why || forget || noIdea, rating, med, off, tell, sections, alike, ideas, capped, feel: feel[0] };
 }
 
 // An ad's judging file (docs/ads/gen/<name>/judges.md, A29.4). Per rule, the sheet the judges saw, then each judge's
@@ -271,7 +312,15 @@ export function feedbackProblems(dir) {
 }
 
 // the weakest sections first and the judges' "Alike" notes: what the next round fixes
-function showParts(j) {
+function showParts(j, dir) {
+  if (j.capped) console.log(j.capped);
+  if (j.ideas?.length) {
+    console.log(`the idea as the judges read it: ${j.ideas.map((t, i) => `(${i + 1}) ${t}`).join(' ')}`);
+    const plan = dir && fs.existsSync(path.join(dir, 'CONCEPT.md')) && (/^## Chosen\s*\n+([^\n]+)/m.exec(fs.readFileSync(path.join(dir, 'CONCEPT.md'), 'utf8')) || [])[1];
+    if (plan) console.log(`the idea as planned (CONCEPT.md): ${plan.slice(0, 220)}`);
+  }
+  const jury = juries();
+  if (jury && j.rating !== undefined) console.log(`award sites with these judges: ${jury.judged} (${jury.n} Sites of the Day, real juries ${jury.jury}/10); this site is ${(j.rating - jury.judged >= 0 ? '+' : '') + (j.rating - jury.judged).toFixed(2)} beside them`);
   if (j.sections?.length) console.log(`sections, weakest first: ${j.sections.map(([k, v]) => `${k} ${v}`).join(', ')}`);
   for (const a of j.alike || []) console.log(`alike (fix, not a cap): ${a}`);
 }
@@ -349,6 +398,21 @@ ${phone.map((s) => `- ${s}`).join('\n')}
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
   if (process.argv[2] === '--refs') { await refsRound(process.argv.slice(3)); process.exit(0); }
+  if (process.argv[2] === '--self-test') {
+    const J = (m, extra = '') => `## Judged 9 Dec 2026\nJudge 1: layout 4.5, light 4.5, colour 4.5, type 4.5, detail 4.5, motion ${m}, wow 4.5\nVersus 1: anchor-5 worse, anchor-4 better, anchor-3 better\nJudge 2: layout 4.5, light 4.5, colour 4.5, type 4.5, detail 4.5, motion ${m}, wow 4.5\nVersus 2: anchor-5 worse, anchor-4 better, anchor-3 better\n${extra}`;
+    const ok = (name, cond) => { if (!cond) { console.error(`FAIL ${name}`); process.exitCode = 1; } };
+    ok('a built site with no Feel line is refused', /no "Feel:" line/.test(judgeReview(J(4.5), { built: true }).why));
+    ok('a board with no Feel line is not held to it', !/Feel/.test(judgeReview(J(4.5)).why));
+    ok('SMOOTH caps nothing', judgeReview(J(4.5, 'Feel: SMOOTH, on a phone'), { built: true }).med.motion === 4.5);
+    ok('ROUGH holds motion at 3.75', judgeReview(J(4.5, '- Feel 1: ROUGH, on a phone'), { built: true }).med.motion === 3.75);
+    ok('SLOW holds motion at 3.5 and lowers the rating', judgeReview(J(4.5, 'Feel: SLOW, on a phone'), { built: true }).rating === 4.36);
+    ok('a cap never raises a score', judgeReview(J(3.5, 'Feel: ROUGH, on a phone') + 'Rating: 4.36/5', { built: true }).med.motion === 3.5);
+    ok('UNMEASURED caps nothing', judgeReview(J(4.5, 'Feel: UNMEASURED (no graphics chip)'), { built: true }).med.motion === 4.5);
+    ok('most judges unclear on the idea fails', /could not say/.test(judgeReview(J(4.5, 'Rating: 4.5/5\nIdea 1: unclear\nIdea 2: Unclear.\n')).why));
+    ok('the worst Feel line said counts', judgeReview(J(4.5, 'Feel 1: SMOOTH, on a phone\nFeel 2: slow, on a phone\n'), { built: true }).med.motion === 3.5);
+    ok('ideas are kept', judgeReview(J(4.5, 'Idea 1: a loaf cut open\nIdea 2: unclear\n')).ideas.length === 2);
+    console.log(process.exitCode ? 'self-test failed' : 'self-test: 10 of 10 pass'); process.exit();
+  }
   if (process.argv[2] === '--brief') { console.log(JUDGE_BRIEF + anchorList()); process.exit(0); }
   if (process.argv[2] === '--brief-plan') { console.log(PLAN_BRIEF); process.exit(0); }
   if (process.argv[2] === '--brief-variants') { console.log(VARIANTS_BRIEF); process.exit(0); }
@@ -364,9 +428,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     process.exit(j.why ? 1 : 0);
   }
   const review = path.join(dir, 'review.md');
-  const j = fs.existsSync(review) ? judgeReview(fs.readFileSync(review, 'utf8')) : { why: 'no review.md' };
+  const j = fs.existsSync(review) ? judgeReview(fs.readFileSync(review, 'utf8'), { built: true }) : { why: 'no review.md' };
   const fb = feedbackProblems(dir);
-  console.log(j.rating !== undefined ? `rating ${j.rating}/5 (calibration ${j.off.toFixed(2)})` : 'no rating yet'); showParts(j);
+  console.log(j.rating !== undefined ? `rating ${j.rating}/5 (calibration ${j.off.toFixed(2)})` : 'no rating yet'); showParts(j, dir);
   for (const p of [j.why, ...fb].filter(Boolean)) console.log(`- ${p}`);
   process.exitCode = j.why || fb.length ? 1 : 0;
 }

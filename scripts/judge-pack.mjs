@@ -197,7 +197,12 @@ if (faults.length) { console.error(`NOT READY for the judges:\n  ${faults.join('
   const { JUDGE_BRIEF } = await import(new URL('./judges.mjs', import.meta.url));
   const brief = fs.readFileSync(path.join(ROOT, 'docs', 'judge-brief.md'), 'utf8')
     .replace(/\{brief\}/g, JUDGE_BRIEF).replace(/\{about\}/g, cfg.about || path.basename(path.resolve(dir))).replace(/\{folder\}/g, path.resolve(out));
-  fs.writeFileSync(path.join(out, 'BRIEF.md'), brief);
+  // how the home page scrolls on a phone, measured (2 Dec 2026): the judges get the line, copy it into their answer
+  // and judges.mjs caps motion from it. A page opened from a file is measured the same way.
+  let feel = 'Feel: UNMEASURED (check-feel.mjs did not finish in five minutes)';
+  try { feel = execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'check-feel.mjs'), home, '--out', path.join(out, 'feel.json')], { encoding: 'utf8', timeout: 300000 }).trim().split(/\r?\n/).filter((l) => l.startsWith('Feel:')).pop() || feel; } catch { /* keep the unmeasured line */ }
+  console.log(feel);
+  fs.writeFileSync(path.join(out, 'BRIEF.md'), `${brief.trimEnd()}\n\nMeasured, not a picture (copy this line into your answer, word for word):\n${feel}\n`);
 }
 console.log(`judge pack for ${path.basename(path.resolve(dir))} (opening frames at 0.4 to 3.4 s, left to right):`);
 for (const f of made) console.log(`  ${path.relative(process.cwd(), f)}`);

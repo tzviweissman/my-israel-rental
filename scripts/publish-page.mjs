@@ -127,7 +127,7 @@ ${lp.stdout}${lp.stderr}`);
     const { judgeReview, feedbackProblems } = await import('./judges.mjs');
     const older = nr(ROOT, SRC);
     if (isNew && !older.has('R3aj.4')) {
-      const j = fs.existsSync(review) ? judgeReview(fs.readFileSync(review, 'utf8')) : { why: 'no review.md' };
+      const j = fs.existsSync(review) ? judgeReview(fs.readFileSync(review, 'utf8'), { built: true }) : { why: 'no review.md' };
       // Tzvi can publish under 4 when the owner is happy (29 Nov 2026, Cakes by Tova at 3.19: "she likes it which is
       // most important so push", then "Ok!" to this line): review.md carries `Tzvi approved: <date>, "<his words>"`,
       // and the rating is printed as a note, not a problem
