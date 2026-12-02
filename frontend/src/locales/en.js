@@ -1526,7 +1526,7 @@ const en = {
         accountBody: 'Make a free account so we can keep your photos and publish your page. Everything you filled in stays.',
         accountEmail: 'Use my email instead',
         accountLater: 'Not now, keep filling in',
-        photosKept: 'Your photos stay on this phone until you publish.',
+        photosKept: 'Your photos wait on this device until you publish, so keep this page open.',
         passwordFor: 'Choose a password for {{email}}',
         passwordAgain: 'Type it again',
         passwordSave: 'Save and continue',
