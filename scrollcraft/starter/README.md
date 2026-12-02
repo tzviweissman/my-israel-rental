@@ -169,6 +169,8 @@ into its own site.css and site.js. `kit/test.html` has buttons that replay each 
 piece is tried there first (3u.12), then added to the kit.
 The kit also has a WhatsApp phone (26 Nov 2026): the order as it will arrive, each choice its own message landing after typing dots (`.waphone` in kit.css, `waPhone(el).set(lines)` in kit.js, tried in test.html). Use it on any site whose order goes out on WhatsApp, in place of a single bubble.
 
+`glide.js` (2 Dec 2026, from the Helio & Co and Melli prompts, docs/inspo/prompts): two options, off until asked for. `<body data-glide>` makes the page itself ease under a mouse wheel on a laptop (phones keep their own scrolling), and a `travel.js` object then follows the page exactly. `data-drift="1.5" data-spin` on a real cut-out placed in the page makes it pass 1.5 times as fast as the page, turning a little. Load it before `travel.js`. `travel.js` also takes `swell: .12` (up to 12% bigger mid-move) and `idle: true` (it hovers and leans to the pointer at rest). Its frames are held decoded (`Travel.bitmap`), which is what made it smooth on a phone (1 Dec 2026).
+
 ## The tweaks panel (rules 3am.3, 25 Nov 2026)
 
 `tweaks.js` is for the design board only, never a published page. Copy it into `gen/board/` and add

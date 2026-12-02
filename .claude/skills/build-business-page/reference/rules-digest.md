@@ -43,19 +43,19 @@ Sections (line each starts on; read with that offset):
 - 1353: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
 - 1454: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
 - 1467: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1489: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1511: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1534: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1554: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1561: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1573: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1590: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1608: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1620: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1628: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1661: 5a. Design and story (from rules 5a, 5b and 8)
-- 1691: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1714: 3a. (cont.) Look through it, fix it, then show it
+- 1492: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1514: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1537: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1557: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1564: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1576: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1593: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1611: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1623: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1631: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1664: 5a. Design and story (from rules 5a, 5b and 8)
+- 1694: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1717: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1476,6 +1476,9 @@ Full text: reference/full-rules.md section 3al; frames in docs/inspo/videos-rube
    the starter plays a file; the headline stays real HTML text.
 4. The `- motion:` line (3e.16c) is written with numbers: duration, distance or scale, stagger; which step waits
    "until the previous one has settled"; alignments in pixels (check-compared MOTION: three numbers with s, ms, px or %).
+   Anything that follows the scroll (a travelling object, a pinned scene) also gets a pose table: a row per scene, laptop
+   and phone, with its place across and down the screen in %, size, turn, tilt, and how it holds and crosses between rows
+   (shape and examples: docs/inspo/prompts).
 5. Each scroll-tied effect is planned as three pictures on the design board: start, midpoint, end.
 6. BRAND.md `## Image style` (light, colour, mood, three colours given to three named objects) pasted at the END of
    every image prompt; one image model per set; one change per edit.

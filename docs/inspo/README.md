@@ -34,6 +34,7 @@ so the second search for thin looks found mostly more of the common ones). A hel
 
 | Date | Source | Notes |
 |---|---|---|
+| 2 Dec 2026 | Two professional build prompts from Tzvi: Helio & Co (a 3D bottle pinned through four sections) and Melli (a 3D bee that flies section to section) | [prompts/](prompts/README.md): both word for word, how they are written, what we took (glide.js, travel.js swell and idle, rule 3al.4's pose table) |
 | 29 Nov 2026 | MotionSites, 247 moving hero sections from its free previews (every design in its business categories, a quarter of the rest) | [motionsites-2026-11-29/](motionsites-2026-11-29/README.md): one sheet per preview (a frame every half second), each with its wow moment, what moves and what the mouse does (`motion.tsv`); five wow moments and four mouse effects for small business sites; looks in by-look |
 | 29 Nov 2026 | 543 real business websites, 57 to 76 for each of our eight categories, in many looks, each as one picture of the whole page | [categories-2026-11-29/](categories-2026-11-29/README.md): every site tagged with its look family and words in by-look; the README lists each category's sites by look with their links |
 | 25 Nov 2026 | Eight YouTube videos: Blender camera blocking, skills vs agents, "make it better" x100, /dream memory, a tweaks panel, motion-graphics repos (two were already studied 22 Nov) | [videos-2026-11-25/](videos-2026-11-25/README.md): 13 ideas by theme, each marked covered or new, option or universal; proposals wait for Tzvi |

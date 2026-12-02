@@ -45,25 +45,25 @@ Sections (line each starts on; read with that offset):
 - 2846: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
 - 3289: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
 - 3318: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3376: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3410: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3458: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3511: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3523: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3554: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3616: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3665: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3703: 4. What is reported to the owner instead (content gaps)
-- 3712: 5. How to write
-- 3757: 5a. Lessons from the practice pages
-- 3788: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3846: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3860: 6. Playbooks for the most common businesses
-- 3864: 7. Choosing the three options (automatic page builder only)
-- 3868: 8. Photos, video and the tools
-- 4056: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4068: 9. The scroll sections: what the practice pages become
-- 4072: 10. Open decisions (need Tzvi)
+- 3384: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3418: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3466: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3519: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3531: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3562: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3624: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3673: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3711: 4. What is reported to the owner instead (content gaps)
+- 3720: 5. How to write
+- 3765: 5a. Lessons from the practice pages
+- 3796: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3854: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3868: 6. Playbooks for the most common businesses
+- 3872: 7. Choosing the three options (automatic page builder only)
+- 3876: 8. Photos, video and the tools
+- 4064: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4076: 9. The scroll sections: what the practice pages become
+- 4080: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3346,6 +3346,14 @@ as his credit prices or model verdicts. Frames below are in that folder.
    the same one (8 videos; frames `ot93rO2flS8-split-section-image-wipes-in-beside-animation-prompt.png`,
    `I0Eb0Vi5OEg-scrubbed-scale-prompt-on-screen.png`). Checked by `scripts/check-compared.mjs` (MOTION): the line
    has at least three numbers with a unit (s, ms, px or %).
+   **When something follows the scroll** (a travelling object, a pinned scene; 2 Dec 2026), its motion is written as
+   a pose table as well, not as timed moments: one row per scene, for a laptop and for a phone, giving where its
+   middle is across the screen and down it (% of the width and height), its size, its turn and its tilt, and between
+   rows how long it holds and how it crosses (the ease, any dip or swell on the way). Homespread's loaf was planned
+   scene by scene in time only, so "its middle is at 50% of the width in every scene" was never on paper, and Tzvi
+   found it on his phone: "it should smoothly move from side to side" (1 Dec 2026). The two prompts this shape comes
+   from are kept in `docs/inspo/prompts/` (Helio & Co's bottle: tilt, roll and yaw each a formula of the scroll;
+   Melli's bee: a keyframe a section with x, y, size, yaw, pitch and roll, laptop and phone).
 
 5. **State to state.** Each scroll-tied effect is planned as three pictures on the design board before it is
    built: its start, its midpoint and its end (video 27; also 19 and 22). The midpoint is the one he added, because
