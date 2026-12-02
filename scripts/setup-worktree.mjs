@@ -3,7 +3,9 @@
  * (16 Nov 2026: each new copy needed its packages linked and its settings copied by hand, and publish-page, the
  * dev server and pytest all fail in a bare one).
  *
- *   node scripts/setup-worktree.mjs        (run from inside the new worktree)
+ *   node scripts/setup-worktree.mjs                 (run from inside the new worktree)
+ *   node scripts/setup-worktree.mjs --site a,b      also keep those sites' pictures and videos
+ *   node scripts/setup-worktree.mjs --full          keep every file (undo the slimming below)
  *
  * From the main checkout it links, never copies: node_modules (repo root, for Playwright), frontend/node_modules
  * and backend/.venv. It copies frontend/.env and backend/.env only where the worktree has none, and never prints
@@ -41,3 +43,23 @@ for (const p of ['frontend/.env', 'backend/.env']) {
 }
 git('config core.hooksPath .githooks');
 say(true, 'commit check on (.githooks)');
+
+// Leave other sites' pictures and videos out of this copy (1 Dec 2026: every copy was 3.7 GB, over half of it the
+// media of all ~40 sites in scrollcraft/builds, and 22 copies filled the disk). Text, code and rules of every site
+// stay, so the all-site checks (look-alike, fingerprints, rules) still run; only media of sites not worked on here is
+// left out. Git still has them: nothing is deleted from the repo, and commits are unaffected.
+// The site worked on is read from the branch name (site/<slug>, site-<slug>), or named: --site a,b. --full keeps all.
+const args = process.argv.slice(2);
+if (args.includes('--full')) {
+  git('sparse-checkout disable');
+  say(true, 'every file checked out (--full)');
+} else {
+  const named = args.includes('--site') ? args[args.indexOf('--site') + 1].split(',') : [];
+  const m = git('rev-parse --abbrev-ref HEAD').match(/^site[/-](.+?)(-\d+)?$/);
+  const sites = [...new Set([...named, ...(m ? [m[1]] : [])])].filter((s) => existsSync(join(here, 'scrollcraft/builds', s)) || named.includes(s));
+  const media = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'mp4', 'webm', 'mov', 'avif'];
+  const patterns = ['/*', ...media.map((e) => `!/scrollcraft/builds/**/*.${e}`), ...sites.map((s) => `/scrollcraft/builds/${s}/**`)];
+  // Per-copy setting only: sparse-checkout keeps it in this worktree's own config, never the main checkout's.
+  execSync(`git sparse-checkout set --no-cone ${patterns.map((p) => `"${p}"`).join(' ')}`, { stdio: ['ignore', 'pipe', 'pipe'] });
+  say(true, `other sites' pictures and videos left out${sites.length ? ` (kept: ${sites.join(', ')})` : ''}. Need one? node scripts/setup-worktree.mjs --site <slug>; everything: --full`);
+}
