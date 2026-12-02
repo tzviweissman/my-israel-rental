@@ -3283,6 +3283,17 @@
    "status": "planned"
   },
   {
+   "id": "R3ae.3",
+   "rule": "Every new site is one journey: one carrier (travel, world or grow) named on a '- journey:' line, and each section says what it takes from the one before",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "CONCEPT.md ## Body '- journey:' line and a 'from <section>:' hand-over for each section, planned before build",
+   "confirmed_by": "check-concept Journey -> confirm only, LOOK that no section starts from nothing",
+   "gremier_retry": false,
+   "status": "planned"
+  },
+  {
    "id": "R3af.1",
    "rule": "A choice (3ai.2): when picked, one drawn mark from the business's own logo or product does a job in three or more parts of the site",
    "how": [

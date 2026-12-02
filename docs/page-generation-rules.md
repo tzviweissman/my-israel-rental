@@ -37,33 +37,33 @@ Sections (line each starts on; read with that offset):
 - 2523: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
 - 2530: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
 - 2547: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2591: 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
-- 2629: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2662: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2705: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2783: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 2848: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3313: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3342: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3408: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3442: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3490: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3543: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3555: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3586: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3648: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3697: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3735: 4. What is reported to the owner instead (content gaps)
-- 3744: 5. How to write
-- 3789: 5a. Lessons from the practice pages
-- 3820: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3878: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3892: 6. Playbooks for the most common businesses
-- 3896: 7. Choosing the three options (automatic page builder only)
-- 3900: 8. Photos, video and the tools
-- 4088: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4100: 9. The scroll sections: what the practice pages become
-- 4104: 10. Open decisions (need Tzvi)
+- 2591: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
+- 2647: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2680: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2723: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2801: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 2867: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3332: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3361: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3427: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3461: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3509: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3562: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3574: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3605: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3667: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3716: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3754: 4. What is reported to the owner instead (content gaps)
+- 3763: 5. How to write
+- 3808: 5a. Lessons from the practice pages
+- 3839: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3897: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3911: 6. Playbooks for the most common businesses
+- 3915: 7. Choosing the three options (automatic page builder only)
+- 3919: 8. Photos, video and the tools
+- 4107: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4119: 9. The scroll sections: what the practice pages become
+- 4123: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2588,22 +2588,27 @@ signature section from the expeditions' own heights.
 Every new build also gets `screens.jpg` in its folder at each publish check (`scripts/screen-strip.mjs`: the home page
 screen by screen at 1280x800), which is the picture a review of 3ad starts from.
 
-## 3ae. One part leads into the next (Tzvi, 18 Nov 2026: "1 and 3")
+## 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
 
-Tzvi, from the 17 Nov videos: "make things go from one page into the next". Our sections all stop at a straight edge,
-so even with 3ad's rhythm the page reads as a stack of boxes. Real sites tie neighbouring parts together. Of the ways
-offered, Tzvi chose two. 
+Tzvi, from the 17 Nov videos: "make things go from one page into the next". On 2 Dec 2026 he showed four award-level
+sites ("you see how smooth these sites feel"): a trading site whose view rises through clouds past a ship, pulls back
+to the whole Earth and comes down into a forest with the words fading over it; a honey site where one bee flies from
+section to section; Cinderfold, where one coffee photo grows from a card into a full-screen scene and shrinks back into
+a row of cards; and Pour / Play, one cup with its cards floating around it. In every one, something stays on screen
+from one scene into the next. Ours started each section from nothing, at a straight edge, each with its own effect,
+so they read as a stack of boxes. Not asked of a site published before 18 Nov 2026 (rule-dates.mjs); 3 is not asked
+of a site published before 2 Dec 2026.
 
-**Both are choices since 22 Nov 2026 (3ai.2), not asked of every site.** A site that picks one names it on the
+**1 and 2 are choices since 22 Nov 2026 (3ai.2); 3, the journey, is asked of every new site since 2 Dec 2026.** A site that picks one names it on the
 `- treatments:` line and marks it (`data-cross`, `data-travel`). check-seams judges only what the page marks.
 
-1. **Something crosses the line.** When picked, one picture, film or object, marked `data-cross`, sits across the line between two neighbouring
+1. **Something crosses the line.** A way to hand over; when picked, one picture, film or object, marked `data-cross`, sits across the line between two neighbouring
    sections, at least 48 px into each: a jar standing half on a dark band and half on the light one under it, a photo
    card hanging below its section into the next, a cut-out product overlapping the seam. It is the business's own
    thing (a real product, a real photo), not a decoration. On a phone it may come back inside its section if crossing
    would cover words (3s OVERLAP). Checked by
    `scripts/check-seams.mjs` (CROSS) at 1366x800.
-2. **One object travels with you.** When picked, one element, the business's own (the product from the opening, a balloon, the
+2. **One object travels with you.** The `travel` kind of journey (3 below); when picked, one element, the business's own (the product from the opening, a balloon, the
    coffee cup, a cleaning spray), goes down the page with the visitor: it stays in view for at least a screen and a
    half of scroll and reaches another section, moving, turning or changing size as it goes (it may land in a place of
    its own there, such as the order box). It is marked `data-travel`. It never covers words or buttons (3h.17) and
@@ -2625,6 +2630,19 @@ offered, Tzvi chose two.
    (STOP), at 1280x720, 1440x900 and 1920x1080. A giant backdrop word it may pass in front of is marked
    `aria-hidden="true"` (it is said elsewhere on the page), or WORDS counts it as read.
    No site published before 30 Nov 2026 marks data-travel, so none is held to it.
+3. **Every new site is one journey.** Its page plan names, on a `- journey:` line in CONCEPT.md's `## Body`, the
+   one thing that carries the visitor from the opening to the footer, and which of three kinds it is:
+   - `travel`: one object of the business's own goes down the page with the visitor (2 above; the honey site's bee);
+   - `world`: one continuous picture or film the view moves through, led by the scroll, with the sections as stops
+     on it (the trading site; a scroll film, 3w);
+   - `grow`: one picture grows from a small card into the next full scene and shrinks back into the next section's
+     cards, again and again (Cinderfold; the card that grows into the next film, 3am.4).
+   Each section in `## Body` then says what it takes from the one before (`from <section>: <what carries>`), so no
+   section starts from nothing, and the motion follows the scroll rather than playing once on arrival. The carrier is
+   the page's structure, not a decoration: it is not counted in 3ai.1's three. Written as
+   `- journey: <travel|world|grow>: <what>, from <first section> to <last>` (Boxed Israel: `grow: the gift box, from
+   the spelled-out name to the box range, where it becomes the Classic Box card`). Checked by
+   `node scripts/check-concept.mjs <build>` (Journey).
 
 ## 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
 
@@ -2809,7 +2827,8 @@ together they made the page busy.
    picked first screen and its references do (their `Take:` lines, 3aj.1), and names them on the `- treatments:`
    line. The menu:
    - something of theirs crosses a section line (3ae.1, marked `data-cross`);
-   - one object of theirs travels with the visitor (3ae.2, marked `data-travel`);
+   - one object of theirs travels with the visitor (3ae.2, marked `data-travel`); when it is the page's journey
+     (3ae.3) it is structure and not counted;
    - a drawn mark of their own (3af.1);
    - loose photos to play with (3af.3);
    - a colour card for each product (3af.4);

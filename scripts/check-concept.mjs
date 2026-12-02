@@ -208,6 +208,14 @@ export function checkConcept(dir) {
     const w = (/^\s*[-*]\s*weakest\s*:(.*)$/im.exec(s) || [])[1] || '';
     if (w.trim().split(/\s+/).length < 6) problems.push('Weakest: no "- weakest: <the dullest-looking item in their photos>: <how the ideas keep it from leading>" line in CONCEPT.md (3aj.23)');
   }
+  if (!newer.has('R3ae.3') && part('Body')) {
+    // one journey from the opening to the footer (rules 3ae.3, Tzvi, 2 Dec 2026: "you see how smooth these sites
+    // feel"): the carrier is named, and the sections say what each takes from the one before
+    const j = (/^\s*[-*]\s*journey\s*:(.*)$/im.exec(s) || [])[1] || '';
+    if (!/^\s*(travel|world|grow)\s*:.*\bfrom\b.*\bto\b/i.test(j)) problems.push('Journey: no "- journey: <travel|world|grow>: <what>, from <first section> to <last>" line in ## Body: name the one thing that carries the visitor from the opening to the footer (3ae.3)');
+    const hand = (part('Body').match(/\bfrom [^:\n]{2,60}:/gi) || []).length;
+    if (hand < 2) problems.push(`Journey: ${hand} section${hand === 1 ? '' : 's'} in ## Body say what they take from the one before ("from <section>: <what carries>"); every section after the opening does (3ae.3)`);
+  }
   if (!newer.has('R3aj.15')) {
     // the signature returns through the page (rules 3aj.15, 26 Nov 2026)
     const t = (/^\s*[-*]\s*thread\s*:(.*)$/im.exec(s) || [])[1] || '';
