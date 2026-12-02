@@ -175,7 +175,7 @@ Prices are read with `get_cost` at the time, never from memory.
    When the owner's main photo is flat and in every screen, re-light it once through `scripts/hf.py` (price first,
    a few credits, checked beside the original) and use it in all three (§3aj.19). Build the first screen
    three times as plain HTML in `gen/board/` (`first-a.html`, `first-b.html`, `first-c.html`), one per
-   reference. Same fonts from BRAND.md, same words. Each is a different opening
+   reference. Same fonts and colours from BRAND.md, same words; so is every later prototype or idea page (3x.7). Each is a different opening
    type that fits the business (§3ah.8: a staged side-lit product, a light reveal, a split opening, a film,
    layered parallax...), each as dramatic and premium as Tova's, so Tzvi picks between real alternatives: each
    declares `<meta name="first-screen" content="layout=...; ground=...; photo=...; type=...; event=...">`, every pair
