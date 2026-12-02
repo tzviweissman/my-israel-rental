@@ -4,6 +4,7 @@
  *   node scripts/remove-worktree.mjs <path-to-worktree>     remove that one
  *   node scripts/remove-worktree.mjs --stale                list the copies whose work is already on main (deletes nothing)
  *   node scripts/remove-worktree.mjs --stale --yes          remove all of those
+ *   node scripts/remove-worktree.mjs --stale --yes --idle 3 the same, sparing copies used in the last 3 days (daily task)
  *   node scripts/remove-worktree.mjs --report               every copy, biggest first: size, last commit, unsaved changes (27 Nov 2026)
  *   node scripts/remove-worktree.mjs <path> --slim          delete only its lab scratch (recorded frames, review shots), keep the copy
  *   node scripts/remove-worktree.mjs <path> --discard      remove a copy even with unsaved changes (backed up first to ../worktree-backups/<name>; its commits stay on its branch)
@@ -18,7 +19,7 @@
  * "Stale" means: no uncommitted changes and its last commit already on origin/main.
  */
 import { execSync } from 'node:child_process';
-import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 
 const git = (c, cwd) => execSync(`git ${c}`, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -84,8 +85,14 @@ if (args.includes('--stale')) {
   const yes = args.includes('--yes');
   const all = worktrees().filter((w) => w.path !== main);
   const stale = [];
+  // --idle N: also keep copies git was used in within the last N days (2 Dec 2026, for the daily disk-check task).
+  // A copy just made from main counts as stale before its session edits anything; this keeps it.
+  const idle = args.includes('--idle') ? Number(args[args.indexOf('--idle') + 1]) : 0;
+  const recent = (p) => {
+    try { return (Date.now() - statSync(resolve(p, git('rev-parse --git-dir', p), 'index')).mtimeMs) / 864e5 < idle; } catch { return false; }
+  };
   for (const w of all) {
-    const no = why_not(w.path, w);
+    const no = why_not(w.path, w) || (idle && recent(w.path) ? `used in the last ${idle} days` : '');
     console.log(`${no ? 'KEEP   ' : 'STALE  '} ${w.path}${w.branch ? ` [${w.branch}]` : ''}${no ? `: ${no}` : ''}`);
     if (!no) stale.push(w.path);
   }
