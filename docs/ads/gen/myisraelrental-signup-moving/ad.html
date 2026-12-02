@@ -16,7 +16,9 @@ html,body{margin:0;background:#111}
 #word{position:absolute;left:0;right:0;top:330px;height:190px;display:flex;align-items:center;justify-content:center;
   font:170px/1 Anton,sans-serif;white-space:nowrap;z-index:5}
 #h1{position:absolute;left:0;right:0;top:246px;text-align:center;font:italic 600 84px/1 'Playfair Display',serif;opacity:0;z-index:5}
-#h2{position:absolute;left:0;right:0;top:340px;text-align:center;font:250px/1 Anton,sans-serif;letter-spacing:4px;opacity:0;z-index:5}
+#h2,#h2f{position:absolute;left:0;right:0;top:340px;text-align:center;font:250px/1 Anton,sans-serif;letter-spacing:4px;opacity:0;z-index:5}
+/* the word's left letters again, above the card: the card slides through REALITY., in front of its right letters, behind its left */
+#h2f{z-index:7;clip-path:inset(0 540px 0 0)}
 #h3{position:absolute;left:0;right:0;top:1362px;text-align:center;font:italic 600 46px/1 'Playfair Display',serif;opacity:0;z-index:5}
 /* the phone screen as a card: 1080x1920 inside, drawn at 0.7 */
 #phone{position:absolute;left:0;top:0;width:1080px;height:1920px;border-radius:60px;overflow:hidden;background:#F7F7F4;
@@ -66,6 +68,7 @@ html,body{margin:0;background:#111}
   <div id="word">SIGN UP.</div>
   <div id="h1">Make your ideas a</div>
   <div id="h2">REALITY.</div>
+  <div id="h2f" aria-hidden="true">REALITY.</div>
   <div id="h3">Get a website like these.</div>
   <div id="phone">
     <img id="form" src="form.png" alt="">
@@ -139,9 +142,6 @@ const STATUS = ['Reading American Crust', 'Choosing colours and fonts', 'Laying 
 // ---- the award sites --------------------------------------------------------------------------------------------------
 SITES.forEach((s) => { const el = document.createElement('div'); el.className = 'site';
   el.innerHTML = `<img src="sites/${s.clip ? s.k + '/01' : s.k}.jpg" alt="">`; $('ad').appendChild(el); s.el = el; });
-// where everything sits on the last frame
-// the top two pass behind REALITY.'s letters, American Crust's card stands in front of its feet (type and photo interlock)
-const FAN = [[215, 690, -7], [865, 690, 7], [205, 1130, 5], [875, 1130, -5]];
 // ---- helpers ----------------------------------------------------------------------------------------------------------
 let wordNow = null;
 const word = (txt, ink, k, op = 1) => {
@@ -232,10 +232,11 @@ window.render = async (t) => {
     if (t < ZOOM_OUT + 0.34) { ps = Z + (0.7 - Z) * k; px = cx0 + (540 - cx0) * k; py = cy0 + (1232 - cy0) * k; pb = blur * 26; } }
   if (t >= T_BUILD && t < T_SITES) { const k = K.at(t, T_READY, 0.5); ps = 0.7 + 0.012 * K.outBack(k); }
   if (t >= T_SITES) { const k = K.at(t, T_SITES, 0.18); px = 540 - 1150 * K.inOut(k); pb = Math.sin(Math.PI * k) * 60; ps = 0.712; }
-  if (t >= T_FAN) { const k = K.outBack(K.at(t, T_FAN + 0.12, 0.42)); px = -620 + (540 + 620) * k; py = 870; ps = 0.712 + (0.3 - 0.712) * Math.min(1, k);
-    pb = Math.sin(Math.PI * K.at(t, T_FAN + 0.12, 0.42)) * 50; }
-  const drift = K.at(t, T_FAN + 0.5, 0.5);   // on the end frame the sites float gently while the words and QR hold (M8)
-  py += Math.sin(t * 1.2) * 6 * drift;
+  // the end: American Crust's page, the site we built, slides in from the right through REALITY.
+  if (t >= T_FAN) { const k = K.at(t, T_FAN + 0.15, 0.5); px = 1500 + (540 - 1500) * K.outBack(k); py = 905; ps = 0.42; pr = -4 * (1 - k) - 2;
+    pb = Math.sin(Math.PI * k) * 60; }
+  const drift = K.at(t, T_FAN + 0.65, 0.5);   // then it floats gently while the words and QR hold (M8)
+  py += Math.sin(t * 1.2) * 8 * drift; pr += Math.sin(t * 0.9) * 0.8 * drift;
   place(PH, px, py, 1080, 1920, ps, pr, 'mbA', pb);
   // the opening is lit like a stage: all dark but the box, which glows; on Enter the light bursts and the hook flies off
   { const off = K.at(t, ZOOM_OUT, 0.1), pulse = 0.5 + 0.5 * Math.sin(t * 6);
@@ -258,30 +259,26 @@ window.render = async (t) => {
       b = Math.sin(Math.PI * kin) * 70 + Math.sin(Math.PI * kout) * 70;
       op = kout >= 1 ? 0 : 1;
     }
-    if (t >= T_FAN) {   // back from wherever they went, into the fan; the last one is still on screen and settles into it
-      const k = K.at(t, T_FAN + i * 0.035, 0.45), e = K.outBack(k);
-      const [fx, fy, fr] = FAN[i], sx = i === LAST ? 540 : (i % 2 ? 1700 : -620), sy = i === LAST ? 952 : fy;
-      x = sx + (fx - sx) * e; y = sy + (fy - sy) * e; sc = (i === LAST ? 1.06 : 0.38) + (0.38 - (i === LAST ? 1.06 : 0.38)) * Math.min(1, e);
-      r = fr * e; b = i === LAST ? 0 : Math.sin(Math.PI * k) * 50; op = 1;
-      x += Math.sin(t * 1.3 + i) * 8 * drift; y += Math.cos(t * 1.1 + i * 2) * 7 * drift; r += Math.sin(t * 0.9 + i) * 0.8 * drift;
+    if (t >= T_FAN && i === LAST) {   // the last site whips out left as American Crust comes back in
+      const kout = K.at(t, T_FAN, 0.2); x = 540 - 1250 * K.inOut(kout); sc = 1.06; r = -kout * 4; b = Math.sin(Math.PI * kout) * 70; op = kout >= 1 ? 0 : 1;
     }
-    if (s.clip) { const n = t >= T_FAN ? 1 : 1 + Math.floor(K.at(t, t0 + 0.16, SITE_LEN - 0.12) * (s.clip - 1));
+    if (s.clip) { const n = 1 + Math.floor(K.at(t, t0 + 0.16, SITE_LEN - 0.12) * (s.clip - 1));
       const src = `sites/${s.k}/${String(n).padStart(2, '0')}.jpg`, img = s.el.querySelector('img');
       if (!img.src.endsWith(src)) { img.src = src; await img.decode().catch(() => {}); } }
     s.el.style.opacity = op; s.el.style.zIndex = 3 + i;
     place(s.el, x, y, 1000, 625, sc, r, i % 2 ? 'mbB' : 'mbA', b);
   }
-  PH.style.zIndex = t >= T_FAN ? 20 : 3;
+  PH.style.zIndex = t >= T_FAN ? 6 : 3;
 
   // the end: the headline, its small line, the foot and QR (whole by 9.9 s, so the QR holds over 3 s)
   const hk = K.at(t, T_FAN + 0.1, 0.3);
   $('h1').style.opacity = hk; $('h1').style.transform = `translateY(${(1 - K.outCubic(hk)) * -30}px)`;
-  $('h2').style.opacity = K.at(t, T_FAN + 0.18, 0.1);
-  $('h2').style.transform = `scale(${1.3 - 0.3 * K.outBack(K.at(t, T_FAN + 0.18, 0.3))})`;
+  for (const id of ['h2', 'h2f']) { $(id).style.opacity = K.at(t, T_FAN + 0.05, 0.1);
+    $(id).style.transform = `scale(${1.3 - 0.3 * K.outBack(K.at(t, T_FAN + 0.05, 0.3))})`; }
   $('h3').style.opacity = K.at(t, T_FAN + 0.35, 0.25);
   K.footIn(t, T_FAN - 0.1);
   $('logo').style.opacity = K.at(t, T_FAN - 0.1, 0.4);
 };
-window.LIVING = [0, 520, 1080, 1345];   // the floating fan; the headline's small line, foot and QR sit outside it
+window.LIVING = [260, 460, 820, 1340];   // the floating card; the small line, foot and QR sit outside it
 window.TIMES = { T_BUILD, T_READY, T_SITES, T_FAN, T_HOLD };
 </script></body></html>

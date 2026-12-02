@@ -18,9 +18,14 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
-const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
+// Inside a commit (git sets GIT_INDEX_FILE for its hooks) every file is read from the copy being committed, not the
+// disk: the disk holds other sessions' unsaved rule edits, and judging a one-line commit against them refused it
+// (2 Dec 2026: the register on disk named steps only that session's checklist had). Run by hand, it reads the disk.
+const fromIndex = (p) => { try { return execFileSync('git', ['show', `:${p}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 }); } catch { return null; } };
+const read = (p) => ((process.env.GIT_INDEX_FILE && fromIndex(p)) ?? fs.readFileSync(path.join(ROOT, p), 'utf8')).replace(/\r\n/g, '\n');
 const heads = (t) => new Set([...t.matchAll(/^## ([0-9][0-9a-z]*)\./gm)].map((m) => m[1]));
 const top = (id) => (/^([0-9]+[a-z]*)/.exec(id) || [])[1];
 const bad = [];

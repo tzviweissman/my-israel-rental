@@ -85,7 +85,10 @@ During the action, at most one big word or one short line per beat, slammed or w
 name, BEAT THE HEAT). The headline, the offer and the foot arrive on the last frame. Everything reads with the sound
 off; there is no voice and no paragraph. The name, link and QR are not on screen during the action (a small logo may
 stay): with them there from the first frame, L.A. Cholent and American Crust read as posters with an effect (18 Nov
-2026). Until the last beat the screen is the product and the action (p107, n06 in the motion library).
+2026). Until the last beat the screen is the product and the action (p107, n06 in the motion library). A word that
+names something on screen lands with it, never before it, and anything typed or counted finishes and holds whole for
+a moment before the next beat: the sign-up ad's "MOVERS." sat over the chocolate shop for a beat, and its names were
+sent half-typed (Tzvi, 1 Dec 2026). Check both on the test frames at each beat's first and last moment.
 
 ## M7. One colour world per beat, the whole screen
 
