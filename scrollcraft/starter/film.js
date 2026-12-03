@@ -24,11 +24,18 @@
 // On a phone the film plays by itself in one screen (rules 3ac.1; Tzvi, 16 Nov 2026: "i thought we dont do scroll on
 // mobile", then "All sites, as a rule"): the section is 100svh, the video plays at its own speed (the frames by time
 // until it can), the chapters light as it goes and it holds its last frame. A laptop still follows the scroll.
+// Edges (3 Dec 2026, Boxed Israel): a film placed on the page, narrower than the screen, fades its edges into the page
+// (mask: radial-gradient(closest-side, #000 72%, transparent 100%)), because a generated clip's ground is never exactly the
+// page's and showed as a pale rectangle on a laptop. A full-bleed film (its stage as wide as the screen) keeps hard edges.
+// data-edge="fade" or data-edge="bleed" on the section decides it instead.
 (function () {
   [].forEach.call(document.querySelectorAll('.film[data-frames]'), function (film) {
     var cv = film.querySelector('canvas'); if (!cv) return;
     // a next section marked data-over slides up over the last screen of the film (rules 3an.6): the film ends a screen early
     var over = film.nextElementSibling && film.nextElementSibling.hasAttribute('data-over') && innerWidth > 760 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 2 : 1;
+    var bleed = film.dataset.edge ? film.dataset.edge === 'bleed' : cv.parentNode.getBoundingClientRect().width >= innerWidth - 2;
+    var edge = function (el) { if (!bleed) el.style.webkitMaskImage = el.style.maskImage = 'radial-gradient(closest-side,#000 72%,transparent 100%)'; };
+    edge(cv);
     var cx = cv.getContext('2d'), N = +film.dataset.frames, src = film.dataset.src || 'assets/film';
     var marks = (film.dataset.marks || '').split(',').filter(Boolean).map(Number);
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -105,7 +112,7 @@
       v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
       v.src = film.dataset.video.replace('{k}', kind); v.poster = url(0); v.setAttribute('aria-hidden', 'true');
       v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0';
-      cv.parentNode.appendChild(v);
+      edge(v); cv.parentNode.appendChild(v);
       var ready = false, on = 0, rest = 0, shownT = -1;
       if (auto) {
         // a phone loads no video data until it is played, so it is played at once and shown when it runs; a long film is

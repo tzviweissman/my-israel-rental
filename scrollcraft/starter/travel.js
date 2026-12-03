@@ -55,6 +55,11 @@
  *   Returns {plan, kick, stops}: call plan() after anything that moves the page, kick() to redraw; stops() gives the
  *   stops as used (after the scroll-room pass), for a check. Each one is also pushed to window.TRAVELS, which is how
  *   check-travel.mjs reads them (a stop with a NaN place once kept the loaf from ever reaching its bowl, unseen).
+ * One still picture instead of turning frames (3 Dec 2026, Boxed Israel's box carried from the opening to a doorstep,
+ * which had to hand-write the path): Travel({ el: canvas, still: 'assets/box.webp' or an <img>, stops: ... }) takes
+ * no count or src; the picture is drawn at the canvas width by data-frame-h, so give it the picture's shape. Spin and
+ * turn do nothing to it; the lean, tip, arc and shadow still apply. To change the picture later (the visitor picks
+ * another box): travel.swap('assets/box-2.webp' or an <img>); the old one stays until the new one is decoded.
  * Under reduced motion it stays off (hidden), so the page keeps its own still picture where the object would rest:
  * that picture is what holds still for 3ae.2. The frames load only when it is on, after the page.
  */
@@ -77,10 +82,15 @@
   window.Travel = function (o) {
     var tv = o.el;
     if (!tv || !tv.getContext || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
-    var ctx = tv.getContext('2d'), wide = matchMedia(o.when || '(min-width: 1025px)'), N = o.count || 0, onClass = o.onClass || 'trv-on';
+    var ctx = tv.getContext('2d'), wide = matchMedia(o.when || '(min-width: 1025px)'), N = o.still ? 1 : o.count || 0, onClass = o.onClass || 'trv-on';
     var W0 = tv.width, FH = +tv.dataset.frameH || tv.height, frames = [];
     tv.style.transformOrigin = '50% ' + (FH / 2 / tv.height * 100).toFixed(2) + '%';   // turn and scale about its own centre
     var stops = [], vh = 0, cur = scrollY, lastT = 0, lastX = null, lastY = null, tilt = 0, pitch = 0, lastDrawn = '', running = false;
+    var still = o.still, url = function (k) { return still ? still.currentSrc || still.src || still : o.src(k); }, bw = 0;
+    var load = function (k) {   // a frame that fails is skipped: paint() draws the nearest one that loaded
+      var was = still;
+      bitmap(url(k), bw, Math.round(FH * bw / W0)).then(function (im) { if (was === still) { frames[k] = im; lastDrawn = ''; kick(); } }, function () {});
+    };
     var rect = function (el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + scrollY + r.height / 2, w: r.width, h: r.height, top: r.top + scrollY }; };
     var ease = function (u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
     var lerp = function (a, b, u) { return a + (b - a) * u; };
@@ -104,12 +114,8 @@
       document.documentElement.classList.toggle(onClass, !!(s && s.length));
       if (!s || !s.length) return;
       // the frames at the widest it is ever shown here (two device px a CSS px at most), never wider than they are
-      var bw = Math.min(W0, Math.ceil(Math.max.apply(null, s.map(function (t) { return t.w || 0; })) * Math.min(devicePixelRatio || 1, 2)) || W0);
-      if (!frames.length) for (var f = 0; f < N; f++) (function (k) {
-        frames[k] = null;
-        // a frame that fails is skipped: paint() draws the nearest one that loaded
-        bitmap(o.src(k), bw, Math.round(FH * bw / W0)).then(function (im) { frames[k] = im; lastDrawn = ''; kick(); }, function () {});
-      })(f);
+      bw = Math.min(W0, Math.ceil(Math.max.apply(null, s.map(function (t) { return t.w || 0; })) * Math.min(devicePixelRatio || 1, 2)) || W0);
+      if (!frames.length) for (var f = 0; f < N; f++) { frames[f] = null; load(f); }
       s.forEach(function (t) { t.hold = t.hold || 0; t.turn = t.turn || 0; if (t.a == null) t.a = 1; });   // a missing field once left it stuck or unseen
       var raw = s.map(function (t) { return (t.raw = t.s); });   // raw: where the page put it, kept for a check
       s.forEach(function (t, k) { t.sy = t.y - t.s; if (k === s.length - 1) t.ride = true; });   // its place on the screen; the last one stays in the page
@@ -212,7 +218,8 @@
     wide.addEventListener('change', plan);
     if (document.readyState === 'complete') plan(); else addEventListener('load', plan);
     if (document.fonts) document.fonts.ready.then(function () { if (document.readyState === 'complete') plan(); });
-    var api = { plan: plan, kick: kick, stops: function () { return stops; } };
+    var api = { plan: plan, kick: kick, stops: function () { return stops; },
+      swap: function (pic) { still = pic; if (frames.length) load(0); } };   // still mode: a new picture
     (window.TRAVELS = window.TRAVELS || []).push(api);   // for check-travel.mjs
     return api;
   };
