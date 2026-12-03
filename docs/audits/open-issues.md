@@ -721,3 +721,8 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - Kept new: becf0b85 as 121ed163 (phone note under the country row; code read: `shell(row)` stops at the row, since the row holds the select and the phone), 6a02d9ed as 857fb856 (warnings in the page's `.err` colour). Code review 2 Dec: report only, no fixes. Dropped: nothing.
 - Checked on the merged branch: test-i18n-parity (all checks pass, the "same 3 checks" no longer fail), check-pages-scripts (101, 0 broken), check-phone-kind (11 as expected), en.js and he.js import (217 top keys each), pytest test_order_emails, test_order_texts, test_page_price_sync, test_site_reader (49 passed, 2 skipped).
 - Part B of 3 Dec (country box defaults from the time zone): right idea, but an Israeli abroad typing a 05x number must not get +1 put in front of it; a number that reads as Israeli should win over the guessed box. For Tzvi.
+
+## Code review of 3 Dec 2026 (claude/exciting-bell-6naosm)
+- [Low] Order settings: the morning-reminder hint says the list comes "by email" even when the business turned emails off; then only a text (if texts are on) goes (`TextNotificationsPanel.jsx:252`). First seen 3 Dec 2026 (2026-12-03-site-audit.md).
+- [Low] Performance: the morning order reminder (`order_day_reminders.py:116`) reads every order every 15 minutes; no index on `needed_by` without `business_id` (explain: COLLSCAN). First seen 3 Dec 2026 (2026-12-03-site-audit.md).
+- Still open, 3 Dec: 30 Nov High (`choice_line`); 2 Dec discount, +972 landline and worktree-docs lines; 1 Dec "~gone~" logo; test-i18n-parity's same 3 checks.
