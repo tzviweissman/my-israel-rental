@@ -1,7 +1,7 @@
 // A clean video of a page or site idea, to send to the owner: full quality, no cursor, no test moves.
 //
 //   node scripts/record-owner-video.mjs <url> [--out name] [--laptop|--phone|--both] [--type "<selector>=<text>"]
-//        [--scroll "<selector>"] [--scroll-ms 7000] [--wait 5000] [--hold 2500]
+//        [--scroll "<selector>"] [--scroll-ms 7000] [--wait 5000] [--hold 2500] [--click "<sel>|<sel>"] [--click-ms 1400]
 //
 // What it does, in order: opens the page and lets its opening play (--wait ms); if --type is given, clears that field
 // and types the text one letter at a time; then scrolls slowly and evenly (eased, --scroll-ms) to the end of the
@@ -98,6 +98,11 @@ for (const kind of kinds) {
       scrollTo(0, from + (end - from) * e); u < 1 ? requestAnimationFrame(f) : done();
     })();
   }), [scrollSel, SCROLL_MS]);
+  // --click "<sel>|<sel>|...": after the scroll, taps each in turn, --click-ms apart (default 1400), so a switcher or tabs
+  // show in the owner's video too (Boxed Israel's box buttons needed a one-off script, 3 Dec 2026). The sheet covers them
+  for (const sel of (opt('click', '') || '').split('|').filter(Boolean)) {
+    await pg.locator(sel).first().click(); await pg.waitForTimeout(+opt('click-ms', 1400));
+  }
   const scrollEndFrame = times.length;
   await pg.waitForTimeout(HOLD);
   await cdp.send('Page.stopScreencast');

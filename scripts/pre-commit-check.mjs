@@ -42,7 +42,7 @@ if (merging && git('rev-parse', '-q', '--verify', `${merging}^{commit}`).status 
 {
   const onTop = new Set(lines(git('diff', '--name-only')));
   const split = staged.filter((f) => onTop.has(f));
-  if (split.length) { console.error(`Commit refused: ${split.join(', ')} changed again on disk after it was staged, so the checks would read something other than what is saved. git add it again (or git stash the rest), then commit.`); process.exit(1); }
+  if (split.length) { console.error(`Commit refused: ${split.join(', ')} changed again on disk after it was staged, so the checks would read something other than what is saved. git add it again (or git stash the rest), then commit.\nIf those are another session's files and you meant to commit only yours: git add your files, then node scripts/commit-staged-only.mjs "<message>" <your paths> (it leaves everyone else's staged and unsaved work alone).`); process.exit(1); }
 }
 // a staged script never leans on a file that was never added (15 Nov 2026: check-rules.mjs went in importing
 // site-has.mjs, which sat untracked for days, and every other copy of the repo broke): its local imports are tracked or staged
