@@ -44,18 +44,18 @@ Sections (line each starts on; read with that offset):
 - 1467: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
 - 1480: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
 - 1505: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1530: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1553: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1573: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1580: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1592: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1609: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1627: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1639: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1647: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1680: 5a. Design and story (from rules 5a, 5b and 8)
-- 1710: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1733: 3a. (cont.) Look through it, fix it, then show it
+- 1527: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1550: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1570: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1577: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1589: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1606: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1624: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1636: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1644: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1677: 5a. Design and story (from rules 5a, 5b and 8)
+- 1707: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1730: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1511,9 +1511,6 @@ proposed rule (3aj.6).
 1. A clip whose camera travels (fly-through, orbit, push through an opening) gets a grey-shape camera rough first
    (`gen/board/rough-<step>.mp4`, Blender or a three.js page recorded with Playwright, free); its prompt is written
    second by second from the rough; the rough sits on board part D. Not for a locked camera or a plain slow push.
-   Any Blender pass given to a video model as motion (3 Dec 2026): a video reference in `reference-to-video` with the
-   look from photo references, never `video-edit` of a render; cruder than the result (stand-ins, flat, unlit);
-   code colours near the real ones; 480p drafts until right, then 1080p once (a new take: no draft finalize on our API).
 2. A film behind feature words: the subject on one half, the words on the other, crossing for the next feature; each
    end still names the half left clear.
 3. Once Tzvi picks a first screen, it and the part C page load `scrollcraft/starter/tweaks.js` (copied into

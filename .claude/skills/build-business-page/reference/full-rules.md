@@ -46,24 +46,24 @@ Sections (line each starts on; read with that offset):
 - 3369: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
 - 3398: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
 - 3464: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3511: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3559: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3612: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3624: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3655: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3717: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3766: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3804: 4. What is reported to the owner instead (content gaps)
-- 3813: 5. How to write
-- 3858: 5a. Lessons from the practice pages
-- 3889: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3947: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3961: 6. Playbooks for the most common businesses
-- 3965: 7. Choosing the three options (automatic page builder only)
-- 3969: 8. Photos, video and the tools
-- 4157: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4169: 9. The scroll sections: what the practice pages become
-- 4173: 10. Open decisions (need Tzvi)
+- 3498: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3546: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3599: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3611: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3642: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3704: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3753: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3791: 4. What is reported to the owner instead (content gaps)
+- 3800: 5. How to write
+- 3845: 5a. Lessons from the practice pages
+- 3876: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3934: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3948: 6. Playbooks for the most common businesses
+- 3952: 7. Choosing the three options (automatic page builder only)
+- 3956: 8. Photos, video and the tools
+- 4144: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4156: 9. The scroll sections: what the practice pages become
+- 4160: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3480,19 +3480,6 @@ a site published before 25 Nov 2026 (rule-dates.mjs).
    - Why: "you never really know what you're going to get"; the same move written only in words came back without "the pacing or the dynamic camera moves that we want".
    - Checked by LOOK: the rough beside the clip, and each travelling step in `gen/chain.json` naming its rough. A film
      whose camera never travels has none.
-   - **When any Blender pass is given to a video model as its motion** (a rough or a blockout, travelling camera or
-     not; Tzvi, 3 Dec 2026, Rendrly film; `docs/inspo/videos-2026-12-03-higgsfield-realism`):
-     - It goes in as a *video reference* (`reference-to-video`), with the look in separate photo references and the
-       prompt saying "nothing else is inherited". Never `video-edit` of a finished render: that keeps the render's look
-       (Rendrly draft 3 copied our Blender cables).
-     - It is cruder than the result: stand-ins (a box for a person, one thick ribbon for a bundle of strands), flat
-       and unlit. A blockout that already holds the final shapes leaves the model nothing to invent, so it comes back
-       as a clean render (Rendrly: 140 modelled cables, two drafts, both redo).
-     - Its colour code uses colours near the real ones (pale grey for a white cable, copper-orange for copper) and
-       the prompt names each: plain red tips came back red.
-     - Draft at 480p (about a sixth of the 1080p price) until motion and look are right, then pay for 1080p once. The
-       1080p is a new take, not the draft enlarged: our API's `finalize-draft` answers "Completed Seedance 2.5 draft
-       not found" for a 480p request, and its docs show no way to make a draft (checked 3 Dec 2026).
 
 2. **The subject makes room for the words** (Kyle Skelly's samurai site, `mvfo3pUiCCA-character-film-hero.png`). When
    a film plays behind feature words, the film is planned so the subject stands on one half while a feature's words
