@@ -40,8 +40,13 @@ parts, depth of field, real materials or an exact multi-stage story matter, it i
 made in Blender (Cycles, free, rendered in the background), its frames encoded
 all-keyframe and scrubbed by the scroll; live code only where reacting to the
 mouse is the point, Higgsfield only for what Blender cannot model (real food,
-people, places). The answer goes on CONCEPT.md's `- motion:` line. Worked
-example: `mir-rendrly/scrollcraft/builds/fibre-test-2/blender/fibres.py`.
+people, places). The answer goes on CONCEPT.md's `- motion:` line. A live piece
+over a rendered film (a pupil that follows the mouse) gets its spot from the render,
+never by eye: `write_anchors()` in `scrollcraft/starter/blender_anchors.py` writes
+`anchors.json` and the page reads it. Check a scroll film with
+`node scripts/film-check.mjs <url> <dir>` (laptop and phone sheets at set points,
+the mouse moved at the end), not in the browser pane, where its scroll never catches
+up. Worked example: `mir-rendrly/scrollcraft/builds/fibre-test-2/`.
 Browser pane for previews, always with `?as=owner`, never a sign-in.
 
 ## Models (Tzvi, 15 Nov 2026)
