@@ -167,3 +167,4 @@ which is a different report type). Flagged as documentation drift, same as the
 2026-11-28 - picture superiority effect (proposal) - listing editor's logo-as-card-picture switch (EditListingModal.jsx)
 2026-11-30 - psychological distance (construal level), real day count - holiday line on food shops' business pages (HolidaySoonBar.jsx)
 2026-12-02 - self-relevance (proposal) - Cakes by Tova Shop switch, abroad visitors on the shekel half
+2026-12-03 - default effect (proposal) - designed order pages, phone country box
