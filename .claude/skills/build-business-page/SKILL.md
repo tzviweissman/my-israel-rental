@@ -33,7 +33,16 @@ router: no other skill runs a whole build (§0). Before designing: Inspo,
 Mobbin, 21st, Pinterest and our own `docs/inspo/`, one study a build (§3g.17).
 Generation: Higgsfield through the API only, `get_cost` first; standing OK to
 generate what looks significantly better than code, spend in the report (§0,
-§2). Browser pane for previews, always with `?as=owner`, never a sign-in.
+§2). Every 3D object or film (a product that turns, strands, a machine, a
+scene) is first asked "would Blender render this better?" (Tzvi, 2 Dec 2026:
+"if blender is better then always do it in blender"): when real shadows between
+parts, depth of field, real materials or an exact multi-stage story matter, it is
+made in Blender (Cycles, free, rendered in the background), its frames encoded
+all-keyframe and scrubbed by the scroll; live code only where reacting to the
+mouse is the point, Higgsfield only for what Blender cannot model (real food,
+people, places). The answer goes on CONCEPT.md's `- motion:` line. Worked
+example: `mir-rendrly/scrollcraft/builds/fibre-test-2/blender/fibres.py`.
+Browser pane for previews, always with `?as=owner`, never a sign-in.
 
 ## Models (Tzvi, 15 Nov 2026)
 
