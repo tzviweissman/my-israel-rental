@@ -117,7 +117,8 @@
       phoneNote = line('mir-phone', 'color:#b42318;font-weight:600;grid-column:1/-1;flex-basis:100%;width:100%', '');
       phoneNote.setAttribute('role', 'alert');
       phoneNote.setAttribute('data-testid', 'mir-phone-country');
-      var w = shell(phoneEl);
+      // under the whole country-and-phone row: inside it the note became a third column and squeezed the phone to a sliver
+      var w = shell(countrySel ? phoneEl.parentNode : phoneEl);
       w.parentNode.insertBefore(phoneNote, w.nextSibling);
       phoneNote.addEventListener('click', function (ev) {
         if (!ev.target.closest || !ev.target.closest('[data-a=plus1]')) return;
