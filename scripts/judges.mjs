@@ -23,6 +23,7 @@
  *   node scripts/judges.mjs --brief             prints the brief every judge is given, word for word
  *   node scripts/judges.mjs --brief-plan        the brief for judging CONCEPT.md's ## Body before the grey boxes are built
  *   node scripts/judges.mjs --brief-variants    the brief for ranking versions of one screen (scripts/variants-sheet.mjs, 3aj.18)
+ *   node scripts/judges.mjs --variants <file.md>  the best of a mockups round (3aj.30), its reach and gaps; exit 1 when it reaches under 4.5
  *   node scripts/judges.mjs --ad-brief          the brief for an ad's judges (ad rule A29.4; ad-blueprint.mjs reads their file)
  *   node scripts/judges.mjs --headline-brief    the brief for the judges who pick an ad's headline (A2.11 with A29.4)
  *   node scripts/judges.mjs --refs <folder> <page url> [--owner "<words>"|<file>] [--out <dir>]
@@ -89,8 +90,14 @@ then one line exactly: Versus: anchor-5 better|level|worse, anchor-4 better|leve
 then, when you are given section-*.jpg pictures, one line scoring each section on the same ladder (its look overall),
 named as in its file name, e.g. "Sections: menu 3.5, special 3.25, chanukah 4"
 then one line "Alike: <the two sections that look most alike, and why>" (a note for the builder; it caps nothing),
-then up to 5 short bullets: what would most make the site more striking, naming the screen, and last one line
-"To a 5:" naming the one or two changes that would make it one of the most striking sites of its kind.
+then the gap list: for the first screen and for EVERY section you scored under 4.5, one to four lines, each exactly:
+Gap: <section> | top: <what the best sites of its kind do there, as seen in compare.jpg or anchor-5> | ours: <what ours does> | change: <the exact change>
+A change is exact when a builder can do it without asking what you meant: say what, where, how big (px or share of the
+screen), which photo or colour, and what moves, when and how far. "Add depth", "make it pop", "more premium", "more
+dynamic" or "a tactile moment" are not changes. Never ask for anything in the "Already built" or "Declined" lists below.
+then for each of those sections one line exactly: Reach: <section> N, the score it would get if every Gap for it were done
+(be honest: if your gaps would not take it to 4.5, add the gap that would),
+then one line "To a 5:" naming the one or two changes that would make it one of the most striking sites of its kind.
 When you are judging first screens for the owner to pick between (not a finished site), add one line
 "Film: yes, <why>" when this screen could reach a 4 only with a generated scroll film (moving clips), or "Film: no, <why>"
 when code and the owner's own photos can get it there.
@@ -121,8 +128,11 @@ only against each other: a version is not a 4 because the others are weaker. Be 
 Answer with one line per version first, exactly:
 A: layout N, light N, colour N, type N, wow N
 B: layout N, light N, colour N, type N, wow N
-then one line "Best: <letter>" and up to 3 short bullets: what the best one still needs, and what the others do
-better that it should take.`;
+then one line "Best: <letter>", then one line exactly "Reach: <letter> N": the score the best one would get with the
+gaps below done, then one to four lines exactly
+Gap: <letter> | top: <what the best sites of its kind do> | ours: <what this version does> | change: <the exact change>
+(a change says what, where, how big and which photo or colour; "add depth" or "make it pop" are not changes), and what
+the others do better that the best should take, as Gap lines too.`;
 // Ads are judged by someone who did not make them too (Tzvi, 28 Nov 2026: "Yes for ads"; ad rule A29.4). The maker
 // used to write its own "Score: N" for A9.7, A10.7 and A10.8, and the maker is the judge most easily convinced.
 export const AD_JUDGE_BRIEF = `You are an ad judge. You did not make this ad and have no stake in it.
@@ -155,7 +165,7 @@ export function anchorList() {
     + rows.map((a) => `- ${path.join(dir, a.file)}: ${a.score}, ${a.what}`).join('\n');
 }
 // judgings dated from this day must keep each judge's Versus: line, the proof the anchors were open (3aj.4)
-const SINCE_VERSUS = Date.UTC(2026, 11, 1), SINCE_FEEL = Date.UTC(2026, 11, 3);
+const SINCE_VERSUS = Date.UTC(2026, 11, 1), SINCE_FEEL = Date.UTC(2026, 11, 3), SINCE_GAPS = Date.UTC(2026, 11, 4);
 const median = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 export function calibration() {
@@ -179,6 +189,20 @@ export function juries() {
     const avg = (k) => Math.round(rows.reduce((s, r) => s + r[k], 0) / rows.length * 100) / 100;
     return { n: rows.length, judged: avg('judged'), jury: avg('jury') };
   } catch { return null; }
+}
+
+// "Gap: <section> | top: .. | ours: .. | change: .." and "Reach: <section> N" lines (3aj.4, 3 Dec 2026)
+export function parseGaps(text) {
+  const gaps = [...text.matchAll(/^[-*\s]*Gap\s*\d*\s*:\s*(.+)$/gim)].map((m) => {
+    const [section, ...rest] = m[1].split('|').map((s) => s.trim());
+    const part = (k) => (rest.find((r) => r.toLowerCase().startsWith(`${k}:`)) || '').slice(k.length + 1).trim();
+    const change = part('change');
+    return { section: section.toLowerCase(), top: part('top'), ours: part('ours'), change,
+      vague: !change || change.split(/\s+/).length < 6 || /\b(?:add depth|more depth|make it pop|pop more|more premium|more dynamic|tactile|more (?:life|energy|polish))\b/i.test(change) };
+  });
+  const rch = {};
+  for (const m of text.matchAll(/^[-*\s]*Reach\s*\d*\s*:\s*(.+)$/gim)) for (const s of m[1].matchAll(/([\w-]+)\s+(\d(?:\.\d+)?)/g)) (rch[s[1].toLowerCase()] ||= []).push(Number(s[2]));
+  return { gaps, reach: Object.fromEntries(Object.entries(rch).map(([k, v]) => [k, median(v)])) };
 }
 
 export function judgeReview(text, opts = {}) {
@@ -215,7 +239,7 @@ export function judgeReview(text, opts = {}) {
   const rating = Math.round((areas.reduce((s, a) => s + med[a], 0) / areas.length + off) * 100) / 100;
   const low = areas.filter((a) => med[a] + off < 3.5 && !(a === 'motion' && capped));   // a held motion score lowers the rating; it is not also the weak area
   const said = Number((/^Rating:\s*(\d(?:\.\d+)?)\s*\/\s*5/m.exec(text) || [])[1]);
-  const why = rating < 4 ? `rated ${rating} of 5 after calibration ${off.toFixed(2)} (areas ${areas.map((a) => `${a} ${med[a]}`).join(', ')}): fix the lowest and judge again until 4 (3aj.4)`
+  const why = rating < 4 ? `rated ${rating} of 5 after calibration ${off.toFixed(2)} (areas ${areas.map((a) => `${a} ${med[a]}`).join(', ')}): do every gap in the fix list below in one round, then judge again until 4 (3aj.4)`
     : low.length ? `${low.join(', ')} under 3.5 after calibration: one weak area cannot hide behind the rest (3aj.4)`
     : !(Math.abs(said - rating) < 0.06) ? `review.md's "Rating:" line must say ${rating}/5 (median per area, calibration ${off.toFixed(2)})` : '';
   // what a visitor would retell about the first screen (Tzvi, 28 Nov 2026, from Cakes by Tova: ten rounds of polish
@@ -236,7 +260,32 @@ export function judgeReview(text, opts = {}) {
   const vague = ideas.filter((t) => /^(?:unclear|nothing|none|-|).?$/i.test(t)).length;
   const noIdea = ideas.length >= 2 && vague * 2 > ideas.length
     ? `${vague} of ${ideas.length} judges could not say what the site's idea is from its pictures: the plan's idea does not reach the screen (3aj.4)` : '';
-  return { why: why || forget || noIdea, rating, med, off, tell, sections, alike, ideas, capped, feel: feel[0] };
+  // the gap list (Tzvi, 3 Dec 2026: "we need a way to get the exact instructions needed to reach above a 4"; five
+  // loose bullets a round moved Bawk Bawk 0.14 a round): each judge's "Gap: <section> | top: .. | ours: .. | change: .."
+  // lines, and "Reach: <section> N", what the section scores once its gaps are done. A change in words nobody can build
+  // is marked vague, to be asked again, never guessed at.
+  const { gaps, reach } = parseGaps(now_);
+  const noGaps = when >= SINCE_GAPS && rating < 4 && !gaps.length
+    ? 'the judges gave no "Gap:" lines: send judges.mjs --brief as it is now, so each section under 4.5 comes back as exact changes (3aj.4)' : '';
+  return { why: noGaps || why || forget || noIdea, rating, med, off, tell, sections, alike, ideas, capped, feel: feel[0], gaps, reach };
+}
+
+// Mockups of one section judged side by side before any is built (3aj.30, Tzvi 3 Dec 2026: "Do all 4"): each judge's
+// "A: layout N, light N, colour N, type N, wow N" lines, "Best:", "Reach: <letter> N" and "Gap: <letter> | ..." lines,
+// all in one .md. The winner is the best average across judges; it is built when its reach is 4.5 or more, otherwise
+// its gaps go into another set of mockups first.
+export function judgeVariants(text) {
+  const V = ['layout', 'light', 'colour', 'type', 'wow'], per = {};
+  for (const m of text.matchAll(/^[-*\s]*([A-C])\s*:\s*(layout.*)$/gim)) {
+    const v = V.map((a) => Number((new RegExp(`${a}\\s*(\\d(?:\\.\\d+)?)`, 'i').exec(m[2]) || [])[1])).filter((n) => n >= 1 && n <= 5);
+    if (v.length === V.length) (per[m[1].toUpperCase()] ||= []).push(v.reduce((s, n) => s + n, 0) / v.length);
+  }
+  const scores = Object.entries(per).map(([k, v]) => [k, Math.round(median(v) * 100) / 100]).sort((a, b) => b[1] - a[1]);
+  if (!scores.length || Math.min(...Object.values(per).map((v) => v.length)) < 2) return { why: 'two judges, each with an "A: layout N, light N, colour N, type N, wow N" line per version (judges.mjs --brief-variants)' };
+  const best = scores[0][0], { gaps, reach: r } = parseGaps(text);
+  const reach = r[best.toLowerCase()] ?? scores[0][1];
+  return { why: reach >= 4.5 ? '' : `the best version (${best}) reaches ${reach}: make new versions with its gaps done before building any (3aj.30)`,
+    scores, best, reach, gaps: gaps.filter((g) => g.section === best.toLowerCase()), others: gaps.filter((g) => g.section !== best.toLowerCase()) };
 }
 
 // An ad's judging file (docs/ads/gen/<name>/judges.md, A29.4). Per rule, the sheet the judges saw, then each judge's
@@ -323,6 +372,16 @@ function showParts(j, dir) {
   if (jury && j.rating !== undefined) console.log(`award sites with these judges: ${jury.judged} (${jury.n} Sites of the Day, real juries ${jury.jury}/10); this site is ${(j.rating - jury.judged >= 0 ? '+' : '') + (j.rating - jury.judged).toFixed(2)} beside them`);
   if (j.sections?.length) console.log(`sections, weakest first: ${j.sections.map(([k, v]) => `${k} ${v}`).join(', ')}`);
   for (const a of j.alike || []) console.log(`alike (fix, not a cap): ${a}`);
+  // one fix list for the whole round, weakest section first, every judge's gaps under it: done all together, then judged
+  if (j.gaps?.length) {
+    const score = Object.fromEntries(j.sections || []);
+    const order = [...new Set(j.gaps.map((g) => g.section))].sort((a, b) => (score[a] ?? 0) - (score[b] ?? 0));
+    console.log(`\nfix list (${j.gaps.length} gaps; do them all, then judge again):`);
+    for (const s of order) {
+      console.log(`${s}${score[s] !== undefined ? ` ${score[s]}` : ''}${j.reach?.[s] !== undefined ? ` -> reach ${j.reach[s]}` : ''}`);
+      for (const g of j.gaps.filter((x) => x.section === s)) console.log(`  - ${g.vague ? 'VAGUE, ask the judge again: ' : ''}${g.change || '(no change given)'}${g.top ? `  [top sites: ${g.top}]` : ''}`);
+    }
+  }
 }
 
 // One round against references the owner sent (Tzvi, 30 Nov 2026, after six screen recordings of other sites: "compare
@@ -411,7 +470,26 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     ok('most judges unclear on the idea fails', /could not say/.test(judgeReview(J(4.5, 'Rating: 4.5/5\nIdea 1: unclear\nIdea 2: Unclear.\n')).why));
     ok('the worst Feel line said counts', judgeReview(J(4.5, 'Feel 1: SMOOTH, on a phone\nFeel 2: slow, on a phone\n'), { built: true }).med.motion === 3.5);
     ok('ideas are kept', judgeReview(J(4.5, 'Idea 1: a loaf cut open\nIdea 2: unclear\n')).ideas.length === 2);
-    console.log(process.exitCode ? 'self-test failed' : 'self-test: 10 of 10 pass'); process.exit();
+    const G = 'Gap: trays | top: one tray fills the screen | ours: a grid of eight | change: show one 9x13 at 80% of the screen width, the other seven as a strip of 120px tiles under it\nGap: trays | top: x | ours: y | change: add depth\nReach: trays 4.5\nReach: trays 4\n';
+    const g = judgeReview(J(3, G));
+    ok('gaps are read, a vague one marked', g.gaps.length === 2 && !g.gaps[0].vague && g.gaps[1].vague && g.gaps[0].section === 'trays');
+    ok('reach is the median', g.reach.trays === 4.25);
+    ok('a low judging from 4 Dec with no gaps is refused', /no "Gap:" lines/.test(judgeReview(J(3).replace(/4.5/g, "3.5")).why) && !/Gap/.test(judgeReview(J(3, G).replace(/4.5,/g, "3.5,")).why));
+    const V = 'A: layout 4, light 4, colour 4, type 4, wow 4\nB: layout 4.5, light 4.5, colour 4.5, type 4.5, wow 4.5\nA: layout 4, light 4, colour 4, type 4, wow 4\nB: layout 4.5, light 4.5, colour 4.5, type 4.5, wow 4\nReach: B 4.75\nReach: B 4.5\nGap: B | top: t | ours: o | change: the tray photo 900 px wide, flush left, its shadow 40 px\n';
+    const v = judgeVariants(V);
+    ok('variants: best, reach and its gaps', v.best === 'B' && Math.abs(v.reach - 4.625) < 0.01 && v.gaps.length === 1 && !v.why);
+    ok('variants: a best under 4.5 asks for new versions', /make new versions/.test(judgeVariants(V.replace(/Reach.*\n/g, '')).why));
+    console.log(process.exitCode ? 'self-test failed' : 'self-test: 15 of 15 pass'); process.exit();
+  }
+  if (process.argv[2] === '--variants') {
+    const v = judgeVariants(fs.readFileSync(process.argv[3], 'utf8'));
+    if (v.scores) {
+      console.log(`versions: ${v.scores.map(([k, s]) => `${k} ${s}`).join(', ')}; best ${v.best}, reach ${v.reach}`);
+      for (const g of v.gaps) console.log(`  - ${g.vague ? 'VAGUE, ask the judge again: ' : ''}${g.change}${g.top ? `  [top sites: ${g.top}]` : ''}`);
+      for (const g of v.others) console.log(`  - from ${g.section.toUpperCase()}: ${g.change}`);
+    }
+    if (v.why) console.log(`- ${v.why}`);
+    process.exit(v.why ? 1 : 0);
   }
   if (process.argv[2] === '--brief') { console.log(JUDGE_BRIEF + anchorList()); process.exit(0); }
   if (process.argv[2] === '--brief-plan') { console.log(PLAN_BRIEF); process.exit(0); }

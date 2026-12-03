@@ -6,8 +6,8 @@
  *
  *   node scripts/judge-pack.mjs <build folder>
  *
- * Reads <build>/judge.json: {"sections": ["menu-more", "footer"], "motion": [["film", "occasion"], ["menu", "chanukah"]]}
- * (both optional). With the site served (CHECK_BASE, default http://127.0.0.1:8993) it empties <build>/judge/ and writes:
+ * Reads <build>/judge.json: {"sections": ["menu-more", "footer"], "motion": [["film", "occasion"], ["menu", "chanukah"]],
+ * "bursts": [{"name", "at", "click"}], "built": ["what moves already"], "declined": ["what the owner said no to"]} (all optional). With the site served (CHECK_BASE, default http://127.0.0.1:8993) it empties <build>/judge/ and writes:
  * a screen strip of every page (index also to <build>/screens.jpg), compare.jpg beside the two pictures named in
  * REFERENCES.md "## Compared", the opening at eight moments, each section at 1366x800 and 390x844, and a scroll-frames
  * sheet per motion pair, and close-ups of reading text at real size (judge.json "closeups"). Then checks itself (every file made, no photo on any page failing to load) and exits 1, "NOT
@@ -161,6 +161,37 @@ for (const s of cfg.sections || []) {
   run('section-shot.mjs', home, s, o, '--size', '1366x800', '--size', '390x844');
   made.push(o.replace('.jpg', '-1366x800.jpg'), o.replace('.jpg', '-390x844.jpg'));
 }
+// motion a still cannot show, as six frames 150 ms apart (3 Dec 2026: four of ten asks in Bawk Bawk's round 4 were
+// for motion the site already had: the builder's wedges dropping in, the sauces drawing out). judge.json "bursts":
+// [{"name": "wedge-drop", "at": "#platter", "click": "#chips button:nth-child(4)"}]: the section scrolled in from below
+// (so a scroll-in plays), then the click if any, then the frames, as preview-burst-<name>.jpg
+if (cfg.bursts?.length) {
+  const b = await chromium.launch();
+  for (const bu of cfg.bursts) {
+    const p = await b.newPage({ viewport: { width: 1366, height: 800 } });
+    await p.goto(home, { waitUntil: 'load', timeout: 60000 });
+    await p.waitForTimeout(2500);
+    const top = await p.evaluate((s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().top + scrollY : null; }, bu.at);
+    if (top === null) { console.error(`no burst ${bu.name}: nothing matches ${bu.at}`); await p.close(); continue; }
+    // two screens above, so nothing of it has started yet (one screen above already set off Bawk Bawk's sauces)
+    await p.evaluate((y) => window.scrollTo(0, Math.max(0, y - 2 * innerHeight)), top);
+    await p.waitForTimeout(600);
+    await p.evaluate((y) => window.scrollTo(0, Math.max(0, y - 72)), top);
+    // one click or several in order (deselect, then pick again, so a pick that pops in can be seen)
+    for (const c of [].concat(bu.click || [])) { await p.waitForTimeout(c === [].concat(bu.click)[0] ? 1500 : 300); await p.locator(c).first().click(); }
+    const frames = [];
+    for (let i = 0; i < 6; i++) { frames.push((await p.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); await p.waitForTimeout(150); }
+    await p.close();
+    const sp = await b.newPage({ viewport: { width: 3 * 456 + 32, height: 2 * 267 + 24 } });
+    await sp.setContent(`<body style="margin:0;padding:4px;background:#111;display:flex;flex-wrap:wrap">${frames.map((f, i) =>
+      `<div style="position:relative;margin:4px"><img src="data:image/jpeg;base64,${f}" style="width:448px;height:262px;display:block"><b style="position:absolute;left:4px;bottom:4px;font:bold 12px sans-serif;color:#fff;background:#c00;padding:1px 5px">${i + 1}</b></div>`).join('')}</body>`);
+    const o = path.join(out, `preview-burst-${bu.name.replace(/[^\w-]/g, '_')}.jpg`);
+    await sp.screenshot({ path: o, type: 'jpeg', quality: 80 });
+    await sp.close();
+    made.push(o);
+  }
+  await b.close();
+}
 for (const [a, b] of cfg.motion || []) {
   const o = path.join(out, `scroll-${a}-to-${b}.jpg`.replace(/[^\w.-]/g, '_'));
   run('scroll-frames.mjs', home, a, b, o);
@@ -202,7 +233,11 @@ if (faults.length) { console.error(`NOT READY for the judges:\n  ${faults.join('
   let feel = 'Feel: UNMEASURED (check-feel.mjs did not finish in fifteen minutes)';
   try { feel = execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'check-feel.mjs'), home, '--out', path.join(out, 'feel.json')], { encoding: 'utf8', timeout: 900000 }).trim().split(/\r?\n/).filter((l) => l.startsWith('Feel:')).pop() || feel; } catch { /* keep the unmeasured line */ }
   console.log(feel);
-  fs.writeFileSync(path.join(out, 'BRIEF.md'), `${brief.trimEnd()}\n\nMeasured, not a picture (copy this line into your answer, word for word):\n${feel}\n`);
+  // what is there already and what the owner said no to (judge.json "built" and "declined", 3 Dec 2026), so no gap
+  // asks for either: Bawk Bawk's round 4 spent four of ten asks on them
+  const list = (xs) => (xs?.length ? xs.map((x) => `- ${x}`).join('\n') : '- none');
+  fs.writeFileSync(path.join(out, 'BRIEF.md'), `${brief.trimEnd()}\n\nAlready built (a still cannot show these, see the burst sheets; never ask for them):\n${list(cfg.built)}\n\n`
+    + `Declined by the owner (never ask for these, in a Gap or anywhere else):\n${list(cfg.declined)}\n\nMeasured, not a picture (copy this line into your answer, word for word):\n${feel}\n`);
 }
 console.log(`judge pack for ${path.basename(path.resolve(dir))} (opening frames at 0.4 to 3.4 s, left to right):`);
 for (const f of made) console.log(`  ${path.relative(process.cwd(), f)}`);

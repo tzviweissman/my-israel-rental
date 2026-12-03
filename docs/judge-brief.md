@@ -17,3 +17,5 @@ This site: {about}. Your pictures are in {folder} (open every one with the Read 
   far down the page it is. Judge from these how each section hands over to the next.
 - `section-*.jpg`: single sections on a laptop and a phone, at real size.
 - `scroll-*.jpg`: frames of what moves while scrolling between two sections.
+- `preview-burst-*.jpg` (when given): six frames of one moment, 150 ms apart, numbered: what moves there is built,
+  even though the stills cannot show it.
