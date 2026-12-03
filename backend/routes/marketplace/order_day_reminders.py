@@ -5,7 +5,8 @@ details").
 
 At 07:00 Israel time (or the first pass after it, until 22:00) each business
 with open orders due that day gets one email listing them in time order:
-customer, phone, items, pickup or delivery, total, and a link to each order.
+customer, phone, items, pickup or delivery, total, and a link to each order,
+under the day's totals to make (as the prep list adds them up).
 A business with texts on also gets one short text with the count, the times
 and a link to its Orders tab. Once per business per day and channel (a claim
 row, as appointment_reminders.py does); a send that fails gives its claim
@@ -33,7 +34,17 @@ def reminder_on(biz: dict[str, Any]) -> bool:
 
 
 def _time(o: dict[str, Any]) -> str:
-    return str(o.get("needed_by") or "")[11:16]
+    from .prep_route import _time_of
+    return _time_of(o)
+
+
+def _totals(orders: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """What to make today, added up across the orders, as the prep list does (prep_route.py)."""
+    from .prep_route import _add, _rows
+    t: dict[str, int] = {}
+    for o in orders:
+        _add(t, o.get("lines") or [])
+    return _rows(t)
 
 
 async def _claim(key: str, now: datetime) -> bool:
@@ -67,7 +78,11 @@ async def _send_email(biz: dict[str, Any], orders: list[dict[str, Any]], he: boo
             + f'<p style="margin:0;">{_esc(facts)}{link}</p>'
             + (f'<p style="margin:4px 0 0;color:#B45309;">{"עוד לא אושרה" if he else "Not confirmed yet"}</p>' if waiting else "")
             + "</div>")
-    intro = (f"<p>{'אלה ההזמנות שלך להיום:' if he else 'These are your orders for today:'}</p>")
+    make = _totals(orders)
+    intro = ((f'<div style="background:#F9FAFB;border-radius:10px;padding:10px 14px;margin:0 0 14px;">'
+              f'<p style="margin:0 0 4px;"><strong>{"להכין היום" if he else "To make today"}</strong></p>'
+              + "".join(f'<p dir="auto" style="margin:0;">{r["qty"]} × {_esc(r["name"])}</p>' for r in make) + "</div>")
+             if make else "") + (f"<p>{'אלה ההזמנות שלך להיום:' if he else 'These are your orders for today:'}</p>")
     log = {"business_id": biz.get("_id"), "who": "business", "kind": "order_day", "label": subject}
     return await _email(to, subject, intro + "".join(rows), tag="order-day", lang="he" if he else "en", log=log,
                         button=("כל ההזמנות" if he else "See all orders", "/dashboard?tab=orders"))
@@ -100,7 +115,7 @@ async def run_once(now: Optional[datetime] = None) -> int:
     by_biz: dict[str, list[dict[str, Any]]] = {}
     async for o in db.store_orders.find({"status": {"$in": list(OPEN_STATUSES)},
                                          "needed_by": {"$gte": today, "$lte": today + "T23:59"}}):
-        if o.get("business_id"):
+        if o.get("business_id") and o.get("source") != "counter":   # sold over the counter: already made and gone
             by_biz.setdefault(o["business_id"], []).append(o)
     sent = 0
     for bid, orders in by_biz.items():

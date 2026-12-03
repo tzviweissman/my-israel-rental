@@ -48,7 +48,7 @@ def seeded():
             ("e", f"{MARKER}-biz", "2031-05-07T09:00", "new", "Tomorrow"), ("f", f"{MARKER}-off", f"{DAY}T09:00", "new", "Off")]
     for k, b, nb, st, who in rows:
         db.store_orders.insert_one({"_id": f"{MARKER}-{k}", "marker": MARKER, "business_id": b, "needed_by": nb, "status": st,
-                                    "customer_name": who, "items": "2 x Challah", "owner_token": f"tok-{k}", "total": 50, "currency": "ILS"})
+                                    "customer_name": who, "items": "2 x Challah", "lines": [{"name": "Challah", "qty": 2}], "owner_token": f"tok-{k}", "total": 50, "currency": "ILS"})
     yield db
     _clean(db)
 
@@ -82,5 +82,6 @@ def test_morning_list(seeded, monkeypatch):
     # open orders of that day only, earliest first, an all-day order last; not cancelled, not tomorrow, not the switched-off business
     assert html.index("Dana") < html.index("Avi") < html.index("Noa")
     assert "Gone" not in html and "Tomorrow" not in html and "Off" not in html
+    assert "To make today" in html and "6 × Challah" in html   # three open orders of 2
     assert "Not confirmed yet" in html and "tok-a" in html
     assert len(texts) == 1 and "(3)" in texts[0][1] and "09:30 Dana" in texts[0][1]
