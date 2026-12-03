@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 192: 3. Sections and worlds
-- 356: 4. Photos and media
-- 387: 5. Prices and savings
-- 410: 6. Order and booking flow
-- 437: 7. Motion
-- 469: 8. Phone
-- 484: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 491: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 502: 9. Finish
-- 507: Retired
+- 357: 4. Photos and media
+- 388: 5. Prices and savings
+- 411: 6. Order and booking flow
+- 438: 7. Motion
+- 470: 8. Phone
+- 485: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 492: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 503: 9. Finish
+- 508: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -247,6 +247,7 @@ R3ad.3 | The home page has a rhythm after the opening: two or more changes of gr
 R3ae.1 | A choice (3ai.2): when picked on the "- treatments:" line, one of the business's own pictures, films or objects, marked data-cross, sits across the line between two neighbouring home sections, 48 px or more into each; n/a when not picked | 3ae.1, 3ai | script: `node scripts/check-seams.mjs <urls>` (CROSS, judged when the page has data-cross)
 R3ae.2 | A choice (3ai.2): when picked, one object of the business's own, marked data-travel and planned on a "- travels:" line in CONCEPT.md "## Body", stays in view for a screen and a half of scroll and reaches another section, never covering words; n/a when not picked | 3ae.2, 3h.25, 3ai | script: `node scripts/check-seams.mjs <urls>` (TRAVEL and SMOOTH, judged when the page has data-travel: built from starter/travel.js, no move over 150 px in a frame, no stretch under 50 fps on a real wheel scroll) plus LOOK that it moves well; a turn that shows the object's back (over 90 degrees from its front) is a Blender render or real photos of every side, and a generated turn passes `node scripts/check-clip.mjs <clip> --turn` (SOFT)
 R3ae.3 | Every new site is one journey: a "- journey: <travel, world or grow>: <what>, from <first> to <last>" line in CONCEPT.md ## Body, and each section after the opening says what it takes from the one before ("from <section>: <what carries>"), led by the scroll | 3ae.3 | script: `node scripts/check-concept.mjs <build>` (Journey) plus LOOK that no section starts from nothing
+R3ae.4 | Every join between two scenes (data-scene, else the home page's sections) is checked on video at laptop and phone: in every frame something of the business's own is on screen, the carrier stays the same thing (or the same size in the same place), and the next scene arrives from where the carrier is heading | 3ae.3 | script: `node scripts/check-joins.mjs <urls>` (EMPTY: a frame nearly one flat colour) plus LOOK at its frame sheets for the carrier and where the next scene comes from
 R3af.1 | A choice (3ai.2): when picked, one drawn mark taken from the business's own logo or product (or a mascot drawn from them) appears in three or more parts of the site doing a job (bullets, pointer, chosen state, dividers, confirmation), planned on a "- mark:" line in CONCEPT.md "## Body"; never a stock icon set; n/a when not picked | 3af.1, 3ai | LOOK: the mark in each place listed on the "- mark:" line, laptop and phone
 R3af.2 | Optional: owners are not asked for a note; when an owner offers a short note in their own words and a photo, it is signed with their name beside their real photos, planned on a "- owner:" line; never written for them, not a decoration | 3af.2, 2 | LOOK: the note's words against what the owner sent; n/a when none was offered
 R3af.3 | A choice (3ai.2): when picked, and the site has four or more photos of their own work, one set is laid loose (tilted, overlapping, labelled by hand) and can be dragged or tapped to flip to what it is and its price; a tap is enough on a phone, still under reduced motion, planned on a "- loose:" line; n/a when not picked | 3af.3, 3s, 3ai | LOOK: tap and drag at laptop and phone, reduced motion on

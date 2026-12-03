@@ -178,7 +178,7 @@ ${lp.stdout}${lp.stderr}`);
   const sitePages = allPages.map((f) => base + f);
   // one look across the site is judged on every page with the home page first (rules 3aq.1), whenever any page changed
   const homeFirst = [base + 'index.html', ...sitePages.filter((u) => !u.endsWith('/index.html'))];
-  const run = (script) => new Promise((r) => { let out = ''; const c = spawn(process.execPath, [path.join(ROOT, 'scripts', script), ...(script === 'check-order-data.mjs' ? sitePages : script === 'check-one-look.mjs' ? homeFirst : pages), ...(script === 'check-photos.mjs' ? ['--record', path.join(SRC, 'src', 'record.json')] : script === 'check-travel.mjs' ? ['--concept', path.join(SRC, 'CONCEPT.md')] : [])], { cwd: ROOT });
+  const run = (script) => new Promise((r) => { let out = ''; const c = spawn(process.execPath, [path.join(ROOT, 'scripts', script), ...(script === 'check-order-data.mjs' ? sitePages : script === 'check-one-look.mjs' ? homeFirst : script === 'check-joins.mjs' ? pages.filter((u) => u.endsWith('/index.html')) : pages), ...(script === 'check-photos.mjs' ? ['--record', path.join(SRC, 'src', 'record.json')] : script === 'check-travel.mjs' ? ['--concept', path.join(SRC, 'CONCEPT.md')] : [])], { cwd: ROOT });
     c.stdout.on('data', (d) => { out += d; }); c.stderr.on('data', (d) => { out += d; }); c.on('exit', (code) => r({ code, out })); });
   // one after another (check-motion times frames, so it must not share the machine), never stopping early
   const results = [];
@@ -239,6 +239,8 @@ ${lp.stdout}${lp.stderr}`);
     ['check-keyboard.mjs', 'hides focused controls under a bar, draws fake toggles or misaligns prices', 'R3aj.7'],
     // one part leads into the next: something crosses a section line, one object travels down with you (Tzvi, 18 Nov 2026, rules 3ae)
     ['check-seams.mjs', 'has a home page where nothing crosses a section line or travels with the visitor', 'R3ae.1'],
+    // every join between two scenes keeps something of the business's own on screen, checked on video (Tzvi, 3 Dec 2026, rules 3ae.3)
+    ['check-joins.mjs', 'has a join between two scenes where the screen goes empty', 'R3ae.4'],
     // the travelling object always whole and clear: never cut by the menu bar or the screen, no words over it, every
     // stop placed (Tzvi, 30 Nov 2026, Homespread: "half cut off on top of the screen"); pages without one pass
     ['check-travel.mjs', 'has a travelling object cut off by the menu bar or the screen, words over it, a stop with no place, no motion on a phone without a quoted yes from Tzvi, or a page wider than a phone', 'R3ae.2'],
@@ -258,6 +260,7 @@ ${lp.stdout}${lp.stderr}`);
     ['check-order-data.mjs', 'sends orders the dashboard would refuse or save differently from what the customer saw']]) {
     if (rule && newer.has(rule)) { console.log(`${script}: not run, rule ${rule} was added after this site was made`); continue; }
     if (!pages.length && script !== 'check-order-data.mjs') continue;
+    if (script === 'check-joins.mjs' && !pages.some((u) => u.endsWith('/index.html'))) continue;   // the home page's joins, when it changed
     let r = await run(script);
     if (r.code !== 0 && onlyTiming(r.out)) { console.log(`${script}: only a timing measure failed, running it once more`); r = await run(script); }
     results.push({ why, ...r });

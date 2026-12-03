@@ -3294,6 +3294,18 @@
    "status": "planned"
   },
   {
+   "id": "R3ae.4",
+   "rule": "Every join between two scenes is checked on video: something of the business's own on screen in every frame, the same carrier, the next scene from where it is heading",
+   "how": [
+    "KIT",
+    "EYE"
+   ],
+   "built_by": "scripts/check-joins.mjs: a frame sheet per join at laptop and phone (data-scene, else the home sections)",
+   "confirmed_by": "check-joins EMPTY (run by publish-page for sites made from 3 Dec 2026), LOOK at the sheets for the carrier and where the next scene comes from",
+   "gremier_retry": false,
+   "status": "built"
+  },
+  {
    "id": "R3af.1",
    "rule": "A choice (3ai.2): when picked, one drawn mark from the business's own logo or product does a job in three or more parts of the site",
    "how": [

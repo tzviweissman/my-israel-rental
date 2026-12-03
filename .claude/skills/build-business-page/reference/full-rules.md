@@ -38,32 +38,32 @@ Sections (line each starts on; read with that offset):
 - 2531: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
 - 2548: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
 - 2592: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
-- 2656: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2689: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2732: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2810: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 2876: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3341: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3370: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3436: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3470: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3518: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3571: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3583: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3614: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3676: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3725: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3763: 4. What is reported to the owner instead (content gaps)
-- 3772: 5. How to write
-- 3817: 5a. Lessons from the practice pages
-- 3848: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3906: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3920: 6. Playbooks for the most common businesses
-- 3924: 7. Choosing the three options (automatic page builder only)
-- 3928: 8. Photos, video and the tools
-- 4116: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4128: 9. The scroll sections: what the practice pages become
-- 4132: 10. Open decisions (need Tzvi)
+- 2663: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2696: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2739: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2817: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 2883: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3348: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3377: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3443: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3477: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3525: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3578: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3590: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3621: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3683: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3732: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3770: 4. What is reported to the owner instead (content gaps)
+- 3779: 5. How to write
+- 3824: 5a. Lessons from the practice pages
+- 3855: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3913: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3927: 6. Playbooks for the most common businesses
+- 3931: 7. Choosing the three options (automatic page builder only)
+- 3935: 8. Photos, video and the tools
+- 4123: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4135: 9. The scroll sections: what the practice pages become
+- 4139: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2647,7 +2647,14 @@ of a site published before 2 Dec 2026.
    Each section in `## Body` then says what it takes from the one before (`from <section>: <what carries>`), so no
    section starts from nothing, and the motion follows the scroll rather than playing once on arrival. The next scene arrives from where the carrier is heading (Boxed Israel: the box range rises from below as the treats
    pour down into it); a scene that fades in on the same pinned screen while the carrier jumps to it reads as a cut,
-   not a journey (Tzvi, 2 Dec 2026: "the video doesnt show the small items spilling from one screen into the next"). The carrier is
+   not a journey (Tzvi, 2 Dec 2026: "the video doesnt show the small items spilling from one screen into the next").
+   **Every join is checked on video, not only on the plan (Tzvi, 3 Dec 2026).** Each section is a scene (mark it
+   `data-scene` where the page's sections are not its scenes). A join passes only if in every frame something of the
+   business's own is on screen (never an empty or near-empty screen), the carrier stays the same thing (never swapped
+   for a different-looking one unless it is the same size in the same place), and the next scene arrives from where the
+   carrier is heading. `node scripts/check-joins.mjs <url>` scrolls slowly through every join at 1366x768 and 390x844,
+   writes one frame sheet per join and fails a frame that is nearly one flat colour (EMPTY); the carrier and where the
+   next scene comes from are a LOOK at those sheets. Not asked of a site published before 3 Dec 2026. The carrier is
    the page's structure, not a decoration: it is not counted in 3ai.1's three. Written as
    `- journey: <travel|world|grow>: <what>, from <first section> to <last>` (Boxed Israel: `grow: the gift box, from
    the spelled-out name to the box range, where it becomes the Classic Box card`). Checked by
