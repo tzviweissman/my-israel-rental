@@ -151,7 +151,7 @@ Prices are read with `get_cost` at the time, never from memory.
    Then `reference/playbooks.md`, `docs/inspo/`, Inspo,
    Mobbin, 21st and Pinterest, then Lapa Ninja, Refero Styles and Fontshare (§3ao.3), and MotionSites' free previews of the category for how
    an opening moves: one study a build (§3g.17,
-   §3aa.7). Write REFERENCES.md: a line for every source, `Take:` and `Skip:` on each kept picture (§3aj.1), and `## Why they are a 5` from the two best
+   §3aa.7). Write REFERENCES.md: the `- own site:` line and `## Features` (what the owner's own site does, and five tools of the category marked have, kit or gap, §3t), a line for every source, `Take:` and `Skip:` on each kept picture (§3aj.1), and `## Why they are a 5` from the two best
    sites of the kind, one of them a live site named by its address (§3ah.7, §3ag). Start the board with part A.
    **Gate:** `node scripts/check-references.mjs <build>` passes, and `node scripts/check-compared.mjs <build>` prints no
    NOFIVE line (its other lines wait for the judging).

@@ -89,6 +89,16 @@ export function checkReferences(dir) {
     else if (have.length < 3) problems.push(`category: names ${have.length} saved ${kind} sites, three at least (rule 3ao.5; ${how})`);
     if (line('inspo') && !/industry|category/i.test(line('inspo'))) problems.push('inspo: say which industry or category the Inspo search filtered on (rule 3ao.5)');
   }
+  // rule 3t, "Features the category needs" (Tzvi, 3 Dec 2026, after Homespread's own Lovable app turned out to run
+  // their invoices and store sales): what the owner's own site does, and five tools of the category, each marked
+  if (made == null || made >= Date.parse('2026-12-03')) {
+    const own = line('own site');
+    if (own === null) problems.push('own site: no line (the business\'s own website or app, what it does for the owner, or "none"; rule 3t)');
+    else if (own.length < 4) problems.push('own site: say its address and what it does, or "none"');
+    const sec = (/^##\s*Features\s*$([\s\S]*?)(?=^##\s|(?![\s\S]))/im.exec(s) || [])[1] || '';
+    const marked = sec.split('\n').filter((l) => /^\s*[-*]\s*[^:]{3,}:\s*(have|kit|gap)\b/i.test(l)).length;
+    if (marked < 5) problems.push(`## Features: ${marked} tools marked have, kit or gap, five at least (rule 3t)`);
+  }
   return problems;
 }
 

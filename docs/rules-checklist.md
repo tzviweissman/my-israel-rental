@@ -11,10 +11,10 @@ Sections (line each starts on; read with that offset):
 - 411: 6. Order and booking flow
 - 438: 7. Motion
 - 470: 8. Phone
-- 485: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 492: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 503: 9. Finish
-- 508: Retired
+- 486: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 493: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 504: 9. Finish
+- 509: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -479,6 +479,7 @@ R3s.26 | No words sit on other words anywhere on the page, pinned scenes include
 R3t.1 | The site declares its category (CONCEPT.md and a site-category meta on every page) and follows that category's row of the 3t table: ground and colour, pictures, how it sells, type | 3t | check-site CATEGORY; LOOK: compare the home and shop pages with the category's screenshots in docs/inspo/awwwards-anatomy-2026-10-22/
 R3t.2 | food-shop and fashion-shop: a price and an Add or Order control within the first two screens; every product card has photo, name, size or servings, price and a button | 3t | check-site BUY; LOOK: every card
 R3t.3 | trainer: at least a third of sections are picture, never three plain sections in a row | 3t | check-site WORLDS
+R3t.5 | REFERENCES.md has an own site line (the business's own site or app and what it does, or none) and ## Features with five or more tools of the category marked have, kit or gap; every gap has a line in improvement-backlog.md; when they have their own site, the owner message says how we work beside it | 3t | check-references; LOOK: the owner message
 R3a.7 | Every state is checked on the device that shows it (touch emulation for phones, never a narrow desktop window; hover-only looks have a touch version) | 3a table, 3e.9 | LOOK: record which emulation was used
 R3a.8 | A line of items separated by dots never wraps | 3a table | LOOK at 360x640
 

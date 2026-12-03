@@ -2800,6 +2800,17 @@
    "status": "planned"
   },
   {
+   "id": "R3t.5",
+   "rule": "Own site line and five category features marked have, kit or gap",
+   "how": [
+    "ASK"
+   ],
+   "built_by": "REFERENCES.md own site line and ## Features, written in phase 2",
+   "confirmed_by": "check-references",
+   "gremier_retry": false,
+   "status": "built"
+  },
+  {
    "id": "R3a.7",
    "rule": "Every state checked on the device that shows it",
    "how": [
