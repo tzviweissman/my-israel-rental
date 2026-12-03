@@ -715,3 +715,9 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 ## UI audit of 3 Dec 2026 (claude/sweet-knuth-f7xqkc)
 - [High] FIXED becf0b85 (branch, not yet on main; carried as 121ed163 on claude/audit-merge-qvtseq): designed order pages (American Crust, Bake Away, LS Fruit Platter): when the "Is this a US number?" note shows, it sat inside the new country-and-phone row and squeezed the phone box to 31px, hiding the typed number (`mir-order.js` phoneSays, from ca5922b7). First seen 3 Dec 2026 (2026-12-03-ui-audit.md).
 - [Medium] FIXED 6a02d9ed (branch; carried as 857fb856 on claude/audit-merge-qvtseq): order-page phone and email warnings in fixed #b42318 read 2.31:1 on Bake Away's dark order card; now the page's own error colour (7.53:1). First seen 3 Dec 2026 (2026-12-03-ui-audit.md).
+
+## Audit follow-up of 3 Dec 2026 (claude/audit-merge-qvtseq)
+- Carried: every commit of "Audit fixes 2026-12-02" (#38, which already carries #34 to #37), rebuilt on main 421313f0 with no conflicts. Main's one overlapping change since (ca5922b7, country box) touches `orders.py` and `mir-order.js` in different lines.
+- Kept new: becf0b85 as 121ed163 (phone note under the country row; code read: `shell(row)` stops at the row, since the row holds the select and the phone), 6a02d9ed as 857fb856 (warnings in the page's `.err` colour). Code review 2 Dec: report only, no fixes. Dropped: nothing.
+- Checked on the merged branch: test-i18n-parity (all checks pass, the "same 3 checks" no longer fail), check-pages-scripts (101, 0 broken), check-phone-kind (11 as expected), en.js and he.js import (217 top keys each), pytest test_order_emails, test_order_texts, test_page_price_sync, test_site_reader (49 passed, 2 skipped).
+- Part B of 3 Dec (country box defaults from the time zone): right idea, but an Israeli abroad typing a 05x number must not get +1 put in front of it; a number that reads as Israeli should win over the guessed box. For Tzvi.
