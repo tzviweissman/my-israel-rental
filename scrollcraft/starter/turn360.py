@@ -253,6 +253,10 @@ def cut_frames(clip, outdir, size=640, once=False, fix=False):
     if fix:
         cuts = [fix_edge(c) for c in cuts]
     notes = edge_notes(cuts, frames=not once)   # a closing clip's pieces move, so its sharpness is not compared
+    if not once:   # against the clip's sharper end, not its median: a whole made-up back drags the median down with it (3ae.2)
+        cc = subprocess.run(["node", str(Path(__file__).resolve().parents[2] / "scripts/check-clip.mjs"), str(clip), "--turn"],
+                            capture_output=True, text=True)
+        notes += [ln.strip() for ln in cc.stdout.splitlines() if ln.strip().startswith("SOFT ")]
     back = None if once else cut(last)   # the turn's last frame is the first view again: kept only to check that it closes
     boxes = [c.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox() for c in cuts]
     if None in boxes:

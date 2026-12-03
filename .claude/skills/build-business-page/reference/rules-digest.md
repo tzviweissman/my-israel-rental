@@ -36,26 +36,26 @@ Sections (line each starts on; read with that offset):
 - 1262: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
 - 1269: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
 - 1282: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026; one journey for every new site, 2 Dec 2026)
-- 1303: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
-- 1314: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
-- 1326: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
-- 1342: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1359: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1464: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1477: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1502: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1524: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1547: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1567: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1574: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1586: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1603: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1621: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1633: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1641: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1674: 5a. Design and story (from rules 5a, 5b and 8)
-- 1704: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1727: 3a. (cont.) Look through it, fix it, then show it
+- 1306: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
+- 1317: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
+- 1329: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
+- 1345: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
+- 1362: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1467: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1480: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1505: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1527: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1550: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1570: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1577: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1589: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1606: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1624: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1636: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1644: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1677: 5a. Design and story (from rules 5a, 5b and 8)
+- 1707: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1730: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1296,7 +1296,10 @@ section, never covering words; still under reduced motion. Both checked by check
 A travelling object is built from `scrollcraft/starter/travel.js` (smoothed scroll, every turn frame blended on a
 canvas, scale not width, shadow in the canvas); check-seams SMOOTH fails a move over 150 px in one frame or under 50
 fps on a real wheel scroll (30 Nov 2026). A product's 360 comes from `starter/turn360.py` (SHAPE flags a reshaping clip;
-frames at even steps of the turn). It turns at one steady rate (`spin`, `face: true` lands it front first), holds its
+frames at even steps of the turn). A turn that shows the object's back (over 90 degrees from its front) is made in Blender (the owner's photo on a 3D
+shape) or from real photos of every side, never a generated clip, whose made-up back is a smear; a generated turn
+stays within 90 degrees of the front and passes `check-clip.mjs <clip> --turn` (SOFT); frames are cut at
+least twice as wide as the object is shown (3 Dec 2026). It turns at one steady rate (`spin`, `face: true` lands it front first), holds its
 place on the screen and moves with the page only in a scene of its own (`ride: true`), and fades before the menu bar
 (`clear`); check-travel (CUT, WORDS, STOP) fails it cut off, covered by read words or a stop with no place.
 
