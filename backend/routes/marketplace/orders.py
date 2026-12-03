@@ -2023,6 +2023,7 @@ async def _owner_settings_out(biz: dict[str, Any]) -> dict[str, Any]:
             # Emails (order_emails.py): on unless switched off; the account's address unless another is chosen.
             "email_on": emails_on(biz), "email_to": (biz.get("order_settings") or {}).get("email_to") or "",
             "email_look": clean_look((biz.get("order_settings") or {}).get("email_look")),
+            "day_reminder": (biz.get("order_settings") or {}).get("day_reminder") is not False,
             "account_email": ((await db.users.find_one({"id": biz.get("owner_user_id")}, {"email": 1})) or {}).get("email") or "",
             "whatsapp_number": (await gig_whatsapp_number(selling)) if selling else ""}
 
@@ -2254,6 +2255,8 @@ class OrderEmailsIn(BaseModel):
     email_to: Optional[str] = Field(None, max_length=200)
     # The business's own look on its customers' emails: {on, logo: small|medium|large|none, accent: "#RRGGBB"}.
     email_look: Optional[dict[str, Any]] = None
+    # The morning email (and text, with texts on) listing the day's orders (order_day_reminders.py). None: unchanged.
+    day_reminder: Optional[bool] = None
 
 
 @router.get("/businesses/{business_id}/orders/emails/recent")
@@ -2274,6 +2277,8 @@ async def put_order_emails(business_id: str, payload: OrderEmailsIn, user=Depend
     if payload.email_look is not None:
         from .order_emails import clean_look
         settings["email_look"] = clean_look(payload.email_look)
+    if payload.day_reminder is not None:
+        settings["day_reminder"] = payload.day_reminder
     await db.businesses.update_one({"_id": business_id}, {"$set": {"order_settings": settings}})
     return await _owner_settings_out({**biz, "order_settings": settings})
 

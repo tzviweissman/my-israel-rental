@@ -31,6 +31,7 @@ export default function TextNotificationsPanel({ API, token, businessId, onClose
   const [off, setOff] = useState([]);
   const [autoConfirm, setAutoConfirm] = useState(false);
   const [emailOn, setEmailOn] = useState(true);
+  const [dayReminder, setDayReminder] = useState(true);
   const [emailDifferent, setEmailDifferent] = useState(false);
   const [emailTo, setEmailTo] = useState('');
   const [look, setLook] = useState({ on: false, logo: 'medium', accent: '#167AB8' });
@@ -47,16 +48,16 @@ export default function TextNotificationsPanel({ API, token, businessId, onClose
   // What was last saved, to tell whether anything changed and to put it all back.
   const saved = useRef(null);
 
-  const now = { on, different, number, note, templates, off, autoConfirm, emailOn, emailDifferent, emailTo, reminders, look, payLinks, payNote };
+  const now = { on, different, number, note, templates, off, autoConfirm, emailOn, dayReminder, emailDifferent, emailTo, reminders, look, payLinks, payNote };
   const apply = (s) => {
     setOn(s.on); setDifferent(s.different); setNumber(s.number); setNote(s.note); setTemplates(s.templates); setOff(s.off);
-    setAutoConfirm(s.autoConfirm); setEmailOn(s.emailOn); setEmailDifferent(s.emailDifferent); setEmailTo(s.emailTo); setReminders(s.reminders); setLook(s.look);
+    setAutoConfirm(s.autoConfirm); setEmailOn(s.emailOn); setDayReminder(s.dayReminder); setEmailDifferent(s.emailDifferent); setEmailTo(s.emailTo); setReminders(s.reminders); setLook(s.look);
     setPayLinks(s.payLinks); setPayNote(s.payNote);
   };
   const fromServer = (data, rem) => ({
     on: !!data.text_on, different: !!data.text_number, number: data.text_number || '', note: data.text_note || '',
     templates: data.text_templates || {}, off: data.text_off || [], autoConfirm: !!data.auto_confirm,
-    emailOn: data.email_on !== false, emailDifferent: !!data.email_to, emailTo: data.email_to || '', reminders: rem,
+    emailOn: data.email_on !== false, dayReminder: data.day_reminder !== false, emailDifferent: !!data.email_to, emailTo: data.email_to || '', reminders: rem,
     look: data.email_look || { on: false, logo: 'medium', accent: '#167AB8' },
     payLinks: (data.payment_links || []).map((l) => ({ url: l.url, label: l.label || '' })), payNote: data.payment_note || '',
   });
@@ -109,7 +110,7 @@ export default function TextNotificationsPanel({ API, token, businessId, onClose
         auto_confirm: autoConfirm, text_off: off,
       }, auth);
       const { data: withEmails } = await axios.put(`${base}/orders/emails`, {
-        email_on: emailOn, email_to: emailOn && emailDifferent ? emailTo.trim() : null, email_look: look,
+        email_on: emailOn, email_to: emailOn && emailDifferent ? emailTo.trim() : null, email_look: look, day_reminder: dayReminder,
       }, auth);
       const was = JSON.parse(saved.current);
       let pay = { payment_links: was.payLinks, payment_note: was.payNote };
@@ -242,6 +243,17 @@ export default function TextNotificationsPanel({ API, token, businessId, onClose
                 )}
               </fieldset>
             )}
+
+            {/* The day's orders that morning (order_day_reminders.py), Tzvi 3 Dec 2026. */}
+            <div className="flex items-start gap-3 mt-4 pt-3 border-t" style={{ borderColor: 'var(--brand-border)' }}>
+              <div className="flex-1 min-w-0">
+                <p id="day-reminder-label" className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>{t('orderTexts.dayReminder', "Remind me of the day's orders")}</p>
+                <p className="text-[12px] mt-0.5" style={muted}>{dayReminder
+                  ? t('orderTexts.dayReminderOnHint', "On: at 7:00 on the day orders are due, you get a list of them with every detail by email, and by text when texts are on.")
+                  : t('orderTexts.dayReminderOffHint', 'Off: no morning reminder.')}</p>
+              </div>
+              <Switch checked={dayReminder} onToggle={() => setDayReminder((v) => !v)} labelledBy="day-reminder-label" testid="settings-day-reminder" />
+            </div>
           </div>
           <MessagePreview loaded={loaded} templates={templates} note={note} fixedWho="owner" />
         </div>
