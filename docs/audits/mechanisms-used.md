@@ -149,3 +149,4 @@ regardless, per the brief.
 should read and extend this file rather than re-reading every report.
 treat it as used and do not repeat it.
 which is a different report type). Flagged as documentation drift, same as the
+2026-12-04 - position bias (primacy): what needs you first - morning "Today's orders" email to the business (`order_day_reminders.py:66-84`), proposed
