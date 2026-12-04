@@ -160,7 +160,8 @@ export default function BookingTrackPage() {
 
         <ChangeBooking token={token} data={data} onChanged={load} />
 
-        {['accepted', 'completed'].includes(data.status) && <RemindNextYear kind="booking" token={token} />}
+        {/* Only for a listing with a business: the reminder is sent from it, and the server refuses one without (occasion_reminders.remind_booking; dead-ends audit 29 Nov 2026). */}
+        {['accepted', 'completed'].includes(data.status) && data.business?.name && <RemindNextYear kind="booking" token={token} />}
         {reviewsOn && data.status === 'completed' && (
           <section className="mt-4 rounded-2xl border bg-white p-4 text-center" style={{ borderColor: 'var(--brand-border)' }} data-testid="booking-track-review">
             <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>{t('bookingTrack.reviewAsk', 'How did it go?')}</p>
