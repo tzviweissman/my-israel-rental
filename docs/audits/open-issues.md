@@ -723,6 +723,10 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - Part B of 3 Dec (country box defaults from the time zone): right idea, but an Israeli abroad typing a 05x number must not get +1 put in front of it; a number that reads as Israeli should win over the guessed box. For Tzvi.
 
 ## Code review of 3 Dec 2026 (claude/exciting-bell-6naosm)
-- [Low] Order settings: the morning-reminder hint says the list comes "by email" even when the business turned emails off; then only a text (if texts are on) goes (`TextNotificationsPanel.jsx:252`). First seen 3 Dec 2026 (2026-12-03-site-audit.md).
+- [Low] Order settings: the morning-reminder hint says the list comes "by email" even when the business turned emails off; then only a text (if texts are on) goes (`TextNotificationsPanel.jsx:252`). First seen 3 Dec 2026 (2026-12-03-site-audit.md). Fixed 4d8f3f82 (audit 285647c6).
 - [Low] Performance: the morning order reminder (`order_day_reminders.py:116`) reads every order every 15 minutes; no index on `needed_by` without `business_id` (explain: COLLSCAN). First seen 3 Dec 2026 (2026-12-03-site-audit.md).
 - Still open, 3 Dec: 30 Nov High (`choice_line`); 2 Dec discount, +972 landline and worktree-docs lines; 1 Dec "~gone~" logo; test-i18n-parity's same 3 checks.
+
+## UI audit of 4 Dec 2026 (claude/sweet-knuth-domdcy)
+- [Low] FIXED 285647c6 (branch; carried as 4d8f3f82 on claude/audit-merge-l0771e): the code review's 3 Dec line, morning-reminder hint promised the list "by email" while emails to the business were off. With emails off it now says the reminder comes only by text, and only when texts are on (EN and HE). Seen rendered 4 Dec (2026-12-04-ui-audit.md).
+- Still open, 4 Dec: morning-reminder query has no `needed_by` index (3 Dec, code review's area); test-i18n-parity's same 3 checks on main (fixed on the unmerged audit-merge branch); 2 Dec Cakes by Tova tablet switch; 17 Nov light-page header contrast.
