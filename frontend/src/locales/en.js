@@ -8443,6 +8443,7 @@ const en = {
         emailOffHint: "Off: no emails to you. Customers still get their own emails.",
         dayReminder: "Remind me of the day's orders",
         dayReminderOnHint: "On: at 7:00 on the day orders are due, you get a list of them with every detail by email, and by text when texts are on.",
+        dayReminderNoEmailHint: "On, but emails to you are off above, so it comes only by text, and only when texts are on.",
         dayReminderOffHint: "Off: no morning reminder.",
         emailBody: "Where your emails go",
         emailSame: "The email I sign in with",

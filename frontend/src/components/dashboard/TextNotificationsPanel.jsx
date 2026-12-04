@@ -248,7 +248,9 @@ export default function TextNotificationsPanel({ API, token, businessId, onClose
             <div className="flex items-start gap-3 mt-4 pt-3 border-t" style={{ borderColor: 'var(--brand-border)' }}>
               <div className="flex-1 min-w-0">
                 <p id="day-reminder-label" className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>{t('orderTexts.dayReminder', "Remind me of the day's orders")}</p>
-                <p className="text-[12px] mt-0.5" style={muted}>{dayReminder
+                <p className="text-[12px] mt-0.5" style={muted} data-testid="settings-day-reminder-hint">{dayReminder && !emailOn
+                  ? t('orderTexts.dayReminderNoEmailHint', 'On, but emails to you are off above, so it comes only by text, and only when texts are on.')
+                  : dayReminder
                   ? t('orderTexts.dayReminderOnHint', "On: at 7:00 on the day orders are due, you get a list of them with every detail by email, and by text when texts are on.")
                   : t('orderTexts.dayReminderOffHint', 'Off: no morning reminder.')}</p>
               </div>
