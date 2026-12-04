@@ -15,7 +15,7 @@
  * Both are timing measures, so publish-page runs this once more before a failure counts. And other sessions' browsers
  * make a page look heavy (Cakes by Tova, 29 Nov 2026: 134 ms busy, 33 ms alone), so each page waits until the computer
  * is quiet (under QUIET_PCT% busy, up to 3 minutes), and a HEAVY page is measured once more after another wait: it
- * counts only if it is heavy both times. Each line says how busy the computer was.
+ * counts only if it is heavy both times; a BUSY page likewise counts only if busy both times. Each line says how busy the computer was.
  * Run from the repo (it uses its Playwright).
  */
 import { createRequire } from 'node:module';
@@ -65,6 +65,11 @@ for (const url of urls) {
   const name = url.replace(/^https?:\/\/[^/]+\//, '') || url;
   try {
     let { ms, idle, before } = await measure(url);
+    if (idle > IDLE_PCT) {   // busy once: the same page read 27% and 38% on one day (Rendrly, 4 Dec 2026), so measure again
+      const first = idle;
+      ({ ms, idle, before } = await measure(url));
+      if (idle <= IDLE_PCT) console.log(`${name}: ${first}% busy at first, ${idle}% the second time: not counted`);
+    }
     if (ms != null && ms > LIMIT_MS) {   // heavy once: wait for a quiet computer and measure again
       const first = Math.round(ms);
       ({ ms, idle, before } = await measure(url));

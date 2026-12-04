@@ -17,5 +17,8 @@ This site: {about}. Your pictures are in {folder} (open every one with the Read 
   far down the page it is. Judge from these how each section hands over to the next.
 - `section-*.jpg`: single sections on a laptop and a phone, at real size.
 - `scroll-*.jpg`: frames of what moves while scrolling between two sections.
+- `film-*-laptop.jpg` and `film-*-phone.jpg` (when the page has a scroll film): the film at 2, 30, 50, 70 and 97% of
+  its scroll, left to right, then two frames after the mouse moved (laptop) or a wait (phone), so whatever follows the
+  mouse or looks around can be seen moving. Judge the film's story and its end from these.
 - `preview-burst-*.jpg` (when given): six frames of one moment, 150 ms apart, numbered: what moves there is built,
   even though the stills cannot show it.

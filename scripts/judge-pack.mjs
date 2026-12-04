@@ -10,7 +10,7 @@
  * "bursts": [{"name", "at", "click"}], "built": ["what moves already"], "declined": ["what the owner said no to"]} (all optional). With the site served (CHECK_BASE, default http://127.0.0.1:8993) it empties <build>/judge/ and writes:
  * a screen strip of every page (index also to <build>/screens.jpg), compare.jpg beside the two pictures named in
  * REFERENCES.md "## Compared", the opening at eight moments, each section at 1366x800 and 390x844, and a scroll-frames
- * sheet per motion pair, and close-ups of reading text at real size (judge.json "closeups"). Then checks itself (every file made, no photo on any page failing to load) and exits 1, "NOT
+ * sheet per motion pair, a film-check sheet per scroll film (judge.json "films", or found), and close-ups of reading text at real size (judge.json "closeups"). Then checks itself (every file made, no photo on any page failing to load) and exits 1, "NOT
  * READY for the judges", on a fault; otherwise writes judge/BRIEF.md (docs/judge-brief.md filled in with judge.json
  * "about") and prints the list. Each judge is given that brief and nothing else.
  */
@@ -196,6 +196,34 @@ for (const [a, b] of cfg.motion || []) {
   const o = path.join(out, `scroll-${a}-to-${b}.jpg`.replace(/[^\w.-]/g, '_'));
   run('scroll-frames.mjs', home, a, b, o);
   made.push(o);
+}
+// a scroll film at set points, laptop and phone (Rendrly, 4 Dec 2026: the stills caught the film at one moment, so
+// its sheets were copied in by hand). judge.json "films": ["#film-wrap"]; without it, every tall section (2.5 screens
+// or more) holding a pinned video or canvas, found by its id
+{
+  let films = cfg.films;
+  if (!films) {
+    const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1366, height: 800 } });
+    await p.goto(home, { waitUntil: 'load', timeout: 60000 });
+    films = await p.evaluate(() => [...new Set([...document.querySelectorAll('video, canvas')].map((m) => {
+      for (let e = m; e; e = e.parentElement) if (getComputedStyle(e).position === 'sticky') {
+        const w = e.parentElement;
+        return w && w.id && w.offsetHeight >= 2.5 * innerHeight ? `#${w.id}` : null;
+      }
+      return null;
+    }).filter(Boolean))]);
+    await b.close();
+  }
+  for (const s of films) {
+    const tmp = path.join(out, '_film'), n = s.replace(/[^\w-]/g, '');
+    run('film-check.mjs', home, tmp, '--section', s);
+    for (const size of ['laptop', 'phone']) {
+      const o = path.join(out, `film-${n}-${size}.jpg`);
+      if (fs.existsSync(path.join(tmp, `${size}-sheet.jpg`))) fs.copyFileSync(path.join(tmp, `${size}-sheet.jpg`), o);
+      made.push(o);
+    }
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 }
 // self-check before any judge sees it (25 Nov 2026: two rounds running, judges were misled by the pack, not the site:
 // photos shot before they were fetched read as "lazy loading visibly failing", unlabelled phone frames as a "repeated
