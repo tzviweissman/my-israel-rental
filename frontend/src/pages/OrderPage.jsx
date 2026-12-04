@@ -470,7 +470,7 @@ export default function OrderPage() {
               {sections.map((g, k) => (
                 <button key={g || '-'} type="button" dir="auto"
                   onClick={() => document.getElementById(`order-sec-${k}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                  className="shrink-0 rounded-full border px-3 h-9 text-xs font-semibold whitespace-nowrap"
+                  className="shrink-0 rounded-full border px-3 h-11 text-xs font-semibold whitespace-nowrap"
                   style={{ borderColor: 'var(--brand-border)', color: 'var(--ink)' }}>
                   {g || t('order.moreItems', 'More')}
                 </button>
@@ -495,7 +495,7 @@ export default function OrderPage() {
               return (
                 <React.Fragment key={p.id}>
                 {heading && (
-                  <li id={`order-sec-${sections.indexOf(p.group || '')}`} className="pt-4 pb-1 text-xs font-bold uppercase tracking-wide scroll-mt-14" dir="auto" style={{ color: 'var(--brand-muted)' }} data-testid="order-section">
+                  <li id={`order-sec-${sections.indexOf(p.group || '')}`} className="pt-4 pb-1 text-xs font-bold uppercase tracking-wide scroll-mt-16" dir="auto" style={{ color: 'var(--brand-muted)' }} data-testid="order-section">
                     {p.group || t('order.moreItems', 'More')}
                   </li>
                 )}
@@ -536,7 +536,7 @@ export default function OrderPage() {
                           const on = (picked[p.id] || []).includes(o.id);
                           return (
                             <button key={o.id} type="button" aria-pressed={on} onClick={() => togglePick(p, o.id)}
-                              className="px-3 min-h-[40px] rounded-full border text-sm" dir="auto"
+                              className="px-3 min-h-[44px] rounded-full border text-sm" dir="auto"
                               style={on ? { background: 'var(--ink)', color: '#fff', borderColor: 'var(--ink)' } : { borderColor: 'var(--brand-border)', color: 'var(--ink)' }}
                               data-testid={`order-pick-${p.id}-${o.id}`}>
                               {o.name}{Number(o.price) > 0 ? ` +${money(o.price, p.currency || currency)}` : ''}
@@ -556,7 +556,7 @@ export default function OrderPage() {
                           const on = (sided[p.id] || []).includes(x.id);
                           return (
                             <button key={x.id} type="button" aria-pressed={on} onClick={() => toggleSide(p, x.id)}
-                              className="px-3 min-h-[40px] rounded-full border text-sm" dir="auto"
+                              className="px-3 min-h-[44px] rounded-full border text-sm" dir="auto"
                               style={on ? { background: 'var(--ink)', color: '#fff', borderColor: 'var(--ink)' } : { borderColor: 'var(--brand-border)', color: 'var(--ink)' }}
                               data-testid={`order-side-${p.id}-${x.id}`}>
                               {x.name}
