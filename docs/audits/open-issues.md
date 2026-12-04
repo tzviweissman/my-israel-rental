@@ -730,3 +730,9 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 ## UI audit of 4 Dec 2026 (claude/sweet-knuth-domdcy)
 - [Low] FIXED 285647c6 (branch; carried as 4d8f3f82 on claude/audit-merge-l0771e): the code review's 3 Dec line, morning-reminder hint promised the list "by email" while emails to the business were off. With emails off it now says the reminder comes only by text, and only when texts are on (EN and HE). Seen rendered 4 Dec (2026-12-04-ui-audit.md).
 - Still open, 4 Dec: morning-reminder query has no `needed_by` index (3 Dec, code review's area); test-i18n-parity's same 3 checks on main (fixed on the unmerged audit-merge branch); 2 Dec Cakes by Tova tablet switch; 17 Nov light-page header contrast.
+
+## Audit follow-up of 4 Dec 2026 (claude/audit-merge-l0771e)
+- Carried: every commit of "Audit fixes 2026-12-03" (#39, which already carries #34 to #38), rebuilt on main a41e9f8a with no conflicts. Main's changes since (morning order reminder, rules) touch other lines.
+- Kept new: 285647c6 as 4d8f3f82 (reminder hint says text-only when emails are off; code read: `emailOn` is the panel's own switch state, and `order_day_reminders._send_email` goes through `business_email()`, which returns nothing with emails off). Code review 3 Dec: report only. Dropped: nothing.
+- Checked on this branch: test-i18n-parity (all pass), check-pages-scripts (101, 0 broken), en.js and he.js import (217 top keys each, `orderTexts.dayReminderNoEmailHint` in both). pytest not run: this sandbox has no backend packages (pymongo missing), and the one new fix is frontend only.
+- Part B of 4 Dec (morning email lists what needs the business first): sound, cheap to try, for Tzvi.
