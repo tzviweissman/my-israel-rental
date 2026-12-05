@@ -2,6 +2,9 @@
 
 Options moved out of docs/page-generation-rules.md (1 Dec 2026). The rulebook keeps the rule (when it applies, the check, the honesty limit); the description of each piece lives here. Pieces are built once in kit.css and kit.js and tried on test.html before a site copies the part it uses.
 
+Every part, in the kit or not, has its record in `docs/parts/README.md` (sites using it, judge scores, what live
+visitors did), written by `node scripts/parts.mjs`; this file says how each kit piece works.
+
 ## Kit base, scalloped edge, swipe draw-in (5 Dec 2026)
 
 Tzvi, 5 Dec 2026: "keep the more custom way but still have a way to build faster like of certain things we know work

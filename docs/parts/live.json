@@ -1,0 +1,160 @@
+{
+ "days": 30,
+ "at": "2026-12-05T18:11+00:00",
+ "sites": {
+  "aidy-yaniv": {
+   "visitors": 12,
+   "contact_taps": 0,
+   "order_taps": 1,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "american-crust": {
+   "visitors": 124,
+   "contact_taps": 2,
+   "order_taps": 24,
+   "orders": 3,
+   "taps_by_part": {}
+  },
+  "bake-away": {
+   "visitors": 11,
+   "contact_taps": 0,
+   "order_taps": 7,
+   "orders": 1,
+   "taps_by_part": {}
+  },
+  "blazin-boards": {
+   "visitors": 14,
+   "contact_taps": 0,
+   "order_taps": 2,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "cakes-by-tova": {
+   "visitors": 5,
+   "contact_taps": 0,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "chicken-munch": {
+   "visitors": 38,
+   "contact_taps": 2,
+   "order_taps": 3,
+   "orders": 1,
+   "taps_by_part": {}
+  },
+  "clean-plus": {
+   "visitors": 5,
+   "contact_taps": 0,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "daniel": {
+   "visitors": 6,
+   "contact_taps": 1,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "elisheva-brandeis": {
+   "visitors": 10,
+   "contact_taps": 1,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "finest-cut": {
+   "visitors": 9,
+   "contact_taps": 0,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "gifted-israel": {
+   "visitors": 11,
+   "contact_taps": 0,
+   "order_taps": 2,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "gremier-coffee": {
+   "visitors": 11,
+   "contact_taps": 0,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "hadassah-prys": {
+   "visitors": 19,
+   "contact_taps": 1,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "kashermybnb-kashering-services": {
+   "visitors": 6,
+   "contact_taps": 0,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "l-a-cholent-by-rabbi-samuels": {
+   "visitors": 71,
+   "contact_taps": 2,
+   "order_taps": 34,
+   "orders": 2,
+   "taps_by_part": {}
+  },
+  "ls-fruit-platter": {
+   "visitors": 13,
+   "contact_taps": 1,
+   "order_taps": 1,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "m-and-n-jewelry": {
+   "visitors": 7,
+   "contact_taps": 0,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "michal-balloons": {
+   "visitors": 7,
+   "contact_taps": 0,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "michal-simkin": {
+   "visitors": 1,
+   "contact_taps": 0,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "michal-yodaiken": {
+   "visitors": 7,
+   "contact_taps": 0,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "noa-levi": {
+   "visitors": 4,
+   "contact_taps": 0,
+   "order_taps": 0,
+   "orders": 0,
+   "taps_by_part": {}
+  },
+  "the-brown-box": {
+   "visitors": 16,
+   "contact_taps": 0,
+   "order_taps": 2,
+   "orders": 0,
+   "taps_by_part": {}
+  }
+ }
+}
