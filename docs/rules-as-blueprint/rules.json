@@ -2738,10 +2738,10 @@
    "how": [
     "KIT"
    ],
-   "built_by": "site.css min-height 44 on .btn-line/.chip/.menu-btn and gap tokens; kit.items buttons 44",
-   "confirmed_by": "site TAP -> confirm only",
+   "built_by": "kit-base: buttons, nav and footer links, selects and summaries 44 px tall (starter site.css, 5 Dec 2026)",
+   "confirmed_by": "site TAP + section-shots -> confirm only",
    "gremier_retry": false,
-   "status": "planned"
+   "status": "built"
   },
   {
    "id": "R3s.23",
@@ -2749,10 +2749,10 @@
    "how": [
     "KIT"
    ],
-   "built_by": "html overflow-x clip; images max-width; kit grids minmax(0,1fr)",
-   "confirmed_by": "site PHONE -> confirm only",
+   "built_by": "kit-base: body.kit-base and every main section overflow-x clip (starter site.css, 5 Dec 2026)",
+   "confirmed_by": "site PHONE + section-shots -> confirm only",
    "gremier_retry": false,
-   "status": "planned"
+   "status": "built"
   },
   {
    "id": "R3s.26",

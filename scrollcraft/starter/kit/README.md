@@ -2,6 +2,32 @@
 
 Options moved out of docs/page-generation-rules.md (1 Dec 2026). The rulebook keeps the rule (when it applies, the check, the honesty limit); the description of each piece lives here. Pieces are built once in kit.css and kit.js and tried on test.html before a site copies the part it uses.
 
+## Kit base, scalloped edge, swipe draw-in (5 Dec 2026)
+
+Tzvi, 5 Dec 2026: "keep the more custom way but still have a way to build faster like of certain things we know work
+or certain sizes for phones". Custom sites stay custom; what is already proven is not solved again.
+
+- **Kit base** (end of starter `site.css`, opt in with `<body class="kit-base">`; a site without the class is
+  unchanged). No sideways scroll (body and every `main > section` clip sideways, so a turned stamp or a disc that
+  hangs over cannot widen a phone page; sticky and vertical overhangs still work); buttons, menu and footer links,
+  selects and summaries 44 px tall; names wrap inside their card, prices stay on one line. Sizes by screen height in
+  `svh`, never a max-height media query (Bawk Bawk's short-laptop rules were written for 700 px and missed a 753 px
+  laptop): `--hd-h` the menu bar, `--fit-pad` a band's top and bottom room, `--fit-h` what is left; `.fit` makes a
+  band one screen tall, `.fit-media` keeps a picture inside it with `--fit-words` of room for its words. `--t-lbl`
+  sizes labels on pictures, tapes and badges so they fit a 360 px phone. blueprint.mjs ticks R3s.23 and R3s.22 for a
+  site with the class (rules.json `built_by: kit-base`); section-shots and check-site still confirm them.
+- **Scalloped edge** (`.scallop-t`, `.scallop-b`, both; `--s` the bite, 13 px): a coloured band meeting a cream one
+  gets a paper tray-liner edge; the band overlaps its neighbour by `--s` and the neighbour shows in the bites. From
+  Bawk Bawk (judges, 3 Dec 2026: hard edges between sections). Test: `#scallop-demo`.
+- **Swipe draw-in** (`.swipe-draw` on a list, an `svg.smear` in each item, `--d` its delay): each item's smear draws
+  out once it is in view. The drawn state is `clip-path: inset(0 0 0 0)`, never `none`, which jumps. From Bawk Bawk's
+  sauces, one swipe per sauce out of its cup in its own colour (after Olipop's colour per flavour); fits any site
+  selling sauces, spreads, paints or drinks. Test: `#swipe-demo`.
+- **Proven parts still in their site** (copy and restyle, keeping their phone and fit rules): Bawk Bawk's platter
+  builder (wedges fill a round plate as flavours are picked), order slip (a receipt that writes each choice), tray
+  counter (each product in a foil pan with a taped label, the lead one twice the size). Each joins this kit through
+  3u.12 when a second site wants it.
+
 ## 3u items 6 to 10 (page pieces)
 
 6. **Depth on laptops** (m491R3ewNgE): where the first screen shows separate pieces (cut-out products,

@@ -38,6 +38,9 @@
   const mouse = matchMedia('(pointer: fine)').matches;
   const seen = (els, fn, opts) => { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { fn(e.target); io.unobserve(e.target); } }), opts || { threshold: 0.4 }); els.forEach((el) => io.observe(el)); };
 
+  // swipe draw-in (Bawk Bawk sauces, 5 Dec 2026): each row of .swipe-draw draws once as it comes into view
+  seen(document.querySelectorAll('.swipe-draw > *'), (el) => el.classList.add('in'), { threshold: 0.3 });
+
   // 3v.8 Light on the cards: one listener on the row, so the neighbours' borders light up too
   if (mouse) for (const row of document.querySelectorAll('.glow-cards')) {
     row.addEventListener('pointermove', (e) => {

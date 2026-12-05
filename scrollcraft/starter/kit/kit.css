@@ -262,3 +262,23 @@ html.arriving .curtain > i { transform-origin: top; animation: slab-out 520ms cu
 .pr-words { position: absolute; z-index: 2; inset: auto 0 10% 0; margin: 0; text-align: center; padding: 0 1rem; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.35);
   opacity: calc(var(--p) * 3 - 1.6); }
 @media (prefers-reduced-motion: reduce) { .plan-real { height: auto; } .pr-pin { position: relative; --p: 1 !important; } .pr-plan { display: none; } }
+
+/* ── Scalloped edge (Bawk Bawk, 3 Dec 2026; README "Scalloped edge"): where a coloured band meets a cream one, its top
+   (.scallop-t) or foot (.scallop-b) is cut like a paper tray liner. The band overlaps its neighbour by --s, so the
+   neighbour's colour shows in the bites. Works on any background, photo or video, as a mask. */
+.scallop-t, .scallop-b { --s: 13px; position: relative; z-index: 1; }
+.scallop-t { margin-top: calc(-1 * var(--s)); }
+.scallop-b { margin-bottom: calc(-1 * var(--s)); }
+.scallop-t:not(.scallop-b) { -webkit-mask: radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 0 / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x, linear-gradient(#000 0 0) 0 var(--s) / 100% 100% no-repeat;
+  mask: radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 0 / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x, linear-gradient(#000 0 0) 0 var(--s) / 100% 100% no-repeat; }
+.scallop-b:not(.scallop-t) { -webkit-mask: radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 100% / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--s)) no-repeat;
+  mask: radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 100% / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--s)) no-repeat; }
+.scallop-t.scallop-b { -webkit-mask: radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 0 / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x, linear-gradient(#000 0 0) 0 var(--s) / 100% calc(100% - 2 * var(--s)) no-repeat, radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 100% / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x;
+  mask: radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 0 / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x, linear-gradient(#000 0 0) 0 var(--s) / 100% calc(100% - 2 * var(--s)) no-repeat, radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 100% / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x; }
+
+/* ── Swipe draw-in (Bawk Bawk sauces, 3 Dec 2026; README "Swipe draw-in"): each child of .swipe-draw holds an svg.smear
+   that draws out left to right once it is in view (kit.js adds .in), each row --d later. The drawn state is
+   inset(0 0 0 0), never none: a transition to none jumps instead of drawing (found 3 Dec 2026, every still looked right). */
+.swipe-draw .smear { display: block; clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.6, 0, .2, 1) calc(var(--d, 0s) + .15s); }
+.swipe-draw > :not(.in) .smear { clip-path: inset(0 100% 0 0); }
+@media (prefers-reduced-motion: reduce) { .swipe-draw > :not(.in) .smear { clip-path: inset(0 0 0 0); } }

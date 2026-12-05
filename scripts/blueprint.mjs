@@ -124,6 +124,7 @@ function builtByStarter() {
     if (/^sitekit\.guard|^starter\b/.test(part)) return usesKit;
     const k = /^kit\.(\w+)/.exec(part);
     if (k) return usesKit && [k[1], ...({ card: ["shop_page"], price_row: ["shop_page", "card"], facts: ["opening_slides"] }[k[1]] || [])].some((f) => src.includes(f + "("));   // parts that call each other
+    if (part === 'kit-base') return /class="[^"]*\bkit-base\b/.test(src + read('index.html'));   // opted in to the starter's kit base (site.css)
     if (part === 'clipchain.py') return fs.existsSync(path.join(dir, 'gen', 'chain.json'));
     if (/^\w+\.js$/.test(part)) return fs.existsSync(path.join(dir, part));
     return false;

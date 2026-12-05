@@ -164,6 +164,9 @@ WhatsApp; `w: 0` (no photo) gives a one-column sheet.
 
 ## The kit (rules 3u, 29 Oct 2026)
 
+Start every new site on `<body class="kit-base">` (the end of site.css; kit/README.md "Kit base"): proven phone and
+laptop sizes, no sideways scroll, 44 px controls. Run `node scripts/section-shots.mjs <build>` after every change.
+
 `kit/kit.css` and `kit/kit.js` hold the tested moving pieces from the seven videos: the first screen
 arriving in order (`data-arrive`), laptop-only depth (`data-depth`), one rotating headline word
 (`.rot`), a tilted label (`.tilt`) and question cards (`details.faq-q`). Copy the parts a site uses

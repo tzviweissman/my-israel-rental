@@ -272,7 +272,13 @@ Prices are read with `get_cost` at the time, never from memory.
    Sonnet checker who did not build the site has seen it (§3ar.2): after the sections, after the motion, after the
    phone pass and at the finish, it gets the stages' lines since the last check and the served pages and writes
    `gen/verify-<stage>.md`, one `<id> PASS|NA-OK|FAIL|CANT <what it saw>` line each; fix each FAIL, then it looks again
-   at those only. Build from the starter
+   at those only. Start the body on `<body class="kit-base">` (starter site.css, kit README "Kit base"): no sideways
+   scroll, 44 px controls, wrapping names and screen-height sizes in svh come built, and blueprint ticks the rules it
+   answers; reach for a proven kit part (scalloped edge, swipe draw-in, and the rest of kit README) before writing a new
+   one. After every change, not only at the end, run `node scripts/section-shots.mjs <build>` (about a minute, five
+   sizes, no server): it fails on a page wider than the screen or a laptop band taller than its screen, and writes one
+   sheet per size to look at (Tzvi, 5 Dec 2026: "keep the more custom way but still have a way to build faster").
+   Build from the starter
    (`scrollcraft/starter`, §3p.1) as a website, not a page. A site made by `gen/build.py` is changed in `gen/build.py`,
    `gen/own.css` or `gen/*.js` and rebuilt, never in the files it writes (§3aj.9, check-built): pages by kind, one menu bar, full footer, Shop with
    steps, basket between pages, orders saved before WhatsApp (§3k, §3v). While building, follow: facts and

@@ -576,3 +576,26 @@ body:not(.no-js) #order.is-empty .osteps, body:not(.no-js) #order.is-empty .form
 .route-obj svg { width: 96px; height: auto; overflow: visible; }
 .route-obj svg :is(path, circle, rect, line, ellipse) { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; transition: transform .7s cubic-bezier(.34, 1.4, .5, 1), opacity .4s; }
 .route-word { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+
+/* ── kit base (5 Dec 2026): sizes already proven at 390x844, 360, 1366x800, 1536x753 and 1440x900, so a custom build starts
+   right instead of fixing them after the screenshots (Bawk Bawk round 6: short-laptop rules written for 700px missed a 753px
+   laptop, a turned stamp and a disc widened the phone page, laptop-size labels ran off a phone). Opt in with
+   <body class="kit-base">; a site without the class is unchanged. kit/README.md "Kit base" says what each piece is for. */
+/* no sideways scroll, whatever a section turns, tilts or hangs over its side (clip keeps sticky and the vertical overhang) */
+body.kit-base { overflow-x: clip; }
+.kit-base main > section { overflow-x: clip; }
+/* every control a thumb can hit (inline links in a sentence are left alone) */
+.kit-base :is(button, .btn, .btn-line, [role="button"], select, summary, nav a, .foot a) { min-height: 44px; }
+/* a long name or a four-digit price wraps inside its card, never past it */
+.kit-base :is(h1, h2, h3, h4, p, li, b, figcaption, .nm, .pr) { overflow-wrap: anywhere; min-width: 0; }
+.kit-base :is(.pr, .price) { overflow-wrap: normal; white-space: nowrap; }
+/* sizes by screen height in svh, so one rule fits a 753px and a 900px laptop (no max-height media query to get wrong):
+   --hd-h is the menu bar, --fit-pad the band's top and bottom room, --fit-h what is left for the section's content */
+.kit-base { --hd-h: 64px; --fit-pad: clamp(24px, 5svh, 72px); --fit-h: calc(100svh - var(--hd-h) - 2 * var(--fit-pad)); }
+@media (max-width: 760px) { .kit-base { --hd-h: 60px; --fit-pad: clamp(28px, 7vw, 48px); } }
+/* .fit: a band that fills one screen and no more; .fit-media: a picture inside it that leaves room for its words
+   (set --fit-words to the height the words beside or under it need, 0 when they sit beside it) */
+.kit-base .fit { box-sizing: border-box; min-height: calc(100svh - var(--hd-h)); padding-block: var(--fit-pad); }
+.kit-base .fit-media { max-height: calc(var(--fit-h) - var(--fit-words, 0px)); width: auto; max-width: 100%; object-fit: contain; }
+/* labels on pictures, tapes and badges: laptop size on a laptop, never wider than a 360px phone's half column */
+.kit-base { --t-lbl: clamp(15px, 1rem + .35vw, 22px); }
