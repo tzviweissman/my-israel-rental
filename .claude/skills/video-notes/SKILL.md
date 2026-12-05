@@ -31,9 +31,11 @@ method.
 **2. Every picture, on sheets.** For any video where the value is in what it shows (design, UI, websites, ads,
 films, before and after), get the file and let ffmpeg do the looking:
 
-- Ask the user once per batch before downloading ("I'll download these N videos, about X MB each, to the
-  scratchpad to read their frames - OK?"), then
-  `yt-dlp -f "bv*[height<=720]+ba/b[height<=720]" -o <scratchpad>/<id>.mp4 <url>`. Never into the repo.
+- **Always download; never play a video in a browser to watch it** (Tzvi, 5 Dec 2026: "Download it to watch rather
+  than playing on the computer"). Standing OK, no need to ask:
+  `yt-dlp --no-update -f "bv*[height<=720]+ba/b[height<=720]" --merge-output-format mp4 -o <scratchpad>/<id>.mp4 <url>`
+  (about 25 to 75 MB each at 720p). Never into the repo. This is for every video, talking heads too: one look at
+  `cuts.jpg` settles whether the pictures matter. The browser is only for a transcript yt-dlp could not get (429).
 - `node scripts/video-frames.mjs <video> <outdir> --subs <id>.en.vtt` gives:
   - `cuts.jpg`: one frame at every cut, stamped with its time. The whole edit on one sheet, so nothing between your
     samples is missed.
@@ -235,13 +237,16 @@ complete substitute.
 
 1. Enable captions: click `.ytp-subtitles-button` if its `aria-pressed`
    is not `"true"`.
-2. `muted = true`, `currentTime = 0`, `playbackRate = 5`, `play()`.
+2. `muted = true`, `currentTime = 0`, `playbackRate = 3`, `play()`.
+   Not 5: on 5 Dec 2026 a 10-minute video read at 5× lost about half its
+   sentences (captions changed faster than the 150 ms poll caught them,
+   4,058 characters kept). At 3× it takes a third longer and keeps them.
 3. Start a `setInterval` at ~150ms that pushes the joined innerText of
    `.ytp-caption-segment` into an array whenever it changes.
 4. **Return immediately.** Do not await the run inside one call — the
    renderer freezes and every tool times out at 45s. Wait in separate
    short calls (`computer wait` maxes at 10s per action; batch several).
-5. A 12.5-minute video takes ~150s of wall clock at 5×.
+5. A 12.5-minute video takes ~250s of wall clock at 3×.
 
 **Reconstruct by overlap, not by deduplication.** YouTube repaints the
 caption box cumulatively, so the raw capture is hugely duplicated —
