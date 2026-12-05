@@ -1210,7 +1210,7 @@ at most one sentence that lights up as you read (3x.6); **BRAND.md before the fi
 their uses, two fonts, logo, textures, design bans; since 22 Nov 2026 also `## For ads`, 3ak.3, and
 `## Image style`, 3al.6; and the one theme as a system: two or three colours swapping roles by section, one display
 font used big, one decoration language, the product's material in every section, one motion personality, each
-chosen from real sites of the category); **web basics on every page** (3x.8: skip link, one h1, focus
+chosen from real sites of the category); **web basics on every page** (3x.8: first screen within 4 s on slow 4G, 5 MB in 10 s, taps under 500 ms (check-load); skip link, one h1, focus
 rings, labelled fields; check-web-basics); a request form that writes its summary as you fill it (3x.9); the price
 stays in view while the form is filled (3x.10); a thin progress line only on long pages (3x.12); one type scale
 and one spacing scale (3x.13); gift cards bought on the page (3x.14).
