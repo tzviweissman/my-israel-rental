@@ -49,13 +49,17 @@
     var order = [], seen = {}, vid = false;
     [8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (!seen[i]) { seen[i] = 1; order.push(i); } });
     if (still) order = [N - 1];
-    (function next(k) {
+    // The first screen comes first (Tzvi, 5 Dec 2026, check-load): the first frame is the section's background picture,
+    // and the other frames and the video start downloading only once the page has loaded. Fetched at once, Finest Cut's
+    // film took 6 MB of a slow phone's first 10 s before its opening could show.
+    var later = function (fn) { if (document.readyState === 'complete') setTimeout(fn, 0); else addEventListener('load', function () { setTimeout(fn, 0); }); };
+    later(function () { (function next(k) {
       var batch = order.slice(k, k + 6), left = batch.length; if (!left || vid) return;
       batch.forEach(function (i) {
         fetch(url(i)).then(function (r) { return r.ok ? r.blob() : null; }).catch(function () { return null; })
           .then(function (b) { if (b) blobs[i] = b; if (--left === 0) { draw(); next(k + 6); } });
       });
-    })(0);
+    })(0); });
     var fw = 0, fh = 0, shown = -1, bmp = {}, asked = {}, WIN = 8;
     function keep(f) {
       for (var k in asked) if (Math.abs(k - f) > WIN) { if (bmp[k] && bmp[k].close) bmp[k].close(); delete bmp[k]; delete asked[k]; }
@@ -107,7 +111,7 @@
     // keyframe (-g 1) so each move shows at once. A first version played it and steered its speed: on a slow scroll it
     // ran ahead, stopped and started, and stood still 57% of the time. The frames above stay as the picture until the
     // video can play, the fallback without it, and reduced motion's still; they stop once the video shows.
-    if (film.dataset.video && !still) (function () {
+    if (film.dataset.video && !still) later(function () {
       var v = document.createElement('video');
       v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
       v.src = film.dataset.video.replace('{k}', kind); v.poster = url(0); v.setAttribute('aria-hidden', 'true');
@@ -144,7 +148,7 @@
         if (rest > 20) { on = 0; return; }
         requestAnimationFrame(follow);
       }
-    })();
+    });
     addEventListener('resize', size);
     size(); paint();
   });
