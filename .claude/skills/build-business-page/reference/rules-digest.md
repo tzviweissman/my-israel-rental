@@ -34,28 +34,28 @@ Sections (line each starts on; read with that offset):
 - 1239: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
 - 1250: 3bb. Small touches (Tzvi, 12 Nov 2026)
 - 1262: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
-- 1269: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
-- 1282: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026; one journey for every new site, 2 Dec 2026)
-- 1306: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
-- 1317: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
-- 1329: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
-- 1345: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1362: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1467: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1480: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1505: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1527: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1550: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1570: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1577: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1589: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1606: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1624: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1636: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1644: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1677: 5a. Design and story (from rules 5a, 5b and 8)
-- 1707: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1730: 3a. (cont.) Look through it, fix it, then show it
+- 1270: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
+- 1283: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026; one journey for every new site, 2 Dec 2026)
+- 1307: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
+- 1318: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
+- 1330: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
+- 1346: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
+- 1363: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1468: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1481: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1506: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1528: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1551: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1571: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1578: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1590: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1607: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1625: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1637: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1645: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1678: 5a. Design and story (from rules 5a, 5b and 8)
+- 1708: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1731: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1264,7 +1264,8 @@ flower), each choice bringing its own colour and pieces, moving in to the detail
 Full text: reference/full-rules.md section 3ac. On a phone the opening is one screen (100svh) whose story runs on a clock
 from page load, 4 to 8 s, then holds; one swipe reaches the next section; a film plays as video; reduced motion shows the
 end. A laptop may still follow the scroll. scrollcraft.js (first pinned act) and starter/film.js do it; hand-written
-openings do it themselves. Every site, live ones included. Script: check-phone-opening.
+openings do it themselves. Every site, live ones included. Script: check-phone-opening. A food site built from 6 Dec
+2026 plays a 2 to 4 s loop of the film's best moment on a phone instead (film.js data-phone-loop).
 
 ## 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
 

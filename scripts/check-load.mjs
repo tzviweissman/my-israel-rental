@@ -81,7 +81,7 @@ for (const url of urls) {
   else if (lcp > 2500) warn.push(`OPENING the first screen appears after ${sec(lcp)} (aim for 2.5 s)`);
   if (bytes > 5 * 1048576) why.push(`WEIGHT ${mb(bytes)} in the first 10 s (over 5 MB): pictures as WebP at the size shown, films that wait for the scroll`);
   else if (bytes > 2.5 * 1048576) warn.push(`WEIGHT ${mb(bytes)} in the first 10 s (aim for 2.5 MB)`);
-  if (all > 10 * 1048576) why.push(`TOTAL a phone downloads ${mb(all)} in 20 s (over 10 MB): phone films play a light video and fetch no frames (starter film.js)`);
+  if (all > 10 * 1048576) why.push(`TOTAL a phone downloads ${mb(all)} in 20 s (over 10 MB): phone films play a light video and fetch no frames (starter film.js); a food site plays a short loop (data-phone-loop, 3ac.1)`);
   else if (all > 6 * 1048576) warn.push(`TOTAL a phone downloads ${mb(all)} in 20 s (aim for 6 MB)`);
   if (tap > 500) why.push(`TAP a tap takes ${Math.round(tap)} ms to answer (over 500 ms): too much script running`);
   else if (tap > 200) warn.push(`TAP a tap takes ${Math.round(tap)} ms to answer (aim for 200 ms)`);

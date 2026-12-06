@@ -36,34 +36,34 @@ Sections (line each starts on; read with that offset):
 - 2506: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
 - 2530: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
 - 2537: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
-- 2554: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2598: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
-- 2669: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2702: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2745: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2823: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 2889: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3370: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3399: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3465: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3499: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3547: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3600: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3612: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3643: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3705: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3754: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3792: 4. What is reported to the owner instead (content gaps)
-- 3801: 5. How to write
-- 3846: 5a. Lessons from the practice pages
-- 3877: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3935: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3949: 6. Playbooks for the most common businesses
-- 3953: 7. Choosing the three options (automatic page builder only)
-- 3957: 8. Photos, video and the tools
-- 4145: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4157: 9. The scroll sections: what the practice pages become
-- 4161: 10. Open decisions (need Tzvi)
+- 2560: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
+- 2604: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
+- 2675: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2708: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2751: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2829: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 2895: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3376: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3405: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3471: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3505: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3553: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3606: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3618: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3649: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3711: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3760: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3798: 4. What is reported to the owner instead (content gaps)
+- 3807: 5. How to write
+- 3852: 5a. Lessons from the practice pages
+- 3883: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3941: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3955: 6. Playbooks for the most common businesses
+- 3959: 7. Choosing the three options (automatic page builder only)
+- 3963: 8. Photos, video and the tools
+- 4151: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4163: 9. The scroll sections: what the practice pages become
+- 4167: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2550,6 +2550,12 @@ scroll opening were changed the same way.
    pinned act) and `scrollcraft/starter/film.js`; a hand-written opening does it itself, as L.A. Cholent's does. Checked
    by `scripts/check-phone-opening.mjs` (WebKit as an iPhone, never scrolling: HELD when the opening is over 1.15
    screens, STILL when nothing changed in 7 s).
+   **A food site's phone film is a short loop** (food-shop and restaurant categories, sites first built from 6 Dec 2026;
+   Tzvi, 6 Dec 2026: "do all 3"): instead of the whole film, a phone plays a 2 to 4 s loop of the film's best moment
+   (the pour, the cut, the bite) that repeats, with all its words shown at once; it does not hold an end. Starter
+   `film.js`: `data-phone-loop="assets/film/loop-m.mp4"` (the ffmpeg line is in its header). On the Finest Cut copy a
+   phone then downloaded 1.1 MB in 20 s instead of 5.1. A laptop keeps the scroll film. `node scripts/check-load.mjs`
+   TOTAL reports what a phone downloads.
 
 ## 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
 

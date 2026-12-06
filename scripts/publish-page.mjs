@@ -37,6 +37,14 @@ if (!folder || !slug || !/^[a-z0-9-]{2,60}$/.test(slug)) {
   process.exit(1);
 }
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+// Its packages must be there before anything is deleted: in a fresh worktree it crashed on parse5 or playwright AFTER it
+// had removed the live page folder (23 Oct and 6 Dec 2026). Stop first, and say how to fix it.
+for (const [dir, pkg] of [['frontend', 'parse5'], ['.', 'playwright']]) {
+  try { createRequire(path.join(ROOT, dir, 'package.json')).resolve(pkg); } catch {
+    console.error(`publish-page: ${pkg} is missing in ${path.join(ROOT, dir)}. In a worktree run: node scripts/setup-worktree.mjs`);
+    process.exit(2);
+  }
+}
 const SRC = path.join(ROOT, 'scrollcraft', 'builds', folder);
 // The local servers below answer byte ranges, as a real host does: without them a film cannot seek, so a film the
 // page scrubs from the scroll stayed on its first frame in every check and in the business pages clip (Michal

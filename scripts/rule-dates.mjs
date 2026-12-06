@@ -5,7 +5,9 @@
  * published is held to every rule, unless Tzvi spared it: scrollcraft/rules-as-of.json then names the time its
  * rules were frozen. check-rules and publish-page both ask here.
  *
- *   ruleAdded(root)       Map id -> ms when the id first appeared in the checklist (git history)
+ *   ruleAdded(root)       Map id -> ms when the id's checklist line last changed (git history): a rule whose wording
+ *                         asks for more after a site was made spares that site like a new rule (6 Dec 2026, Finest
+ *                         Cut held up by R3t.5, reworded on 3 Dec)
  *   siteMade(root, dir)   ms of the first publish of the build in dir (scrollcraft/published.json + git), or null
  *   newerRules(root, dir) Set of ids added after the site was made and not answered in its RULES.md (the rules it
  *                         is not held to; empty for a site never published)
@@ -22,7 +24,7 @@ export function ruleAdded(root) {
   for (const l of git(root, ['log', '--reverse', '--format=@%ct', '-p', '--', 'docs/rules-checklist.md']).split(/\r?\n/)) {
     if (/^@\d/.test(l)) { when = Number(l.slice(1)) * 1000; continue; }
     const m = /^\+(R[0-9][0-9a-z]*\.[0-9]+)\s*\|/.exec(l);
-    if (m && !added.has(m[1])) added.set(m[1], when);
+    if (m) added.set(m[1], when);   // oldest first, so the last change wins
   }
   // only the rules in the checklist now; a line not committed yet is being added now
   const now = new Map();
