@@ -740,6 +740,8 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 ## Code review of 5 Dec 2026 (claude/exciting-bell-iw7lnn)
 
 - [Low] Parts library: taps per website section can never be counted. `scripts/parts-live.py` groups `site_taps` by `part`, but `mir-taps.js` never sends one and the server's `TapIn` (`visit_data.py:34`) drops it (local POST with `part` saved no `part`). First seen 5 Dec 2026 (2026-12-05-site-audit.md).
+- [Low] Parts library: taps per website section can never be counted. `scripts/parts-live.py` groups `site_taps` by `part`, but `mir-taps.js` never sends one and the server's `TapIn` (`visit_data.py:34`) drops it (local POST with `part` saved no `part`). First seen 5 Dec 2026 (2026-12-05-site-audit.md). **Fixed 6 Dec 2026 (ca6d4d74)**: `TapIn` now takes `section`, `part` and `where`; a local tap with `part` saved it (2026-12-06-site-audit.md).
+- [Low] Site results: `scripts/parts.mjs` in a shallow clone (every cloud session, and publish-page runs it) rewrote every site's publish dates in `backend/data/site_parts.json` to the boundary commit's day, so the before/after judged the wrong change. First seen 6 Dec 2026 (2026-12-06-site-audit.md). Fixed on claude/exciting-bell-usbmm9 (3c0feebb), awaiting merge.
 - Still open, 5 Dec: 30 Nov High (`choice_line`); 3 Dec reminder index; 2 Dec discount, +972 landline and worktree-docs lines; 1 Dec "~gone~" logo; test-i18n-parity's same failures.
 
 ## Audit follow-up of 6 Dec 2026 (claude/audit-merge-86dzwp)
