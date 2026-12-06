@@ -3,7 +3,7 @@
 // Crust, which each wrote it by hand. Copy into the build and include it after site.js.
 //
 // Markup (the section is tall, its stage sticks while the film plays):
-//   <section class="film" id="film" data-frames="150" data-src="assets/film" data-video="assets/film/opening-{k}.mp4" data-marks="0.4,0.59">
+//   <section class="film" id="film" data-frames="150" data-src="/pages/finest-cut/assets/film" data-video="/pages/finest-cut/assets/film/opening-{k}.mp4?v=mxc0x7c1" data-marks="0.4,0.59">
 //     <div class="stage"><canvas aria-hidden="true"></canvas> ...words, button... </div>
 //   </section>
 // CSS: .film { height: 380vh; position: relative }  .film .stage { position: sticky; top: 0; height: 100svh;
@@ -27,7 +27,7 @@
 (function () {
   [].forEach.call(document.querySelectorAll('.film[data-frames]'), function (film) {
     var cv = film.querySelector('canvas'); if (!cv) return;
-    var cx = cv.getContext('2d'), N = +film.dataset.frames, src = film.dataset.src || 'assets/film';
+    var cx = cv.getContext('2d'), N = +film.dataset.frames, src = film.dataset.src || '/pages/finest-cut/assets/film';
     var marks = (film.dataset.marks || '').split(',').filter(Boolean).map(Number);
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var kind = innerWidth <= 760 ? 'm' : 'd', blobs = new Array(N), p = 0, raf = 0;
@@ -40,13 +40,16 @@
     var order = [], seen = {}, vid = false;
     [8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (!seen[i]) { seen[i] = 1; order.push(i); } });
     if (still) order = [N - 1];
-    (function next(k) {
+    // A phone plays the video, so it fetches no frames unless the video fails or has not started 4 s after load (6 Dec 2026)
+    var framing = false;
+    function frames() { if (framing) return; framing = true; (function next(k) {
       var batch = order.slice(k, k + 6), left = batch.length; if (!left || vid) return;
       batch.forEach(function (i) {
         fetch(url(i)).then(function (r) { return r.ok ? r.blob() : null; }).catch(function () { return null; })
           .then(function (b) { if (b) blobs[i] = b; if (--left === 0) { draw(); next(k + 6); } });
       });
-    })(0);
+    })(0); }
+    if (auto && film.dataset.video) addEventListener('load', function () { setTimeout(function () { if (!vid) frames(); }, 4000); }); else frames();
     var fw = 0, fh = 0, shown = -1, bmp = {}, asked = {}, WIN = 8;
     function keep(f) {
       for (var k in asked) if (Math.abs(k - f) > WIN) { if (bmp[k] && bmp[k].close) bmp[k].close(); delete bmp[k]; delete asked[k]; }
@@ -123,7 +126,7 @@
         for (var k in bmp) if (bmp[k] && bmp[k].close) bmp[k].close(); bmp = {}; blobs = [];   // the frames are not needed now
         addEventListener('scroll', wake, { passive: true }); wake();
       });
-      v.addEventListener('error', function () { v.remove(); });
+      v.addEventListener('error', function () { v.remove(); frames(); });
       function wake() { rest = 0; if (!on) { on = 1; requestAnimationFrame(follow); } }
       function follow() {
         var r = film.getBoundingClientRect(), span = film.offsetHeight - innerHeight, dur = v.duration || 1;

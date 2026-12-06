@@ -26,6 +26,9 @@
 // On a phone the film plays by itself in one screen (rules 3ac.1; Tzvi, 16 Nov 2026: "i thought we dont do scroll on
 // mobile", then "All sites, as a rule"): the section is 100svh, the video plays at its own speed (the frames by time
 // until it can), the chapters light as it goes and it holds its last frame. A laptop still follows the scroll.
+// Phone loop (6 Dec 2026, option): data-phone-loop="assets/film/loop-m.mp4" gives a phone a short light loop of the film's
+// best moment instead of the whole film; it repeats, all chapters show at once, a laptop is unchanged. Cut it with:
+//   ffmpeg -ss 2.5 -t 3 -i opening-m.mp4 -c:v libx264 -g 48 -crf 24 -pix_fmt yuv420p -an -movflags +faststart loop-m.mp4
 // Edges (3 Dec 2026, Boxed Israel): a film placed on the page, narrower than the screen, fades its edges into the page
 // (mask: radial-gradient(closest-side, #000 72%, transparent 100%)), because a generated clip's ground is never exactly the
 // page's and showed as a pale rectangle on a laptop. A full-bleed film (its stage as wide as the screen) keeps hard edges.
@@ -44,6 +47,7 @@
     var kind = innerWidth <= 760 ? 'm' : 'd', blobs = new Array(N), p = 0, raf = 0;
     var auto = !still && kind === 'm', t0 = performance.now(), T = Math.min(8000, Math.max(4000, N / 24 * 1000));   // 4 to 8 s (3ac.1)
     if (auto) film.style.height = '100svh';
+    var loop = auto && film.dataset.phoneLoop;
     // the clock starts once the page has loaded, so a slow phone sees the story from its start
     if (auto && document.readyState !== 'complete') { t0 = Infinity; addEventListener('load', function () { t0 = performance.now(); paint(); }); }
     function url(i) { return src + '/' + kind + '/' + String(i + 1).padStart(4, '0') + '.webp'; }
@@ -65,7 +69,7 @@
           .then(function (b) { if (b) blobs[i] = b; if (--left === 0) { draw(); next(k + 6); } });
       });
     })(0); }
-    if (auto && film.dataset.video) later(function () { setTimeout(function () { if (!vid) frames(); }, 4000); }); else later(frames);
+    if (auto && (film.dataset.video || loop)) later(function () { setTimeout(function () { if (!vid) frames(); }, 4000); }); else later(frames);
     var fw = 0, fh = 0, shown = -1, bmp = {}, asked = {}, WIN = 8;
     function keep(f) {
       for (var k in asked) if (Math.abs(k - f) > WIN) { if (bmp[k] && bmp[k].close) bmp[k].close(); delete bmp[k]; delete asked[k]; }
@@ -104,7 +108,7 @@
       raf = 0;
       var r = film.getBoundingClientRect(), span = film.offsetHeight - innerHeight * over;
       p = still ? 1 : auto ? Math.min(1, (performance.now() - t0) / T) : Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
-      chapters(p);
+      chapters(loop && vid ? 1 : p);
       draw();
       if (auto && p < 1 && !vid && !raf) raf = requestAnimationFrame(paint);
     }
@@ -117,22 +121,23 @@
     // keyframe (-g 1) so each move shows at once. A first version played it and steered its speed: on a slow scroll it
     // ran ahead, stopped and started, and stood still 57% of the time. The frames above stay as the picture until the
     // video can play, the fallback without it, and reduced motion's still; they stop once the video shows.
-    if (film.dataset.video && !still) later(function () {
+    if ((film.dataset.video || loop) && !still) later(function () {
       var v = document.createElement('video');
       v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-      v.src = film.dataset.video.replace('{k}', kind); v.poster = url(0); v.setAttribute('aria-hidden', 'true');
+      v.src = loop || film.dataset.video.replace('{k}', kind); v.loop = !!loop; v.poster = url(0); v.setAttribute('aria-hidden', 'true');
       v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0';
       edge(v); cv.parentNode.appendChild(v);
       var ready = false, on = 0, rest = 0, shownT = -1;
       if (auto) {
         // a phone loads no video data until it is played, so it is played at once and shown when it runs; a long film is
         // sped up to last T, so the story ends within 8 s (RBS Cleaning's is 15 s)
-        v.addEventListener('loadedmetadata', function () { if (v.duration) v.playbackRate = Math.max(1, v.duration / (T / 1000)); });
+        v.addEventListener('loadedmetadata', function () { if (v.duration && !loop) v.playbackRate = Math.max(1, v.duration / (T / 1000)); });
         v.addEventListener('playing', function () {
           if (ready) return; ready = true; vid = true;
-          if (p > 0 && v.duration) v.currentTime = p * v.duration;
+          if (p > 0 && v.duration && !loop) v.currentTime = p * v.duration;
           v.style.opacity = 1; cv.style.visibility = 'hidden';
           for (var k in bmp) if (bmp[k] && bmp[k].close) bmp[k].close(); bmp = {}; blobs = [];
+          if (loop) { chapters(1); return; }
           (function lit() { chapters(v.ended ? 1 : v.currentTime / (v.duration || 1)); if (!v.ended) requestAnimationFrame(lit); })();
         });
         var go = v.play(); if (go && go.catch) go.catch(function () {});

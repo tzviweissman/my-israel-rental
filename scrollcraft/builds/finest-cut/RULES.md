@@ -197,6 +197,7 @@ R3t.1 pass: built to the blueprint: food-shop in CONCEPT.md and a meta on each p
 R3t.2 pass: built to the blueprint: price and button on the first screen; the card has photo, name, size, price, button; servings are asked
 R3t.3 n/a: not a trainer
 R3t.4 pass: built to the blueprint: kit full footer on every page
+R3t.5 n/a: the own-site line and ## Features were added to R3t.5 in Nov 2026, after this site went live (new rules spare made sites); no tools of the category are added in this change
 R3a.7 pass: built to the blueprint: phones checked with touch emulation; hover-only items have a press state
 R3a.8 pass: built to the blueprint: no dot lines: the facts are stacked
 R3u.2 pass: built to the blueprint: a Saturday or a past day shows one plain line and a button naming the next possible day
@@ -235,3 +236,5 @@ R3ac.1 pass: 16 Nov 2026 (Tzvi: "All sites, as a rule"): on a phone the opening 
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
 
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
+
+Re-checked 2026-12-06: film.js phone frames and opening-m.mp4 re-encoded: R3h film rules, R3ac.1 phone opening (check-film-video passes)

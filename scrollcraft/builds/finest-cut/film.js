@@ -40,13 +40,16 @@
     var order = [], seen = {}, vid = false;
     [8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (!seen[i]) { seen[i] = 1; order.push(i); } });
     if (still) order = [N - 1];
-    (function next(k) {
+    // A phone plays the video, so it fetches no frames unless the video fails or has not started 4 s after load (6 Dec 2026)
+    var framing = false;
+    function frames() { if (framing) return; framing = true; (function next(k) {
       var batch = order.slice(k, k + 6), left = batch.length; if (!left || vid) return;
       batch.forEach(function (i) {
         fetch(url(i)).then(function (r) { return r.ok ? r.blob() : null; }).catch(function () { return null; })
           .then(function (b) { if (b) blobs[i] = b; if (--left === 0) { draw(); next(k + 6); } });
       });
-    })(0);
+    })(0); }
+    if (auto && film.dataset.video) addEventListener('load', function () { setTimeout(function () { if (!vid) frames(); }, 4000); }); else frames();
     var fw = 0, fh = 0, shown = -1, bmp = {}, asked = {}, WIN = 8;
     function keep(f) {
       for (var k in asked) if (Math.abs(k - f) > WIN) { if (bmp[k] && bmp[k].close) bmp[k].close(); delete bmp[k]; delete asked[k]; }
@@ -123,7 +126,7 @@
         for (var k in bmp) if (bmp[k] && bmp[k].close) bmp[k].close(); bmp = {}; blobs = [];   // the frames are not needed now
         addEventListener('scroll', wake, { passive: true }); wake();
       });
-      v.addEventListener('error', function () { v.remove(); });
+      v.addEventListener('error', function () { v.remove(); frames(); });
       function wake() { rest = 0; if (!on) { on = 1; requestAnimationFrame(follow); } }
       function follow() {
         var r = film.getBoundingClientRect(), span = film.offsetHeight - innerHeight, dur = v.duration || 1;

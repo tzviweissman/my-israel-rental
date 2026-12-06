@@ -10,6 +10,9 @@ the opening moves; its prompts and code are paid, so buying a plan is Tzvi's cal
 Borrow how a site works, never its look; every idea still passes the page
 rules (docs/page-generation-rules.md).
 
+**Adding an effect quickly:** [effects-desktop-phone.md](effects-desktop-phone.md) (6 Dec 2026) lists all 145 effects
+and sections studied here, each with its laptop and phone recipe and whether the kit or starter already builds it.
+
 **Start from [by-look.md](by-look.md)** (or `by-look.html`, which filters): every website picture here grouped
 by look family (warm editorial, dark studio, giant type...), with 3 to 5 words naming each look and the kinds
 of business it suits (rule 3t). Use its words in REFERENCES.md. New site pictures: add their lines to
