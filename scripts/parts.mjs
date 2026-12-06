@@ -134,12 +134,18 @@ fs.writeFileSync(P('docs/parts/README.md'), out.join('\n'));
 {
   const { execFileSync } = await import('node:child_process');
   const live = {};
+  // A shallow clone (every cloud session) has only recent commits, and its oldest one looks like it wrote every file,
+  // so each site's publish history was cut to those days, with a false publish on the boundary day, and Site results
+  // judged the wrong change. There: skip the boundary commits and keep the dates already written (audit, 6 Dec 2026)
+  let cut = new Set(), before = {};
+  try { cut = new Set(fs.readFileSync(path.resolve(ROOT, execFileSync('git', ['rev-parse', '--git-path', 'shallow'], { cwd: ROOT, encoding: 'utf8' }).trim()), 'utf8').split(/\s+/).filter(Boolean)); } catch { /* not shallow, or no git */ }
+  if (cut.size) try { before = JSON.parse(fs.readFileSync(P('backend/data/site_parts.json'), 'utf8')).sites || {}; } catch { /* first run */ }
   for (const slug of fs.readdirSync(P('frontend/public/pages')).filter((s) => fs.existsSync(P('frontend/public/pages', s, 'index.html'))).sort()) {
     let dates = [];
-    try { dates = execFileSync('git', ['log', '--format=%cs', '--', `frontend/public/pages/${slug}/index.html`], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').filter(Boolean); } catch { /* no git */ }
+    try { dates = execFileSync('git', ['log', '--format=%H %cs', '--', `frontend/public/pages/${slug}/index.html`], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').filter(Boolean).map((l) => l.split(' ')).filter(([h]) => !cut.has(h)).map(([, d]) => d); } catch { /* no git */ }
     const s = sites.get(slug);
     live[slug] = { parts: [...(s?.parts || [])], sections: Object.fromEntries(s?.sections || []), rating: rating.get(slug) ?? null,
-      published: [...new Set(dates)].sort() };
+      published: [...new Set([...(before[slug]?.published || []), ...dates])].sort() };
   }
   const names = Object.fromEntries(parts.map((p) => [p.id, p.name]));
   fs.writeFileSync(P('backend/data/site_parts.json'), JSON.stringify({ names, sites: live }, null, 1) + '\n');
