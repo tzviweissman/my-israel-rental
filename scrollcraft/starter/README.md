@@ -98,6 +98,11 @@ one edge-to-edge section.
    shop.js), each item's rules (3l), and the deal shown where the owner's
    prices make it real (3j).
 
+   Since 6 Dec 2026 (new sites; Baymard's product-page research): a catalog item's `details`
+   ([[title, text], ...]) show in its sheet as sections that open, never tabs, and
+   `shop_page(free_over=250)` puts the owner's free-delivery threshold in the sheet and the
+   basket ("₪130 more for free delivery", then "free"). The sheet's Add already shows the price.
+
    The starter's shop (`shopkit.shop_page()`, `shop.js`, `catalog.js`) lays
    itself out by the number of products (shop research, 13 Nov 2026): up to 6
    are big cards, 7 to 40 are rows like the food apps, more than 40 sit two to

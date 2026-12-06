@@ -54,7 +54,9 @@
   }
   var BIN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ORD = document.getElementById('order').dataset, WA = ORD.wa, GIG = ORD.gig, NAME = ORD.name, ADDON = ORD.addon || '';
-  var FIRST_DAYS = +(ORD.leadDays || 1);
+  var FIRST_DAYS = +(ORD.leadDays || 1), FREE_OVER = +(ORD.freeOver || 0);
+  // the delivery line: the owner's free-delivery threshold when they gave one (shop_page(free_over=...))
+  function deliveryLine(t) { return !FREE_OVER ? 'fee confirmed on WhatsApp' : t >= FREE_OVER ? 'free' : money(FREE_OVER - t) + ' more for free delivery'; }
   var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8001/api' : '/api';
   // by name, looked up each time: catalog.js adds products the owner added in the dashboard after load
   function byName(n) { return CAT.items.filter(function (it) { return it.name.toLowerCase() === n; })[0]; }
@@ -76,6 +78,15 @@
     if (it.w) { img.src = it.img || 'assets/p/' + it.id + '.webp'; img.alt = it.name; img.width = it.w; img.height = it.h; }
     document.getElementById('sh-name').textContent = it.name;
     document.getElementById('sh-desc').textContent = it.desc;
+    // details: stacked sections that open, never tabs (it.details [[title, text]], 6 Dec 2026)
+    var more = document.getElementById('sh-more');
+    if (more) {
+      more.textContent = ''; more.hidden = !(it.details || []).length;
+      (it.details || []).forEach(function (d) {
+        var el = document.createElement('details'), s = document.createElement('summary'), p = document.createElement('p');
+        el.className = 'faq-q'; s.textContent = d[0]; p.textContent = d[1]; el.appendChild(s); el.appendChild(p); more.appendChild(el);
+      });
+    }
     var zs = it.sizes || []; size = zs.filter(function (z) { return !z.out; })[0] || null; chosen = []; sided = [];
     if (sizesEl && it.picks) {
       sizesEl.hidden = false;
@@ -176,7 +187,7 @@
       mini += '<li><span>' + q[k] + ' × ' + nm + '</span><span>' + money(q[k] * CAT.unit(k)) + '</span></li>';
     }
     document.getElementById('sum-list').innerHTML = html || '<li><span>Your basket is empty. Choose something above to add it.</span></li>';
-    if (total()) mini += pickup() ? '<li><span>Pickup</span><span>free</span></li>' : '<li><span>Delivery</span><span>fee confirmed on WhatsApp</span></li>';
+    if (total()) mini += pickup() ? '<li><span>Pickup</span><span>free</span></li>' : '<li><span>Delivery</span><span>' + deliveryLine(total()) + '</span></li>';
     document.getElementById('sum-mini').innerHTML = mini || '<li><span>Nothing yet</span></li>';
     document.getElementById('total').textContent = money(total());
     // one real add-on before ordering (3j.2): #order's data-addon, offered once the basket has something and not it, gone once added or declined
@@ -235,7 +246,7 @@
     if (!check(true)) { for (var s1 = 1; s1 <= 3; s1++) if (!check(false, s1)) { check(true, s1); go(s1, true); break; } var bad = document.querySelector('.ostep:not([hidden]) .bad .fld'); if (bad) bad.focus(); return; }
     var out = ['Hi ' + NAME + ', I would like to order:'].concat(itemised());
     if (v('note')) out.push('Notes: ' + v('note'));
-    out.push('Total: ' + money(total()) + (pickup() ? '' : ' (delivery fee to be confirmed)'));
+    out.push('Total: ' + money(total()) + (pickup() ? '' : FREE_OVER && total() >= FREE_OVER ? ' (free delivery)' : ' (delivery fee to be confirmed)'));
     out.push(pickup() ? 'Pickup (please send me the address)' : 'Delivery to: ' + v('addr'));
     out.push((pickup() ? 'Pickup day: ' : 'Delivery day: ') + dayName({ weekday: 'long', day: 'numeric', month: 'long' }));
     out.push('Name: ' + v('me') + ', ' + v('ph'));

@@ -41,7 +41,9 @@ def catalog_js(items: list[dict], cats: list[str], source: str) -> str:
     (optional stripe), currency (optional, 'ILS' when absent; one currency per business), price_kind ('quote': "Ask for
     the price" on WhatsApp), sizes (optional: [{id: '<product id>::<option id>', name, price, out}], the listing's
     options, each its own basket line and order option_id); picks and flavours (optional: a product whose listing has
-    "picks", up to N of [{id, name}] chosen in the sheet, sent as option_ids; give it sizes: [] so its Add opens the sheet)."""
+    "picks", up to N of [{id, name}] chosen in the sheet, sent as option_ids; give it sizes: [] so its Add opens the sheet);
+    details (optional, 6 Dec 2026: [[title, text], ...], e.g. ["Ingredients", "..."], ["Keeps for", "3 days in the fridge"]):
+    stacked sections that open in the product sheet, never tabs (Baymard: 27% missed tabbed details, 8% stacked ones)."""
     global CUR
     need = {'id', 'name', 'price', 'cat', 'size', 'desc', 'w', 'h'}
     for it in items:
@@ -107,14 +109,17 @@ def card(it: dict, lazy: bool = True) -> str:
 
 def _shop_page(site, items: list[dict], cats: list[str], *, popular: str, wa: str, gig: str, lede: str, title_html: str,
               delivery_hint: str, lead_days: int = 1, addon: str = '', addon_line: str = '', note_label: str = 'Anything else',
-              featured: bool = False, popular_said: bool = False) -> str:
+              featured: bool = False, popular_said: bool = False, free_over: float = 0) -> str:
     """The shop page body: head, the most popular item's Add (the order test's #st-add), chips, groups, the product sheet,
     the three-step order. wa: the WhatsApp number in digits; gig: the listing's order form id; popular: an item id the
     owner calls most popular; addon: an item id offered once in the basket (3j.2), with addon_line its short reason.
     featured (20 Nov 2026, new sites; rules 3ah.3): the popular item opens the shop as one big photo with its name,
     price, line and Add, as the Baked Fresh reference does, instead of the one-line "Our most popular" button. Off by
     default, so a site already built keeps its shop as it was. Its small "Our most popular" label shows only with
-    popular_said=True, when the owner said so (1.1: never a claim of ours)."""
+    popular_said=True, when the owner said so (1.1: never a claim of ours).
+    free_over (6 Dec 2026, new sites; Baymard and Flux, docs/inspo/videos-2026-12-06-pro-sites 6.3): the owner's own
+    free-delivery threshold. The product sheet says "Free delivery over ₪250" and the basket says how much more is
+    needed, then "free". 0 (the default) leaves the delivery line as it was. Only a figure the owner gave."""
     by = {i['id']: i for i in items}
     pop = by[popular]
     # the layout follows the number of products (shop research, 13 Nov 2026); shop.js keeps it right for the live list
@@ -165,15 +170,17 @@ def _shop_page(site, items: list[dict], cats: list[str], *, popular: str, wa: st
         <p class="pr-row"><span class="pr" id="sh-pr"></span><span class="unit" id="sh-size"></span></p>
         <fieldset class="sizes-pick" id="sh-sizes" hidden></fieldset>
         <p class="desc" id="sh-desc"></p>
+        <div class="sh-more" id="sh-more" hidden></div>
         <div class="buy">
           <span class="step"><button type="button" data-d="-1" aria-label="One fewer">−</button><output id="sh-n">1</output><button type="button" data-d="1" aria-label="One more">+</button></span>
           <button class="btn" id="sh-add" type="button"><span>Add</span></button>
         </div>
+        {f'<p class="hint" id="sh-free">{"משלוח חינם מעל" if he else "Free delivery over"} {money_html(free_over)}</p>' if free_over else ''}
       </div>
     </div>
   </dialog>
   <form id="form" novalidate>
-  <section class="sec is-empty" id="order" aria-labelledby="h-basket" data-wa="{wa}" data-gig="{gig}" data-name="{escape(site.short, True)}" data-addon="{addon}" data-lead-days="{lead_days}">
+  <section class="sec is-empty" id="order" aria-labelledby="h-basket" data-wa="{wa}" data-gig="{gig}" data-name="{escape(site.short, True)}" data-addon="{addon}" data-lead-days="{lead_days}"{f' data-free-over="{free_over:g}"' if free_over else ''}>
     <div class="wrap">
       <p class="o-empty">{escape(empty[0])} <a class="lnk" href="#cat">{escape(empty[1])}</a></p>
       <ol class="osteps" id="steps" aria-label="Order steps">

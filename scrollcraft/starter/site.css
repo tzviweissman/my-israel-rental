@@ -29,7 +29,10 @@ body { margin: 0; background: var(--ground); color: var(--ink); font: 400 var(--
 img { display: block; max-width: 100%; }
 /* Letter spacing tightens as type grows (BONT's table, docs/inspo/videos-2026-12-06-pro-sites: 24px -1%, 48px -2%,
    96px -4%); big type at normal spacing looks loose. check-web-basics warns on big headings at 0 or wider. */
-h1, h2, h3 { font-family: var(--font-head); margin: 0; line-height: 1.04; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: var(--font-head); margin: 0; line-height: 1.04; letter-spacing: -.01em; font-weight: 600; }
+/* Weight drops as size grows (Sajid, Kole Jain; docs/inspo/videos-2026-12-06-pro-sites 6.2): the biggest type at 500,
+   never ultra-bold. A heavy display face the site chose on purpose (BRAND.md) overrides it. */
+.hero-h, .page-head h1, .big-obj .bo-words h2 { font-weight: 500; }
 .wrap { max-width: 74rem; margin: 0 auto; padding-inline: var(--gutter); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 /* the first Tab stop (rules 3x.8): hidden until a keyboard reaches it */
@@ -323,6 +326,7 @@ textarea.fld { min-height: 88px; resize: vertical; }
 .sh-close:hover { border-color: var(--ink); }
 .sheet h2 { font-size: var(--t3); padding-right: var(--s8); }
 .sheet .desc { color: var(--soft); margin: var(--s4) 0 0; }
+.sh-more { margin: var(--s4) 0 0; } .sh-more .faq-q summary { padding: .8rem 0; } .sh-more .faq-q:last-child { border-bottom: 0; }
 /* a product's sizes in the sheet (shop.js fills #sh-sizes), and the one-column sheet of a product with no photo */
 .sizes-pick { border: 0; padding: 0; margin: var(--s5) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--s2); }
 .sizes-pick legend { padding: 0; margin-bottom: var(--s3); font-weight: 700; }
