@@ -20,6 +20,8 @@
 // Played as real video (3 Nov 2026, rules 3h.22, check-film-video): data-video names two files, {k} = d (laptop 16:9) or
 // m (phone, the frames' crop), H.264 with every frame a keyframe so any moment shows at once:
 //   ffmpeg -i opening.mp4 -vf scale=1920:-2 -c:v libx264 -g 1 -crf 24 -pix_fmt yuv420p -an -movflags +faststart opening-d.mp4
+// The phone file only plays (never scrubbed), so it keeps normal keyframes, half the size (Finest Cut 10.4 to 4.9 MB):
+//   ffmpeg -i opening.mp4 -vf scale=720:-2 -c:v libx264 -g 48 -crf 24 -pix_fmt yuv420p -an -movflags +faststart opening-m.mp4
 // The frames stay: the picture until the video can play, the fallback without it, and reduced motion's last frame.
 // On a phone the film plays by itself in one screen (rules 3ac.1; Tzvi, 16 Nov 2026: "i thought we dont do scroll on
 // mobile", then "All sites, as a rule"): the section is 100svh, the video plays at its own speed (the frames by time
@@ -53,13 +55,17 @@
     // and the other frames and the video start downloading only once the page has loaded. Fetched at once, Finest Cut's
     // film took 6 MB of a slow phone's first 10 s before its opening could show.
     var later = function (fn) { if (document.readyState === 'complete') setTimeout(fn, 0); else addEventListener('load', function () { setTimeout(fn, 0); }); };
-    later(function () { (function next(k) {
+    // A phone with a video plays the video, so it fetches no frames (Finest Cut: 7 MB saved); they load only if the
+    // video fails or has not started 4 s after the page loaded (iPhone low-power mode blocks autoplay).
+    var framing = false;
+    function frames() { if (framing) return; framing = true; (function next(k) {
       var batch = order.slice(k, k + 6), left = batch.length; if (!left || vid) return;
       batch.forEach(function (i) {
         fetch(url(i)).then(function (r) { return r.ok ? r.blob() : null; }).catch(function () { return null; })
           .then(function (b) { if (b) blobs[i] = b; if (--left === 0) { draw(); next(k + 6); } });
       });
-    })(0); });
+    })(0); }
+    if (auto && film.dataset.video) later(function () { setTimeout(function () { if (!vid) frames(); }, 4000); }); else later(frames);
     var fw = 0, fh = 0, shown = -1, bmp = {}, asked = {}, WIN = 8;
     function keep(f) {
       for (var k in asked) if (Math.abs(k - f) > WIN) { if (bmp[k] && bmp[k].close) bmp[k].close(); delete bmp[k]; delete asked[k]; }
@@ -136,7 +142,7 @@
         for (var k in bmp) if (bmp[k] && bmp[k].close) bmp[k].close(); bmp = {}; blobs = [];   // the frames are not needed now
         addEventListener('scroll', wake, { passive: true }); wake();
       });
-      v.addEventListener('error', function () { v.remove(); });
+      v.addEventListener('error', function () { v.remove(); frames(); });
       function wake() { rest = 0; if (!on) { on = 1; requestAnimationFrame(follow); } }
       function follow() {
         var r = film.getBoundingClientRect(), span = film.offsetHeight - innerHeight * over, dur = v.duration || 1;
