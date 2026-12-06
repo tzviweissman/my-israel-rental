@@ -1731,7 +1731,7 @@ Product screens, card grids, directories, forms and dashboards from software.
 ## Looked at and left out (214)
 
 Pictures in site folders that are not someone else's website. Whole folders of ads and film stills
-are left out too: `ad-videos-2026-11-04`, `ad-videos-2026-11-07`, `pinterest-ads-2026-11-02`, `pinterest-business-ad-2026-11-24`, `pro-references`, `pinterest-restaurants-ad-2026-11-25`, `pinterest-pasta-posters-2026-11-25`, `bar-breaking-2026-11-02`, `pinterest-burnt-2026-11-18`, `pinterest-burnt-reveal-2026-11-23`, `product-films-2026-10-21`, `product-shots-2026-10-22`, `videos-2026-11-01`, `sameness-2026-11-17`, `videos-2026-12-05-ai-builds`.
+are left out too: `ad-videos-2026-11-04`, `ad-videos-2026-11-07`, `pinterest-ads-2026-11-02`, `pinterest-business-ad-2026-11-24`, `pro-references`, `pinterest-restaurants-ad-2026-11-25`, `pinterest-pasta-posters-2026-11-25`, `bar-breaking-2026-11-02`, `pinterest-burnt-2026-11-18`, `pinterest-burnt-reveal-2026-11-23`, `product-films-2026-10-21`, `product-shots-2026-10-22`, `videos-2026-11-01`, `sameness-2026-11-17`, `videos-2026-12-05-ai-builds`, `videos-2026-12-06-pro-sites`.
 
 - `awwwards-2026-11-27/motion/a24-mouse.webp`: mouse frames (video) of a24 from the motion study; its look is tagged on its desktop sheet
 - `awwwards-2026-11-27/motion/a24-opening.webp`: opening frames (video) of a24 from the motion study; its look is tagged on its desktop sheet

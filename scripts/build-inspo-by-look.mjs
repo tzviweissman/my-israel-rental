@@ -26,6 +26,7 @@ const SKIP_FOLDERS = {
   'pinterest-burnt-reveal-2026-11-23': 'film stills', 'product-films-2026-10-21': 'film stills',
   'product-shots-2026-10-22': 'product photos', 'videos-2026-11-01': 'food filming frames',
   'sameness-2026-11-17': 'our own sites', 'videos-2026-12-05-ai-builds': 'video stills',
+  'videos-2026-12-06-pro-sites': 'video stills',
 };
 
 export const FAMILIES = [
