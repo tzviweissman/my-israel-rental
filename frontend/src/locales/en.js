@@ -6752,6 +6752,7 @@ const en = {
         taps: "Taps on your site",
         contactTaps: "Taps to WhatsApp, call or email you: {{n}} in the last {{days}} days, {{all}} in all.",
         buttons: "Buttons people pressed",
+        sections: "Where on your site people tap",
         pages: "Busiest pages on your site",
         listings: "Most visited",
         source_direct: "Typed the address or a saved link",

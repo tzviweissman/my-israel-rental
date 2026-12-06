@@ -452,6 +452,18 @@ recordPublished(ROOT, slug, folder, OUT);
   console.log(b.status === 0 ? `baseline: ${b.stdout.trim()}` : `baseline not written (${(b.stderr || '').trim()}): run node scripts/site-baseline.mjs ${slug}`);
 }
 console.log(`published ${folder} as /business/${slug} (${files} files in frontend/public/pages/${slug}); pages: ${list.join(', ')}`);
+// Each home-page section's part, for the parts library and its per-section taps (Tzvi, 6 Dec 2026): a section without
+// data-part is looked up in docs/parts/site-sections.tsv by its id, else its place in <main>; a moved, new or removed
+// section leaves that list stale, so it is named here (a warning; the site still publishes)
+{
+  const main = (fs.readFileSync(path.join(OUT, 'index.html'), 'utf8').split(/<main\b/)[1] || '').split('</main>')[0];
+  const secs = [...main.matchAll(/<section\b[^>]*>/g)].map((m, i) => ({ key: /\sid="([^"]+)"/.exec(m[0])?.[1] || String(i + 1), tagged: /\sdata-part="/.test(m[0]) }));
+  const rows = fs.readFileSync(path.join(ROOT, 'docs', 'parts', 'site-sections.tsv'), 'utf8').split(/\r?\n/).map((l) => l.split('\t')).filter((r) => r[0] === slug);
+  const listed = new Set(rows.map((r) => r[1]));
+  const missing = secs.filter((s) => !s.tagged && !listed.has(s.key)).map((s) => s.key);
+  const gone = rows.map((r) => r[1]).filter((k) => !secs.some((s) => s.key === k));
+  if (missing.length || gone.length) console.warn(`\nparts: ${missing.length ? `no part for section ${missing.join(', ')}` : ''}${missing.length && gone.length ? '; ' : ''}${gone.length ? `docs/parts/site-sections.tsv names section ${gone.join(', ')}, no longer on the page` : ''}. Give the section data-part="<id>" in the build, or fix its row in docs/parts/site-sections.tsv.`);
+}
 // The live work stream lists the websites we built (backend/data/work_log.json). A new site is dated by its first
 // commit, so it appears once committed and this has run again (16 Nov 2026).
 {

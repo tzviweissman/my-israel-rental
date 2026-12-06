@@ -24,10 +24,13 @@
       var sec = el.closest('main section'), all = sec ? document.querySelectorAll('main section') : [];
       var section = sec ? (sec.id || String(Array.prototype.indexOf.call(all, sec) + 1)) : null;
       var pt = el.closest('[data-part]'), part = pt ? pt.getAttribute('data-part') : null;
+      // and the section's own name as the owner sees it (its label, else its first heading), for the dashboard
+      var hd = sec && (sec.getAttribute('aria-label') || ((function (h) { return h ? [].map.call(h.childNodes, function (n) { return n.textContent; }).join(' ') : ''; })(sec.querySelector('h1,h2,h3'))));
+      var where = hd ? hd.replace(/\s+/g, ' ').trim().slice(0, 40) : null;
       fetch('/api/marketplace/business/' + slug + '/tap', {
         method: 'POST', keepalive: true,
         headers: { 'content-type': 'application/json', 'X-Visit-Source': sessionStorage.getItem('mir_src') || '', 'X-Visit-Lang': document.documentElement.lang || '' },
-        body: JSON.stringify({ kind: kind, page: page, label: label || null, section: section, part: part }),
+        body: JSON.stringify({ kind: kind, page: page, label: label || null, section: section, part: part, where: where }),
       }).catch(function () {});
     }, true);
   } catch (e) { /* no counting, the page is unchanged */ }

@@ -26,7 +26,7 @@ blazin-boards	range	statement-band	Price range band with order button
 blazin-boards	menu	price-menu	NEW: Menu or price list in rows - Full price list in dollars
 blazin-boards	facts	info-facts	NEW: Plain block of delivery, hours, payment or kosher facts - Notice, delivery and payment facts
 blazin-boards	order	closing-band	NEW: Closing contact band with WhatsApp and order button - Three-step order and closing call
-cakes-by-tova	rack	scroll-film	Opening film for the bakery
+cakes-by-tova	film	scroll-film	Opening film for the bakery
 cakes-by-tova	occasion	occasion-chooser	Occasion chooser with bakes and prices
 cakes-by-tova	menu	product-cards	NEW: Cards of products with price and Add - This week's challah and babka menu
 cakes-by-tova	menu-more	bento	Cookies, pies, cakes in mixed boxes
@@ -44,7 +44,7 @@ chicken-munch	gallery	gallery	NEW: Plain photo gallery grid - Photos from the ki
 chicken-munch	kitchen	story-text	NEW: Short about or story text block - Handcrafted chicken story with sauces
 chicken-munch	pans	product-cards	NEW: Cards of products with price and Add - Pans for bigger tables
 chicken-munch	w-shabbos	statement-band	Now taking Shabbos orders call
-chicken-munch	11	closing-band	NEW: Closing contact band with WhatsApp and order button - Closing order contact band
+chicken-munch	8	closing-band	NEW: Closing contact band with WhatsApp and order button - Closing order contact band
 clean-plus	open	mirror-first-screen	Opening with who, offer and plan
 clean-plus	pick-sec	plan-by-tapping	Pick options to build the weekly plan
 clean-plus	cost	tabs-numbers	Price per visit and hours options
@@ -66,28 +66,28 @@ elisheva-brandeis	studio	pic-facts	Photo pair with line and book button
 elisheva-brandeis	come	pic-facts	Second photo pair with line and book button
 elisheva-brandeis	visit	info-facts	NEW: Plain block of delivery, hours, payment or kosher facts - Opening hours and address
 elisheva-brandeis	7	closing-band	NEW: Closing contact band with WhatsApp and order button - Closing booking contact band
-finest-cut	open	scroll-film	Opening film with feast order
+finest-cut	board	scroll-film	Opening film with feast order
 finest-cut	2	promise-bar	Kosher supervision strip
-finest-cut	state	statement-band	Three-line statement about the feast
+finest-cut	3	statement-band	Three-line statement about the feast
 finest-cut	feast	product-cards	NEW: Cards of products with price and Add - Ultimate feast with order and add
 finest-cut	5	callouts	Board facts: chicken types and sauces
 finest-cut	who	tabs-numbers	Your table or someone else's tabs
-finest-cut	how	numbered-list	How the order works
+finest-cut	7	numbered-list	How the order works
 finest-cut	gallery	gallery	NEW: Plain photo gallery grid - Photos from the kitchen
 finest-cut	9	closing-band	NEW: Closing contact band with WhatsApp and order button - Closing contact band
-gifted-israel	rooms	picture-buttons	Shop by room tiles with counts
-gifted-israel	2	category-icons	Shop by category with piece counts
+gifted-israel	gifts	picture-buttons	Shop by room tiles with counts
+gifted-israel	occasions	category-icons	Shop by category with piece counts
 gifted-israel	chanukah	product-cards	NEW: Cards of products with price and Add - Chanukah set products with prices
-gifted-israel	studio	product-worlds	Engraving preview on chosen piece
+gifted-israel	engrave	product-worlds	Engraving preview on chosen piece
 gifted-israel	who	story-text	NEW: Short about or story text block - About the Waterdale line carried here
 gifted-israel	how	numbered-list	How ordering works
 gifted-israel	gallery	gallery	NEW: Plain photo gallery grid - Gallery photos
 gifted-israel	faq	question-cards	Customer questions
 gifted-israel	9	closing-band	NEW: Closing contact band with WhatsApp and order button - Closing contact band
 gremier-coffee	film	scroll-film	Opening film of cold brew steps
-gremier-coffee	flood	product-worlds	Coffee picker on coloured ground
+gremier-coffee	coffees	product-worlds	Coffee picker on coloured ground
 gremier-coffee	3	promise-bar	Kosher and small batch strip
-gremier-coffee	alt	product-cards	NEW: Cards of products with price and Add - Mini bottle packs
+gremier-coffee	minis	product-cards	NEW: Cards of products with price and Add - Mini bottle packs
 gremier-coffee	office	product-cards	NEW: Cards of products with price and Add - Jugs for office or events with discount
 gremier-coffee	bars	story-text	NEW: Short about or story text block - Coffee bar for events pitch
 gremier-coffee	story	story-text	NEW: Short about or story text block - Founder basement story
@@ -106,9 +106,9 @@ hadassah-prys	8	closing-band	NEW: Closing contact band with WhatsApp and order b
 kashermybnb-kashering-services	walk	camera-fly-in	Opening walkthrough of a kitchen
 kashermybnb-kashering-services	features	price-menu	NEW: Menu or price list in rows - Two kashering services with prices
 kashermybnb-kashering-services	what	numbered-list	Six parts of kashering with prices
-kashermybnb-kashering-services	steps	numbered-list	How it works steps
-kashermybnb-kashering-services	5	story-text	NEW: Short about or story text block - Who it is for: rentals and Pesach
-kashermybnb-kashering-services	6	closing-band	NEW: Closing contact band with WhatsApp and order button - Booking closing band with prices
+kashermybnb-kashering-services	how	numbered-list	How it works steps
+kashermybnb-kashering-services	who	story-text	NEW: Short about or story text block - Who it is for: rentals and Pesach
+kashermybnb-kashering-services	book	closing-band	NEW: Closing contact band with WhatsApp and order button - Booking closing band with prices
 l-a-cholent-by-rabbi-samuels	split	split-opening	Split opening about cholent on low
 l-a-cholent-by-rabbi-samuels	sizes	product-cards	NEW: Cards of products with price and Add - Cholent kit sizes and flavours
 l-a-cholent-by-rabbi-samuels	said	review-source	WhatsApp messages from customers
@@ -118,16 +118,16 @@ ls-fruit-platter	story	story-text	NEW: Short about or story text block - Made wi
 ls-fruit-platter	how	numbered-list	Order in three steps
 ls-fruit-platter	5	info-facts	NEW: Plain block of delivery, hours, payment or kosher facts - Kosher, location, payment
 ls-fruit-platter	6	closing-band	NEW: Closing contact band with WhatsApp and order button - Closing order contact band
-m-and-n-jewelry	film	scroll-film	Opening film of diamond jewelry
-m-and-n-jewelry	velvet	statement-band	Selected-pieces statement
+m-and-n-jewelry	open	scroll-film	Opening film of diamond jewelry
+m-and-n-jewelry	2	statement-band	Selected-pieces statement
 m-and-n-jewelry	pieces	product-cards	NEW: Cards of products with price and Add - Collection pieces with prices
 m-and-n-jewelry	4	numbered-list	Three steps to a piece
-m-and-n-jewelry	gold	statement-band	We also buy gold call
+m-and-n-jewelry	5	statement-band	We also buy gold call
 m-and-n-jewelry	gallery	gallery	NEW: Plain photo gallery grid - Photos
 m-and-n-jewelry	7	closing-band	NEW: Closing contact band with WhatsApp and order button - Closing contact band
 michal-balloons	open	particles-form	Opening with balloons gathering in an arch
 michal-balloons	2	promise-bar	Real event photos note
-michal-balloons	occ	product-cards	NEW: Cards of products with price and Add - Occasion types with photos
+michal-balloons	occasions	product-cards	NEW: Cards of products with price and Add - Occasion types with photos
 michal-balloons	make	price-menu	NEW: Menu or price list in rows - What we make: arches, centrepieces, booths
 michal-balloons	booth	pic-facts	Photo booth station feature
 michal-balloons	close	closing-band	NEW: Closing contact band with WhatsApp and order button - Closing quote request band

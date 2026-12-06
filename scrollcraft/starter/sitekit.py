@@ -279,6 +279,37 @@ class BuildError(ValueError):
     """A rule broken while writing a page: fix the words or markup it names, then write again."""
 
 
+# The part each of the kit's own sections is (docs/parts/parts.tsv), written on it as data-part so the parts library and
+# the per-section tap counts (mir-taps.js) know it without a hand-made list (Tzvi, 6 Dec 2026). By the section's class.
+PART_OF_CLASS = {'close': 'closing-band', 'gift': 'gift-card', 'gallery': 'gallery', 'faq': 'question-cards',
+                 'blk': 'colour-panels', 'huge-word': 'one-huge-object'}
+
+
+def name_parts(page: str, html: str) -> str:
+    """Gives each <section> in <main> its data-part: the kit's own by class (PART_OF_CLASS); any other section without
+    one is listed, not refused, so the builder adds data-part="<id from docs/parts/parts.tsv>" by hand."""
+    import re
+    import sys
+
+    def one(m):
+        tag = m.group(0)
+        if 'data-part=' in tag:
+            return tag
+        classes = (re.search(r'\sclass="([^"]*)"', tag) or [None, ''])[1].split()
+        part = next((PART_OF_CLASS[c] for c in classes if c in PART_OF_CLASS), None)
+        return tag[:-1] + f' data-part="{part}">' if part else tag
+    head, sep, rest = html.partition('<main')
+    if not sep:
+        return html
+    main, end, tail = rest.partition('</main>')
+    main = re.sub(r'<section\b[^>]*>', one, main)
+    left = [(re.search(r'\sid="([^"]+)"', t) or re.search(r'\sclass="([^" ]+)', t) or [None, '?'])[1]
+            for t in re.findall(r'<section\b[^>]*>', main) if 'data-part=' not in t]
+    if left:
+        sys.stderr.write(f'{page}.html: no data-part on {", ".join(left)} (add an id from docs/parts/parts.tsv, or a new row)\n')
+    return head + sep + main + end + tail
+
+
 def guard(page: str, title: str, desc: str, html: str) -> str:
     """Rules built into writing a page (12 Nov 2026, rules as a blueprint), so they are right before any check runs:
     share title 60 and description 155 characters (3x.8, check-web-basics), one h1 (3x.8), every picture sized (3s.24),
@@ -311,6 +342,7 @@ def guard(page: str, title: str, desc: str, html: str) -> str:
             sys.stderr.write(f'note (made before the 12 Nov guards): {page}.html: ' + '; '.join(bad) + '\n')
         else:
             raise BuildError(f'{page}.html: ' + '; '.join(bad))
+    html = name_parts(page, html)
     # pictures after the first section load lazily (the opening's own pictures keep their fetchpriority)
     cut = html.find('</section>')
     if cut > 0:

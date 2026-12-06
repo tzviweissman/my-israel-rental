@@ -41,6 +41,7 @@ class TapIn(BaseModel):
     # a refused tap
     section: Optional[str] = None
     part: Optional[str] = None
+    where: Optional[str] = None   # the section's heading, shown to the owner (clean_label, like a button's words)
 
 
 def _name(v: Optional[str]) -> Optional[str]:
@@ -58,7 +59,7 @@ async def designed_site_tap(slug_or_id: str, body: TapIn, request: Request):
         await db.site_taps.insert_one({
             "business_id": biz["_id"], "owner_id": biz.get("owner_user_id"), "kind": body.kind,
             "page": view_tracking.page_name(body.page), "label": clean_label(body.label),
-            **{k: v for k, v in (("section", _name(body.section)), ("part", _name(body.part))) if v}, "at": now, "day": view_tracking.il_day_of(now),
+            **{k: v for k, v in (("section", _name(body.section)), ("part", _name(body.part)), ("where", clean_label(body.where))) if v}, "at": now, "day": view_tracking.il_day_of(now),
             **view_tracking.visit_facts(request),
         })
     return Response(status_code=204)
@@ -126,6 +127,10 @@ async def visits_breakdown(days: int = Query(30, ge=1, le=365), everyone: bool =
     buttons = await db.site_taps.aggregate([
         {"$match": {**match, "label": {"$type": "string"}}}, *by("label"), {"$sort": {"n": -1}}, {"$limit": 12},
     ]).to_list(12)
+    # which part of their site people tap in, by the section's heading (6 Dec 2026)
+    where = await db.site_taps.aggregate([
+        {"$match": {**match, "where": {"$type": "string"}}}, *by("where"), {"$sort": {"n": -1}}, {"$limit": 8},
+    ]).to_list(8)
     pages = await db.page_view_counts.aggregate([
         {"$match": match}, {"$group": {"_id": "$page", "n": {"$sum": "$n"}}}, {"$sort": {"n": -1}}, {"$limit": 10},
     ]).to_list(10)
@@ -143,6 +148,7 @@ async def visits_breakdown(days: int = Query(30, ge=1, le=365), everyone: bool =
         "returning": back.get(True, 0),
         "taps": _rows(taps),
         "buttons": _rows(buttons),
+        "sections": _rows(where),
         "pages": _rows(pages),
         "contact_taps": await contact_taps(owner, since),
         "contact_taps_all": await contact_taps(owner, None),
