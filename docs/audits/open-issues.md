@@ -736,3 +736,12 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - Kept new: 285647c6 as 4d8f3f82 (reminder hint says text-only when emails are off; code read: `emailOn` is the panel's own switch state, and `order_day_reminders._send_email` goes through `business_email()`, which returns nothing with emails off). Code review 3 Dec: report only. Dropped: nothing.
 - Checked on this branch: test-i18n-parity (all pass), check-pages-scripts (101, 0 broken), en.js and he.js import (217 top keys each, `orderTexts.dayReminderNoEmailHint` in both). pytest not run: this sandbox has no backend packages (pymongo missing), and the one new fix is frontend only.
 - Part B of 4 Dec (morning email lists what needs the business first): sound, cheap to try, for Tzvi.
+
+## Code review of 5 Dec 2026 (claude/exciting-bell-iw7lnn)
+
+- [Low] Parts library: taps per website section can never be counted. `scripts/parts-live.py` groups `site_taps` by `part`, but `mir-taps.js` never sends one and the server's `TapIn` (`visit_data.py:34`) drops it (local POST with `part` saved no `part`). First seen 5 Dec 2026 (2026-12-05-site-audit.md).
+- Still open, 5 Dec: 30 Nov High (`choice_line`); 3 Dec reminder index; 2 Dec discount, +972 landline and worktree-docs lines; 1 Dec "~gone~" logo; test-i18n-parity's same failures.
+
+## Audit follow-up of 6 Dec 2026 (claude/audit-merge-86dzwp)
+- Carried: every commit of "Audit fixes 2026-12-04" (#40, which already carries #34 to #39), rebuilt on main 595d4bd0 with no conflicts.
+- New: code review 5 Dec, report only (no fix commits). Its one Low (taps by part) confirmed by code read: `TapIn` has no `part` field and `mir-taps.js` sends only `kind`, `page`, `label`. Dropped: nothing. No UI audit ran on 5 or 6 Dec, and no code review on 4 Dec (no branches).
