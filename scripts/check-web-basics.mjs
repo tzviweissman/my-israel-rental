@@ -21,6 +21,8 @@
  *   WEIGHT   (a note, never a failure) headings of 64 px or more at 700 or heavier: the weight drops as type grows
  *            (500 to 600 for the biggest; pro-sites 6.2). Not on trainer and food-shop sites (3t asks heavy type
  *            there); elsewhere leave it when BRAND.md chooses a heavy display face
+ *   SPACE    (a note) an h2 at least as far from its own text as from what is above it (spacing follows meaning:
+ *            the heading belongs to its text; pro-sites guide §1, 4 of 6 videos)
  *   GIFT     one of the site's pages has the gift card section ([data-mir-gift], rules 3x.14); hidden is fine
  *   SHARE    a title of 60 characters or less, a description of 155 or less, a share picture (og:image) of 1200x630,
  *            og:title; the home page describes the business for Google (JSON-LD, LocalBusiness or a kind of it)
@@ -86,6 +88,20 @@ for (const url of urls) {
       const cs = getComputedStyle(h), fs = parseFloat(cs.fontSize);
       return { fs, w: +cs.fontWeight, ls: cs.letterSpacing === 'normal' ? 0 : parseFloat(cs.letterSpacing) / fs, t: h.textContent.trim().slice(0, 30) };
     });
+    // SPACING: a heading sits closer to its own text than to what comes before it (pro-sites guide §1)
+    const leaves = [...document.querySelectorAll('main p, main li, main img, main h1, main h2, main h3, main a.btn, main button, main figure, main video, main canvas')]
+      .filter((e) => e.getClientRects().length && !e.closest('[aria-hidden="true"], nav, header, dialog')).map((e) => { const b = e.getBoundingClientRect(); return { e, top: b.top + scrollY, bottom: b.bottom + scrollY, left: b.left, right: b.right, h: b.height }; }).filter((x) => x.h > 0);
+    out.spacing = [...document.querySelectorAll('main h2')].filter((h) => h.getClientRects().length && getComputedStyle(h).position === 'static').map((h) => {
+      const b = h.getBoundingClientRect(), top = b.top + scrollY, bottom = b.bottom + scrollY;
+      const next = h.nextElementSibling; if (!next || !next.getClientRects().length) return null;
+      const own = next.getBoundingClientRect().top + scrollY - bottom;
+      // a label just above the heading in its own group (a kicker) belongs with it, so it is not "what is above"
+      const above = leaves.filter((x) => x.bottom <= top + 1 && !x.e.contains(h) && !h.contains(x.e) && x.e.parentElement !== h.parentElement && x.right > b.left && x.left < b.right)   // straight above, not the next column
+        .reduce((m, x) => Math.max(m, x.bottom), -1);
+      if (above < 0) return null;
+      const before = top - above;
+      return own > 8 && before < 400 && own >= before ? `"${h.textContent.trim().slice(0, 30)}" ${Math.round(own)} px to its text, ${Math.round(before)} px from what is above` : null;
+    }).filter(Boolean).slice(0, 3);
     // trainer (heavy capitals) and food-shop (one loud heavy family) choose heavy type by rule 3t
     const heavyOk = /^(trainer|food-shop)$/.test(document.querySelector('meta[name="site-category"]')?.content || '');
     out.heavy = heavyOk ? [] : out.loose.filter((h) => h.fs >= 64 && h.w >= 700).map((h) => `"${h.t}" ${Math.round(h.fs)} px at ${h.w}`).slice(0, 3);
@@ -140,6 +156,7 @@ for (const url of urls) {
   if (url === home && !/LocalBusiness|Store|Bakery|FoodEstablishment|Restaurant|Service|Organization|HealthAndBeautyBusiness|HomeAndConstructionBusiness|LodgingBusiness/.test(r.ld || '')) why.push('SHARE  the home page does not describe the business for Google (JSON-LD LocalBusiness or a kind of it)');
 
   if (r.loose.length) console.log(`NOTE    ${url}\n  TRACK  big headings at 0 or wider letter spacing: ${r.loose.join(', ')}; tighten them (-2% at 48 px, -4% at 96 px) unless BRAND.md chooses wide spacing`);
+  if (r.spacing.length) console.log(`NOTE    ${url}\n  SPACE  headings as far from their own text as from what is above them: ${r.spacing.join('; ')}; the heading belongs to its text, so the gap above it is the bigger one`);
   if (r.heavy.length) console.log(`NOTE    ${url}\n  WEIGHT big headings at 700 or heavier: ${r.heavy.join(', ')}; 500 to 600 for the biggest type unless BRAND.md chooses a heavy display face`);
   if (why.length) { bad++; console.log(`BASICS  ${url}\n  ${why.join('\n  ')}`); }
   console.log(`${url}: checked`);

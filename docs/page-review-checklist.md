@@ -67,5 +67,22 @@ For each item answer PASS or FAIL with where and what you saw.
 17. Name anything a visitor would not miss: a line repeating a heading, a second way to the same place, a decoration
     with no job. Each is a FAIL with "remove".
 
+## Professional finish (6 Dec 2026, from 39 videos: docs/inspo/videos-2026-12-06-pro-sites; sites started from 6 Dec 2026)
+18. The five-second test: from the first screen alone, say what is offered, how it helps and what to do next. If
+    any of the three takes a scroll or a guess, it fails. "Whether you're X or Y, we've got you covered" fails.
+19. Proof (a rating with its count, a named review, a number of jobs) sits on the first screen or the one after it,
+    when the owner has any.
+20. Nothing makes the visitor wait or hunt: no loader or splash before the page, nothing reachable only by hover,
+    no lone icon as the only way to a page, no hamburger menu on a laptop when the links fit.
+21. None of the effects the videos count as amateur: a restyled or hidden scrollbar, the page taking over the
+    scroll (scroll-jacking or a sideways take-over), the background colour changing on every scroll, sound that
+    plays by itself, effects on nearly everything.
+22. The site's category row of rule 3t is there (the 3t table): for example the menu as text for a place, a short
+    request form near the top for a service, details that open and a true-size picture for a shop. Name what is
+    missing.
+23. Side-by-side cards end level: their prices and buttons sit on one line.
+24. In each section, the headings and text start on one or two left edges (a second column counts as one more);
+    a third edge that is not a column fails. (Not a script: a script cannot tell a column from a stray edge.)
+
 Report: a numbered list of FAILs only, each with page, screen size, what you
 saw and what would fix it. Say "all pass" if none.
