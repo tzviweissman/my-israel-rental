@@ -745,3 +745,9 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 ## Audit follow-up of 6 Dec 2026 (claude/audit-merge-86dzwp)
 - Carried: every commit of "Audit fixes 2026-12-04" (#40, which already carries #34 to #39), rebuilt on main 595d4bd0 with no conflicts.
 - New: code review 5 Dec, report only (no fix commits). Its one Low (taps by part) confirmed by code read: `TapIn` has no `part` field and `mir-taps.js` sends only `kind`, `page`, `label`. Dropped: nothing. No UI audit ran on 5 or 6 Dec, and no code review on 4 Dec (no branches).
+
+## Dead-ends audit of 6 Dec 2026 (claude/zen-euler-ds7orq)
+- [Medium] Morning "Today's orders" email button and text link went to `/dashboard?tab=orders` with no business, so an owner of two landed on the other one ("Nothing due today") (`order_day_reminders.py:88,100`). First seen 6 Dec 2026 (2026-12-06-dead-ends.md). Fixed 6 Dec, 4d0ae1e4; needs 1c60d160 (audit merge branch) for the Orders tab to read `business=`.
+- [Low] Other business-only messages still link to a bare `/dashboard?tab=orders` (supplier "Open my orders" email `dropship.py:262`, courier notices `orders.py:1497,1666,1687`). Same fix if wanted; not clicked. First seen 6 Dec 2026 (2026-12-06-dead-ends.md).
+- Fixed on main: code review 5 Dec "taps per website section can never be counted" (ca6d4d74; a local tap saved `section` and `part`, and the owner dashboard listed it).
+- Still open, re-checked 6 Dec: site deal past day (29 Nov), discount codes at checkout (22 Nov), "Add common questions" (15 Nov), renter "Add a listing to start counting" (2 Oct), "Worth keeping?" (15 Nov), admin "Preview public page" (15 Nov), `/notifications/preferences` (1 Nov).
