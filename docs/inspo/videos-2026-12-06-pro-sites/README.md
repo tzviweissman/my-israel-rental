@@ -29,6 +29,10 @@ understanding of how websites should look and feel and what types of effects wor
 | C | Restaurant sites, best ones (qBZhHtD9Ea0) and 10 examples (xe6xcF1Zchk), 10 bakery sites (7Ovq2epDDZY), $50m home-service site (7ATtLmd6xqE), vacation rental makeover (HyJGVd0sb0Q), uxpeak product page redesign (oYskl2ZBoBc), Flux small-business redesigns (LfGEBqV6K28) |
 | D | Fireship web performance (0fONene3OIA), WP Rocket Core Web Vitals (S9ToWt5lqds), Shruti Kapoor image optimisation (uNR28b8fgpg), "only animate these 2 properties" (jThUZBRKx_g) |
 
+**Round two, same day (Tzvi: "look through more videos ... add whatever is applicable"):** 16 more videos, again
+none studied before (79 found by 10 searches, 13 already in `docs/inspo`). Transcripts were fetched one at a time
+first: 14 of 16, no 429s. What they add is section 6; notes in `notes-A2.md` to `notes-D2.md`, frames prefixed A2- to D2-.
+
 Discount, said once: most of these are funnels (courses, templates, an affiliate link, an agency pitch). No video
 measured conversion: figures like "2% to 7%" or "seven seconds" are claims. Most of the restaurant, bakery,
 home-service and rental advice rests on one host each.
@@ -209,3 +213,107 @@ What it shows:
    - luxury and beauty: slow easing.
 5. **Phone-safe versions written beside each effect** in the kit README: the table in section 2, so an idea is
    chosen with its cost known.
+
+**Done since (6 Dec 2026):** 1 (`check-load.mjs`, built by another chat and run by page-checks on new builds), 2
+(starter headings -1% to -3.5%; check-web-basics TRACK note) and 4 (rule 3t table, new sites). Open: 3 and 5.
+
+## 6. Round two: 16 more videos
+
+| Group | Videos |
+|---|---|
+| A2 premium look | Web Design Lab 5 premium principles (3Sae3XKm21g), Jesse Showalter 4 ways (B2rRD6h5V0M), Jennie Lakenan 7 boring details (TcfZ7MoLCJs), Create a Pro Website "always look premium" (qTw-HvYF-DM) |
+| B2 type | Kole Jain "mathematically perfect" type (7sUUzOCv47U), Sajid "80% of UI is type" (9-oefwZ6Z74), Web Design Lab 8 type rules (ScmLC7Zr-Io), By Huy type guide (rLTvSiKt0vk) |
+| C2 kinds of business | Steve Builds Websites restaurant site (BK2_kBro2Zc), Celebrity Maid cleaning-business sites (a3oAi4C1JwA), The Website Architect 50 mistakes (JiY9ZroekRk), AI-site speed under 2 s (pEUTaKcTKt0, no transcript) |
+| D2 shops and award process | Baymard 15 product-page practices, from user research (vv74GmBXxHE), Flux 12 e-commerce elements (ssKDYWYN_V8, no transcript), Gil Huybrecht award process (3yZ3ifVsh74), Finn Dollimore Awwwards site in a day (YJ3QuPUeqmU) |
+
+Only Baymard's figures come from research (its own user tests); the rest are one designer's view. Counts are out of
+the videos in that group.
+
+### 6.1 Look and feel (every category)
+
+- **The first screen passes the "caveman test"** (Lakenan, `A2-jennie-caveman-test-three-answers`): what you offer,
+  how it helps, what to do next, readable in five seconds. Never "whether you're X or Y, we've got you covered".
+  Our 3g.13 asks the same; this is the quick test to say it in.
+- **Pictures show what the words beside them say** (2 of 4 A2): a section about delivery shows the box arriving, not
+  a mood photo.
+- **One brand element repeats** (2 of 4 A2): a logo shape or the accent colour comes back in buttons, photo corners
+  and small marks. Cheap; it is what our "one unique touch" (3p) should be, used three or more times.
+- **Reviews trimmed to the 3 best sentences, a few words highlighted** (Lakenan, `A2-jennie-testimonial-trim-9-to-3-highlight`),
+  always the customer's own words, never rewritten.
+- **Side-by-side columns end together** (Lakenan, `A2-jennie-aligned-edges-equal-word-count`): write cards to the
+  same length so prices and buttons sit on one line. Ours: give card prices and buttons `margin-top: auto`.
+- **No splash screen, preloader or long menu animation** (2 of 3 C2): they hang on slow phones and hide the page. Our
+  openings arrive with the page (3u.5), never behind a loader.
+- **Menus work without hover:** nothing hover-only, words not lone icons, no hamburger on a laptop when the links fit
+  (2 of 3 C2).
+- **Effects the 50-mistakes video counts as amateur:** a restyled or hidden scrollbar, scroll-jacking, a horizontal
+  take-over of the vertical scroll, smooth-scroll libraries, background colour changing on every scroll, effects
+  everywhere, autoplay sound. Disagreement: Finn and the award sites use several of these; for a small business,
+  the mistakes list wins (same as Lytbox in round one).
+- **Disagreement:** Fabio (Web Design Lab) holds that a crowded page can still look premium on a strict grid; the
+  other three ask for more space. Both agree the grid is what makes it work.
+
+### 6.2 Type (adds numbers to section 1)
+
+| Point | Videos | Our starter today |
+|---|---|---|
+| Body line height 1.2 to 1.5, headings 0.85 to 1.3 | 3 of 4 | body 1.6, headings 1.04, opening 0.95: fine. Keep 1.6 for Hebrew body, which needs the room |
+| Secondary text lighter: 40 to 70% opacity or about 60% lightness, main text full ink; contrast still 4.5:1 | 3 of 4 (Kole, Sajid; Huy on contrast) | `--soft: #555` on white is about 7.5:1: fine |
+| Fewer sizes: 3 to 5 (Huy), or 3 plus weight and colour (Sajid) | 2 of 4 | we allow 10 (check-web-basics SCALE). A page that uses 5 or 6 looks calmer; keep 10 as the limit, aim lower |
+| Weight drops as size grows; no ultra-bold or ultra-thin | 2 of 4 | `.count` badge is 800, fine at its size; opening headings should be 400 to 600, not 800 |
+| Display fonts only for headings, never paragraphs | 2 of 4 | already the rule (two families, labels only by meta) |
+| Body at least 18 px, buttons and labels at least 16 px on a laptop | 1 (Lakenan) | body 18 px; `--t-1` labels 15 px: one step under her line |
+| Centred text: headings 2 to 3 lines, body 3 lines at most | 1 (Huy) | not checked; left-align longer text |
+| Scale ratio about 1.17 to 1.27 | 1 (Kole) | ours (15, 18, 21, 26) is about 1.17 to 1.24: fine |
+
+Letter spacing tightening with size: 3 of 4 again (now in the starter). Huy alone tightens body text by up to -1%;
+not taken, it hurts Hebrew.
+
+### 6.3 By category (adds to section 3 and rule 3t)
+
+| Our category | What round two adds | Sources |
+|---|---|---|
+| `place` | A "Visit us" block or page: phone, street, hours (repeated in the footer), parking, a photo of the storefront from the street and of the room. A thin announcement bar for a closure or holiday hours. Gift cards sold like a product (we have this: 3x.14). Ask for email at order or booking, never in a pop-up box. | Steve Builds Websites (1) |
+| `service` | A starting price or a first-visit offer on the page ("from ₪350"). About the owner, with a face and why they started. One sentence per service on what to expect, written for a first-time customer. Proof in this order: Google reviews, a short video, a screenshot of a real client message, then before and after, then badges. One page per town and service only when the business really serves them. Simple contact form by default; instant book-and-pay only for a business that is full. Disagreement: the cleaning video praises a video hero under a dark veil; our rule (5b.3) stays. | Celebrity Maid, 50 mistakes (2) |
+| shops (`food-shop`, `fashion-shop`) | Product details in **stacked sections that open** (`<details>`), never tabs: in Baymard's tests 27% missed tabbed details, 8% missed stacked ones (`D2-baymard-tabs`). A picture **in scale** (in a hand, beside a mug, worn): 42% judge size from photos. Customer photos on the product page (67% of shops have none). The cost before the basket: "Delivery ₪30, free over ₪250" on the product and in the basket. The price inside the Add button ("Add, ₪120"); sizes as outlined buttons; "from ₪X" on cards when sizes differ. A basket drawer with two or three "goes well with" items and their own small Add. Return and gift lines beside the button. A no-sign-up wishlist (heart). | Baymard (research), Flux frames (2) |
+| all | The forms: one "Full name" field, real labels above fields, wide buttons. | 50 mistakes (1) |
+
+Phone cost of all of 6.3: cheap (HTML and a few lines of script), except customer videos (load on tap, poster first).
+
+### 6.4 Effects from the award videos (adds to section 2)
+
+| Effect | What it is for | Suits | Phone cost and the safe version |
+|---|---|---|---|
+| Hero shrinks and fades as the next section rises over it | A soft hand-over from the opening | Everyone | light: transform and opacity only, no blur (blur is heavy on phones) |
+| A picture window opening over a giant heading as you scroll (burst-verified, `D2-finn-reveal-burst`) | A product or room revealed | Food shops, rentals, beauty | low to medium: `clip-path` on one element; laptop size only, a plain photo on phones |
+| Review cards sliding sideways over a giant heading (`D2-finn-cards-burst`) | Proof with drama | Showpieces | medium to high, and it broke on Finn's own phone: laptop only |
+| Marquee of words over a photo | Energy | Food, events, fitness | light as a CSS transform; pause off-screen |
+| Radial glow behind a cut-out product (dark edges, light centre) | A studio look without a photo shoot | Food shops, products | free: one CSS gradient |
+| Picture breaking out of its panel, with a soft shadow | Depth | Shops, beauty | free: negative margin, one shadow |
+
+**Gil Huybrecht's process** (2 of 4 D2 agree on the first two): grey wireframes before any colour, questions to the
+owner in three groups (the business, the customer, the look), and replacing a "generic" first photo with a bolder
+one before polishing anything. Ours already plans before building (BLUEPRINT.md, CONCEPT.md); the "is the first
+photo generic?" question is worth asking at the concept stage.
+
+**Speed numbers seen on screen** (`C2-speed-72`): a fast page on a Moto G over slow 4G scored 96 with first paint
+0.9 s, LCP 2.3 s, blocking time 140 ms, layout shift 0.064. "Never go for perfect scores" (`C2-speed-96`): run it a
+few times, and fix what moves LCP. This is the same phone and network as `check-load.mjs`.
+
+### 6.5 What it means for us (round two)
+
+Already have: the caveman test as 3g.13, gift cards (3x.14), labels and phone-fillable fields (check-web-basics
+LABEL), no loader before the opening (3u.5), one main button (5b.2), proof after the hero, details on `<details>` in
+the kit (question cards, 3u).
+
+New, future builds first:
+
+1. **Shop pieces in the starter's shop** (`shop.js`, `shopkit.py`): price inside the Add button, details as stacked
+   `<details>`, "free delivery over" in the basket, a "goes well with" row in the basket drawer. None exist today
+   (searched the starter for wishlist, free over, upsell). All cheap on a phone.
+2. **Rule 3t additions for `service` and `place`:** a starting price or first-visit offer, about the owner with a
+   face, what-to-expect lines, the proof order; a "Visit us" block with parking and a storefront photo, and an
+   announcement bar for closures.
+3. **Card bottoms line up:** prices and buttons pinned to the bottom of cards in the starter (`margin-top: auto`).
+4. **Opening headings at 400 to 600 weight** when the font is large; a note in check-web-basics like TRACK.
+
