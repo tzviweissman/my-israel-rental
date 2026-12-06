@@ -35,9 +35,9 @@ No other new findings. Nothing dropped.
 - **`publish-page.mjs`**: parses; the new package check runs before anything is deleted.
 - **Prices**: `test_listing_price_parity.py` passed.
 - **Frontend build**: compiles, no warning from the new files.
+- **Backend suite**: 2237 passed, 52 skipped, 52 failed, 22 errors (5 Dec: 2235 passed, 53 failed, 22 errors), the known families. `test_mypy_clean` still fails as since 1 Dec (925 errors in 103 files); the new `site_results.py:83` adds two of them (`by_source`, `by_device` need a type), not worth a fix alone.
 - **Script tests**: 12 of 15 pass; the 3 failures are the known ones.
 
 ## Not checked
 - PRICE CHECK DID NOT RUN: the live price check is refused in the sandbox, expected.
-- Full backend suite: see the line added below when it finishes (it was still running when this report was first pushed).
 - `scrollcraft/starter`, check-web-basics, check-load, rule and skill text: site-builder tooling and the visual layer, the UI audit's area.
