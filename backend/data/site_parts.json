@@ -1,0 +1,933 @@
+{
+ "names": {
+  "one-huge-object": "Giant product over giant word",
+  "photo-in-name": "Photo inside the name",
+  "split-opening": "Split opening halves",
+  "branching-hero": "Branching hero two halves",
+  "layered-parallax": "Name behind the subject parallax",
+  "depth-pieces": "Pieces at different depths",
+  "video-to-layers": "Video then layers handoff",
+  "panel-wipe": "Panel rises over still picture",
+  "light-switch": "Light switch and flashlight",
+  "day-night": "Day to night on the same scene",
+  "pointer-reveal": "Pointer plucks or reveals",
+  "scroll-film": "Scroll plays a film",
+  "plan-to-real": "Plan becomes the real thing",
+  "camera-fly-in": "Camera flies into the place",
+  "pour-flood": "Product opens and floods the page",
+  "product-worlds": "Each product brings its own world",
+  "type-stage": "Giant letters, object lands on them",
+  "cards-arrive": "Cards arrive one by one",
+  "particles-form": "Pieces gather into a shape",
+  "still-photo-words": "Plain photo with live clock",
+  "chapter-labels": "Chapter counter and skip link",
+  "ticker-strip": "Ticker strip hinge",
+  "scallop-edge": "Scalloped paper edge",
+  "swipe-draw": "Swipe smear per item",
+  "bento": "Bento grid",
+  "zigzag-steps": "Zigzag steps",
+  "callouts": "Product with true facts around it",
+  "pic-facts": "Picture beside four facts",
+  "peek-row": "Peek row cut off at edge",
+  "glow-cards": "Light follows mouse on cards",
+  "fan-photos": "Fanned photos",
+  "rolling-letters": "Rolling letters link",
+  "circle-reveal": "Circle reveal second photo",
+  "curtain": "Curtain between pages",
+  "picture-buttons": "Picture buttons swap hero",
+  "statement-band": "Statement band",
+  "tilted-label": "Tilted label over headings",
+  "rotating-word": "One rotating headline word",
+  "question-cards": "Question cards",
+  "branches-map": "Branches beside a map",
+  "depth-turn": "Product you can turn",
+  "count-up": "Numbers that count",
+  "progress-line": "Progress line",
+  "light-up-sentence": "Sentence that lights as you read",
+  "smooth-wheel": "Wheel with weight",
+  "slide-over": "Next section slides over",
+  "lift-footer": "Page lifts off the footer",
+  "shrink-frame": "Opening photo shrinks into frame",
+  "colour-panels": "One colour panel per product",
+  "giant-name-bookend": "Same giant name opens and closes",
+  "trail": "Trail that follows the visitor",
+  "pixel-dissolve": "Pixel dissolve handover",
+  "cutout-tiles": "Cut-out tiles",
+  "customer-reels": "Customer videos row",
+  "sliced-word": "Sliced giant word",
+  "story-act": "Pinned story act",
+  "thread-object": "Object travels down the page",
+  "ending-backwards": "Ending is the opening reversed",
+  "story-to-button": "Story ends at the button",
+  "photo-sphere": "Photo sphere",
+  "custom-cursor": "Cursor from the business's world",
+  "made-by-hand": "Hands lay the product in place",
+  "exploded-view": "Labelled exploded view",
+  "card-grows-film": "Card grows into next film",
+  "paper-cut-scene": "Paper-cut scene in code",
+  "two-axis-chooser": "Find your... chooser",
+  "live-art": "Live art canvas",
+  "tweaks-panel": "Tweaks panel",
+  "reviews-with-item": "Reviews showing what was ordered",
+  "qr-order": "Send order to your phone QR",
+  "waphone-order": "WhatsApp phone mock",
+  "platter-builder": "Platter builder",
+  "order-slip": "Order slip receipt",
+  "tray-counter": "Tray counter",
+  "box-builder": "Fill the box",
+  "occasion-chooser": "Occasion chooser",
+  "find-with-map": "Map picker",
+  "plan-by-tapping": "Tap the rooms to build a plan",
+  "instant-quote": "Instant quote card",
+  "price-with-booking": "Prices beside booking form",
+  "hang-over-card": "Card hangs over the section edge",
+  "compare-cards": "Compare two cards",
+  "tabs-numbers": "Tabs that change numbers in place",
+  "gift-card": "Gift card on the page",
+  "return-hook": "Come-back hook",
+  "benefit-headings": "Headings say the benefit",
+  "reviews-open": "Reviews stacked open on phone",
+  "review-source": "Review with name and source",
+  "rating-top": "Real rating near the headline",
+  "promise-bar": "Promise bar and icon row",
+  "category-icons": "Category icon row",
+  "promo-tiles": "Two promo tiles",
+  "best-sellers": "Best sellers with round plus",
+  "struck-price": "Price with old price struck",
+  "size-chips": "Size and quantity chips with total in button",
+  "thumb-gallery": "Thumbnails under big photo",
+  "you-might-like": "You might also like row",
+  "dish-rolls-in": "Dish rolls in with rating and maker",
+  "fact-chips": "Fact chips on product page",
+  "phone-product-photos": "Phone-shot photos in use",
+  "one-light-section": "One light section in a dark site",
+  "facts-pin": "Facts pinned onto the photo",
+  "hover-open": "Hover lifts one item, click opens in place",
+  "hover-zone": "Hover a zone to see its price",
+  "hover-preview-list": "Hover list with preview",
+  "ground-colour-shift": "Ground changes with product",
+  "draw-line": "Line that draws itself",
+  "footer-headline-fill": "Footer headline fills in",
+  "big-word-options": "Options as big words with arrow",
+  "edge-readouts": "Tiny readouts at the edges",
+  "signature-button": "One signature button shape",
+  "mode-switch": "Mode switch in menu",
+  "brand-voice-cookie": "Cookie notice in brand voice",
+  "start-button-gate": "Start button gate",
+  "ghost-product": "Product ghosted behind figures",
+  "wave-quote": "Quote as sound wave",
+  "photo-travel-flip": "Photo travels between sections",
+  "page-change-two-pages": "Page change shows both pages",
+  "card-stack-3d": "3D card stack opening",
+  "word-split-reveal": "Name splits, film plays in the gap",
+  "alternating-worlds": "Sections alternate worlds",
+  "texture-detail": "True detail as texture",
+  "numbered-list": "Numbered editorial list on white",
+  "mirror-first-screen": "First screen with mirror test",
+  "free-sample": "Free sample before the form",
+  "story-ends-frame": "Phone film of its own",
+  "variation-picker": "Variation picker for ads",
+  "product-cards": "Product cards with price and Add",
+  "gallery": "Photo gallery grid",
+  "closing-band": "Closing contact band",
+  "info-facts": "Practical facts block",
+  "price-menu": "Menu or price list in rows",
+  "story-text": "Short story block",
+  "scale-grow": "Sizes grow at true scale"
+ },
+ "sites": {
+  "aidy-yaniv": {
+   "parts": [
+    "type-stage",
+    "scroll-film",
+    "product-cards",
+    "info-facts",
+    "closing-band"
+   ],
+   "sections": {
+    "3": "info-facts",
+    "4": "closing-band",
+    "swirl": "scroll-film",
+    "flavours-wall": "product-cards"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-22",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-27",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-14",
+    "2026-11-16"
+   ]
+  },
+  "american-crust": {
+   "parts": [
+    "type-stage",
+    "scroll-film",
+    "product-cards",
+    "branches-map",
+    "numbered-list",
+    "info-facts",
+    "question-cards",
+    "gallery",
+    "closing-band"
+   ],
+   "sections": {
+    "3": "branches-map",
+    "4": "numbered-list",
+    "5": "info-facts",
+    "8": "closing-band",
+    "film": "scroll-film",
+    "buy": "product-cards",
+    "faq": "question-cards",
+    "gallery": "gallery"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-17",
+    "2026-11-20",
+    "2026-11-24",
+    "2026-11-26",
+    "2026-12-02"
+   ]
+  },
+  "bake-away": {
+   "parts": [
+    "scroll-film",
+    "product-cards",
+    "price-menu",
+    "story-text",
+    "info-facts",
+    "gallery",
+    "closing-band"
+   ],
+   "sections": {
+    "3": "product-cards",
+    "5": "story-text",
+    "6": "info-facts",
+    "8": "closing-band",
+    "film": "scroll-film",
+    "flavours": "product-cards",
+    "menu": "price-menu",
+    "gallery": "gallery"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-12-02"
+   ]
+  },
+  "blazin-boards": {
+   "parts": [
+    "type-stage",
+    "one-huge-object",
+    "scale-grow",
+    "promise-bar",
+    "statement-band",
+    "price-menu",
+    "info-facts",
+    "closing-band"
+   ],
+   "sections": {
+    "3": "promise-bar",
+    "hero": "one-huge-object",
+    "sizes": "scale-grow",
+    "range": "statement-band",
+    "menu": "price-menu",
+    "facts": "info-facts",
+    "order": "closing-band"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-07",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-15",
+    "2026-11-16"
+   ]
+  },
+  "cakes-by-tova": {
+   "parts": [
+    "scroll-film",
+    "occasion-chooser",
+    "product-cards",
+    "bento",
+    "story-text",
+    "box-builder",
+    "numbered-list",
+    "gallery",
+    "question-cards",
+    "closing-band"
+   ],
+   "sections": {
+    "film": "scroll-film",
+    "occasion": "occasion-chooser",
+    "menu": "product-cards",
+    "menu-more": "bento",
+    "special": "story-text",
+    "chanukah": "box-builder",
+    "abroad": "story-text",
+    "how": "numbered-list",
+    "gallery": "gallery",
+    "faq": "question-cards",
+    "card": "closing-band"
+   },
+   "rating": 3.57,
+   "published": [
+    "2026-11-29",
+    "2026-12-01"
+   ]
+  },
+  "chicken-munch": {
+   "parts": [
+    "type-stage",
+    "product-cards",
+    "gallery",
+    "story-text",
+    "statement-band",
+    "closing-band"
+   ],
+   "sections": {
+    "8": "closing-band",
+    "open": "type-stage",
+    "boxes": "product-cards",
+    "styles": "product-cards",
+    "gallery": "gallery",
+    "kitchen": "story-text",
+    "pans": "product-cards",
+    "w-shabbos": "statement-band"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-25",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-14",
+    "2026-11-15"
+   ]
+  },
+  "clean-plus": {
+   "parts": [
+    "cards-arrive",
+    "mirror-first-screen",
+    "plan-by-tapping",
+    "tabs-numbers",
+    "story-text",
+    "branches-map",
+    "gallery",
+    "question-cards",
+    "closing-band"
+   ],
+   "sections": {
+    "5": "branches-map",
+    "8": "closing-band",
+    "open": "mirror-first-screen",
+    "pick-sec": "plan-by-tapping",
+    "cost": "tabs-numbers",
+    "pics": "story-text",
+    "gallery": "gallery",
+    "faq": "question-cards"
+   },
+   "rating": 3.5,
+   "published": [
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-29"
+   ]
+  },
+  "daniel": {
+   "parts": [
+    "scroll-film",
+    "price-menu",
+    "numbered-list",
+    "branches-map",
+    "gallery",
+    "closing-band"
+   ],
+   "sections": {
+    "6": "closing-band",
+    "film": "scroll-film",
+    "what": "price-menu",
+    "how": "numbered-list",
+    "areas": "branches-map",
+    "gallery": "gallery"
+   },
+   "rating": null,
+   "published": [
+    "2026-11-11",
+    "2026-11-14",
+    "2026-11-16"
+   ]
+  },
+  "elisheva-brandeis": {
+   "parts": [
+    "product-worlds",
+    "mirror-first-screen",
+    "gallery",
+    "price-menu",
+    "pic-facts",
+    "info-facts",
+    "closing-band"
+   ],
+   "sections": {
+    "7": "closing-band",
+    "open": "mirror-first-screen",
+    "work": "gallery",
+    "services": "price-menu",
+    "studio": "pic-facts",
+    "come": "pic-facts",
+    "visit": "info-facts"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-25",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-14"
+   ]
+  },
+  "finest-cut": {
+   "parts": [
+    "camera-fly-in",
+    "scroll-film",
+    "promise-bar",
+    "statement-band",
+    "product-cards",
+    "callouts",
+    "tabs-numbers",
+    "numbered-list",
+    "gallery",
+    "closing-band"
+   ],
+   "sections": {
+    "2": "promise-bar",
+    "3": "statement-band",
+    "5": "callouts",
+    "7": "numbered-list",
+    "9": "closing-band",
+    "board": "scroll-film",
+    "feast": "product-cards",
+    "who": "tabs-numbers",
+    "gallery": "gallery"
+   },
+   "rating": null,
+   "published": [
+    "2026-11-09",
+    "2026-11-11",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-12-06"
+   ]
+  },
+  "gifted-israel": {
+   "parts": [
+    "product-worlds",
+    "picture-buttons",
+    "category-icons",
+    "product-cards",
+    "story-text",
+    "numbered-list",
+    "gallery",
+    "question-cards",
+    "closing-band"
+   ],
+   "sections": {
+    "9": "closing-band",
+    "gifts": "picture-buttons",
+    "occasions": "category-icons",
+    "chanukah": "product-cards",
+    "engrave": "product-worlds",
+    "who": "story-text",
+    "how": "numbered-list",
+    "gallery": "gallery",
+    "faq": "question-cards"
+   },
+   "rating": null,
+   "published": [
+    "2026-11-10",
+    "2026-11-13",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-12-01"
+   ]
+  },
+  "gremier-coffee": {
+   "parts": [
+    "scroll-film",
+    "product-worlds",
+    "promise-bar",
+    "product-cards",
+    "story-text",
+    "numbered-list",
+    "gallery",
+    "question-cards",
+    "closing-band"
+   ],
+   "sections": {
+    "3": "promise-bar",
+    "11": "closing-band",
+    "film": "scroll-film",
+    "coffees": "product-worlds",
+    "minis": "product-cards",
+    "office": "product-cards",
+    "bars": "story-text",
+    "story": "story-text",
+    "how": "numbered-list",
+    "gallery": "gallery",
+    "faq": "question-cards"
+   },
+   "rating": null,
+   "published": [
+    "2026-11-15",
+    "2026-11-16",
+    "2026-12-01"
+   ]
+  },
+  "hadassah-prys": {
+   "parts": [
+    "day-night",
+    "light-switch",
+    "statement-band",
+    "price-menu",
+    "info-facts",
+    "numbered-list",
+    "gallery",
+    "question-cards",
+    "closing-band"
+   ],
+   "sections": {
+    "2": "statement-band",
+    "3": "price-menu",
+    "4": "info-facts",
+    "5": "numbered-list",
+    "8": "closing-band",
+    "open": "light-switch",
+    "gallery": "gallery",
+    "faq": "question-cards"
+   },
+   "rating": null,
+   "published": [
+    "2026-11-08",
+    "2026-11-14"
+   ]
+  },
+  "kashermybnb-kashering-services": {
+   "parts": [
+    "camera-fly-in",
+    "price-menu",
+    "numbered-list",
+    "story-text",
+    "closing-band"
+   ],
+   "sections": {
+    "walk": "camera-fly-in",
+    "features": "price-menu",
+    "what": "numbered-list",
+    "how": "numbered-list",
+    "who": "story-text",
+    "book": "closing-band"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-22",
+    "2026-10-25",
+    "2026-10-27",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-14",
+    "2026-11-16"
+   ]
+  },
+  "l-a-cholent-by-rabbi-samuels": {
+   "parts": [
+    "scroll-film",
+    "split-opening",
+    "product-cards",
+    "review-source"
+   ],
+   "sections": {
+    "split": "split-opening",
+    "sizes": "product-cards",
+    "said": "review-source"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-09",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-15"
+   ]
+  },
+  "ls-fruit-platter": {
+   "parts": [
+    "product-worlds",
+    "scroll-film",
+    "product-cards",
+    "story-text",
+    "numbered-list",
+    "info-facts",
+    "closing-band"
+   ],
+   "sections": {
+    "5": "info-facts",
+    "6": "closing-band",
+    "film": "scroll-film",
+    "sizes": "product-cards",
+    "story": "story-text",
+    "how": "numbered-list"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-30",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-13",
+    "2026-11-15",
+    "2026-12-02"
+   ]
+  },
+  "m-and-n-jewelry": {
+   "parts": [
+    "scroll-film",
+    "statement-band",
+    "product-cards",
+    "numbered-list",
+    "gallery",
+    "closing-band"
+   ],
+   "sections": {
+    "2": "statement-band",
+    "4": "numbered-list",
+    "5": "statement-band",
+    "7": "closing-band",
+    "open": "scroll-film",
+    "pieces": "product-cards",
+    "gallery": "gallery"
+   },
+   "rating": null,
+   "published": [
+    "2026-11-11",
+    "2026-11-16"
+   ]
+  },
+  "michal-balloons": {
+   "parts": [
+    "particles-form",
+    "promise-bar",
+    "product-cards",
+    "price-menu",
+    "pic-facts",
+    "closing-band",
+    "circle-reveal"
+   ],
+   "sections": {
+    "2": "promise-bar",
+    "7": "circle-reveal",
+    "open": "particles-form",
+    "occasions": "product-cards",
+    "make": "price-menu",
+    "booth": "pic-facts",
+    "close": "closing-band"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-22",
+    "2026-10-25",
+    "2026-10-30",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-14"
+   ]
+  },
+  "michal-simkin": {
+   "parts": [
+    "cards-arrive",
+    "mirror-first-screen",
+    "story-text",
+    "review-source",
+    "closing-band"
+   ],
+   "sections": {
+    "hero": "mirror-first-screen",
+    "consult": "story-text",
+    "meet": "story-text",
+    "same": "review-source",
+    "academy": "story-text",
+    "close": "closing-band"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-15",
+    "2026-11-16"
+   ]
+  },
+  "michal-yodaiken": {
+   "parts": [
+    "still-photo-words",
+    "numbered-list",
+    "info-facts",
+    "question-cards",
+    "closing-band"
+   ],
+   "sections": {
+    "1": "still-photo-words",
+    "2": "numbered-list",
+    "session": "info-facts",
+    "faq": "question-cards",
+    "book-close": "closing-band"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-19",
+    "2026-10-22",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-14"
+   ]
+  },
+  "noa-levi": {
+   "parts": [
+    "cards-arrive",
+    "mirror-first-screen",
+    "cutout-tiles",
+    "story-text",
+    "circle-reveal",
+    "info-facts",
+    "gallery",
+    "closing-band"
+   ],
+   "sections": {
+    "7": "closing-band",
+    "scene": "mirror-first-screen",
+    "rooms": "cutout-tiles",
+    "what": "story-text",
+    "work": "circle-reveal",
+    "price": "info-facts",
+    "gallery": "gallery"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-28",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-14",
+    "2026-11-16"
+   ]
+  },
+  "ravit-hen": {
+   "parts": [
+    "camera-fly-in",
+    "mirror-first-screen",
+    "product-cards",
+    "numbered-list",
+    "pic-facts",
+    "info-facts",
+    "gallery",
+    "closing-band"
+   ],
+   "sections": {
+    "7": "closing-band",
+    "open": "mirror-first-screen",
+    "skirt": "product-cards",
+    "how": "numbered-list",
+    "about": "pic-facts",
+    "visit": "info-facts",
+    "gallery": "gallery"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16"
+   ]
+  },
+  "rena-lipschitz": {
+   "parts": [
+    "scroll-film",
+    "day-night",
+    "product-cards",
+    "tabs-numbers",
+    "story-text",
+    "info-facts",
+    "closing-band"
+   ],
+   "sections": {
+    "7": "closing-band",
+    "open": "day-night",
+    "flavours": "product-cards",
+    "coffees": "tabs-numbers",
+    "fresh": "story-text",
+    "packages": "product-cards",
+    "door": "info-facts"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-27",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16"
+   ]
+  },
+  "the-brown-box": {
+   "parts": [
+    "scroll-film",
+    "product-cards",
+    "price-menu",
+    "info-facts",
+    "closing-band"
+   ],
+   "sections": {
+    "6": "closing-band",
+    "film": "scroll-film",
+    "bowls": "product-cards",
+    "menu": "price-menu",
+    "gifts": "product-cards",
+    "know": "info-facts"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-27",
+    "2026-10-30",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-13",
+    "2026-11-15",
+    "2026-11-16"
+   ]
+  },
+  "the-gift-boutique": {
+   "parts": [
+    "cards-arrive",
+    "mirror-first-screen",
+    "price-menu",
+    "numbered-list",
+    "story-text",
+    "gallery",
+    "info-facts",
+    "closing-band"
+   ],
+   "sections": {
+    "4": "story-text",
+    "6": "info-facts",
+    "open": "mirror-first-screen",
+    "prices": "price-menu",
+    "order": "numbered-list",
+    "gallery": "gallery",
+    "close": "closing-band"
+   },
+   "rating": null,
+   "published": [
+    "2026-10-14",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-13",
+    "2026-11-15",
+    "2026-11-16"
+   ]
+  }
+ }
+}

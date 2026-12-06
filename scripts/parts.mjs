@@ -128,4 +128,20 @@ const out = [
   ...Object.entries(L).sort((a, b) => b[1].visitors - a[1].visitors).map(([s, v]) => `| ${s} | ${[...(sites.get(s)?.parts || [])].join(', ')} | ${v.visitors} | ${v.contact_taps} | ${v.order_taps} | ${v.orders} |`), '',
 ];
 fs.writeFileSync(P('docs/parts/README.md'), out.join('\n'));
+// What the Super Admin "Site results" tab needs and the server cannot see (Railway has no git and no frontend folder):
+// each live site's parts, its sections' parts, its judge rating and the days it was published (Tzvi, 6 Dec 2026).
+  // No date of writing in it: it changes only when a site does, so the weekly refresh deploys the backend only then
+{
+  const { execFileSync } = await import('node:child_process');
+  const live = {};
+  for (const slug of fs.readdirSync(P('frontend/public/pages')).filter((s) => fs.existsSync(P('frontend/public/pages', s, 'index.html'))).sort()) {
+    let dates = [];
+    try { dates = execFileSync('git', ['log', '--format=%cs', '--', `frontend/public/pages/${slug}/index.html`], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').filter(Boolean); } catch { /* no git */ }
+    const s = sites.get(slug);
+    live[slug] = { parts: [...(s?.parts || [])], sections: Object.fromEntries(s?.sections || []), rating: rating.get(slug) ?? null,
+      published: [...new Set(dates)].sort() };
+  }
+  const names = Object.fromEntries(parts.map((p) => [p.id, p.name]));
+  fs.writeFileSync(P('backend/data/site_parts.json'), JSON.stringify({ names, sites: live }, null, 1) + '\n');
+}
 console.log(`docs/parts/README.md: ${tried.length} parts tried on our sites, ${ready.length} in the kit unused, ${ideas.length} ideas`);

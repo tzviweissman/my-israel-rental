@@ -16,7 +16,7 @@ task hooks + shared helpers) are re-exported here for import stability.
 """
 from fastapi import APIRouter
 
-from . import ads, chats_nudge, core, duplicates, events, marketplace, properties_bulk
+from . import ads, chats_nudge, core, duplicates, events, marketplace, properties_bulk, site_results
 
 # One router that owns every admin endpoint. Order of inclusion is
 # irrelevant because each sub-module attaches to its own path prefix.
@@ -28,6 +28,7 @@ router.include_router(chats_nudge.router)
 router.include_router(marketplace.router)
 router.include_router(properties_bulk.router)
 router.include_router(ads.router)
+router.include_router(site_results.router)
 
 # Re-exports so callers that used to do ``from routes.admin import X``
 # keep working without touching the call site. ``server.py``'s startup

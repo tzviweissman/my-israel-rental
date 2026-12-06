@@ -1,6 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Eye, Home, Users, MessageCircle, FileText, Settings, Upload, Sparkles, Calendar, Briefcase, MapPin, Mail, Flag, Star, UtensilsCrossed, Send, Megaphone } from 'lucide-react';
+import { Eye, Home, Users, MessageCircle, FileText, Settings, Upload, Sparkles, Calendar, Briefcase, MapPin, Mail, Flag, Star, UtensilsCrossed, Send, Megaphone, TrendingUp } from 'lucide-react';
 import { API, AuthContext } from '../App';
 import { useApiSWR } from '../hooks/useApiSWR';
 import { useAdminLiveEvents } from '../hooks/useAdminLiveEvents';
@@ -21,6 +21,7 @@ import BookingsTab from '../components/admin/BookingsTab';
 import EmailHealthTab from '../components/admin/EmailHealthTab';
 import InviteBusinessesTab from '../components/admin/InviteBusinessesTab';
 import AdStudio from '../components/admin/AdStudio';
+import SiteResultsTab from '../components/admin/SiteResultsTab';
 import AdvertisingTab from '../components/dashboard/AdvertisingTab';
 
 /**
@@ -51,6 +52,8 @@ const TAB_GROUPS = [
     { key: 'invite', labelKey: 'admin.inviteTab', icon: Send },
     // MyIsraelRental's own ads, made and kept here to send on WhatsApp.
     { key: 'ads', labelKey: 'admin.adsTab', icon: Megaphone },
+    // Which hand-built sites turn visitors into customers, and what helps (routes/admin/site_results.py).
+    { key: 'site-results', labelKey: 'admin.siteResultsTab', icon: TrendingUp },
   ] },
   { group: 'admin.groupDemand', items: [
     { key: 'bookings', labelKey: 'admin.bookings', icon: Calendar },
@@ -217,6 +220,7 @@ const AdminDashboard = () => {
             <AdStudio token={token} />
           </>
         )}
+        {activeTab === 'site-results' && <SiteResultsTab token={token} />}
         {activeTab === 'requests' && <RequestReportsTab token={token} />}
         {activeTab === 'reviews' && <ReviewsModerationTab token={token} />}
         {activeTab === 'areas' && <AreaAliasManager token={token} />}

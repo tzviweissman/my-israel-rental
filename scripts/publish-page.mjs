@@ -462,6 +462,10 @@ console.log(`published ${folder} as /business/${slug} (${files} files in fronten
   const listed = new Set(rows.map((r) => r[1]));
   const missing = secs.filter((s) => !s.tagged && !listed.has(s.key)).map((s) => s.key);
   const gone = rows.map((r) => r[1]).filter((k) => !secs.some((s) => s.key === k));
+  // the Super Admin "Site results" tab reads each site's parts and publish dates from backend/data/site_parts.json
+  const { spawnSync: run } = await import('node:child_process');
+  const pr = run(process.execPath, [path.join(ROOT, 'scripts', 'parts.mjs')], { cwd: ROOT, encoding: 'utf8' });
+  console.log(pr.status === 0 ? 'parts library refreshed: commit backend/data/site_parts.json with the site' : `parts library not refreshed: ${(pr.stderr || '').trim().split('\n')[0]}`);
   if (missing.length || gone.length) console.warn(`\nparts: ${missing.length ? `no part for section ${missing.join(', ')}` : ''}${missing.length && gone.length ? '; ' : ''}${gone.length ? `docs/parts/site-sections.tsv names section ${gone.join(', ')}, no longer on the page` : ''}. Give the section data-part="<id>" in the build, or fix its row in docs/parts/site-sections.tsv.`);
 }
 // The live work stream lists the websites we built (backend/data/work_log.json). A new site is dated by its first
