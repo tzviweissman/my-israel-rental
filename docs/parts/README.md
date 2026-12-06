@@ -9,49 +9,49 @@ below, best record for this kind of business first, and give it `data-part="<id>
 judging, `node scripts/judge-lessons.mjs --add <build>` and this script put its scores on its parts; a fault found once
 is fixed in the part (kit/kit.css or the site it lives in), never only in one site.
 
-Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is WhatsApp, phone, email and order taps per 100 visitors, shown from 20 visitors.
+Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is WhatsApp, phone, email and order taps per 100 visitors, shown from 20 visitors; "taps in it" is every tap made inside that part's own sections (sent since 6 Dec 2026).
 
 ## Tried on our sites (37), best first (acts per 100, then judges)
 
-| part | kind | status | sites | section score | site rating | visitors | acts per 100 | orders |
-|---|---|---|---|---|---|---|---|---|
-| **split-opening** Split opening halves | opening | site | l-a-cholent-by-rabbi-samuels |  |  | 71 | 50.7 | 2 |
-| **review-source** Review with name and source | proof | site | l-a-cholent-by-rabbi-samuels, michal-simkin |  |  | 72 | 50 | 2 |
-| **scroll-film** Scroll plays a film | opening | site | american-crust, bake-away, aidy-yaniv, finest-cut, gremier-coffee, krysp, l-a-cholent-by-rabbi-samuels, ls-fruit-platter, m-and-n-jewelry, daniel, the-brown-box, rena-lipschitz, cakes-by-tova |  | 3.57 | 285 | 26.32 | 6 |
-| **product-cards** Product cards with price and Add | section | site | american-crust, bake-away, aidy-yaniv, chicken-munch, finest-cut, gifted-israel, gremier-coffee, l-a-cholent-by-rabbi-samuels, ls-fruit-platter, michal-balloons, m-and-n-jewelry, ravit-hen, the-brown-box, rena-lipschitz, cakes-by-tova |  | 3.57 | 335 | 24.18 | 7 |
-| **branches-map** Branches beside a map | section | site | american-crust, clean-plus, daniel |  | 3.5 | 135 | 20 | 3 |
-| **info-facts** Practical facts block | section | site | american-crust, bake-away, blazin-boards, aidy-yaniv, elisheva-brandeis, the-gift-boutique, hadassah-prys, ls-fruit-platter, michal-yodaiken, noa-levi, ravit-hen, the-brown-box, rena-lipschitz |  |  | 230 | 18.26 | 4 |
-| **type-stage** Giant letters, object lands on them | opening | site | american-crust, blazin-boards, aidy-yaniv, chicken-munch |  |  | 188 | 18.09 | 4 |
-| **gallery** Photo gallery grid | section | site | american-crust, bake-away, chicken-munch, clean-plus, elisheva-brandeis, finest-cut, the-gift-boutique, gifted-israel, gremier-coffee, hadassah-prys, m-and-n-jewelry, noa-levi, daniel, ravit-hen, cakes-by-tova |  | 3.54 | 260 | 16.54 | 5 |
-| **question-cards** Question cards | section | kit | american-crust, clean-plus, gifted-israel, gremier-coffee, hadassah-prys, michal-yodaiken, cakes-by-tova |  | 3.54 | 182 | 15.93 | 3 |
-| **price-menu** Menu or price list in rows | section | site | bake-away, blazin-boards, elisheva-brandeis, the-gift-boutique, hadassah-prys, kashermybnb-kashering-services, michal-balloons, daniel, the-brown-box |  |  | 89 | 15.73 | 1 |
-| **story-text** Short story block | section | site | bake-away, chicken-munch, clean-plus, the-gift-boutique, gifted-israel, gremier-coffee, kashermybnb-kashering-services, ls-fruit-platter, michal-simkin, noa-levi, rena-lipschitz, cakes-by-tova |  | 3.54 | 105 | 15.24 | 2 |
-| **closing-band** Closing contact band | section | site | american-crust, bake-away, blazin-boards, aidy-yaniv, chicken-munch, clean-plus, elisheva-brandeis, finest-cut, the-gift-boutique, gifted-israel, gremier-coffee, hadassah-prys, kashermybnb-kashering-services, ls-fruit-platter, michal-balloons, michal-simkin, michal-yodaiken, m-and-n-jewelry, noa-levi, daniel, ravit-hen, the-brown-box, rena-lipschitz, cakes-by-tova |  | 3.54 | 336 | 14.88 | 5 |
-| **numbered-list** Numbered editorial list on white | section | site | american-crust, finest-cut, the-gift-boutique, gifted-israel, gremier-coffee, hadassah-prys, kashermybnb-kashering-services, ls-fruit-platter, michal-yodaiken, m-and-n-jewelry, daniel, ravit-hen, cakes-by-tova |  | 3.57 | 218 | 14.68 | 3 |
-| **product-worlds** Each product brings its own world | section | kit | elisheva-brandeis, gifted-israel, gremier-coffee, ls-fruit-platter |  |  | 45 | 11.11 |  |
-| **statement-band** Statement band | section | kit | blazin-boards, chicken-munch, finest-cut, hadassah-prys, m-and-n-jewelry |  |  | 87 | 9.2 | 1 |
-| **mirror-first-screen** First screen with mirror test | opening | site | clean-plus, elisheva-brandeis, the-gift-boutique, michal-simkin, noa-levi, ravit-hen |  | 3.5 | 20 | 5 |  |
-| **promise-bar** Promise bar and icon row | proof | site | blazin-boards, finest-cut, gremier-coffee, michal-balloons |  |  | 41 | 4.88 |  |
-| **bento** Bento grid | section | kit | cakes-by-tova |  | 3.57 | 5 |  |  |
-| **box-builder** Fill the box | builder | site | cakes-by-tova |  | 3.57 | 5 |  |  |
-| **occasion-chooser** Occasion chooser | section | site | cakes-by-tova |  | 3.57 | 5 |  |  |
-| **tabs-numbers** Tabs that change numbers in place | section | site | clean-plus, finest-cut, rena-lipschitz |  | 3.5 | 14 |  |  |
-| **cards-arrive** Cards arrive one by one | section | site | clean-plus, the-gift-boutique, michal-simkin, noa-levi |  | 3.5 | 10 |  |  |
-| **plan-by-tapping** Tap the rooms to build a plan | builder | site | clean-plus |  | 3.5 | 5 |  |  |
-| **light-switch** Light switch and flashlight | opening | site | hadassah-prys |  |  | 19 |  |  |
-| **day-night** Day to night on the same scene | opening | site | hadassah-prys, rena-lipschitz |  |  | 19 |  |  |
-| **pic-facts** Picture beside four facts | section | kit | elisheva-brandeis, michal-balloons, ravit-hen |  |  | 17 |  |  |
-| **camera-fly-in** Camera flies into the place | opening | site | finest-cut, kashermybnb-kashering-services, ravit-hen |  |  | 15 |  |  |
-| **one-huge-object** Giant product over giant word | opening | kit | blazin-boards |  |  | 14 |  |  |
-| **scale-grow** Sizes grow at true scale | section | site | blazin-boards |  |  | 14 |  |  |
-| **circle-reveal** Circle reveal second photo | effect | kit | michal-balloons, noa-levi |  |  | 11 |  |  |
-| **picture-buttons** Picture buttons swap hero | opening | kit | gifted-israel |  |  | 11 |  |  |
-| **category-icons** Category icon row | menu | site | gifted-israel |  |  | 11 |  |  |
-| **callouts** Product with true facts around it | section | kit | finest-cut |  |  | 9 |  |  |
-| **particles-form** Pieces gather into a shape | opening | site | michal-balloons |  |  | 7 |  |  |
-| **still-photo-words** Plain photo with live clock | opening | site | michal-yodaiken |  |  | 7 |  |  |
-| **cutout-tiles** Cut-out tiles | section | kit | noa-levi |  |  | 4 |  |  |
-| **pointer-reveal** Pointer plucks or reveals | effect | site | aaron-kaluszyner |  |  |  |  |  |
+| part | kind | status | sites | section score | site rating | visitors | acts per 100 | taps in it | orders |
+|---|---|---|---|---|---|---|---|---|---|
+| **split-opening** Split opening halves | opening | site | l-a-cholent-by-rabbi-samuels |  |  | 71 | 50.7 |  | 2 |
+| **review-source** Review with name and source | proof | site | l-a-cholent-by-rabbi-samuels, michal-simkin |  |  | 72 | 50 |  | 2 |
+| **scroll-film** Scroll plays a film | opening | site | american-crust, bake-away, aidy-yaniv, finest-cut, gremier-coffee, krysp, l-a-cholent-by-rabbi-samuels, ls-fruit-platter, m-and-n-jewelry, daniel, the-brown-box, rena-lipschitz, cakes-by-tova |  | 3.57 | 285 | 26.32 |  | 6 |
+| **product-cards** Product cards with price and Add | section | site | american-crust, bake-away, aidy-yaniv, chicken-munch, finest-cut, gifted-israel, gremier-coffee, l-a-cholent-by-rabbi-samuels, ls-fruit-platter, michal-balloons, m-and-n-jewelry, ravit-hen, the-brown-box, rena-lipschitz, cakes-by-tova |  | 3.57 | 335 | 24.18 |  | 7 |
+| **branches-map** Branches beside a map | section | site | american-crust, clean-plus, daniel |  | 3.5 | 135 | 20 |  | 3 |
+| **info-facts** Practical facts block | section | site | american-crust, bake-away, blazin-boards, aidy-yaniv, elisheva-brandeis, the-gift-boutique, hadassah-prys, ls-fruit-platter, michal-yodaiken, noa-levi, ravit-hen, the-brown-box, rena-lipschitz |  |  | 230 | 18.26 |  | 4 |
+| **type-stage** Giant letters, object lands on them | opening | site | american-crust, blazin-boards, aidy-yaniv, chicken-munch |  |  | 188 | 18.09 |  | 4 |
+| **gallery** Photo gallery grid | section | site | american-crust, bake-away, chicken-munch, clean-plus, elisheva-brandeis, finest-cut, the-gift-boutique, gifted-israel, gremier-coffee, hadassah-prys, m-and-n-jewelry, noa-levi, daniel, ravit-hen, cakes-by-tova |  | 3.54 | 260 | 16.54 |  | 5 |
+| **question-cards** Question cards | section | kit | american-crust, clean-plus, gifted-israel, gremier-coffee, hadassah-prys, michal-yodaiken, cakes-by-tova |  | 3.54 | 182 | 15.93 |  | 3 |
+| **price-menu** Menu or price list in rows | section | site | bake-away, blazin-boards, elisheva-brandeis, the-gift-boutique, hadassah-prys, kashermybnb-kashering-services, michal-balloons, daniel, the-brown-box |  |  | 89 | 15.73 |  | 1 |
+| **story-text** Short story block | section | site | bake-away, chicken-munch, clean-plus, the-gift-boutique, gifted-israel, gremier-coffee, kashermybnb-kashering-services, ls-fruit-platter, michal-simkin, noa-levi, rena-lipschitz, cakes-by-tova |  | 3.54 | 105 | 15.24 |  | 2 |
+| **closing-band** Closing contact band | section | site | american-crust, bake-away, blazin-boards, aidy-yaniv, chicken-munch, clean-plus, elisheva-brandeis, finest-cut, the-gift-boutique, gifted-israel, gremier-coffee, hadassah-prys, kashermybnb-kashering-services, ls-fruit-platter, michal-balloons, michal-simkin, michal-yodaiken, m-and-n-jewelry, noa-levi, daniel, ravit-hen, the-brown-box, rena-lipschitz, cakes-by-tova |  | 3.54 | 336 | 14.88 |  | 5 |
+| **numbered-list** Numbered editorial list on white | section | site | american-crust, finest-cut, the-gift-boutique, gifted-israel, gremier-coffee, hadassah-prys, kashermybnb-kashering-services, ls-fruit-platter, michal-yodaiken, m-and-n-jewelry, daniel, ravit-hen, cakes-by-tova |  | 3.57 | 218 | 14.68 |  | 3 |
+| **product-worlds** Each product brings its own world | section | kit | elisheva-brandeis, gifted-israel, gremier-coffee, ls-fruit-platter |  |  | 45 | 11.11 |  |  |
+| **statement-band** Statement band | section | kit | blazin-boards, chicken-munch, finest-cut, hadassah-prys, m-and-n-jewelry |  |  | 87 | 9.2 |  | 1 |
+| **mirror-first-screen** First screen with mirror test | opening | site | clean-plus, elisheva-brandeis, the-gift-boutique, michal-simkin, noa-levi, ravit-hen |  | 3.5 | 20 | 5 |  |  |
+| **promise-bar** Promise bar and icon row | proof | site | blazin-boards, finest-cut, gremier-coffee, michal-balloons |  |  | 41 | 4.88 |  |  |
+| **bento** Bento grid | section | kit | cakes-by-tova |  | 3.57 | 5 |  |  |  |
+| **box-builder** Fill the box | builder | site | cakes-by-tova |  | 3.57 | 5 |  |  |  |
+| **occasion-chooser** Occasion chooser | section | site | cakes-by-tova |  | 3.57 | 5 |  |  |  |
+| **tabs-numbers** Tabs that change numbers in place | section | site | clean-plus, finest-cut, rena-lipschitz |  | 3.5 | 14 |  |  |  |
+| **cards-arrive** Cards arrive one by one | section | site | clean-plus, the-gift-boutique, michal-simkin, noa-levi |  | 3.5 | 10 |  |  |  |
+| **plan-by-tapping** Tap the rooms to build a plan | builder | site | clean-plus |  | 3.5 | 5 |  |  |  |
+| **light-switch** Light switch and flashlight | opening | site | hadassah-prys |  |  | 19 |  |  |  |
+| **day-night** Day to night on the same scene | opening | site | hadassah-prys, rena-lipschitz |  |  | 19 |  |  |  |
+| **pic-facts** Picture beside four facts | section | kit | elisheva-brandeis, michal-balloons, ravit-hen |  |  | 17 |  |  |  |
+| **camera-fly-in** Camera flies into the place | opening | site | finest-cut, kashermybnb-kashering-services, ravit-hen |  |  | 15 |  |  |  |
+| **one-huge-object** Giant product over giant word | opening | kit | blazin-boards |  |  | 14 |  |  |  |
+| **scale-grow** Sizes grow at true scale | section | site | blazin-boards |  |  | 14 |  |  |  |
+| **circle-reveal** Circle reveal second photo | effect | kit | michal-balloons, noa-levi |  |  | 11 |  |  |  |
+| **picture-buttons** Picture buttons swap hero | opening | kit | gifted-israel |  |  | 11 |  |  |  |
+| **category-icons** Category icon row | menu | site | gifted-israel |  |  | 11 |  |  |  |
+| **callouts** Product with true facts around it | section | kit | finest-cut |  |  | 9 |  |  |  |
+| **particles-form** Pieces gather into a shape | opening | site | michal-balloons |  |  | 7 |  |  |  |
+| **still-photo-words** Plain photo with live clock | opening | site | michal-yodaiken |  |  | 7 |  |  |  |
+| **cutout-tiles** Cut-out tiles | section | kit | noa-levi |  |  | 4 |  |  |  |
+| **pointer-reveal** Pointer plucks or reveals | effect | site | aaron-kaluszyner |  |  |  |  |  |  |
 
 ## In the kit, not on a site yet (30)
 

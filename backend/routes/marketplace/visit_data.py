@@ -11,6 +11,7 @@ no city, no full address of the page someone came from (source_of).
 """
 from __future__ import annotations
 
+import re
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal, Optional
 
@@ -35,6 +36,15 @@ class TapIn(BaseModel):
     kind: Tap
     page: Optional[str] = Field(None, max_length=40)
     label: Optional[str] = Field(None, max_length=80)
+    # the section tapped in (its id or place in <main>) and its part, for the parts library (Tzvi, 6 Dec 2026);
+    # kept only when a short plain name (_name), so nothing a visitor typed lands here; an odd one is dropped, never
+    # a refused tap
+    section: Optional[str] = None
+    part: Optional[str] = None
+
+
+def _name(v: Optional[str]) -> Optional[str]:
+    return v if v and len(v) <= 60 and re.fullmatch(r"[A-Za-z0-9_ -]+", v) else None
 
 
 @router.post("/business/{slug_or_id}/tap", status_code=204)
@@ -47,7 +57,8 @@ async def designed_site_tap(slug_or_id: str, body: TapIn, request: Request):
         now = datetime.now(UTC)
         await db.site_taps.insert_one({
             "business_id": biz["_id"], "owner_id": biz.get("owner_user_id"), "kind": body.kind,
-            "page": view_tracking.page_name(body.page), "label": clean_label(body.label), "at": now, "day": view_tracking.il_day_of(now),
+            "page": view_tracking.page_name(body.page), "label": clean_label(body.label),
+            **{k: v for k, v in (("section", _name(body.section)), ("part", _name(body.part))) if v}, "at": now, "day": view_tracking.il_day_of(now),
             **view_tracking.visit_facts(request),
         })
     return Response(status_code=204)

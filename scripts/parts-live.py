@@ -6,7 +6,7 @@
 Why (Tzvi, 5 Dec 2026: "a way of learning from mistakes and tracking what has worked"): the judges are stand-ins;
 what worked is what visitors did. For every page in frontend/public/pages it writes docs/parts/live.json:
 visitors (distinct browsers that opened the business), contact taps (WhatsApp, phone, email), order taps, website
-orders, and taps by part once sites send one (mir-taps.js `part`). scripts/parts.mjs joins it to each part.
+orders, and taps by part and by section (mir-taps.js `part` and `section`, from 6 Dec 2026). scripts/parts.mjs joins it to each part.
 Only counts and reads. The database address comes from Railway and is never printed.
 """
 import asyncio
@@ -47,10 +47,14 @@ async def main(days: int) -> None:
         by_part = {r["_id"]: r["n"] async for r in db.site_taps.aggregate([
             {"$match": {"business_id": bid, "at": {"$gte": since}, "part": {"$type": "string"}}},
             {"$group": {"_id": "$part", "n": {"$sum": 1}}}])}
+        # a live page has no data-part: its taps carry the section, which parts.mjs maps through site-sections.tsv
+        by_section = {r["_id"]: r["n"] async for r in db.site_taps.aggregate([
+            {"$match": {"business_id": bid, "at": {"$gte": since}, "section": {"$type": "string"}}},
+            {"$group": {"_id": "$section", "n": {"$sum": 1}}}])}
         # store_orders.created_at is an ISO string (lead_events too), so it is compared as one
         orders = await db.store_orders.count_documents({"business_id": bid, "source": "website", "created_at": {"$gte": since.isoformat()}})
         out["sites"][slug] = {"visitors": visitors, "contact_taps": sum(taps.get(k, 0) for k in ("whatsapp", "phone", "email")),
-                              "order_taps": taps.get("order", 0), "orders": orders, "taps_by_part": by_part}
+                              "order_taps": taps.get("order", 0), "orders": orders, "taps_by_part": by_part, "taps_by_section": by_section}
     dest = ROOT / "docs" / "parts" / "live.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf8")

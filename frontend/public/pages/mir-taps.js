@@ -19,10 +19,15 @@
       var label = String(el.getAttribute('aria-label') || el.textContent || el.value || '').replace(/\s+/g, ' ').trim().slice(0, 40);
       var kind = kindOf(el.href || '', label);
       if (!kind) return;
+      // which section of the page (Tzvi, 6 Dec 2026: per-section taps for the parts library): its id, else its place
+      // among the <section>s in <main>, the key docs/parts/site-sections.tsv uses; data-part when a build gives one
+      var sec = el.closest('main section'), all = sec ? document.querySelectorAll('main section') : [];
+      var section = sec ? (sec.id || String(Array.prototype.indexOf.call(all, sec) + 1)) : null;
+      var pt = el.closest('[data-part]'), part = pt ? pt.getAttribute('data-part') : null;
       fetch('/api/marketplace/business/' + slug + '/tap', {
         method: 'POST', keepalive: true,
         headers: { 'content-type': 'application/json', 'X-Visit-Source': sessionStorage.getItem('mir_src') || '', 'X-Visit-Lang': document.documentElement.lang || '' },
-        body: JSON.stringify({ kind: kind, page: page, label: label || null }),
+        body: JSON.stringify({ kind: kind, page: page, label: label || null, section: section, part: part }),
       }).catch(function () {});
     }, true);
   } catch (e) { /* no counting, the page is unchanged */ }
