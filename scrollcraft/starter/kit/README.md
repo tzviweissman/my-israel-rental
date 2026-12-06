@@ -22,6 +22,11 @@ or certain sizes for phones". Custom sites stay custom; what is already proven i
 - **Scalloped edge** (`.scallop-t`, `.scallop-b`, both; `--s` the bite, 13 px): a coloured band meeting a cream one
   gets a paper tray-liner edge; the band overlaps its neighbour by `--s` and the neighbour shows in the bites. From
   Bawk Bawk (judges, 3 Dec 2026: hard edges between sections). Test: `#scallop-demo`.
+- **Huge word** (`.huge-word` section, `.hw-word` behind, `.hw-obj` the cut-out product, `.hw-word.hw-line` the
+  outline in front, `.hw-words` the headline; `data-word` the word (drawn, not text), `--hw-letters` its letter count, `--hw-ink` its colour): an opening
+  where the product lands on one giant word the width of the screen, letters reading through it. The parts library's
+  most-named idea (7 videos), first done by hand on Blazin' Boards. CSS only; needs a cut-out (no ground) product
+  picture. Test: `#huge-word-demo`.
 - **Swipe draw-in** (`.swipe-draw` on a list, an `svg.smear` in each item, `--d` its delay): each item's smear draws
   out once it is in view. The drawn state is `clip-path: inset(0 0 0 0)`, never `none`, which jumps. From Bawk Bawk's
   sauces, one swipe per sauce out of its cup in its own colour (after Olipop's colour per flavour); fits any site

@@ -1,5 +1,5 @@
 id	name	kind	fits	source	status	what
-one-huge-object	Giant product over giant word	opening	any	videos-2026-11-07 (cut-out object + huge word); videos-2026-11-30-flow (can over giant word, VERA); videos-2026-11-30 (Midi Engineering); chicken-munch; blazin-boards; rules 3i.4, 3g.18; judge-lessons one-scene-opening	site	First screen is one cut-out product overlapping a huge word of the business name on a plain ground, with one line and one button.
+one-huge-object	Giant product over giant word	opening	any	videos-2026-11-07 (cut-out object + huge word); videos-2026-11-30-flow (can over giant word, VERA); videos-2026-11-30 (Midi Engineering); chicken-munch; blazin-boards; rules 3i.4, 3g.18; judge-lessons one-scene-opening	kit	First screen is one cut-out product overlapping a huge word of the business name on a plain ground, with one line and one button.
 photo-in-name	Photo inside the name	opening	any	videos-2026-11-30 (Kalkbrenner, Form Studio); rules 3as.3	kit	A full-screen photo shrinks into a slot between the words of the name and keeps swapping photos there.
 split-opening	Split opening halves	opening	any	videos-2026-11-01; Op5kncXOL-A (Ruben Stom); homespread; bawk-bawk; rules 3al.7	site	The business name splits along a hairline and the two halves open onto the hero photo.
 branching-hero	Branching hero two halves	opening	any	V16Yhbu2eKg (videos-ruben-stom); rules 3al.7	idea	Two clips from one start picture, one per half of the screen, for a business with two offers.
@@ -38,7 +38,7 @@ statement-band	Statement band	section	any	rules 3v.16; videos-2026-11-07 (promis
 tilted-label	Tilted label over headings	section	any	rules 3u.8 (m491R3ewNgE)	kit	A small stamp, price tag or ribbon label turned a few degrees over each section heading.
 rotating-word	One rotating headline word	opening	any	rules 3u.7 (DCwh7SIfWL4)	kit	One word in the headline changes among three or four of the owner's real occasions every 2.4 seconds.
 question-cards	Question cards	section	any	rules 3u.9 (ncQUil5c2Gw); videos-2026-11-30 (grid-row accordion); 3 cont. 4 FAQ	kit	Rounded FAQ cards with a plus that turns to x, answer growing smoothly, several open at once.
-branches-map	Branches beside a map	section	food, shop, service	rules 3u.10 (m491R3ewNgE)	idea	A list of places beside a simple numbered map, the map staying while the list scrolls.
+branches-map	Branches beside a map	section	food, shop, service	rules 3u.10 (m491R3ewNgE)	site	A list of places beside a simple numbered map, the map staying while the list scrolls.
 depth-turn	Product you can turn	section	shop, food	videos-2026-11-04; rules 3x.1	idea	A 3D model of the one hero item spins by drag or two buttons with dots opening owner facts.
 count-up	Numbers that count	proof	any	videos-2026-11-04; videos-2026-11-07; videos-2026-11-30 (rolling numbers); rules 3x.2	idea	Real proof figures count up once to the exact number (never prices).
 progress-line	Progress line	menu	any	videos-2026-11-04; videos-2026-11-12 (live number); subtle-touches 2; rules 3x.12	idea	A thin accent line down the edge fills as the long page scrolls.
@@ -81,15 +81,15 @@ instant-quote	Instant quote card	order	service, rental	videos-2026-11-30 (pUu4G2
 price-with-booking	Prices beside booking form	order	service, rental	videos-2026-11-04 (e-bike booking); rules 3x.10	idea	The prices or total sit beside the form on a laptop and above the send button on a phone.
 hang-over-card	Card hangs over the section edge	edge	any	videos-2026-11-10 (Nate Herk); rules 3z.1	idea	A booking or order card sits a third to half over the next section.
 compare-cards	Compare two cards	section	service, rental	videos-2026-11-04 (e-bike)	idea	Two models as cards with the same bars in the same order and one form listing both prices.
-tabs-numbers	Tabs that change numbers in place	section	service, rental	videos-2026-11-04 (modes tabs)	idea	Tabs (sizes or packages) change one panel's figures in place with a glow colour change.
+tabs-numbers	Tabs that change numbers in place	section	service, rental	videos-2026-11-04 (modes tabs)	site	Tabs (sizes or packages) change one panel's figures in place with a glow colour change.
 gift-card	Gift card on the page	order	any	rules 3k.14 (gift.js)	kit	Gift cards are bought on the order page, hidden until the owner turns it on.
 return-hook	Come-back hook	section	food, service	rules 3ap.1; cakes-by-tova	site	A For Chanukah row or Most people book again after 6 weeks shows what brings the customer back, plus Order again.
 benefit-headings	Headings say the benefit	section	any	videos-2026-11-12-landing-pages; rules 3ab.1	idea	Each heading states what the visitor gets on its own.
 reviews-open	Reviews stacked open on phone	proof	any	videos-2026-11-12-landing-pages; rules 3ab.2	idea	Real reviews are fully shown and stacked, never in a carousel or fold-out.
-review-source	Review with name and source	proof	any	videos-2026-11-12-landing-pages; rules 3ab.3	idea	Each review shows first name, photo if given and where it was left (Google, our reviews).
+review-source	Review with name and source	proof	any	videos-2026-11-12-landing-pages; rules 3ab.3	site	Each review shows first name, photo if given and where it was left (Google, our reviews).
 rating-top	Real rating near the headline	proof	any	videos-2026-11-12-landing-pages; rules 3ab.4	idea	A real star score and count with the Google mark sits above the headline.
-promise-bar	Promise bar and icon row	proof	shop	product-pages-2026-10-20 (14, 15); rules 3j	idea	A thin bar of real promises above everything and four promise icons under the hero.
-category-icons	Category icon row	menu	shop	product-pages-2026-10-20 16	idea	Cleansers, serums and the like in one row of round icons, one tap each.
+promise-bar	Promise bar and icon row	proof	shop	product-pages-2026-10-20 (14, 15); rules 3j	site	A thin bar of real promises above everything and four promise icons under the hero.
+category-icons	Category icon row	menu	shop	product-pages-2026-10-20 16	site	Cleansers, serums and the like in one row of round icons, one tap each.
 promo-tiles	Two promo tiles	section	shop	product-pages-2026-10-20 17	idea	Two collection tiles side by side, each with photo, line and button.
 best-sellers	Best sellers with round plus	section	shop, food	product-pages-2026-10-20 18; rules 3al.8	idea	Cards with a round plus that adds without opening the product.
 struck-price	Price with old price struck	order	shop	product-pages-2026-10-20 6; rules 3j	idea	Real saving shown with the old price crossed out.
@@ -121,8 +121,15 @@ card-stack-3d	3D card stack opening	opening	event, gallery	videos-2026-11-30 (4w
 word-split-reveal	Name splits, film plays in the gap	opening	food	videos-2026-11-30 (Ma Sai Gon)	idea	A restaurant name on black splits apart and the film plays in the gap.
 alternating-worlds	Sections alternate worlds	section	any	moto-card-2026-10-21; videos-2026-11-30 (Super Local); rules 3t	idea	Dark film, white list, full-bleed photo and giant type alternate so no two neighbours match.
 texture-detail	True detail as texture	effect	any	moto-card-2026-10-21 (currencies, world clocks)	idea	Real facts of the business (prices, hours, clocks) drift as a quiet texture behind a headline.
-numbered-list	Numbered editorial list on white	section	service, place	moto-card-2026-10-21 (rows 01 to 05)	idea	Hairline rows 01 to 05 each with one line, as a rest between photos.
-mirror-first-screen	First screen with mirror test	opening	any	videos-2026-11-17 (Nate Herk); videos-2026-11-12-landing-pages; rules 3ah.1	idea	First screen shows who it is for, what you get and the main task with proof under the button.
+numbered-list	Numbered editorial list on white	section	service, place	moto-card-2026-10-21 (rows 01 to 05)	site	Hairline rows 01 to 05 each with one line, as a rest between photos.
+mirror-first-screen	First screen with mirror test	opening	any	videos-2026-11-17 (Nate Herk); videos-2026-11-12-landing-pages; rules 3ah.1	site	First screen shows who it is for, what you get and the main task with proof under the button.
 free-sample	Free sample before the form	order	service, food	videos-2026-11-10 and videos-2026-11-17 (Nate Herk); rules 3z.3	idea	A short quiz or estimator ends on a real answer carried into the order.
 story-ends-frame	Phone film of its own	opening	any	videos-2026-11-08 (Bramble); rules 3ac	idea	An upright film with the same story rather than the laptop one cropped.
 variation-picker	Variation picker for ads	builder	ads	videos-2026-11-28 (Ben AI)	idea	A numbered picker of many variations with risk labels where Tzvi's picks are saved.
+product-cards	Product cards with price and Add	section	shop, food	our live sites (site-sections.tsv)	site	A grid or row of product cards, each with photo, name, price and an Add or order button.
+gallery	Photo gallery grid	section	any	our live sites (site-sections.tsv)	site	A plain grid of the owner's photos, opening larger on tap.
+closing-band	Closing contact band	section	any	our live sites (site-sections.tsv)	site	The last band: one line, WhatsApp and order buttons.
+info-facts	Practical facts block	section	any	our live sites (site-sections.tsv)	site	Delivery areas, hours, payment and kosher facts in one plain block.
+price-menu	Menu or price list in rows	section	food, service	our live sites (site-sections.tsv)	site	Items in rows with name, short line and price, like a printed menu.
+story-text	Short story block	section	any	our live sites (site-sections.tsv)	site	A short about-us or story text, often beside one photo.
+scale-grow	Sizes grow at true scale	section	food, shop	blazin-boards	site	One object grows through its sizes at true scale as you scroll.

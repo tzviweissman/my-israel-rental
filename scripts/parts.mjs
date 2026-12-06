@@ -10,10 +10,10 @@
  *                                          (exit 1 on an unknown id; a missing one is listed, not failed)
  *
  * Sources: docs/parts/parts.tsv (the parts, one row each: id, name, kind, fits, source, status kit|site|idea, what);
- * docs/parts/sites.tsv maps a working name to its live slug; which parts a site uses: data-part on its sections (frontend/public/pages/<slug>, scrollcraft/builds/<name>) and its
- * signature move in docs/inspo/our-moves.tsv; judge scores: the last rating per site in docs/judge-notes.jsonl and
- * the last "Sections:" scores in each build's gen/board/judged.md (a section's score goes to the part its data-part
- * names); live numbers: docs/parts/live.json (scripts/parts-live.py, read from the live database).
+ * docs/parts/sites.tsv maps a working name to its live slug; which parts a site uses: data-part on its sections (frontend/public/pages/<slug>, scrollcraft/builds/<name>),
+ * docs/parts/site-sections.tsv (the live sites' sections, mapped without touching the pages) and its signature move in
+ * docs/inspo/our-moves.tsv; judge scores: the last rating per site and the last section scores in docs/judge-notes.jsonl
+ * (judge-lessons.mjs --add; a section's score goes to the part that section is); live numbers: docs/parts/live.json (scripts/parts-live.py, read from the live database).
  * A new part is a new row in parts.tsv (status site once a site has it, kit once it is in kit/kit.css).
  */
 import fs from 'node:fs';
@@ -59,18 +59,19 @@ for (const base of [P('frontend/public/pages'), P('scrollcraft/builds')]) {
     for (const x of partsIn(html)) if (x.part) for (const id of x.part.split(/\s+/)) { site(s).parts.add(id); if (x.id) site(s).sections.set(x.id, id); }
   }
 }
-// judges: last site rating, last section scores
-const rating = new Map();
-for (const l of read(P('docs/judge-notes.jsonl')).trim().split(/\r?\n/)) { try { const j = JSON.parse(l); if (j.rating) rating.set(SLUG.get(j.site) || j.site, j.rating); } catch { /* skip */ } }
+// live sites' sections mapped by hand, without touching the approved pages (docs/parts/site-sections.tsv:
+// site, section = its id or 1-based place in <main>, part, note)
+for (const r of tsv(P('docs/parts/site-sections.tsv'))) if (r.site && r.part) for (const id of r.part.split(/\s+/)) { site(r.site).parts.add(id); site(r.site).sections.set(r.section, id); }
+// judges: last site rating, and each section's score from the last judging that scored sections
+// (judge-lessons.mjs --add logs them from a build's "Sections:" lines)
+const rating = new Map(), lastSecs = new Map();
+for (const l of read(P('docs/judge-notes.jsonl')).trim().split(/\r?\n/)) {
+  try { const j = JSON.parse(l), s = SLUG.get(j.site) || j.site; if (j.rating) rating.set(s, j.rating); if (j.sections) lastSecs.set(s, j.sections); } catch { /* skip */ }
+}
 const sectionScore = new Map();   // part -> [{site, section, score}]
-for (const s of fs.existsSync(P('scrollcraft/builds')) ? fs.readdirSync(P('scrollcraft/builds')) : []) {
-  const lines = read(P('scrollcraft/builds', s, 'gen/board/judged.md')).split(/\r?\n/).filter((l) => /^Sections:/.test(l));
-  const last = lines.at(-1); if (!last) continue;
-  for (const m of last.replace(/^Sections:\s*/, '').matchAll(/([a-z0-9-]+)\s+([\d.]+)(?:\/([\d.]+))?/gi)) {
-    const part = site(s).sections.get(m[1]); if (!part) continue;   // site() maps the build name to its slug
-    const sc = m[3] ? (+m[2] + +m[3]) / 2 : +m[2];
-    (sectionScore.get(part) || sectionScore.set(part, []).get(part)).push({ site: SLUG.get(s) || s, section: m[1], score: sc });
-  }
+for (const [s, secs] of lastSecs) for (const [sec, score] of Object.entries(secs)) {
+  const part = sites.get(s)?.sections.get(sec); if (!part) continue;
+  (sectionScore.get(part) || sectionScore.set(part, []).get(part)).push({ site: s, section: sec, score });
 }
 let live = {}; try { live = JSON.parse(read(P('docs/parts/live.json'))); } catch { /* not read yet */ }
 const L = live.sites || {};
@@ -105,7 +106,7 @@ const ideas = rows.filter((x) => !x.r.used.length && x.p.status !== 'kit');
 const out = [
   '# Parts library', '',
   'Written by `node scripts/parts.mjs` from docs/parts/parts.tsv, the sites\' `data-part` attributes, docs/inspo/our-moves.tsv,',
-  'the judges (docs/judge-notes.jsonl, each build\'s judged.md) and docs/parts/live.json (`scripts/parts-live.py`). Do not edit',
+  'docs/parts/site-sections.tsv, the judges (docs/judge-notes.jsonl) and docs/parts/live.json (`scripts/parts-live.py`). Do not edit',
   'by hand: add or change a part in parts.tsv and run the script.', '',
   'How a build uses it (Tzvi, 5 Dec 2026, "each build gets faster and better than the last"): pick each section from the parts',
   'below, best record for this kind of business first, and give it `data-part="<id>"`; a new idea becomes a new row. After',

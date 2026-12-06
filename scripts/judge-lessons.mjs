@@ -41,7 +41,12 @@ export function parseJudgings(text, site, file) {
     const kind = /paper/i.test(heading) ? 'paper' : /grey|page plan|plan on paper/i.test(heading) ? 'plan'
       : file === 'review.md' || /site|built/i.test(heading) ? 'built' : 'first';
     const notes = part.split('\n').slice(1).filter((l) => !JUDGE_LINE.test(l) && !/^Rating\s*:/i.test(l)).join('\n').trim().slice(0, 2000);
-    out.push({ site, file, heading, kind, rating: r ? Number(r[1]) : Math.round(all.reduce((a, b) => a + b, 0) / all.length * 100) / 100, notes });
+    // each section's score ("Sections: menu 3.5, special 3.25/3.5"), the mean of its judges, for the parts library
+    // (scripts/parts.mjs gives it to the part that section is; Tzvi, 5 Dec 2026)
+    const secs = {};
+    for (const m of part.matchAll(/^Sections\s*\d*\s*:(.*)$/gim)) for (const x of m[1].matchAll(/([a-z][\w-]*)\s+(\d(?:\.\d+)?)(?:\/(\d(?:\.\d+)?))?/gi)) (secs[x[1]] ||= []).push(...[x[2], x[3]].filter(Boolean).map(Number));
+    const sections = Object.fromEntries(Object.entries(secs).map(([k, v]) => [k, Math.round(v.reduce((p, q) => p + q, 0) / v.length * 100) / 100]));
+    out.push({ site, file, heading, kind, rating: r ? Number(r[1]) : Math.round(all.reduce((a, b) => a + b, 0) / all.length * 100) / 100, notes, ...(Object.keys(sections).length ? { sections } : {}) });
   }
   return out;
 }
