@@ -27,7 +27,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; scroll-padding-bottom:
 body { font-variant-numeric: tabular-nums; }   /* prices line up (rules 3aj.7, DIGITS) */
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 var(--t0)/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; }
-h1, h2, h3 { font-family: var(--font-head); margin: 0; line-height: 1.04; }
+/* Letter spacing tightens as type grows (BONT's table, docs/inspo/videos-2026-12-06-pro-sites: 24px -1%, 48px -2%,
+   96px -4%); big type at normal spacing looks loose. check-web-basics warns on big headings at 0 or wider. */
+h1, h2, h3 { font-family: var(--font-head); margin: 0; line-height: 1.04; letter-spacing: -.01em; }
 .wrap { max-width: 74rem; margin: 0 auto; padding-inline: var(--gutter); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 /* the first Tab stop (rules 3x.8): hidden until a keyboard reaches it */
@@ -82,7 +84,7 @@ h1, h2, h3 { font-family: var(--font-head); margin: 0; line-height: 1.04; }
 
 /* sections, reveals and inner page heads */
 section.sec { padding-block: clamp(2.5rem, 7svh, 5rem); }
-.sec h2 { font-size: var(--t4); }
+.sec h2 { font-size: var(--t4); letter-spacing: -.02em; }
 .sec .lede { color: var(--soft); font-size: var(--t0); max-width: 36rem; margin: .9rem 0 0; }
 /* CHANGE: how sections appear (effects.reveal). site.js adds .in to each .rev
    as it comes into view; the look is chosen per site (fade up was on all nine
@@ -90,7 +92,7 @@ section.sec { padding-block: clamp(2.5rem, 7svh, 5rem); }
    keep .no-js .rev and reduced motion visible. */
 .no-js .rev { opacity: 1; transform: none; }
 .page-head { padding: calc(var(--top-h) + clamp(3rem, 8vw, 5rem)) 0 0; }
-.page-head h1 { font-size: var(--t5); }
+.page-head h1 { font-size: var(--t5); letter-spacing: -.025em; }
 .page-head .lede { color: var(--soft); font-size: var(--t0); max-width: 38rem; margin: 1rem 0 0; }
 
 /* owner-filled places (3m): gallery and questions */
@@ -101,13 +103,13 @@ section.sec { padding-block: clamp(2.5rem, 7svh, 5rem); }
 .gal-ph img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 760px) { .gal-grid { grid-template-columns: 1fr 1fr; } }
 /* ready sections (sitekit big_object, photo_pause, block; 30 Nov 2026, from docs/judge-lessons.md) */
-.hero-h { font-size: var(--t6); line-height: .95; letter-spacing: -.02em; }
+.hero-h { font-size: var(--t6); line-height: .95; letter-spacing: -.035em; }
 .big-num { font: 700 var(--t5)/1 var(--font-head); letter-spacing: -.02em; }
 .blk { background: var(--blk-g); color: var(--blk-i); }
 .blk .lede, .blk .bo-text { color: inherit; opacity: .85; }
 .big-obj { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; padding-block: var(--s9); }
 .big-obj .bo-words { position: relative; z-index: 1; width: 100%; }
-.big-obj .bo-words h2 { font-size: var(--t5); max-width: 12ch; }
+.big-obj .bo-words h2 { font-size: var(--t5); max-width: 12ch; letter-spacing: -.025em; }
 .big-obj .bo-text { max-width: 30rem; margin-top: var(--s4); }
 .big-obj .bo-pic { margin-top: var(--s5); margin-inline-start: 18%; margin-inline-end: -12%; }
 .big-obj .bo-pic img { width: 100%; height: auto; border-radius: var(--r); }
@@ -162,7 +164,7 @@ textarea.fld { min-height: 88px; resize: vertical; }
 /* the closing band, footer and phone bar */
 .close { padding-top: clamp(3.5rem, 8vw, 6rem); overflow: hidden; background: var(--ink); color: var(--ground); }
 .close .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.2rem; align-items: center; }
-.close h2 { font-size: var(--t4); }
+.close h2 { font-size: var(--t4); letter-spacing: -.02em; }
 .close p { margin: .5rem 0 0; line-height: 1.8; opacity: .9; }
 .close p a { color: inherit; font-weight: 700; white-space: nowrap; }
 .giant { font: 700 min(11vw, 34svh)/1 var(--font-head); white-space: nowrap; text-align: center; margin: clamp(2rem, 5vw, 3rem) 0 0; padding-bottom: .08em; opacity: .9; }

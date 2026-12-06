@@ -143,6 +143,9 @@ Chrome (claude-in-chrome) read the other two at once. So:
   retry; use the in-app pane.
 - **Two or more, or the first try shows a skeleton page:** go straight to
   claude-in-chrome. One tab, one video at a time.
+- **Many videos split among helpers: fetch every transcript yourself first, one at a time, then hand each helper
+  its video with the transcript file already beside it.** On 6 Dec 2026 four helpers each ran yt-dlp at once and
+  YouTube answered 429 to two of them (the Stripe and roofer videos were noted from pictures only).
 - In Chrome, never `await` long inside `javascript_tool` (it froze at 45s):
   start the clicks with `setTimeout` and return, `computer wait` 10s, then
   `get_page_text`. The transcript text is in the page text once the panel

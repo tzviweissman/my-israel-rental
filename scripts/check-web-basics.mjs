@@ -15,6 +15,9 @@
  *            BRAND.md, used only on labels of four words or fewer: Bawk Bawk's marker tape on its trays, 29 Nov 2026)
  *   SCALE    the words use one type scale: at most 10 text sizes on the page (power-design-web, 4 Nov 2026: our
  *            sites used 12 to 22, each heading and label sized on its own); aria-hidden display names do not count
+ *   TRACK    (a note, never a failure) headings of 48 px or more at 0 or wider letter spacing: big type tightens as it
+ *            grows (-2% at 48 px, -4% at 96 px; BONT, docs/inspo/videos-2026-12-06-pro-sites: 9 of our 22 big
+ *            headlines, 6 Dec 2026). Leave it when the site's BRAND.md chooses wide spacing on purpose
  *   GIFT     one of the site's pages has the gift card section ([data-mir-gift], rules 3x.14); hidden is fine
  *   SHARE    a title of 60 characters or less, a description of 155 or less, a share picture (og:image) of 1200x630,
  *            og:title; the home page describes the business for Google (JSON-LD, LocalBusiness or a kind of it)
@@ -75,6 +78,11 @@ for (const url of urls) {
     const sizes = new Map(), tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = tw.nextNode());) { const e = n.parentElement; if (!n.textContent.trim() || !e || !e.getClientRects().length || e.closest('[aria-hidden="true"], script, style, noscript')) continue; const z = Math.round(parseFloat(getComputedStyle(e).fontSize)); sizes.set(z, (sizes.get(z) || 0) + 1); }
     out.sizes = [...sizes.keys()].sort((a, b) => a - b);
+    // TRACK: big headings at 0 or wider letter spacing
+    out.loose = [...document.querySelectorAll('h1,h2,h3')].filter((h) => h.getClientRects().length && !h.closest('[aria-hidden="true"]')).map((h) => {
+      const cs = getComputedStyle(h), fs = parseFloat(cs.fontSize);
+      return { fs, ls: cs.letterSpacing === 'normal' ? 0 : parseFloat(cs.letterSpacing) / fs, t: h.textContent.trim().slice(0, 30) };
+    }).filter((h) => h.fs >= 48 && h.ls >= 0).map((h) => `"${h.t}" ${Math.round(h.fs)} px`).slice(0, 3);
     // SHARE
     const meta = (k) => document.querySelector(`meta[name="${k}"], meta[property="${k}"]`)?.content || '';
     out.title = document.title; out.desc = meta('description'); out.ogTitle = meta('og:title'); out.og = meta('og:image');
@@ -124,6 +132,7 @@ for (const url of urls) {
   else if (r.ogSize[0] !== 1200 || r.ogSize[1] !== 630) why.push(`SHARE  the share picture is ${r.ogSize.join('x')}, 1200x630`);
   if (url === home && !/LocalBusiness|Store|Bakery|FoodEstablishment|Restaurant|Service|Organization|HealthAndBeautyBusiness|HomeAndConstructionBusiness|LodgingBusiness/.test(r.ld || '')) why.push('SHARE  the home page does not describe the business for Google (JSON-LD LocalBusiness or a kind of it)');
 
+  if (r.loose.length) console.log(`NOTE    ${url}\n  TRACK  big headings at 0 or wider letter spacing: ${r.loose.join(', ')}; tighten them (-2% at 48 px, -4% at 96 px) unless BRAND.md chooses wide spacing`);
   if (why.length) { bad++; console.log(`BASICS  ${url}\n  ${why.join('\n  ')}`); }
   console.log(`${url}: checked`);
   await p.close();
