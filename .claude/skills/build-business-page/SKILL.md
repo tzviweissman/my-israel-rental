@@ -183,7 +183,8 @@ Prices are read with `get_cost` at the time, never from memory.
    family (`node scripts/unused-looks.mjs <category>` shows which), pick another family that suits the category, so
    two bakeries do not come out alike. Run `node scripts/brand-pairs.mjs` and pick fonts and a ground and ink no
    other site has (§3ao.4; check-concept refuses a clash). Then: colours with their uses, two
-   fonts, one radius, motion limits, the design bans taken from `docs/category-mistakes.md` (§3x.7), its
+   fonts (the heading face at weight 600 or more, set large, unless the business's own look rules it out: thin light
+   headings scored 3 for type beside CRAV and Banh Mi, Boxed Israel 7 Dec 2026), one radius, motion limits, the design bans taken from `docs/category-mistakes.md` (§3x.7), its
    `## For ads` part, which every ad for the business will read (§3ak), and its `## Image style` paragraph
    (light, colour, mood, three colours given to three named objects), pasted at the end of every image prompt
    of the build (§3al.6).
@@ -342,7 +343,8 @@ Prices are read with `get_cost` at the time, never from memory.
    records our page on a laptop and a phone (watch-site.mjs, --phone), makes each video a contact sheet, and writes brief.md and judge-1.md / judge-2.md
    with the anchors, his references and his words; send each to its own fresh Sonnet subagent, put their two answers
    in one .md and rate it with `node scripts/judges.mjs <file>` (30 Nov 2026, Homespread: "compare with the videos i
-   sent until we are at a similar standard", run by hand that day). Two Sonnet judges, each given only the brief `node scripts/judges.mjs --brief` prints
+   sent until we are at a similar standard", run by hand that day). Every picture a judge sees comes from `node scripts/judge-pack.mjs <build>` (or `--refs`), never a sheet cut by hand: a
+   hand-cut sheet left Boxed Israel's phone opening out and a judge marked the phone down for it (7 Dec 2026). Two Sonnet judges, each given only the brief `node scripts/judges.mjs --brief` prints
    (the look, never reviews or how much content; seven areas with wow), compare.jpg, the build's kept inspo and
    Pinterest pictures and
    that did not build it score layout, light, colour, type, detail and motion from compare.jpg and the preview's
