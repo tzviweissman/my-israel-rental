@@ -75,7 +75,8 @@ For each item answer PASS or FAIL with where and what you saw.
 20. Nothing makes the visitor wait or hunt: no loader or splash before the page, nothing reachable only by hover,
     no lone icon as the only way to a page, no hamburger menu on a laptop when the links fit.
 21. None of the effects the videos count as amateur: a restyled or hidden scrollbar, the page taking over the
-    scroll (scroll-jacking or a sideways take-over), the background colour changing on every scroll, sound that
+    scroll (scroll-jacking or a sideways take-over; the starter's weighted wheel of 3an.1 and a pinned scroll film
+    are not this), the background colour changing on every scroll, sound that
     plays by itself, effects on nearly everything.
 22. The site's category row of rule 3t is there (the 3t table): for example the menu as text for a place, a short
     request form near the top for a service, details that open and a true-size picture for a shop. Name what is
