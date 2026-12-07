@@ -38,8 +38,8 @@ Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is Whats
 | **tabs-numbers** Tabs that change numbers in place | section | kit | clean-plus, finest-cut, rena-lipschitz |  | 3.5 | 14 |  |  |  |  |
 | **cards-arrive** Cards arrive one by one | section | site | clean-plus, the-gift-boutique, michal-simkin, noa-levi |  | 3.5 | 10 |  |  |  |  |
 | **plan-by-tapping** Tap the rooms to build a plan | builder | site | clean-plus |  | 3.5 | 5 |  |  |  |  |
-| **light-switch** Light switch and flashlight | opening | site | hadassah-prys |  |  | 19 |  |  |  |  |
-| **day-night** Day to night on the same scene | opening | site | hadassah-prys, rena-lipschitz |  |  | 19 |  |  |  |  |
+| **light-switch** Light switch and flashlight | opening | kit | hadassah-prys |  |  | 19 |  |  |  |  |
+| **day-night** Day to night on the same scene | opening | idea | hadassah-prys, rena-lipschitz |  |  | 19 |  |  |  |  |
 | **pic-facts** Picture beside four facts | section | kit | elisheva-brandeis, michal-balloons, ravit-hen |  |  | 17 |  |  |  |  |
 | **camera-fly-in** Camera flies into the place | opening | site | finest-cut, kashermybnb-kashering-services, ravit-hen |  |  | 15 |  |  |  |  |
 | **one-huge-object** Giant product over giant word | opening | kit | blazin-boards |  |  | 14 |  |  |  |  |
@@ -51,12 +51,13 @@ Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is Whats
 | **particles-form** Pieces gather into a shape | opening | site | michal-balloons |  |  | 7 |  |  |  |  |
 | **still-photo-words** Plain photo with live clock | opening | site | michal-yodaiken |  |  | 7 |  |  |  |  |
 | **cutout-tiles** Cut-out tiles | section | kit | noa-levi |  |  | 4 |  |  |  |  |
-| **pointer-reveal** Pointer plucks or reveals | effect | site | aaron-kaluszyner |  |  |  |  |  |  |  |
+| **pointer-reveal** Pointer plucks or reveals | effect | kit | aaron-kaluszyner |  |  |  |  |  |  |  |
 
-## In the kit, not on a site yet (31)
+## In the kit, not on a site yet (34)
 
 - **photo-in-name** (opening, any): A full-screen photo shrinks into a slot between the words of the name and keeps swapping photos there.
 - **plan-to-real** (opening, cake, event, cleaning, building): The owner's sketch or plan turns into the finished thing as you scroll.
+- **ticker-strip** (edge, food, shop): One moving strip of real facts sits where the page turns from dark film to light section.
 - **scallop-edge** (edge, food): A coloured band meets a cream one with a tray-liner scalloped edge instead of a hard line.
 - **swipe-draw** (effect, food, shop): Each item's coloured smear draws out once as it comes into view.
 - **zigzag-steps** (section, service, event, rental): A picture and words change sides each step, labelled Step 1, 2, 3.
@@ -79,22 +80,22 @@ Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is Whats
 - **sliced-word** (effect, any): A giant word of five strips slides in and breaks apart or re-forms when a tab picks it (slice.js).
 - **story-act** (section, food, shop): One stage pinned for several screens, the object big in the middle, each scene doing one thing to it (act.js).
 - **thread-object** (effect, food, shop): One of the business's own objects glides down the page and lands in each section's picture (travel.js).
+- **custom-cursor** (effect, any): The pointer is drawn from the business's world and becomes the normal text cursor in fields.
 - **tweaks-panel** (builder, any): A page of switches and sliders for layout, type, accent and interactions instead of "make it pop" (tweaks.js).
 - **reviews-with-item** (proof, food, shop): A review shows the item it was for and an Order this button (reviews.js).
 - **qr-order** (order, food, shop): On a laptop the order summary shows a QR that opens the written WhatsApp message on the phone (qr.js).
 - **waphone-order** (order, food, service): A phone drawing shows the order text typing into a WhatsApp chat.
+- **order-slip** (order, food): A receipt slip writes each choice line by line as the visitor picks.
 - **gift-card** (order, any): Gift cards are bought on the order page, hidden until the owner turns it on.
 - **draw-line** (effect, service, rental): A route traces as you scroll with figures under it (route.js).
 - **stack-cards** (steps, service, any): Step or promise cards stick one a little lower and turned, landing on the one before; 3 or 4 cards.
 
-## Ideas, not built yet (67), most sources first
+## Ideas, not built yet (64), most sources first
 
 - **exploded-view** (section, food, repair, jewellery; 6 sources): The product comes apart as you scroll and each part is named with a real fact.
 - **layered-parallax** (opening, any; 5 sources): The cut-out subject stands in front of the huge name with layers shifting slightly with the mouse (laptop only).
-- **ticker-strip** (edge, food, shop; 4 sources): One moving strip of real facts sits where the page turns from dark film to light section.
 - **count-up** (proof, any; 4 sources): Real proof figures count up once to the exact number (never prices).
 - **progress-line** (menu, any; 4 sources): A thin accent line down the edge fills as the long page scrolls.
-- **custom-cursor** (effect, any; 4 sources): The pointer is drawn from the business's world and becomes the normal text cursor in fields.
 - **chapter-labels** (menu, any; 3 sources): Tiny numbered chapter name bottom right ("02 Let the good stuff fall") and a "skip to" link bottom left on a long film.
 - **light-up-sentence** (effect, any; 3 sources): One sentence goes word by word from grey to ink as it scrolls past, at most one per site.
 - **card-grows-film** (edge, any (2+ films); 3 sources): A small clip grows to fill the screen and becomes the next scene.
@@ -116,7 +117,6 @@ Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is Whats
 - **two-axis-chooser** (section, food (8+ items); 2 sources): The visitor drags a marker on a taste map and the nearest real item shows with price and Add.
 - **live-art** (effect, any; 2 sources): A field of lines or dots seeded from the business name bends round the pointer behind the words.
 - **platter-builder** (builder, food; 2 sources): Wedges fill a round plate as the visitor picks flavours, with real price and one Add.
-- **order-slip** (order, food; 2 sources): A receipt slip writes each choice line by line as the visitor picks.
 - **tray-counter** (section, food; 2 sources): Each product sits in a foil pan with a taped label, the lead one twice the size.
 - **price-with-booking** (order, service, rental; 2 sources): The prices or total sit beside the form on a laptop and above the send button on a phone.
 - **hang-over-card** (edge, any; 2 sources): A booking or order card sits a third to half over the next section.

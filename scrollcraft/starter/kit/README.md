@@ -13,9 +13,39 @@ the code in that site's files (`git grep` the effect's class or function in `fro
 `scrollcraft/builds/<slug>/`, or its branch if not merged); if it is not there, the piece is new code, so say so. Any
 piece that shows a price takes the currency from `data-currency` (the business's own, as its site shows it), never a
 symbol written into the script, and a brief to a helper says "the business's own currency", not a symbol.
+A picture path a script puts in a CSS variable (`--x: url(...)`) is read from the stylesheet's folder, not the page's,
+so make it absolute first (`new URL(src, location.href).href`); build-order's outlines 404'd until it was. check-kit's
+ERROR line names the missing file.
 
 Every part, in the kit or not, has its record in `docs/parts/README.md` (sites using it, judge scores, what live
 visitors did), written by `node scripts/parts.mjs`; this file says how each kit piece works.
+
+## Light switch, receipt, price strip, motif cursor, pluck (7 Dec 2026, second batch)
+
+Lifted from the effects guide's checked "on a site" list (O9, C3, H5, T2, T3). Each was tried alone on its
+`_try-<name>.html` page, then joined test.html. The markup to copy is in each CSS file's first comment.
+
+- **Light switch** (`section.light-switch` with `.ls-room` holding `picture.ls-off` and `picture.ls-lit`, `.ls-words`,
+  `button.ls-switch[aria-pressed][data-on][data-off]`): needs the same room photographed dark and lit. Laptop: the
+  room starts dim and a soft light follows the mouse; the switch lights or dims the whole room. Phone: one light sweep
+  by itself, then lit; the room is 52svh so the switch is on the same screen. Reduced motion or no script: lit, still.
+  When: salons, bars, restaurants by night, anything whose light is the point (O9). Hadassah Prys's bulb-by-bulb
+  lighting needs each bulb's position and is not in the piece.
+- **Receipt** (`section.receipt[data-currency][data-title][data-empty]` with `.rc-choices` of `fieldset.rc-group`
+  holding radios, checkboxes or buttons with `data-rc-name` / `data-rc-price`, and `aside.rc-slip > a.rc-go`): a paper
+  slip writes each pick as a line with the total (aria-live), fires `receipt` with the lines and total, and only
+  links onward. Laptop: the slip sticks beside the choices. Phone: a compact slip pinned at the section's foot. When:
+  food built from choices (sandwich, bowl, platter); a set number of items is Fill the tray instead.
+- **Price strip** (`.price-strip[tabindex=0] > .ps-track > ul.ps-list` twice, the second `aria-hidden`; CSS only):
+  real items with prices run in a loop, `--ps-time` sets the pace, it stops on hover and focus. Reduced motion: still
+  and wrapped. When: food and shops, once per page, real prices in the business's own currency (H5).
+- **Motif cursor** (`.mc-cursor` on body or a section, `--mc-cursor` and optional `--mc-cursor-link` holding a
+  `url("data:image/svg+xml,...") x y, auto` value; CSS only): the mouse pointer is the business's motif, fields keep
+  the text cursor, phones untouched. Use a data: SVG (a file path in a variable is read from the stylesheet's folder).
+  At least 24 px with a dark outline. When: a strong, simple motif (T2), at most one per site.
+- **Pluck** (`section.pluck[data-lines][data-dir="h|v"]` with `canvas.pl-cv` and `.pl-text`; `--pl-color`,
+  `--pl-width`): lines on a canvas ring when the mouse or a dragging finger crosses them, then settle; vertical scroll
+  is never blocked, nothing draws off screen. Reduced motion: still lines. When: playful brands, music, crafts (T3).
 
 ## Stack cards, tabs with figures, sizes to scale, occasion chooser, fill the tray (7 Dec 2026)
 
@@ -39,7 +69,9 @@ artifact "Five more kit effects". Every price stays in the business's own curren
   [data-img][data-max]` and `a.bo-go`): + and - fill the tray's slots with cut-out pictures (an empty slot shows a faint grey outline of a bake, the list in
   turn, so the empty tray already looks like an order); the total is in the
   button (spoken politely to screen readers), which stays dimmed until something is picked. Fires a `build-order`
-  event with the items and total. Needs cut-out pictures of each item.
+  event with the items and total. Needs cut-out pictures of each item. When (kit option, any site): the business sells a box, tray
+  or platter of a set number of items (bakeries, gift boxes, catering), so the empty tray already shows the finished
+  order and each tap fills it in (effects guide M4). Not for open-ended shops; they keep the starter shop.
 
 ## Ground colour, name behind, card grows, row pictures (7 Dec 2026)
 

@@ -1,0 +1,28 @@
+/* kit piece: light-switch (O9). Markup to copy (swap the pictures and words; colours come from --ink, --ground, --accent):
+<section class="light-switch" aria-labelledby="ls-h">
+  <div class="ls-room">
+    <picture class="ls-off"><source media="(max-width:760px)" srcset="dark-tall.webp"><img src="dark-wide.webp" alt="" ></picture>
+    <picture class="ls-lit"><source media="(max-width:760px)" srcset="lit-tall.webp"><img src="lit-wide.webp" alt="Describe the lit room"></picture>
+  </div>
+  <div class="ls-words"><h2 id="ls-h">Headline</h2><p>Words stay lit and readable, under or beside the room.</p></div>
+  <button class="ls-switch" type="button" aria-pressed="true" data-on="Lights on" data-off="Lights off"><i aria-hidden="true"></i><span>Lights on</span></button>
+</section>
+   Laptop (mouse): the room is dim, a soft light follows the pointer and fades when it leaves; the button lights or dims the
+   whole room. Phone: the light sweeps across once by itself, then the room is lit; the 44 px button still switches it.
+   Reduced motion / no script: the room is lit, nothing moves. Several on one page work independently. */
+.light-switch { position: relative; max-width: 1100px; margin: 0 auto; padding: 0 var(--gutter, 1rem) 1.25rem; }
+.ls-room { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: var(--ink, #111); }
+.ls-room picture, .ls-room img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ls-room img { object-fit: cover; }
+.ls-lit { transition: opacity .6s ease; }
+.ls-js:not(.ls-on) .ls-lit { opacity: 0; }
+.ls-js:not(.ls-on).ls-near .ls-lit { opacity: 1; }
+.ls-words { padding: 1.25rem 0 .5rem; color: var(--ink, #111); }
+.ls-words > :first-child { margin-top: 0; }
+.ls-switch { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; min-width: 44px; padding: 0 1.1rem; border-radius: 999px;
+  border: 2px solid var(--ink, #111); background: var(--ground, #fff); color: var(--ink, #111); font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.ls-switch i { width: 14px; height: 14px; border-radius: 50%; background: var(--ground, #fff); border: 2px solid var(--ink, #111); transition: background .2s, box-shadow .2s; }
+.ls-switch[aria-pressed="true"] i { background: var(--accent, #f5b942); box-shadow: 0 0 10px 2px var(--accent, #f5b942); }
+.ls-switch:focus-visible { outline: 3px solid var(--accent, #f5b942); outline-offset: 2px; }
+@media (max-width: 760px) { .ls-room { aspect-ratio: auto; height: 52svh; width: 100%; } /* room, words and switch on one phone screen */ .light-switch { padding-inline: .75rem; } .ls-switch { width: 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .ls-lit { transition: none; } }

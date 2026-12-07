@@ -43,7 +43,7 @@ read in the note or the code named.
 | O6 | Branching hero, two halves | opening | not built (medium) | business with two offers |
 | O7 | Name behind the subject, layered | opening | ready: kit .name-behind | salons, fashion, bakeries |
 | O8 | Pieces at their own depth | opening | ready: kit.js data-depth, glide.js data-drift | food, sauces, gifts |
-| O9 | Light switch or flashlight | opening | on a site (Hadassah Prys) | bars, salons, restaurants by night |
+| O9 | Light switch or flashlight | opening | ready: kit light-switch | bars, salons, restaurants by night |
 | O10 | Light sweeps in from dark | opening | in the film pipeline | bakeries, jewellery, products |
 | O11 | Day turns to night | opening | not built (no site has it, checked in the code 7 Dec 2026) | places open at night, rentals |
 | O12 | Camera flies into the place | opening | on a site (KasherMyBnb) | rentals, venues, kitchens |
@@ -106,7 +106,7 @@ read in the note or the code named.
 | G8 | Shaped photo frames | gallery | not built (small) | jewellery, villas, cakes |
 | C1 | Order typed into a WhatsApp phone | ordering | ready: kit .waphone | food, services |
 | C2 | Order to your phone by QR | ordering | ready: qr.js | food, shops |
-| C3 | Receipt writes each choice | ordering | on a site (Bawk Bawk, not merged yet) | food |
+| C3 | Receipt writes each choice | ordering | ready: kit receipt | food |
 | C4 | Branches beside a map | ordering | not built (no site has it, checked in the code 7 Dec 2026) | 2+ places to buy |
 | C5 | Contact panel over the page | ordering | not built (small) | services |
 | C6 | Gift card on the page | ordering | ready: gift.js | all |
@@ -119,13 +119,13 @@ read in the note or the code named.
 | H2 | Pixel dissolve | hand-over | ready: kit .pixels | cleaners, trainers, no product to pour |
 | H3 | The product floods the screen | hand-over | not built (small code, medium film) | drinks, sauces, chocolate |
 | H4 | Shaped edge between sections | hand-over | ready: kit .scallop-t/-b (others not) | bakeries, food |
-| H5 | One strip of real facts | hand-over | on a site (The Brown Box, as a moving price strip) | food, shops |
+| H5 | One strip of real facts | hand-over | ready: kit price-strip | food, shops |
 | H6 | Curtain between pages | hand-over | ready: kit .curtain | multi-page sites |
 | H7 | Floor becomes the next ceiling | hand-over | not built (medium) | places, food tables |
 | H8 | Each section a different world | hand-over | rule-level, no piece | all |
 | T1 | Wheel with weight | small touch | ready: glide.js, site.js | all laptops |
-| T2 | Custom cursor | small touch | on a site (The Whipped Cup) | any with a strong motif |
-| T3 | Pointer plucks or reveals | small touch | on a site (Aaron Kaluszyner) | playful brands |
+| T2 | Custom cursor | small touch | ready: kit motif-cursor | any with a strong motif |
+| T3 | Pointer plucks or reveals | small touch | ready: kit pluck | playful brands |
 | T4 | Light on the cards | small touch | ready: kit .glow-cards | salons, trainers, dark grounds |
 | T5 | Rolling letters on links | small touch | ready: kit .roll | any |
 | T6 | Sliced giant word | small touch | ready: slice.js | any with a short strong word |
@@ -145,7 +145,7 @@ read in the note or the code named.
 | X | 38 smaller ideas seen once | various | see the table at the end | |
 
 Totals (counted from this file with grep, 6 Dec 2026; the "on a site" labels checked against each site's code on 7 Dec 2026, which moved 4 to not built): 145 entries, 107 with full recipes and 38 in the closing
-table. Of the 107: ready in kit or starter 52, on a live site only 12, not built 37, and 6 partly (film pipeline,
+table. Of the 107: ready in kit or starter 57, on a live site only 7, not built 37, and 6 partly (film pipeline,
 shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an existing piece.
 
 ---
@@ -266,7 +266,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **Suits:** only a business whose world is light or mood: bars, night tours, candles, salons, lamp shops.
 - **Laptop:** dim photo, a light that follows the pointer with a soft edge and fades when it leaves; an off button.
 - **Phone:** "the light sweeps once by itself, then the photo is lit" (3x.5); the switch is a 44 px button.
-- **Status:** on a site: Hadassah Prys. No kit piece.
+- **Status:** ready: kit `light-switch` (7 Dec 2026; a pointer light and a switch, the phone gets one sweep; Hadassah Prys's bulb-by-bulb lighting is not in it).
 - **Traps:** never dims the words or the main button. It is the site's one cursor effect (8a.4).
 
 ### O10. Light sweeps in from dark
@@ -807,7 +807,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
   **Phone:** not needed; the button opens WhatsApp. **Status:** ready: `qr.js`.
 
 ### C3. Receipt writes each choice
-- **From (1):** Bawk Bawk. **Laptop / Phone:** a slip writes each pick line by line. **Status:** on a site: Bawk Bawk.
+- **From (1):** Bawk Bawk. **Laptop / Phone:** a slip writes each pick line by line. **Status:** ready: kit `receipt` (7 Dec 2026, new code on Bawk Bawk's pattern; any radios, checkboxes or buttons, the business's own currency).
 
 ### C4. Branches beside a map
 - **From (1):** rules 3u.10. **Laptop:** the map stays while the list scrolls. **Phone:** the map sits above the list.
@@ -894,7 +894,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **From (4):** `videos-2026-11-08` (Bramble lime strip); `awwwards-2026-11-27` (16 of 40); `awwwards-food-2026-10-18`
   (Qissa gold band, KFC giant marquee); Chicken Munch, The Brown Box.
 - **Laptop / Phone:** slow, still under reduced motion, one per page (`data-strip`, 3an.4).
-- **Status:** on a site: The Brown Box (`.ticker`, menu items with prices, in the closing band). Chicken Munch has only the still facts under the button (checked in the code 7 Dec 2026).
+- **Status:** ready: kit `price-strip` (7 Dec 2026). On a site: The Brown Box (`.ticker`, menu items with prices, in the closing band). Chicken Munch has only the still facts under the button (checked in the code 7 Dec 2026).
 
 ### H6. Curtain between pages
 - **From (2):** rules 3v.12; `videos-2026-11-30` (stairs and curve variants; Kalkbrenner's two-page change).
@@ -925,14 +925,14 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 ### T2. Custom cursor
 - **From (4):** The Whipped Cup (cloud pointer); Ruben Stom 26; `awwwards-2026-11-27` (19 of 40); `motionsites`
   (19 of 148). **Laptop:** a pointer from the business's world, the text cursor in fields. **Phone:** none, nothing
-  depends on it. **Status:** on a site: The Whipped Cup.
+  depends on it. **Status:** ready: kit `motif-cursor` (7 Dec 2026, CSS only, mouse only). On a site: The Whipped Cup.
 
 ### T3. Pointer plucks or reveals
 - **Sees:** strings strum, flowers bloom, pearls scatter or one arch lights where the pointer passes.
 - **From (3):** Aaron Kaluszyner (`our-moves.tsv`); `motionsites-2026-11-29` (pointer-reveal, 29: Oasis Retreat,
   Breathstone, Boba Pour); `awwwards-categories-2026-10-18/part-a.md` (Half the Sky cursor light; AI UIs letter grid).
 - **Laptop:** pointer driven. **Phone:** "the same on tap or scroll" (`docs/parts/parts.tsv`).
-- **Status:** on a site: Aaron Kaluszyner.
+- **Status:** ready: kit `pluck` (7 Dec 2026, strings on a canvas). On a site: Aaron Kaluszyner.
 
 ### T4. Light on the cards
 - **From (2):** rules 3v.8; `awwwards-categories-2026-10-18/part-c.md` (Armor dark glow grid). **Laptop:** a light

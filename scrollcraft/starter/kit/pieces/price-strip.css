@@ -1,0 +1,22 @@
+/* kit piece: price-strip (The Brown Box .ticker). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* ── Price strip (effect H5, one strip of real facts): a slow band of short items, each a name and an optional price
+   written in the markup (so the currency is the business's own). CSS only: the list is written twice, the copy
+   aria-hidden, so the loop is seamless and a screen reader reads it once. Pauses on hover and on focus. --ps-time is the
+   time for one pass (default 60s; one per page). Reduced motion: no movement, the copy is hidden and the items wrap.
+   <section class="price-strip" aria-label="Today's menu" tabindex="0"><div class="ps-track">
+   <ul class="ps-list"><li>Name <b>₪12</b></li><li>Name</li></ul>
+   <ul class="ps-list" aria-hidden="true"><li>Name <b>₪12</b></li><li>Name</li></ul></div></section> */
+.price-strip { overflow: clip; white-space: nowrap; padding-block: .8rem; font-size: 1rem; color: var(--ink, #111827);
+  background: var(--ground, transparent); border-block: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.ps-track { display: flex; width: max-content; animation: ps-run var(--ps-time, 60s) linear infinite; }
+.ps-list { display: flex; flex: none; gap: 2.4rem; margin: 0; padding: 0 2.4rem 0 0; list-style: none; }
+.ps-list b { color: var(--accent, #167AB8); font-weight: 700; margin-inline-start: .35em; }
+.price-strip:hover .ps-track, .price-strip:focus-within .ps-track, .price-strip:focus .ps-track { animation-play-state: paused; }
+.price-strip:focus-visible { outline: 2px solid var(--accent, #167AB8); outline-offset: -2px; }
+@keyframes ps-run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .price-strip { white-space: normal; padding-inline: 1rem; }
+  .ps-track { animation: none; width: auto; }
+  .ps-list { flex-wrap: wrap; gap: .4rem 1.6rem; padding: 0; }
+  .ps-list[aria-hidden="true"] { display: none; }
+}

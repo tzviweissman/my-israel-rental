@@ -1,0 +1,13 @@
+/* kit piece: motif-cursor (lifted from The Whipped Cup's cloud pointer, effects guide T2). CSS only, no JS.
+   Markup to copy: put class="mc-cursor" on <body> (whole page) or on one <section>, and set the two pointers on the
+   same element (or :root): style="--mc-cursor: url('data:image/svg+xml,...') 3 3, auto; --mc-cursor-link: url('data:...') 3 3, pointer"
+   The value is url(...) + hotspot x y (the tip, in the image's own pixels) + a fallback word. Use an inline data: SVG
+   (a url() in a variable is read from the stylesheet's folder, so a file path would 404; if you must use a file, write
+   the variable from JS with new URL(src, location.href).href). Draw it 24 to 48 px (browsers cap at 128), with a dark
+   outline so it reads on light and dark grounds. Without --mc-cursor-link, links keep the normal pointer hand. */
+@media (hover: hover) and (pointer: fine) {
+  .mc-cursor, .mc-cursor * { cursor: var(--mc-cursor, auto); }
+  .mc-cursor :is(a[href], button, summary, label, select, [role="button"], input:is([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="range"])) { cursor: var(--mc-cursor-link, pointer); }
+  .mc-cursor :is(input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="range"], [type="file"], [type="color"]), textarea) { cursor: text; }
+  .mc-cursor :is(button, input, select, textarea):disabled { cursor: not-allowed; }
+}

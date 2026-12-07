@@ -40,6 +40,11 @@
 <link rel="stylesheet" href="pieces/size-scale.css">
 <link rel="stylesheet" href="pieces/occasion.css">
 <link rel="stylesheet" href="pieces/build-order.css">
+<link rel="stylesheet" href="pieces/light-switch.css">
+<link rel="stylesheet" href="pieces/receipt.css">
+<link rel="stylesheet" href="pieces/price-strip.css">
+<link rel="stylesheet" href="pieces/motif-cursor.css">
+<link rel="stylesheet" href="pieces/pluck.css">
 <style>
   :root { --accent: #167AB8; --wash: rgba(22,122,184,.14); --ink: #111827; --card: #fff; }
   body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: #F9FAFB; }
@@ -262,6 +267,62 @@
   </ul>
   <a class="bo-go" href="#build-order-demo"></a>
 </section>
+<!-- light-switch demo (lifted 7 Dec 2026; tried alone on _try-light-switch.html) -->
+<section id="light-switch-demo" class="light-switch" aria-labelledby="ls-h" data-kit-expect='{"phone":{"show":".ls-switch"},"laptop":{"show":".ls-switch"}}'>
+  <div class="ls-room">
+    <picture class="ls-off"><source media="(max-width:760px)" srcset="../../../frontend/public/pages/hadassah-prys/assets/room-tall-off.webp"><img src="../../../frontend/public/pages/hadassah-prys/assets/room-wide-off.webp" alt=""></picture>
+    <picture class="ls-lit"><source media="(max-width:760px)" srcset="../../../frontend/public/pages/hadassah-prys/assets/room-tall.webp"><img src="../../../frontend/public/pages/hadassah-prys/assets/room-wide.webp" alt="A bright salon mirror ringed with warm bulbs"></picture>
+  </div>
+  <div class="ls-words"><h2 id="ls-h">Evening appointments, softly lit</h2><p>Switch the light on or off, and see the room change.</p></div>
+  <button class="ls-switch" type="button" aria-pressed="true" data-on="Lights on" data-off="Lights off"><i aria-hidden="true"></i><span>Lights on</span></button>
+</section>
+<!-- receipt demo (lifted 7 Dec 2026; tried alone on _try-receipt.html) -->
+<section class="receipt" id="receipt-demo" data-currency="₪" data-title="Your sandwich" data-empty="Pick a bread to start"
+  data-kit-expect='{"phone":{"show":"#receipt-demo .rc-slip"},"laptop":{"show":"#receipt-demo .rc-slip"}}'>
+  <h2 class="rc-title">Build your sandwich</h2>
+  <div class="rc-choices">
+    <fieldset class="rc-group"><legend>Bread</legend>
+      <label class="rc-opt"><input type="radio" name="bread" data-rc-name="Sourdough" data-rc-price="22" checked><span>Sourdough ₪22</span></label>
+      <label class="rc-opt"><input type="radio" name="bread" data-rc-name="Baguette" data-rc-price="20"><span>Baguette ₪20</span></label>
+      <label class="rc-opt"><input type="radio" name="bread" data-rc-name="Pita" data-rc-price="18"><span>Pita ₪18</span></label>
+    </fieldset>
+    <fieldset class="rc-group"><legend>Filling</legend>
+      <label class="rc-opt"><input type="radio" name="fill" data-rc-name="Roast beef" data-rc-price="14"><span>Roast beef +₪14</span></label>
+      <label class="rc-opt"><input type="radio" name="fill" data-rc-name="Falafel" data-rc-price="8"><span>Falafel +₪8</span></label>
+      <label class="rc-opt"><input type="radio" name="fill" data-rc-name="Egg salad" data-rc-price="6"><span>Egg salad +₪6</span></label>
+    </fieldset>
+    <fieldset class="rc-group"><legend>Extras</legend>
+      <label class="rc-opt"><input type="checkbox" data-rc-name="Pickles" data-rc-price="3"><span>Pickles +₪3</span></label>
+      <label class="rc-opt"><input type="checkbox" data-rc-name="Extra cheese" data-rc-price="5"><span>Extra cheese +₪5</span></label>
+    </fieldset>
+    <fieldset class="rc-group" data-rc-max="1"><legend>Sauce</legend>
+      <button type="button" data-rc-name="Tahini" data-rc-price="0" aria-pressed="false">Tahini</button>
+      <button type="button" data-rc-name="Harissa" data-rc-price="0" aria-pressed="false">Harissa</button>
+    </fieldset>
+  </div>
+  <aside class="rc-slip" aria-label="Your slip"><a class="rc-go" href="#menu">See the menu</a></aside>
+</section>
+<!-- price-strip demo (lifted 7 Dec 2026; tried alone on _try-price-strip.html) -->
+<section id="price-strip-demo" data-kit-expect='{"phone":{"show":".ps-list li"},"laptop":{"show":".ps-list li"}}'>
+<h2>Fresh today</h2>
+<div class="price-strip" aria-label="Today's bakery prices" tabindex="0"><div class="ps-track">
+<ul class="ps-list"><li>Challah <b>₪18</b></li><li>Rye loaf <b>₪22</b></li><li>Cheese borekas <b>₪9</b></li><li>Chocolate babka <b>₪35</b></li><li>Sourdough <b>₪26</b></li><li>Almond croissant <b>₪14</b></li></ul>
+<ul class="ps-list" aria-hidden="true"><li>Challah <b>₪18</b></li><li>Rye loaf <b>₪22</b></li><li>Cheese borekas <b>₪9</b></li><li>Chocolate babka <b>₪35</b></li><li>Sourdough <b>₪26</b></li><li>Almond croissant <b>₪14</b></li></ul>
+</div></div>
+</section>
+<!-- motif-cursor demo (lifted 7 Dec 2026; tried alone on _try-motif-cursor.html) -->
+<section id="motif-cursor-demo" class="mc-cursor" data-kit-expect='{"laptop":{"show":"#mc-link"},"phone":{"show":"#mc-field"}}'
+  style="--mc-cursor: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 3L22 9C28 12 28 22 21 26C14 30 6 22 3 3Z' fill='%23FFF7EA' stroke='%2333170C' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E&quot;) 3 3, auto;
+         --mc-cursor-link: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 32 32'%3E%3Cpath d='M3 3L22 9C28 12 28 22 21 26C14 30 6 22 3 3Z' fill='%23F9DAE0' stroke='%23A1305A' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E&quot;) 3 3, pointer;">
+  <h2>Your cup, your cloud</h2>
+  <p>On a laptop the mouse pointer is the business's motif; <a id="mc-link" href="#">links</a> and <button id="mc-btn" class="btn">buttons</button> get the pink one, the field keeps its text cursor. Phones are untouched.</p>
+  <p><input id="mc-field" type="text" placeholder="Your name" aria-label="Your name"></p>
+</section>
+<!-- pluck demo (lifted 7 Dec 2026; tried alone on _try-pluck.html) -->
+<section id="pluck-demo" class="pluck" data-lines="7" data-dir="h" data-kit-expect='{"phone":{"show":"canvas"},"laptop":{"show":"canvas"}}'>
+  <canvas class="pl-cv" aria-hidden="true"></canvas>
+  <div class="pl-text"><h2>Pluck the strings</h2><p>Drag a finger or the mouse across the lines and they ring, then settle.</p></div>
+</section>
 <section><h2>3v.12 The curtain between pages</h2><p><a href="test.html?page=2">Go to another page</a> (the slabs sweep up, the page opens behind them).</p></section>
 <div class="controls">
   <button id="replay">Replay arrival</button>
@@ -294,6 +355,9 @@
 <script src="pieces/size-scale.js"></script>
 <script src="pieces/occasion.js"></script>
 <script src="pieces/build-order.js"></script>
+<script src="pieces/light-switch.js"></script>
+<script src="pieces/receipt.js"></script>
+<script src="pieces/pluck.js"></script>
 <script>{ const ph = waPhone(document.querySelector('[data-waphone]')), boxes = [...document.querySelectorAll('[data-wa]')];
   const sync = () => ph.set(['Every Tuesday, 4 hours.', ...boxes.filter((b) => b.checked).map((b) => b.dataset.wa)]);
   boxes.forEach((b) => b.addEventListener('change', sync)); }</script>

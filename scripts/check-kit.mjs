@@ -17,7 +17,7 @@
  * Added 6 Dec 2026 (Tzvi: "how do we make sure it's perfect before it's part of the kit"):
  *   JUMP     the page scrolled itself on load (a piece calling scrollIntoView at start lands the visitor mid-page)
  *   STUTTER  on a phone with the processor slowed 4 times, scrolling through the section drops frames: over 25% of
- *            frames take more than 50 ms, or one takes more than 250 ms
+ *            frames take more than 50 ms, or one takes more than 250 ms, in two passes running (one spike is noise)
  *   MOTION   with the visitor's "less motion" setting on, something in the section still moves (a transform, a clip or
  *            an opacity changes between two scroll positions, or a CSS animation runs)
  *   PHONE    the section's data-kit-expect is not met: {"phone":{"show":"sel","hide":"sel"},"laptop":{...}} names what
@@ -131,7 +131,7 @@ const where = (p, id) => p.evaluate((id) => { const e = document.getElementById(
   const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   for (const id of sections) {
     const b = await where(p, id); if (!b) continue;
-    const r = await p.evaluate(async ({ top, h }) => {
+    const run = () => p.evaluate(async ({ top, h }) => {
       document.documentElement.style.scrollBehavior = 'auto';
       const from = Math.max(0, top - innerHeight / 2), to = top + Math.max(h, innerHeight) - innerHeight / 2, gaps = [];
       scrollTo(0, from); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -139,7 +139,11 @@ const where = (p, id) => p.evaluate((id) => { const e = document.getElementById(
       while (y < to) { y += 12; scrollTo(0, y); await new Promise((r) => requestAnimationFrame(r)); const now = performance.now(); gaps.push(now - last); last = now; }
       return { n: gaps.length, slow: gaps.filter((g) => g > 50).length, worst: Math.round(Math.max(0, ...gaps)) };
     }, b);
-    if (r.n && (r.slow / r.n > 0.25 || r.worst > 250)) fail('STUTTER', `${id} phone`, `${Math.round(r.slow / r.n * 100)}% of frames over 50 ms, worst ${r.worst} ms (4x slower processor)`);
+    const bad = (r) => r.n && (r.slow / r.n > 0.25 || r.worst > 250);
+    // a one-off spike lands on a different piece each run (7 Dec 2026: huge-word, then name-behind, neither changed),
+    // so a section fails only when a second pass through it is slow too
+    let r = await run(); if (bad(r)) r = await run();
+    if (bad(r)) fail('STUTTER', `${id} phone`, `${Math.round(r.slow / r.n * 100)}% of frames over 50 ms, worst ${r.worst} ms (4x slower processor)`);
   }
   await ctx.close(); }
 
