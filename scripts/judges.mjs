@@ -6,7 +6,8 @@
  * screens beside the two top sites (compare.jpg) and the scale, never the builder's opinion:
  *   Judge 1: layout 4, light 4, colour 3.5, type 4, detail 4, motion 4
  *   Judge 2: layout 4.5, light 4, colour 4, type 4, detail 3.5, motion 4
- * The median of each area is taken; the rating is their average plus the calibration (docs/judge-calibration.json,
+ * The median of each area is taken; the rating is their weighted average (WEIGHT below: layout with flow, motion and
+ * wow 1.5, light and detail 0.5, colour and type 1) plus the calibration (docs/judge-calibration.json,
  * never above 0). It passes at 4 or more with no area under 3.5 (one weak area cannot hide behind the rest). When two
  * judges differ by more than 1 on an area, a third is asked. review.md's "Rating: N/5" line must say the result.
  *
@@ -44,6 +45,11 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const AREAS = ['layout', 'light', 'colour', 'type', 'detail', 'motion', 'wow'];
 // wow joined on 23 Nov 2026; a review judged before it has six areas and is read with six
 const OLD = AREAS.slice(0, 6);
+// Tzvi, 7 Dec 2026: "give light and detail a little less weight and uniqueness, motion, and flow more weight".
+// Flow is judged under layout (how each section hands over to the next). Light and detail weigh half and may sit at 3;
+// every other area still needs 3.5.
+const WEIGHT = { layout: 1.5, light: 0.5, colour: 1, type: 1, detail: 0.5, motion: 1.5, wow: 1.5 };
+const FLOOR = { light: 3, detail: 3 };
 
 // The brief every judge is given, word for word (Tzvi, 23 Nov 2026: "I want the judgement to be mainly based off of how
 // the actual site actually looks more than if there's reviews. I'll want my sites to look unique, memorable and
@@ -79,7 +85,7 @@ anchor-4 and anchor-5 is 4.25 to 4.75, between anchor-3 and anchor-4 is 3.25 to 
 allowed and expected: two versions that differ must not get the same number. An anchor from another trade still sets
 the level; judge the craft, not the trade.
 Score seven areas from 1 to 5:
-  layout (composition, rhythm, variety between sections), light (depth, photography, light and shadow),
+  layout (composition, rhythm, variety between sections, and flow: how each section hands over to the next), light (depth, photography, light and shadow),
   colour, type, detail (finish, craft, small touches), motion (effects and how things move and react),
   wow (unique, memorable, eye-catching: would someone remember this site tomorrow and show it to a friend?).
 When you are given a line that starts "Feel:", it is how the page scrolled on a phone, measured: motion is never
@@ -239,8 +245,8 @@ export function judgeReview(text, opts = {}) {
   const capped = cap < med.motion ? `motion ${med.motion} held at ${cap}: the phone measured ${feel[1]}` : '';
   if (capped) med.motion = cap;
   const off = calibration();
-  const rating = Math.round((areas.reduce((s, a) => s + med[a], 0) / areas.length + off) * 100) / 100;
-  const low = areas.filter((a) => med[a] + off < 3.5 && !(a === 'motion' && capped));   // a held motion score lowers the rating; it is not also the weak area
+  const rating = Math.round((areas.reduce((s, a) => s + med[a] * WEIGHT[a], 0) / areas.reduce((s, a) => s + WEIGHT[a], 0) + off) * 100) / 100;
+  const low = areas.filter((a) => med[a] + off < (FLOOR[a] || 3.5) && !(a === 'motion' && capped));   // a held motion score lowers the rating; it is not also the weak area
   const said = Number((/^Rating:\s*(\d(?:\.\d+)?)\s*\/\s*5/m.exec(text) || [])[1]);
   const why = rating < 4 ? `rated ${rating} of 5 after calibration ${off.toFixed(2)} (areas ${areas.map((a) => `${a} ${med[a]}`).join(', ')}): do every gap in the fix list below in one round, then judge again until 4 (3aj.4)`
     : low.length ? `${low.join(', ')} under 3.5 after calibration: one weak area cannot hide behind the rest (3aj.4)`
@@ -467,7 +473,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     ok('a board with no Feel line is not held to it', !/Feel/.test(judgeReview(J(4.5)).why));
     ok('SMOOTH caps nothing', judgeReview(J(4.5, 'Feel: SMOOTH, on a phone'), { built: true }).med.motion === 4.5);
     ok('ROUGH holds motion at 3.75', judgeReview(J(4.5, '- Feel 1: ROUGH, on a phone'), { built: true }).med.motion === 3.75);
-    ok('SLOW holds motion at 3.5 and lowers the rating', judgeReview(J(4.5, 'Feel: SLOW, on a phone'), { built: true }).rating === 4.36);
+    ok('SLOW holds motion at 3.5 and lowers the rating', judgeReview(J(4.5, 'Feel: SLOW, on a phone'), { built: true }).rating === 4.3);
+    ok('light and detail weigh half, motion and wow one and a half', judgeReview('Judge 1: layout 4, light 3, colour 4, type 4, detail 3, motion 4, wow 4\nJudge 2: layout 4, light 3, colour 4, type 4, detail 3, motion 4, wow 4\nRating: 3.87/5\n').rating === 3.87);
     ok('a cap never raises a score', judgeReview(J(3.5, 'Feel: ROUGH, on a phone') + 'Rating: 4.36/5', { built: true }).med.motion === 3.5);
     ok('UNMEASURED caps nothing', judgeReview(J(4.5, 'Feel: UNMEASURED (no graphics chip)'), { built: true }).med.motion === 4.5);
     ok('most judges unclear on the idea fails', /could not say/.test(judgeReview(J(4.5, 'Rating: 4.5/5\nIdea 1: unclear\nIdea 2: Unclear.\n')).why));
