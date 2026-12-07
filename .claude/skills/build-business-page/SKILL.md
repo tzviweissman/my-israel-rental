@@ -121,6 +121,14 @@ Prices are read with `get_cost` at the time, never from memory.
    (`record_facts.py`): what the order form must send and what to ask first (§0b.1b). Create FEEDBACK.md with
    `- none yet` (§3aj.6). `node scripts/blueprint.mjs <build>`, then `--has film=yes|no <build>`. Answer yes when any idea could be a film. It is
    set for good after his pick of the first screen.
+   A site that is already live (a redesign or a new round) starts from what its visitors did (Tzvi, 7 Dec 2026):
+   from the main checkout, `backend/.venv/Scripts/python scripts/site-results.py <slug>` prints its taps per 100
+   visitors against all sites, each of its parts above or below the average, its last change before and after, and
+   any site test. Copy those lines into FEEDBACK.md as `- results:`; the plan keeps the parts that are above and
+   reworks the ones below, unless the script says FEW VISITORS (then a hint, weighed beside the judges). A part the
+   plan is unsure of can go live as a site test: both versions on the page, `data-ab="<test>"` on any element and
+   `data-variant="a"` / `"b"` on the two; half the visitors see each, and Super Admin, Site results names a winner
+   (kit README, Site test).
    **Gate:** the record, the photo sheet, FEEDBACK.md and BLUEPRINT.md exist.
 1. **Look, ask once, start the working parts (free).** Look at every photo: duplicates, screenshots, small
    sizes, kinds (§3o.6, §3o.7). Mark each one shop-ready, re-light or styled shot (§3ag.1), and note any big

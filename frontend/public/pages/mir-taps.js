@@ -29,7 +29,7 @@
       var where = hd ? hd.replace(/\s+/g, ' ').trim().slice(0, 40) : null;
       fetch('/api/marketplace/business/' + slug + '/tap', {
         method: 'POST', keepalive: true,
-        headers: { 'content-type': 'application/json', 'X-Visit-Source': sessionStorage.getItem('mir_src') || '', 'X-Visit-Lang': document.documentElement.lang || '' },
+        headers: { 'content-type': 'application/json', 'X-Visit-Source': sessionStorage.getItem('mir_src') || '', 'X-Visit-Lang': document.documentElement.lang || '', 'X-Visit-Ab': localStorage.getItem('mir_ab_' + slug) || '' },
         body: JSON.stringify({ kind: kind, page: page, label: label || null, section: section, part: part, where: where }),
       }).catch(function () {});
     }, true);

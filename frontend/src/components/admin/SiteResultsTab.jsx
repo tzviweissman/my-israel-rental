@@ -159,6 +159,21 @@ export default function SiteResultsTab({ token }) {
         />
       </Card>
 
+      {d.tests?.length > 0 && (
+        <Card title={t('admin.siteResults.testsTitle', 'Site tests')} testid="site-results-tests"
+          hint={t('admin.siteResults.testsHint', 'Half the visitors see version A of a part, half see B. A winner is named only when each version has {{n}} visitors and the gap is too big to be chance. A and B show taps per 100 visitors · visitors.', { n: d.ab_min })}>
+          <Table
+            head={[t('admin.siteResults.site', 'Site'), t('admin.siteResults.result', 'Result'), 'A', 'B']}
+            rows={d.tests.map((x) => [
+              <span>{x.name}<span className="block text-xs" style={{ color: 'var(--brand-muted)' }}>{t('admin.siteResults.test', 'Test')}: {x.test}</span></span>,
+              <b style={{ color: x.verdict === 'a' || x.verdict === 'b' ? '#1F8A50' : 'var(--ink)' }}>
+                {t(`admin.siteResults.verdict_${x.verdict}`, { early: 'Too early', tie: 'No clear winner', a: 'A wins', b: 'B wins' }[x.verdict])}
+              </b>,
+              ...['a', 'b'].map((k) => <span key={k}><b>{fmt(x[k].per100)}</b> · {x[k].visitors}</span>)])}
+          />
+        </Card>
+      )}
+
       <div className="grid md:grid-cols-2 gap-5">
         {[['sources', t('admin.siteResults.sourcesTitle', 'Where visitors came from')], ['devices', t('admin.siteResults.devicesTitle', 'Phone or laptop')]].map(([k, title]) => (
           <Card key={k} title={title} testid={`site-results-${k}`}>

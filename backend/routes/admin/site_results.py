@@ -31,6 +31,19 @@ CONTACT = ["whatsapp", "phone", "email"]
 ACTS = CONTACT + ["order"]
 FEW = 50           # under this many visitors a rate is a hint, not a finding
 SHOP_PAGES = ("shop", "order", "menu", "book", "basket", "cart")
+AB_MIN = 150       # visitors each version needs before a test can name a winner
+
+
+def ab_verdict(a: tuple[int, int], b: tuple[int, int]) -> str:
+    """A site test (Tzvi, 7 Dec 2026): a and b are (visitors, acts). "early" until both versions have AB_MIN visitors,
+    then "a" or "b" when one rate is ahead by about two standard errors (acts counted as Poisson), else "tie"."""
+    if min(a[0], b[0]) < AB_MIN:
+        return "early"
+    ra, rb = a[1] / a[0], b[1] / b[0]
+    se = (ra / a[0] + rb / b[0]) ** 0.5
+    if not se or abs(ra - rb) / se < 1.96:
+        return "tie"
+    return "a" if ra > rb else "b"
 
 
 def _per100(n: int, of: int) -> float | None:
@@ -80,7 +93,7 @@ async def site_results(days: int = Query(30, ge=7, le=365), payload: dict = Depe
     since = now - timedelta(days=days)
     start_day = (now - timedelta(days=days - 1)).date().isoformat()
 
-    sites, by_source, by_device = [], {}, {}
+    sites, by_source, by_device, tests = [], {}, {}, []
     for slug, meta in info.get("sites", {}).items():
         biz = await db.businesses.find_one({"$or": [{"slug": slug}, {"_id": slug}, {"old_slugs": slug}]}, {"_id": 1, "name": 1})
         if not biz:
@@ -110,6 +123,19 @@ async def site_results(days: int = Query(30, ge=7, le=365), payload: dict = Depe
             async for r in db.site_taps.aggregate([
                 {"$match": {"business_id": bid, "at": {"$gte": since}, "kind": {"$in": ACTS}}}, {"$group": {"_id": f"${field}", "n": {"$sum": 1}}}]):
                 into.setdefault(r["_id"] or "unknown", [0, 0])[1] += r["n"]
+        # site tests: each version's visitors (server.js tags the visit) and acts (mir-taps tags the tap)
+        ab: dict[str, dict[str, list[int]]] = {}
+        async for r in db.marketplace_view_events.aggregate([
+                {"$match": {"entity_id": bid, "at": {"$gte": since}, "ab": {"$type": "string"}}}, {"$group": {"_id": "$ab", "v": {"$addToSet": "$visitor"}}}]):
+            t, side = r["_id"].rsplit(":", 1)
+            ab.setdefault(t, {"a": [0, 0], "b": [0, 0]})[side][0] = len(r["v"])
+        async for r in db.site_taps.aggregate([
+                {"$match": {"business_id": bid, "at": {"$gte": since}, "kind": {"$in": ACTS}, "ab": {"$type": "string"}}}, {"$group": {"_id": "$ab", "n": {"$sum": 1}}}]):
+            t, side = r["_id"].rsplit(":", 1)
+            ab.setdefault(t, {"a": [0, 0], "b": [0, 0]})[side][1] = r["n"]
+        for t, d in ab.items():
+            tests.append({"slug": slug, "name": biz.get("name") or slug, "test": t, "verdict": ab_verdict(tuple(d["a"]), tuple(d["b"])),
+                          **{k: {"visitors": v, "acts": n, "per100": _per100(n, v)} for k, (v, n) in d.items()}})
         sites.append({
             "slug": slug, "name": biz.get("name") or slug, "parts": meta.get("parts", []), "rating": meta.get("rating"),
             "visitors": visitors, "contact": contact, "order_taps": order_taps, "orders": orders,
@@ -142,4 +168,5 @@ async def site_results(days: int = Query(30, ge=7, le=365), payload: dict = Depe
         "funnel": {"visitors": all_v, "shop_views": sum(s["shop_views"] for s in sites),
                    "order_taps": sum(s["order_taps"] for s in sites), "orders": all_o},
         "sites": sites, "parts": parts, "sources": rows(by_source), "devices": rows(by_device),
+        "tests": tests, "ab_min": AB_MIN,
     }

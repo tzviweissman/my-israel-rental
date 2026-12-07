@@ -256,7 +256,7 @@
     save(notes).then(function (ok) {   // saved first (rules 3k); if saving fails WhatsApp still opens
       if (ok && ok.track_url) text += '\n\nFollow the order: ' + ok.track_url;
       var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
-      if (tab) tab.location.href = url; else location.href = url;
+      if (tab) tab.location.href = url; else top.location.href = url;   // top: the shop may be in an order sheet (kit)
       sending = false; send.removeAttribute('aria-busy');
       var sent = document.getElementById('sent'); sent.textContent = 'Thanks, ' + v('me').split(/\s+/)[0] + '. Your order is open in WhatsApp. Send the message there so we get it.'; sent.hidden = false;
       // On a laptop, a QR code opens the same message on the phone, for people not signed in to WhatsApp here

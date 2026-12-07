@@ -575,13 +575,19 @@ async function sendHandBuilt(req, res, slug, file) {
     const json = JSON.stringify(data.popular).replace(/</g, '\\u003c');
     html = html.replace(/<\/body>/i, `<script id="mir-popular" type="application/json">${json}</script></body>`);
   }
+  // A site test (Tzvi, 7 Dec 2026): a page that marks two versions of a part (data-ab="<test>" on any element, the
+  // versions data-variant="a" and "b") shows each browser one of them, kept in localStorage per site, so a visitor
+  // sees the same one on every visit. The visit beacon and mir-taps.js send it as X-Visit-Ab, and the Super Admin
+  // "Site results" tab compares the two. The editor shows both versions so the owner can edit each.
+  const abTest = !editor && (html.match(/\sdata-ab="([a-z0-9-]{1,30})"/i) || [])[1];
+  if (abTest) html = html.replace(/<\/head>/i, `<style>html:not([data-ab-v=b]) [data-variant=b],html[data-ab-v=b] [data-variant=a]{display:none!important}</style><script>(function(){try{var k='mir_ab_${slug}',t='${abTest.toLowerCase()}',v=localStorage.getItem(k);if(!v||v.split(':')[0]!==t){v=t+':'+(Math.random()<.5?'a':'b');localStorage.setItem(k,v)}document.documentElement.setAttribute('data-ab-v',v.slice(-1))}catch(e){}})()</script></head>`);
   // "Back to businesses" for a visitor who came from our own pages (Tzvi, 12 Nov 2026); never in the editor.
   if (!editor) html = html.replace(/<\/body>/i, `<script src="/pages/mir-back.js?v=${EDITOR_STAMP}"></script></body>`);
   // A visit, counted for the owner's sales summary (backend page_edits.py designed_site_visit): the browser's
   // visitor id, so one visitor counts once a day; never in the editor or the owner's "View live" (?fresh).
   if (!editor && !/[?&]fresh(?:=|&|$)/.test(req.url || '')) {
     const page = file.replace(/\.html$/, '');
-    html = html.replace(/<\/body>/i, `<script>(function(){try{var k='mir_vid',v=localStorage.getItem(k);if(!v){v=window.crypto&&crypto.randomUUID?crypto.randomUUID():'r'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}var s=sessionStorage.getItem('mir_src');if(!s){var r=document.referrer?new URL(document.referrer).hostname:'';s=new URLSearchParams(location.search).get('src')||(r&&r!==location.hostname?r:'direct');sessionStorage.setItem('mir_src',s)}var l=document.documentElement.lang||'';fetch('/api/marketplace/business/${slug}/visit',{method:'POST',headers:{'X-Visitor-Id':v,'X-Visit-Source':s,'X-Visit-Lang':l,'X-Visit-Page':'${page}'},keepalive:true}).catch(function(){})}catch(e){}})()</script><script src="/pages/mir-taps.js?v=${EDITOR_STAMP}" data-slug="${slug}" data-page="${page}"></script></body>`);
+    html = html.replace(/<\/body>/i, `<script>(function(){try{var k='mir_vid',v=localStorage.getItem(k);if(!v){v=window.crypto&&crypto.randomUUID?crypto.randomUUID():'r'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}var s=sessionStorage.getItem('mir_src');if(!s){var r=document.referrer?new URL(document.referrer).hostname:'';s=new URLSearchParams(location.search).get('src')||(r&&r!==location.hostname?r:'direct');sessionStorage.setItem('mir_src',s)}var l=document.documentElement.lang||'';fetch('/api/marketplace/business/${slug}/visit',{method:'POST',headers:{'X-Visitor-Id':v,'X-Visit-Source':s,'X-Visit-Lang':l,'X-Visit-Page':'${page}','X-Visit-Ab':localStorage.getItem('mir_ab_${slug}')||''},keepalive:true}).catch(function(){})}catch(e){}})()</script><script src="/pages/mir-taps.js?v=${EDITOR_STAMP}" data-slug="${slug}" data-page="${page}"></script></body>`);
   }
   // A page with a gallery ([data-mir-gallery]) shows the photos its owner
   // added in the dashboard, laid out in the page's own style

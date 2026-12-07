@@ -141,7 +141,15 @@ def visit_facts(request: Any) -> dict[str, str]:
         "source": source_of(h.get("X-Visit-Source")),
         "device": "phone" if re.search(r"mobile|android|iphone|ipad", h.get("user-agent") or "", re.I) else "laptop",
         **({"lang": lang} if lang in ("he", "en") else {}),
+        **({"ab": ab} if (ab := ab_of(h.get("X-Visit-Ab"))) else {}),
     }
+
+
+def ab_of(raw: Optional[str]) -> Optional[str]:
+    """The site test version this browser sees, "<test>:a" or "<test>:b" (server.js picks it on a page with
+    data-ab, Tzvi 7 Dec 2026); anything else is dropped."""
+    v = (raw or "").strip().lower()
+    return v if re.fullmatch(r"[a-z0-9-]{1,30}:[ab]", v) else None
 
 
 def page_name(raw: Optional[str]) -> Optional[str]:

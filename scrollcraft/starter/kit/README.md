@@ -337,3 +337,28 @@ budget of 3h.20.
      (Honey Lab's bee landing on the flower and then on the jar; the mushroom site's discs, which stay through every
      scene; `docs/inspo/videos-2026-11-30-flow`, 1 Dec 2026); built with `starter/travel.js` stops that ride in each
      picture, checked by check-travel;
+
+## Order sheet and site test (7 Dec 2026)
+
+Both from the Super Admin "Site results" tab (Tzvi, 7 Dec 2026: "Do all 3"). Options for new sites, never added to an
+approved live site without Tzvi's yes.
+
+1. **Order sheet** (kit option; universal for sites with a shop page). Over 30 days, 229 opens of a shop or order
+   page became 8 orders, the biggest drop of the funnel; Bramble keeps the order on the page the visitor is on. With
+   `<body data-order-sheet>` every link to the site's shop page (`data-order-sheet="order"` when the page is called
+   order) opens it in a sheet over the page instead of loading it: the full screen on a phone, a tall sheet rising from
+   the bottom on a laptop, a strip at its top with the close button so it never covers the shop's own buttons. Back,
+   Escape and the close button close it, the page keeps its scroll place, and the basket count shows what was added.
+   The shop page, opened with `?sheet=1`, drops its menu bar (`#top`), footer and phone bar and its header gap
+   (`html.in-sheet`). Copy the "Order sheet" part of kit.js into the site's site.js (every page: the opener runs on
+   the others, the in-sheet part on the shop) and the part of kit.css into site.css. The starter shop sends WhatsApp
+   through `top.location` when the new tab is blocked, so it leaves the sheet. Shop page opens still count in the
+   funnel (the frame's page is a visit like any other). Tried on Gifted Israel at phone and laptop size.
+2. **Site test** (universal; nothing to copy). Two versions of one part on a page: `data-ab="<test>"` (letters,
+   digits and dashes, up to 30) on any element, and `data-variant="a"` and `data-variant="b"` on the two versions.
+   The server (frontend/server.js) shows each browser one of them, the same one on every visit and page, and tags its
+   visits and taps; Super Admin, Site results, "Site tests" compares their taps per 100 visitors and names a winner
+   only when both have 150 visitors and the gap is too big to be chance (`ab_verdict` in
+   backend/routes/admin/site_results.py). One test per site at a time; a new test name starts a fresh split. Opened
+   as a file or in the owner's editor both versions show. When it is decided, keep the winner, delete the other and
+   the `data-ab` mark, and write the result into the part's record (`docs/parts/README.md`).
