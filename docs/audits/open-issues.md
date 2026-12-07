@@ -753,3 +753,13 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - [Low] Other business-only messages still link to a bare `/dashboard?tab=orders` (supplier "Open my orders" email `dropship.py:262`, courier notices `orders.py:1497,1666,1687`). Same fix if wanted; not clicked. First seen 6 Dec 2026 (2026-12-06-dead-ends.md).
 - Fixed on main: code review 5 Dec "taps per website section can never be counted" (ca6d4d74; a local tap saved `section` and `part`, and the owner dashboard listed it).
 - Still open, re-checked 6 Dec: site deal past day (29 Nov), discount codes at checkout (22 Nov), "Add common questions" (15 Nov), renter "Add a listing to start counting" (2 Oct), "Worth keeping?" (15 Nov), admin "Preview public page" (15 Nov), `/notifications/preferences` (1 Nov).
+## UI audit of 7 Dec 2026 (claude/sweet-knuth-moybgf)
+(Appended to this branch's copy; the gathered copy from all branches, `/tmp/prior-audits/open-issues.md`, could not be copied in this run. The follow-up merge should add these lines to it.)
+- [Low] Super Admin Site results tab: an en dash for every empty number (copy rules). First seen 7 Dec 2026 (2026-12-07-ui-audit.md). FIXED 6ba8b6a2 (branch).
+- [Low] Super Admin Site results tab, Hebrew: the "Last change" arrow pointed back at the older number. First seen 7 Dec 2026 (2026-12-07-ui-audit.md). FIXED 82c512dc (branch).
+- [Low] Super Admin Site results tab: sources and devices shown as raw keys ("direct", "phone"), English in Hebrew too. First seen 7 Dec 2026 (2026-12-07-ui-audit.md). FIXED 5833d333 (branch).
+- [Low] Super Admin Site results tab: three new typed '#1F8A50' instead of var(--success). First seen 7 Dec 2026 (2026-12-07-ui-audit.md). FIXED 60d8bd12 (branch).
+- [Low] Owner visit breakdown, Hebrew: the new "Where on your site people tap" row said "שלך" beside "שלכם" everywhere else. First seen 7 Dec 2026 (2026-12-07-ui-audit.md). FIXED c5a72a99 (branch).
+- [Low] Super Admin Site results tab: part names show as slugs ("product-cards") in Hebrew and English. Decision for Tzvi. First seen 7 Dec 2026 (2026-12-07-ui-audit.md).
+- [Low] Finest Cuts home and shop: five closing-band and footer sentences at 13px on phones (readable.mjs). Not from this week's change. First seen 7 Dec 2026 (2026-12-07-ui-audit.md).
+- Still open, 7 Dec: 30 Nov High (`choice_line`); 3 Dec reminder index; test-i18n-parity's same 3 checks on main; 6 Dec shallow-clone publish dates fix awaiting merge.
