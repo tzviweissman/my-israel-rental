@@ -180,7 +180,7 @@ export default function SiteResultsTab({ token }) {
         {[['sources', t('admin.siteResults.sourcesTitle', 'Where visitors came from')], ['devices', t('admin.siteResults.devicesTitle', 'Phone or laptop')]].map(([k, title]) => (
           <Card key={k} title={title} testid={`site-results-${k}`}>
             <Table head={['', t('admin.siteResults.visitors', 'Visitors'), t('admin.siteResults.taps', 'Taps'), t('admin.siteResults.per100', 'Per 100')]}
-              rows={d[k].slice(0, 10).map((r) => [r.key, r.visits, r.acts, fmt(r.per100)])} />
+              rows={d[k].slice(0, 10).map((r) => [t(`visits.${k === 'sources' ? 'source' : 'device'}_${r.key}`, r.key), r.visits, r.acts, fmt(r.per100)])} />
           </Card>
         ))}
       </div>
