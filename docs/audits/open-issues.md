@@ -332,3 +332,14 @@ Lines from the 24 to 29 Oct audit branches that were not yet here (some repeat o
 - Decided 12 Nov (Tzvi: "do it for any email they put in"): the sign-up draft reminder keeps going to any typed address. Closed; noted in `signup_drafts.py` so audits do not re-report it.
 - Left to the L.A. Cholent session: the kosher line is cut by 11px at 1000x700 (11 Nov). Another session was changing that site the same day.
 - Still open, not re-checked: Hadassah Prys phone booking bar over the Day field (9 Nov, unconfirmed); Gifted Israel basket column at the end of the shop (11 Nov, unconfirmed); footer and menu links on business sites under 44px (2 Nov); ad maker close button about 34px (30 Oct, `AdMaker.jsx` needs check-ad-designs with local servers); audit sandbox has no MongoDB or Chromium download (proxy, since 15 Oct).
+
+## UI audit of 7 Dec 2026 (claude/sweet-knuth-moybgf)
+(Appended to this branch's copy; the gathered copy from all branches, `/tmp/prior-audits/open-issues.md`, could not be copied in this run. The follow-up merge should add these lines to it.)
+- [Low] Super Admin Site results tab: an en dash for every empty number (copy rules). First seen 7 Dec 2026 (2026-12-07-ui-audit.md). FIXED 6ba8b6a2 (branch).
+- [Low] Super Admin Site results tab, Hebrew: the "Last change" arrow pointed back at the older number. First seen 7 Dec 2026 (2026-12-07-ui-audit.md). FIXED 82c512dc (branch).
+- [Low] Super Admin Site results tab: sources and devices shown as raw keys ("direct", "phone"), English in Hebrew too. First seen 7 Dec 2026 (2026-12-07-ui-audit.md). FIXED 5833d333 (branch).
+- [Low] Super Admin Site results tab: three new typed '#1F8A50' instead of var(--success). First seen 7 Dec 2026 (2026-12-07-ui-audit.md). FIXED 60d8bd12 (branch).
+- [Low] Owner visit breakdown, Hebrew: the new "Where on your site people tap" row said "שלך" beside "שלכם" everywhere else. First seen 7 Dec 2026 (2026-12-07-ui-audit.md). FIXED c5a72a99 (branch).
+- [Low] Super Admin Site results tab: part names show as slugs ("product-cards") in Hebrew and English. Decision for Tzvi. First seen 7 Dec 2026 (2026-12-07-ui-audit.md).
+- [Low] Finest Cuts home and shop: five closing-band and footer sentences at 13px on phones (readable.mjs). Not from this week's change. First seen 7 Dec 2026 (2026-12-07-ui-audit.md).
+- Still open, 7 Dec: 30 Nov High (`choice_line`); 3 Dec reminder index; test-i18n-parity's same 3 checks on main; 6 Dec shallow-clone publish dates fix awaiting merge.
