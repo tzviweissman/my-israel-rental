@@ -26,44 +26,44 @@ Sections (line each starts on; read with that offset):
 - 1768: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
 - 1805: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
 - 1922: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
-- 1956: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
-- 2007: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
-- 2061: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 2134: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 2216: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 2241: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 2281: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 2512: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
-- 2536: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
-- 2543: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
-- 2566: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2610: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
-- 2681: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2714: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2757: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2835: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 2901: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3382: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3411: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3477: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3511: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3559: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3612: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3624: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3655: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3717: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3766: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3814: 4. What is reported to the owner instead (content gaps)
-- 3823: 5. How to write
-- 3868: 5a. Lessons from the practice pages
-- 3899: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3957: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3971: 6. Playbooks for the most common businesses
-- 3975: 7. Choosing the three options (automatic page builder only)
-- 3979: 8. Photos, video and the tools
-- 4167: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4179: 9. The scroll sections: what the practice pages become
-- 4183: 10. Open decisions (need Tzvi)
+- 1958: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
+- 2009: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
+- 2063: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
+- 2136: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 2218: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 2243: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 2283: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 2514: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
+- 2538: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
+- 2545: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
+- 2568: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
+- 2612: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
+- 2683: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2716: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2759: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2837: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 2903: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3384: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3413: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3479: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3513: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3561: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3614: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3626: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3657: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3719: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3768: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3816: 4. What is reported to the owner instead (content gaps)
+- 3825: 5. How to write
+- 3870: 5a. Lessons from the practice pages
+- 3901: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3959: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3973: 6. Playbooks for the most common businesses
+- 3977: 7. Choosing the three options (automatic page builder only)
+- 3981: 8. Photos, video and the tools
+- 4169: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4181: 9. The scroll sections: what the practice pages become
+- 4185: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -1927,7 +1927,7 @@ Tzvi, after we gave every site Moto Card's dark full-bleed look: "go through [Aw
 
 | Category | Our sites | Ground and colour | Pictures | How it sells | Type and density |
 |---|---|---|---|---|---|
-| `food-shop` (food and drink sold as products) | The Whipped Cup, Bun Intended, Chicken Munch, L.A. Cholent, The Brown Box, LS Fruit Platter, Blazin' Boards | Bright or warm, light ground; colour changes **per product** (each flavour, box or size brings its own colour room inside a `data-worlds` section, 3aq.1; the page's grounds stay two), not per section. A darker warm ground only for a premium dark brand (Blazin' Boards). | The packed product as a product hero shot or a clean cut-out on a flat colour; lifestyle photos only in the story band. | You can buy from the first screen: "Order" in the bar, and every product card carries photo, name, size or servings, price and an Add button. Ingredients, allergens and kosher in small type. | One loud heavy family, or one thin serif; short text. A founder or kitchen story band mid-page with the owner's real photo. |
+| `food-shop` (food and drink sold as products) | The Whipped Cup, Bun Intended, Chicken Munch, L.A. Cholent, The Brown Box, LS Fruit Platter, Blazin' Boards | Bright or warm, light ground; colour changes **per product** (each flavour, box or size brings its own colour room inside a `data-worlds` section, 3aq.1; the page's grounds stay two), not per section. A darker warm ground only for a premium dark brand (Blazin' Boards). | The packed product as a product hero shot or a clean cut-out on a flat colour; lifestyle photos only in the story band. For sweets, snacks, drinks and bakeries, one look to offer among the concepts³: the ground and props made by hand from the product's own craft (folded-paper fruit on a solid colour, the bottle standing on printed paper cubes), made as generated stills, with the owner's real product still the hero. | You can buy from the first screen: "Order" in the bar, and every product card carries photo, name, size or servings, price and an Add button. Ingredients, allergens and kosher in small type. | One loud heavy family, or one thin serif; short text. A founder or kitchen story band mid-page with the owner's real photo. |
 | `place` (bakery counter, cafe, restaurant, venue) | Lechem Emek | One ground for the whole page (3 of 5 real sites), warm or moody. | Atmosphere: the room, dishes on the table, the people; framed or round, full-bleed only at the top. | "Order" or "Reserve" always in the bar; hours, address, phone and map near the top; the menu as a plain text list with prices, never a PDF or a picture of the menu.¹ A "Visit us" block: phone, street, hours (again in the footer), parking, and a photo of the front from the street and of the room; a thin bar at the top only for a real closure or holiday hours.² | Serif headings, more text than a shop. |
 | `fashion-shop` (clothes, gifts, products to browse) | RS Modest Activewear, The Gift Boutique | White or beige throughout, at most one accent colour. | Product grid on or just below the first screen (3 to 4 across), studio shots on one plain ground; one or two lifestyle photos for mood; an occasion row for gifts. | Name, size and price under each item, sold-out shown honestly; the product in use (worn, held, in a home) beside the studio shots, ratings as the exact count ("4.9 from 221"), colours as swatches, never a drop-down;¹ one picture that shows true size (in a hand, worn, beside a cup); the customers' own photos when the owner has them; product details as sections that open, never tabs (`details` in the catalog; a chooser of sizes or packages stays the tabs of 3x.3); the owner's free-delivery threshold in the sheet and basket (`free_over`);² small button in the bar repeated at the product; a "how it works" strip and FAQ (delivery, returns). | Sans or thin serif, small calm type, airy. Shop address and hours before the footer. |
 | `beauty` (nails, hair, wigs, care) | Elisheva, Michal Simkin | Warm cream or white throughout. | Close-ups of real work (hands, hair), photos inside the cream rather than alternating full screens; the owner's portrait beside her own words. | "Book" fixed in the top bar all the way down; treatments as rows or image pairs with "from" price and duration; a booking page with a date picker. | Thin large serif, tiny labels, one paragraph per section. Motion slow and calm: the slow end of what 3e.16 allows (400 to 500 ms, a gentle ease-out, never a bounce), never longer; the same for any luxury brand.¹ |
@@ -1939,6 +1939,8 @@ Tzvi, after we gave every site Moto Card's dark full-bleed look: "go through [Aw
 ¹ Added 6 Dec 2026 (Tzvi: "do all 4") from 23 videos on professional sites, docs/inspo/videos-2026-12-06-pro-sites (the Rialto and Mabuho restaurant sites, the Florida roofer's request form, the shop and luxury videos). For sites started from 6 Dec 2026; sites made before keep what they have.
 
 ² Added 6 Dec 2026 (Tzvi: "All 4"), round two of the same study (section 6: Baymard's product-page research, the restaurant and cleaning-business videos). For sites started from 6 Dec 2026. `food-shop` takes the shop points too: true size, customer photos, details that open and the free-delivery line. Customer photos and true-size pictures are real photos asked of the owner in message-to-owner.md ("A photo of the cake in someone's hands? Any photos customers sent you?"), never generated. Without them, a staged photo of the owner's own product beside a known object may show the size; a site never shows a "customer photo" that a customer did not take.
+
+³ Added 7 Dec 2026 (Tzvi: "add all 3"), from the food-site video in docs/inspo/videos-2026-12-07-watch-later (Delassus Group's paper fruit, Peer Bosmunt's paper cubes; frames tagged in by-look.tsv): a look that cannot pass for a template. An option for the concept step of new food sites, never a requirement and never applied to a site already made.
 
 **The pro-sites guide is read with this table** (6 Dec 2026, Tzvi: "how can we use our pro sites guide to better our site builds?"). `docs/inspo/videos-2026-12-06-pro-sites/README.md` has a row per category from 39 videos (§3, §6.3) and the cost on a phone of each effect (§2, §6.4; recipes in `docs/inspo/effects-desktop-phone.md`). The blueprint's plan line for R3t.1 names the points the site takes from both rows, and every effect chosen with its phone cost and phone version, so an effect is chosen knowing its cost instead of cut after `check-load` fails. The ideas writer is given the same row and tables. Sites started from 6 Dec 2026.
 
