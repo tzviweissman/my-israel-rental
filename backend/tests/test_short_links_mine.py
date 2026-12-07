@@ -69,7 +69,8 @@ def test_rollup_sums_scans_across_links_and_is_scoped():
     try:
         for slug, n in ((s1, 3), (s2, 2), (theirs, 5)):
             for _ in range(n):
-                assert requests.get(f"{BASE}/short-links/{slug}/resolve", timeout=30).status_code == 200
+                # as a phone would: scripts are not counted as scans (view_tracking.is_bot, 7 Dec 2026)
+                assert requests.get(f"{BASE}/short-links/{slug}/resolve", headers={"user-agent": "Mozilla/5.0 (iPhone) Mobile Safari"}, timeout=30).status_code == 200
 
         mine = requests.get(f"{BASE}/short-links/mine", headers=_auth(me), timeout=30).json()
         assert {l["slug"] for l in mine["links"]} == {s1, s2}, "another owner's link leaked in"
