@@ -11,7 +11,7 @@ import { Loader2 } from 'lucide-react';
 import { API } from '../../App';
 
 const BORDER = 'var(--brand-border)';
-const fmt = (n) => (n == null ? '–' : String(n));
+const fmt = (n) => (n == null ? '-' : String(n));
 
 function Card({ title, hint, children, testid }) {
   return (
@@ -88,7 +88,7 @@ export default function SiteResultsTab({ token }) {
     [t('admin.siteResults.fOrders', 'Orders sent'), f.orders],
   ];
   const change = (c) => {
-    if (!c) return '–';
+    if (!c) return '-';
     const b = c.before.per100, a = c.after.per100;
     const up = a != null && b != null && a > b;
     return (
@@ -155,7 +155,7 @@ export default function SiteResultsTab({ token }) {
           rows={d.parts.map((p) => [
             <span>{p.name}{p.few && <Few t={t} />}</span>, p.sites, p.visitors,
             <b style={{ color: avg != null && p.acts_per100 > avg ? '#1F8A50' : 'var(--ink)' }}>{fmt(p.acts_per100)}</b>,
-            fmt(p.orders_per100), p.taps_in_it || '–'])}
+            fmt(p.orders_per100), p.taps_in_it || '-'])}
         />
       </Card>
 
