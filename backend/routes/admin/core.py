@@ -30,6 +30,7 @@ from utils import view_tracking
 from utils.auth import JWT_SECRET
 from utils.contract_files import forget_contract_file, resolve_private_contract_file
 from routes.site_visits import RESTAURANT_TAPS, section_summary, site_summary
+from routes.admin.site_results import _people, own_orders
 from utils.events import publish
 
 router = APIRouter()
@@ -219,9 +220,11 @@ async def get_admin_metrics(
     flow["service_views"] = await db.marketplace_view_events.count_documents(
         {**view_q, **REAL, "entity_type": {"$in": ["gig", "business"]}}
     )
+    # with the hand-built sites' own WhatsApp buttons, as the daily chart and the People tab already count them
+    # (7 Dec 2026: the tile left them out); those are people, a repeat press by one person counted once
     flow["whatsapp_clicks"] = await db.lead_events.count_documents(
         {"type": "whatsapp_click", **since}
-    )
+    ) + sum((await _people({**view_q, "kind": "whatsapp"}, by="business_id")).values())
     flow["qr_scans"] = sum((await _qr_scans_by_owner(range)).values())
 
     # The whole site, not just listings (Tzvi, 18 Sep 2026): the home page,
@@ -258,9 +261,10 @@ async def get_admin_metrics(
     # Orders customers placed on the site (Tzvi, 17 Nov 2026: "how many orders were made through the website"),
     # not the ones a business typed in itself. Per business too, so the number says who is selling.
     web = {"source": "website", **since}
-    flow["website_orders"] = await db.store_orders.count_documents(web)
+    own = await own_orders(web)   # owners trying their own shop are not customers (site_results.own_orders)
+    flow["website_orders"] = await db.store_orders.count_documents(web) - len(own)
     by_biz = await db.store_orders.aggregate([
-        {"$match": web},
+        {"$match": {**web, "_id": {"$nin": list(own)}}},
         {"$group": {"_id": "$business_id", "orders": {"$sum": 1}, "last": {"$max": "$created_at"}}},
         {"$sort": {"orders": -1, "last": -1}},
     ]).to_list(50)
@@ -336,10 +340,8 @@ async def get_admin_metrics_daily(payload: dict = Depends(verify_token), days: i
         {"$group": {"_id": {"$substrBytes": ["$created_at", 0, 10]}, "n": {"$sum": 1}}},
     ]):
         add("whatsapp_clicks", r["_id"], r["n"])
-    async for r in db.site_taps.aggregate([
-        {"$match": {"day": {"$in": keys}, "kind": "whatsapp"}}, {"$group": {"_id": "$day", "n": {"$sum": 1}}},
-    ]):
-        add("whatsapp_clicks", r["_id"], r["n"])
+    for day, n in (await _people({"day": {"$in": keys}, "kind": "whatsapp"}, by="day")).items():
+        add("whatsapp_clicks", day, n)   # people, as the overview tile counts them
     async for link in db.short_links.find({}, {"daily": 1}):
         for k, v in (link.get("daily") or {}).items():
             add("qr_scans", k, v)

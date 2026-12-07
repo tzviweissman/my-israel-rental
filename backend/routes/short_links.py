@@ -31,6 +31,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import BaseModel
 
 from routes.deps import db, verify_token
+from utils import view_tracking
 from utils.rate_limit import check_rate
 from utils.businesses import business_canonical_url
 
@@ -406,7 +407,9 @@ async def _counted_lookup(slug: str, request: Request, ad: str | None = None):
     Days before this shipped have no buckets; the chart starts at zero
     history rather than inventing any (real numbers only).
     """
-    if _is_preview_bot(request):
+    # nor a script, a headless browser or one of our own checks (view_tracking.is_bot, 7 Dec 2026: only link-preview
+    # bots were left out, so a check opening a QR link counted as a scan)
+    if _is_preview_bot(request) or view_tracking.is_bot(request.headers.get("user-agent") or ""):
         return await db.short_links.find_one(await _link_filter(slug))
     inc = {"scan_count": 1, f"daily.{_today_bucket()}": 1}
     if ad and _AD_NAME.match(ad):

@@ -53,6 +53,7 @@ from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 from routes.deps import db, logger, verify_token
+from utils import view_tracking
 from utils.auth import JWT_SECRET
 from utils.email import send_email
 from utils.notification_tokens import (
@@ -1004,7 +1005,8 @@ async def contact_request_on_whatsapp(
         return RedirectResponse(f"{frontend}/requests/{request_id}", status_code=302)
 
     try:
-        await db.lead_events.insert_one({
+        if not await view_tracking.skip_whatsapp_click(request, {"request_id": request_id}):
+          await db.lead_events.insert_one({
             "_id": str(uuid.uuid4()),
             "type": "whatsapp_click",
             # Namespaced so board clicks can be told apart from gig clicks

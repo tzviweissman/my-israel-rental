@@ -83,17 +83,28 @@ def _digits(v: Any) -> str:
     return "".join(c for c in str(v or "") if c.isdigit())[-9:]
 
 
-async def _orders(biz: dict, since: datetime) -> int:
-    """Website orders, less the owner's own: a test from their account or their phone is not a customer."""
-    oid = biz.get("owner_user_id")
-    owner = await db.users.find_one({"id": oid}, {"phone": 1}) if oid else None
-    own = _digits((owner or {}).get("phone"))
-    n = 0
-    async for o in db.store_orders.find({"business_id": biz["_id"], "source": "website", "created_at": {"$gte": since.isoformat()}},
-                                        {"customer_phone": 1, "customer_phone_e164": 1, "customer_user_id": 1}):
+async def own_orders(q: dict) -> set[str]:
+    """The website orders matching `q` that the business's own owner placed (from their account or their phone): a
+    test, not a customer. Site results and the admin overview both leave them out (7 Dec 2026 check: 6 of 13 orders
+    in 30 days were owners trying their own shop)."""
+    rows = [o async for o in db.store_orders.find(q, {"business_id": 1, "customer_phone": 1, "customer_phone_e164": 1, "customer_user_id": 1})]
+    owner_of = {b["_id"]: b.get("owner_user_id") async for b in db.businesses.find(
+        {"_id": {"$in": list({o.get("business_id") for o in rows})}}, {"owner_user_id": 1})}
+    phone_of = {u["id"]: _digits(u.get("phone")) async for u in db.users.find(
+        {"id": {"$in": [v for v in owner_of.values() if v]}}, {"id": 1, "phone": 1})}
+    own = set()
+    for o in rows:
+        oid = owner_of.get(o.get("business_id"))
         phone = _digits(o.get("customer_phone_e164") or o.get("customer_phone"))
-        n += not ((oid and o.get("customer_user_id") == oid) or (own and phone == own))
-    return n
+        if oid and (o.get("customer_user_id") == oid or (phone_of.get(oid) and phone == phone_of[oid])):
+            own.add(o["_id"])
+    return own
+
+
+async def _orders(biz: dict, since: datetime) -> int:
+    """Website orders, less the owner's own."""
+    q = {"business_id": biz["_id"], "source": "website", "created_at": {"$gte": since.isoformat()}}
+    return await db.store_orders.count_documents(q) - len(await own_orders(q))
 
 
 def _per100(n: int, of: int) -> float | None:

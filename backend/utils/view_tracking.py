@@ -110,6 +110,21 @@ def is_bot(user_agent: Optional[str]) -> bool:
     return not ua or any(m in ua for m in BOT_MARKERS)
 
 
+REPEAT_CLICK = timedelta(minutes=10)
+
+
+async def skip_whatsapp_click(request: Any, same: dict) -> bool:
+    """True when a WhatsApp tap should not be counted: a bot, or the same listing tapped in the last 10 minutes
+    (7 Dec 2026 check: one flat's button was counted 4 times in 4 minutes, so "WhatsApp clicks" were presses, not
+    people). `same` names the listing, e.g. {"gig_id": id}. A tap stores no browser id, so a second person on the
+    same listing within 10 minutes is missed too.
+    # ponytail: listing + time window, send the browser id with the tap if two people per listing per 10 min matters"""
+    if is_bot(request.headers.get("user-agent") or ""):
+        return True
+    since = (datetime.now(UTC) - REPEAT_CLICK).isoformat()
+    return bool(await db.lead_events.find_one({"type": "whatsapp_click", **same, "created_at": {"$gte": since}}, {"_id": 1}))
+
+
 # An id longer than this is not ours — cap rather than store whatever a
 # client chose to send in a header.
 _MAX_VISITOR_LEN = 64

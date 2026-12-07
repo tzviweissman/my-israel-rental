@@ -575,7 +575,8 @@ async def contact_property_on_whatsapp(
         return RedirectResponse(f"{frontend}/property/{property_id}", status_code=302)
 
     try:
-        await db.lead_events.insert_one({
+        if not await view_tracking.skip_whatsapp_click(request, {"property_id": property_id}):
+          await db.lead_events.insert_one({
             "_id": str(uuid.uuid4()),
             "type": "whatsapp_click",
             # `source` distinguishes these from gig taps, which carry a
