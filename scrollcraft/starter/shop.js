@@ -187,7 +187,7 @@
       mini += '<li><span>' + q[k] + ' × ' + nm + '</span><span>' + money(q[k] * CAT.unit(k)) + '</span></li>';
     }
     document.getElementById('sum-list').innerHTML = html || '<li><span>Your basket is empty. Choose something above to add it.</span></li>';
-    if (total()) mini += pickup() ? '<li><span>Pickup</span><span>free</span></li>' : '<li><span>Delivery</span><span>' + deliveryLine(total()) + '</span></li>';
+    if (total()) mini += pickup() ? '<li class="dl"><span>Pickup</span><span>free</span></li>' : '<li class="dl"><span>Delivery</span><span>' + deliveryLine(total()) + '</span></li>';
     document.getElementById('sum-mini').innerHTML = mini || '<li><span>Nothing yet</span></li>';
     document.getElementById('total').textContent = money(total());
     // one real add-on before ordering (3j.2): #order's data-addon, offered once the basket has something and not it, gone once added or declined
@@ -274,6 +274,8 @@
   var STEP_BTN = ['', 'Next: delivery or pickup', 'Continue to your details', ''],
     STEP_NOTE = ['', 'Next: delivery or pickup, and the day.', 'Next: your name and phone.', 'Opens WhatsApp with your order written out, to send to ' + NAME + '.'];
   function drawStep() {
+    // the costs-in-basket test (shop_page(test=...)): version a hides the delivery line in Your order on step 1
+    document.getElementById('order').classList.toggle('at-1', step === 1);
     [].forEach.call(document.querySelectorAll('.ostep'), function (el) { el.hidden = +el.dataset.s !== step; });
     [].forEach.call(document.querySelectorAll('#steps li'), function (li, i) { li.className = i + 1 < step ? 'is-done' : i + 1 === step ? 'is-now' : ''; if (i + 1 === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
     var pk = pickup(); document.getElementById('w-addr').hidden = pk; document.getElementById('h-pick').hidden = !pk; document.getElementById('when-l').textContent = pk ? 'Pickup day' : 'Delivery day';
