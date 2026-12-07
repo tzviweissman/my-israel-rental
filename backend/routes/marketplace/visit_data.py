@@ -60,6 +60,8 @@ async def designed_site_tap(slug_or_id: str, body: TapIn, request: Request):
             "business_id": biz["_id"], "owner_id": biz.get("owner_user_id"), "kind": body.kind,
             "page": view_tracking.page_name(body.page), "label": clean_label(body.label),
             **{k: v for k, v in (("section", _name(body.section)), ("part", _name(body.part)), ("where", clean_label(body.where))) if v}, "at": now, "day": view_tracking.il_day_of(now),
+            # the anonymous browser id (7 Dec 2026), so Site results counts the people who tapped, not the presses
+            **({"visitor": vid} if (vid := (request.headers.get("X-Visitor-Id") or "").strip()[:64]) else {}),
             **view_tracking.visit_facts(request),
         })
     return Response(status_code=204)

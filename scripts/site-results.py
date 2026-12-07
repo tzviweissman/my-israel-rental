@@ -85,8 +85,8 @@ async def main(slug: str, days: int) -> None:
     avg = d["total"]["acts_per100"]
     rank = [x["slug"] for x in d["sites"]].index(slug) + 1
     print(f"{s['name']}, last {days} days{' (FEW VISITORS: a hint, not a finding)' if s['few'] else ''}")
-    print(f"  visitors {s['visitors']}, contact taps {s['contact']}, order taps {s['order_taps']}, website orders {s['orders']}, shop page views {s['shop_views']}")
-    print(f"  taps per 100 visitors {s['acts_per100']} (all sites {avg}); place {rank} of {len(d['sites'])}")
+    print(f"  visitors {s['visitors']}, people who tapped contact {s['contact']}, tapped order {s['order_taps']}, website orders {s['orders']} (not the owner's own), shop page views {s['shop_views']}")
+    print(f"  people tapping per 100 visitors {s['acts_per100']} (all sites {avg}); place {rank} of {len(d['sites'])}")
     c = s.get("change")
     if c:
         print(f"  last change {c['changed']}: {c['before']['per100']} before -> {c['after']['per100']} after ({c['days']} days each side)")

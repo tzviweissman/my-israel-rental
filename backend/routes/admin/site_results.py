@@ -13,7 +13,11 @@ and better sites". Read only, from what is already counted:
 
 The server cannot see which parts a site is built from or when it was published (no git, no frontend folder on
 Railway): scripts/parts.mjs writes those into backend/data/site_parts.json, refreshed weekly with the live numbers.
-An "act" is a contact or order tap; rates are per 100 visitors. Small numbers are flagged, never hidden.
+An "act" is a person who tapped to contact or order; rates are per 100 visitors. Small numbers are flagged, never
+hidden. People, not presses (7 Dec 2026): L.A. Cholent showed 34 order taps where about 7 people had tapped, because
+every press counted (the basket bar, the order button pressed again, testers on build day). A tap carries the
+browser id since 7 Dec 2026; an older tap counts as one person per day, device and source. Website orders leave out
+the owner's own (their account or their phone): the first L.A. Cholent order was the owner's phone.
 """
 from __future__ import annotations
 
@@ -63,6 +67,35 @@ def pool_tests(tests: list[dict]) -> list[dict]:
             for t, d in pooled.items() if len(d["sites"]) > 1]
 
 
+# who tapped: the browser id, or for a tap from before 7 Dec 2026 (no id) its day, device and source
+PERSON = {"$ifNull": ["$visitor", {"$concat": [{"$ifNull": ["$day", ""]}, "|", {"$ifNull": ["$device", ""]}, "|",
+                                               {"$ifNull": ["$source", ""]}]}]}
+
+
+async def _people(match: dict, by: str | None = None) -> dict:
+    """Distinct people with a tap matching `match`, per value of the field `by` (one total under None without it)."""
+    return {r["_id"]: r["n"] async for r in db.site_taps.aggregate([
+        {"$match": match}, {"$group": {"_id": {"b": f"${by}" if by else None, "p": PERSON}}},
+        {"$group": {"_id": "$_id.b", "n": {"$sum": 1}}}])}
+
+
+def _digits(v: Any) -> str:
+    return "".join(c for c in str(v or "") if c.isdigit())[-9:]
+
+
+async def _orders(biz: dict, since: datetime) -> int:
+    """Website orders, less the owner's own: a test from their account or their phone is not a customer."""
+    oid = biz.get("owner_user_id")
+    owner = await db.users.find_one({"id": oid}, {"phone": 1}) if oid else None
+    own = _digits((owner or {}).get("phone"))
+    n = 0
+    async for o in db.store_orders.find({"business_id": biz["_id"], "source": "website", "created_at": {"$gte": since.isoformat()}},
+                                        {"customer_phone": 1, "customer_phone_e164": 1, "customer_user_id": 1}):
+        phone = _digits(o.get("customer_phone_e164") or o.get("customer_phone"))
+        n += not ((oid and o.get("customer_user_id") == oid) or (own and phone == own))
+    return n
+
+
 def _per100(n: int, of: int) -> float | None:
     return round(100 * n / of, 1) if of else None
 
@@ -78,7 +111,7 @@ async def _acts(bid: str, since: datetime, until: datetime | None = None) -> int
     at: dict[str, Any] = {"$gte": since}
     if until:
         at["$lt"] = until
-    return await db.site_taps.count_documents({"business_id": bid, "kind": {"$in": ACTS}, "at": at})
+    return (await _people({"business_id": bid, "kind": {"$in": ACTS}, "at": at})).get(None, 0)
 
 
 async def _before_after(bid: str, published: list[str], now: datetime) -> dict | None:
@@ -112,17 +145,18 @@ async def site_results(days: int = Query(30, ge=7, le=365), payload: dict = Depe
 
     sites, by_source, by_device, tests = [], {}, {}, []
     for slug, meta in info.get("sites", {}).items():
-        biz = await db.businesses.find_one({"$or": [{"slug": slug}, {"_id": slug}, {"old_slugs": slug}]}, {"_id": 1, "name": 1})
+        biz = await db.businesses.find_one({"$or": [{"slug": slug}, {"_id": slug}, {"old_slugs": slug}]}, {"_id": 1, "name": 1, "owner_user_id": 1})
         if not biz:
             continue
         bid = biz["_id"]
         visitors = await _visitors(bid, since)
-        taps = {r["_id"]: r["n"] async for r in db.site_taps.aggregate([
-            {"$match": {"business_id": bid, "at": {"$gte": since}}}, {"$group": {"_id": "$kind", "n": {"$sum": 1}}}])}
+        in_window = {"business_id": bid, "at": {"$gte": since}}
         pages = {r["_id"]: r["n"] async for r in db.page_view_counts.aggregate([
             {"$match": {"entity_id": bid, "day": {"$gte": start_day}}}, {"$group": {"_id": "$page", "n": {"$sum": "$n"}}}])}
-        orders = await db.store_orders.count_documents({"business_id": bid, "source": "website", "created_at": {"$gte": since.isoformat()}})
-        contact, order_taps = sum(taps.get(k, 0) for k in CONTACT), taps.get("order", 0)
+        orders = await _orders(biz, since)
+        contact = (await _people({**in_window, "kind": {"$in": CONTACT}})).get(None, 0)
+        order_taps = (await _people({**in_window, "kind": "order"})).get(None, 0)
+        acts = (await _people({**in_window, "kind": {"$in": ACTS}})).get(None, 0)   # contacted or ordered, once each
         # taps by part: the section each tap came from, through the site's own section -> part map
         part_taps: dict[str, int] = {}
         async for r in db.site_taps.aggregate([
@@ -137,19 +171,17 @@ async def site_results(days: int = Query(30, ge=7, le=365), payload: dict = Depe
             async for r in db.marketplace_view_events.aggregate([
                 {"$match": {"entity_id": bid, "at": {"$gte": since}}}, {"$group": {"_id": f"${field}", "v": {"$addToSet": "$visitor"}}}]):
                 into.setdefault(r["_id"] or "unknown", [0, 0])[0] += len(r["v"])   # distinct visitors, like the totals
-            async for r in db.site_taps.aggregate([
-                {"$match": {"business_id": bid, "at": {"$gte": since}, "kind": {"$in": ACTS}}}, {"$group": {"_id": f"${field}", "n": {"$sum": 1}}}]):
-                into.setdefault(r["_id"] or "unknown", [0, 0])[1] += r["n"]
+            for k, n in (await _people({**in_window, "kind": {"$in": ACTS}}, by=field)).items():
+                into.setdefault(k or "unknown", [0, 0])[1] += n
         # site tests: each version's visitors (server.js tags the visit) and acts (mir-taps tags the tap)
         ab: dict[str, dict[str, list[int]]] = {}
         async for r in db.marketplace_view_events.aggregate([
                 {"$match": {"entity_id": bid, "at": {"$gte": since}, "ab": {"$type": "string"}}}, {"$group": {"_id": "$ab", "v": {"$addToSet": "$visitor"}}}]):
             t, side = r["_id"].rsplit(":", 1)
             ab.setdefault(t, {"a": [0, 0], "b": [0, 0]})[side][0] = len(r["v"])
-        async for r in db.site_taps.aggregate([
-                {"$match": {"business_id": bid, "at": {"$gte": since}, "kind": {"$in": ACTS}, "ab": {"$type": "string"}}}, {"$group": {"_id": "$ab", "n": {"$sum": 1}}}]):
-            t, side = r["_id"].rsplit(":", 1)
-            ab.setdefault(t, {"a": [0, 0], "b": [0, 0]})[side][1] = r["n"]
+        for k, n in (await _people({**in_window, "kind": {"$in": ACTS}, "ab": {"$type": "string"}}, by="ab")).items():
+            t, side = k.rsplit(":", 1)
+            ab.setdefault(t, {"a": [0, 0], "b": [0, 0]})[side][1] = n
         for t, d in ab.items():
             tests.append({"slug": slug, "name": biz.get("name") or slug, "test": t, "verdict": ab_verdict(tuple(d["a"]), tuple(d["b"])),
                           **{k: {"visitors": v, "acts": n, "per100": _per100(n, v)} for k, (v, n) in d.items()}})
@@ -168,7 +200,7 @@ async def site_results(days: int = Query(30, ge=7, le=365), payload: dict = Depe
             "slug": slug, "name": biz.get("name") or slug, "parts": meta.get("parts", []), "rating": meta.get("rating"),
             "visitors": visitors, "contact": contact, "order_taps": order_taps, "orders": orders,
             "shop_views": sum(n for p, n in pages.items() if p and p.startswith(SHOP_PAGES)),
-            "contact_per100": _per100(contact, visitors), "acts_per100": _per100(contact + order_taps, visitors),
+            "contact_per100": _per100(contact, visitors), "acts": acts, "acts_per100": _per100(acts, visitors),
             "orders_per100": _per100(orders, visitors), "few": visitors < FEW, "part_taps": part_taps,
             "reach_views": views, "part_seen": part_seen,
             "section_reach": sorted(([k, _per100(n, views)] for k, n in section_seen.items()), key=lambda x: -x[1]),
@@ -179,12 +211,12 @@ async def site_results(days: int = Query(30, ge=7, le=365), payload: dict = Depe
 
     # what helps: each part, over the sites that use it, against all sites together
     all_v = sum(s["visitors"] for s in sites)
-    all_a = sum(s["contact"] + s["order_taps"] for s in sites)
+    all_a = sum(s["acts"] for s in sites)
     all_o = sum(s["orders"] for s in sites)
     parts = []
     for pid in sorted({p for s in sites for p in s["parts"]}):
         on = [s for s in sites if pid in s["parts"]]
-        v, a, o = sum(s["visitors"] for s in on), sum(s["contact"] + s["order_taps"] for s in on), sum(s["orders"] for s in on)
+        v, a, o = sum(s["visitors"] for s in on), sum(s["acts"] for s in on), sum(s["orders"] for s in on)
         parts.append({"part": pid, "name": info.get("names", {}).get(pid, pid), "sites": len(on), "visitors": v,
                       "acts_per100": _per100(a, v), "orders_per100": _per100(o, v),
                       "taps_in_it": sum(s["part_taps"].get(pid, 0) for s in on), "few": v < FEW,
