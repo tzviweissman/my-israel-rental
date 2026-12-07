@@ -95,7 +95,7 @@ export default function SiteResultsTab({ token }) {
     const up = a != null && b != null && a > b;
     return (
       <span title={t('admin.siteResults.changeTip', '{{days}} days before and after {{date}}', { days: c.days, date: c.changed })}>
-        {c.changed}: {fmt(b)} {toward} <b style={{ color: up ? '#1F8A50' : 'var(--ink)' }}>{fmt(a)}</b>
+        {c.changed}: {fmt(b)} {toward} <b style={{ color: up ? 'var(--success)' : 'var(--ink)' }}>{fmt(a)}</b>
       </span>
     );
   };
@@ -156,7 +156,7 @@ export default function SiteResultsTab({ token }) {
             t('admin.siteResults.tapsPer100', 'Taps per 100 visitors'), t('admin.siteResults.ordersPer100', 'Orders per 100 visitors'), t('admin.siteResults.tapsIn', 'Taps in it')]}
           rows={d.parts.map((p) => [
             <span>{p.name}{p.few && <Few t={t} />}</span>, p.sites, p.visitors,
-            <b style={{ color: avg != null && p.acts_per100 > avg ? '#1F8A50' : 'var(--ink)' }}>{fmt(p.acts_per100)}</b>,
+            <b style={{ color: avg != null && p.acts_per100 > avg ? 'var(--success)' : 'var(--ink)' }}>{fmt(p.acts_per100)}</b>,
             fmt(p.orders_per100), p.taps_in_it || '-'])}
         />
       </Card>
@@ -168,7 +168,7 @@ export default function SiteResultsTab({ token }) {
             head={[t('admin.siteResults.site', 'Site'), t('admin.siteResults.result', 'Result'), 'A', 'B']}
             rows={d.tests.map((x) => [
               <span>{x.name}<span className="block text-xs" style={{ color: 'var(--brand-muted)' }}>{t('admin.siteResults.test', 'Test')}: {x.test}</span></span>,
-              <b style={{ color: x.verdict === 'a' || x.verdict === 'b' ? '#1F8A50' : 'var(--ink)' }}>
+              <b style={{ color: x.verdict === 'a' || x.verdict === 'b' ? 'var(--success)' : 'var(--ink)' }}>
                 {t(`admin.siteResults.verdict_${x.verdict}`, { early: 'Too early', tie: 'No clear winner', a: 'A wins', b: 'B wins' }[x.verdict])}
               </b>,
               ...['a', 'b'].map((k) => <span key={k}><b>{fmt(x[k].per100)}</b> · {x[k].visitors}</span>)])}
