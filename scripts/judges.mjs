@@ -66,6 +66,9 @@ Judge size and scale only from the full-size screens (one picture per screen, at
 never from a contact sheet, where every screen is shrunk and everything reads as too small.
 The pictures are stills taken after each screen has finished arriving; a still cannot show motion, so judge motion
 from the contact sheet of the recorded preview and the motion notes you are given, never from a still alone.
+When you score a reference site itself (to add it to docs/inspo/top-sites.md), score it from its watch-site.mjs
+opening and scroll sheets: an effect that only shows while moving counts in every area it lifts, and a still caught
+between two effects is never read as an empty page.
 When you are given burst sheets (preview-burst-*.jpg: six frames of one moment, a fraction of a second apart, in
 reading order), compare their frames to see what moves and how; motion that shows there counts.
 The scale is set by pictures, not words: the anchor-*.jpg files are sites already scored, each named with its score

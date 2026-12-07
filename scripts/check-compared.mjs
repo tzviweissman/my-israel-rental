@@ -14,7 +14,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
-import { newerRules } from './rule-dates.mjs';
+import { newerRules, siteMade } from './rule-dates.mjs';
 
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 
@@ -36,6 +36,18 @@ const fl = five === undefined ? [] : five.split(/\r?\n/).filter((l) => /^- /.tes
 if (five === undefined) why.push('NOFIVE: REFERENCES.md has no "## Why they are a 5" part (rules 3ah.7): what the two best sites of the category do, and how this one does it');
 else if (fl.length < 5) why.push(`NOFIVE: "## Why they are a 5" has ${fl.length} line(s); name at least five (3ah.7)`);
 else if (fl.some((l) => !/->|→/.test(l))) why.push('NOFIVE: each "## Why they are a 5" line says how this site does it ("... -> ...")');
+// the two best sites come from docs/inspo/top-sites.md: scored 4 or more from their moving sheets, or called special by
+// Tzvi (7 Dec 2026: "We shouldn't use any site under a 4 as inspo"); a site already published is spared
+if (five !== undefined) {
+  let made = null;
+  try { made = siteMade(ROOT, dir); } catch { /* no git: hold the build to it */ }
+  const tops = existsSync(join(ROOT, 'docs/inspo/top-sites.md')) ? readFileSync(join(ROOT, 'docs/inspo/top-sites.md'), 'utf8') : '';
+  const host = (u) => u.replace(/^https?:\/\/(www\.)?/i, '').split(/[/?#]/)[0].toLowerCase();
+  const ok = new Set((tops.match(/https?:\/\/[^\s)|]+/g) || []).map(host));
+  const named = (five.match(/https?:\/\/[^\s)|]+/g) || []).map(host);
+  if (!made && named.filter((h) => ok.has(h)).length < 2)
+    why.push(`TOPSITE: "## Why they are a 5" names ${named.filter((h) => ok.has(h)).length} site(s) from docs/inspo/top-sites.md; name two (sites scored 4+ from their moving sheets, any field)`);
+}
 const concept = existsSync(join(dir, 'CONCEPT.md')) ? readFileSync(join(dir, 'CONCEPT.md'), 'utf8') : '';
 const sp = /^- showpiece:\s*(.+)$/m.exec(concept);
 if (!sp) why.push('SHOWPIECE: CONCEPT.md has no "- showpiece: <what the visitor does> (from: <reference>)" line (3ah.5)');
