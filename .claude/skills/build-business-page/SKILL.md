@@ -359,7 +359,10 @@ Prices are read with `get_cost` at the time, never from memory.
    feedback check, so none of them is run by hand.
 10. **Tzvi sees the site (Tzvi).** Send the link to the local preview and the video already made in phase 9, at
     1.5x with an HTML link (§3c.11). New words from
-    him go into FEEDBACK.md first, then the work goes back to the phase they belong to. Each time he gives a
+    him go into FEEDBACK.md first, then the work goes back to the phase they belong to. A change to the home page's
+    look (section grounds, heading weight, joins, a signature piece such as a word made of the product) reaches every
+    other page in the same round, in the site's shared CSS and script, never a later one (Boxed Israel, 7 Dec 2026:
+    Boxes and Delivery still had the old look a round after the home page changed). Each time he gives a
     verdict on a judged site, add it to `docs/judge-calibration.json`. When the judging is done, `node
     scripts/judge-lessons.mjs --add <build>` logs it and rewrites the playbook; file any "Not yet a theme" note (§3aj.32).
     Every section all judges scored 4 or more goes into the library: `node scripts/section-library.mjs --add <build>

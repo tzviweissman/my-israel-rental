@@ -182,6 +182,8 @@ The kit also has a WhatsApp phone (26 Nov 2026): the order as it will arrive, ea
 
 `glide.js` (2 Dec 2026, from the Helio & Co and Melli prompts, docs/inspo/prompts): two options, off until asked for. `<body data-glide>` makes the page itself ease under a mouse wheel on a laptop (phones keep their own scrolling), and a `travel.js` object then follows the page exactly. `data-drift="1.5" data-spin` on a real cut-out placed in the page makes it pass 1.5 times as fast as the page, turning a little. Load it before `travel.js`. `travel.js` also takes `swell: .12` (up to 12% bigger mid-move) and `idle: true` (it hovers and leans to the pointer at rest). Its frames are held decoded (`Travel.bitmap`), which is what made it smooth on a phone (1 Dec 2026).
 
+`treatword.js` (7 Dec 2026, from Boxed Israel): an option for a product that comes in small pieces (treats, beads, flowers). `treatWord(host, word, full)` spells a word in the owner's own cut-outs, each with a soft shadow, on a canvas in `host`; a new word builds up left to right in about half a second. Set `window.TREATWORD_SRC` (4 to 8 cut-outs) and `window.TREATWORD_FONT` (the heading face, heavy) before loading it. Copy it into the site's `assets/` at the start, so every page that shows a name (the customer's, the chosen item's) uses the same file.
+
 ## The tweaks panel (rules 3am.3, 25 Nov 2026)
 
 `tweaks.js` is for the design board only, never a published page. Copy it into `gen/board/` and add
