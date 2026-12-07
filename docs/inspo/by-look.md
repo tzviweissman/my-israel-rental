@@ -14,19 +14,19 @@ not here.
 
 | Family | Pictures | What it looks like | Suits most |
 |---|---|---|---|
-| [Warm editorial](#warm-editorial) | 223 | Cream or paper ground, serif or elegant type, magazine layout, photo-led and calm. | place, events, beauty |
+| [Warm editorial](#warm-editorial) | 225 | Cream or paper ground, serif or elegant type, magazine layout, photo-led and calm. | place, events, food-shop |
 | [Dark studio](#dark-studio) | 283 | Black or near-black ground, a lit product or subject, cinematic and premium. | service, events, fashion-shop |
 | [Quiet minimal](#quiet-minimal) | 243 | White or pale ground, lots of empty space, small calm type, few colours. | fashion-shop, service, beauty |
-| [Bold colour](#bold-colour) | 230 | Whole screens of saturated flat colour, loud and poster-like, colour per product or section. | events, food-shop, service |
-| [Playful hand-drawn](#playful-hand-drawn) | 86 | Illustration, doodles, stickers, hand lettering, paper-cut; friendly and fun. | events, food-shop, place |
+| [Bold colour](#bold-colour) | 233 | Whole screens of saturated flat colour, loud and poster-like, colour per product or section. | events, food-shop, service |
+| [Playful hand-drawn](#playful-hand-drawn) | 88 | Illustration, doodles, stickers, hand lettering, paper-cut; friendly and fun. | events, food-shop, place |
 | [Giant type](#giant-type) | 95 | The type is the picture: huge or cropped wordmarks, letters filling the screen, raw type-first grids. | events, service, fashion-shop |
-| [Full-bleed film](#full-bleed-film) | 203 | A full-screen photo, video or 3D scene carries the page, type on top; immersive. | place, rental, events |
+| [Full-bleed film](#full-bleed-film) | 204 | A full-screen photo, video or 3D scene carries the page, type on top; immersive. | place, rental, events |
 | [Tech and data](#tech-data) | 56 | Readouts, wireframes, number grids, tiny mono labels, maps; engineering or futuristic. | service, events, rental |
 | [Soft gradient](#soft-gradient) | 116 | Pastel or glowing gradients, frosted glass, soft 3D shapes; the modern AI or SaaS look. | service, beauty, events |
 | [App interface](#app-interface) | 88 | Product screens, card grids, directories, forms and dashboards from software. | service, trainer, rental |
 
 <a id="warm-editorial"></a>
-## Warm editorial (223)
+## Warm editorial (225)
 
 Cream or paper ground, serif or elegant type, magazine layout, photo-led and calm.
 
@@ -240,6 +240,8 @@ Cream or paper ground, serif or elegant type, magazine layout, photo-led and cal
 | [videos-2026-11-25/DByAR5Su1Yw-qr-send-order-to-phone.png](videos-2026-11-25/DByAR5Su1Yw-qr-send-order-to-phone.png) | Bean There coffee | dark coffee brown overlay, receipt card, qr code panel, serif headings | food-shop, place |
 | [videos-2026-11-25/DByAR5Su1Yw-reviews-with-their-order.png](videos-2026-11-25/DByAR5Su1Yw-reviews-with-their-order.png) | Bean There coffee | cream paper ground, serif headline, review cards with order shown, big rating card | food-shop, place |
 | [videos-2026-11-25/DByAR5Su1Yw-swipe-the-menu.png](videos-2026-11-25/DByAR5Su1Yw-swipe-the-menu.png) | Bean There coffee | dark brown section, italic serif accent, swipe card menu, warm photo card | food-shop, place |
+| [videos-2026-12-07-watch-later/campione-mosaic-tile-photo-row-WC9Y-0324.jpg](videos-2026-12-07-watch-later/campione-mosaic-tile-photo-row-WC9Y-0324.jpg) | Campione | cream ground, small caps heading, row of tall photos: mosaic tile sign, shopfront, laughing guest | food-shop, place |
+| [videos-2026-12-07-watch-later/discover-wild-food-hero-0XTd-0040.jpg](videos-2026-12-07-watch-later/discover-wild-food-hero-0XTd-0040.jpg) | Discovered Wild Foods | pale stone ground, three huge dark green serif words, round badge, photo strip under | food-shop |
 | [videos-ruben-stom-2026-11-22/-dkB7O48-xA-hero-start-brown-panel-video-right.png](videos-ruben-stom-2026-11-22/-dkB7O48-xA-hero-start-brown-panel-video-right.png) | Kate Monroe | taupe brown side panel, spaced caps wordmark, serif quote, tall photo on right | service, place, fashion-shop |
 | [videos-ruben-stom-2026-11-22/-dkB7O48-xA-loader-blank-with-brown-wordmark.png](videos-ruben-stom-2026-11-22/-dkB7O48-xA-loader-blank-with-brown-wordmark.png) | Kate Monroe | warm grey blank ground, spaced brown caps wordmark, nothing else | service, place, beauty |
 | [videos-ruben-stom-2026-11-22/-dkB7O48-xA-video-grows-left-over-panel-wordmark-centres.png](videos-ruben-stom-2026-11-22/-dkB7O48-xA-video-grows-left-over-panel-wordmark-centres.png) | Kate Monroe | photo sliding over brown panel, white spaced wordmark over picture, calm interior photo | service, place, rental |
@@ -799,7 +801,7 @@ White or pale ground, lots of empty space, small calm type, few colours.
 | [videos-ruben-stom-2026-11-22/vQm2DcpFjaM-linden-line-drawing-start-frame.png](videos-ruben-stom-2026-11-22/vQm2DcpFjaM-linden-line-drawing-start-frame.png) | Linden | black and white line drawing of villa on white, mountains, calm | rental, place |
 
 <a id="bold-colour"></a>
-## Bold colour (230)
+## Bold colour (233)
 
 Whole screens of saturated flat colour, loud and poster-like, colour per product or section.
 
@@ -1035,9 +1037,12 @@ Whole screens of saturated flat colour, loud and poster-like, colour per product
 | [product-pages-2026-10-20/jacket-1-colour-chip-recolours-whole-page.webp](product-pages-2026-10-20/jacket-1-colour-chip-recolours-whole-page.webp) | Jacket Masters | full orange gradient ground, product cut-out, struck old price, size chips | fashion-shop |
 | [videos-2026-11-08/bramble-chain.jpg](videos-2026-11-08/bramble-chain.jpg) | Bramble | deep purple ground, lime green accent, falling fruit scroll, italic serif accent word, cream product section | food-shop, place |
 | [videos-2026-11-08/bramble-top-ours-bottom.jpg](videos-2026-11-08/bramble-top-ours-bottom.jpg) | Bramble | deep purple ground, lime green accent, fruit cut-out hero, italic serif accent word | food-shop, place |
+| [videos-2026-12-07-watch-later/delassus-paper-grapes-product-page-0XTd-0408.jpg](videos-2026-12-07-watch-later/delassus-paper-grapes-product-page-0XTd-0408.jpg) | Delassus Group | solid pink panels, folded-paper bunch of grapes as the product, small text column | food-shop |
+| [videos-2026-12-07-watch-later/delassus-paper-tomatoes-hero-0XTd-0231.jpg](videos-2026-12-07-watch-later/delassus-paper-tomatoes-hero-0XTd-0231.jpg) | Delassus Group | solid red ground, folded-paper tomatoes around a giant white headline, product tabs under | food-shop |
+| [videos-2026-12-07-watch-later/peer-bosmunt-flat-paper-drinks-0XTd-0812.jpg](videos-2026-12-07-watch-later/peer-bosmunt-flat-paper-drinks-0XTd-0812.jpg) | Peer Bosmunt | lime ground, bottle and glass on printed paper cubes, grid floor, side MENU strip | food-shop |
 
 <a id="playful-hand-drawn"></a>
-## Playful hand-drawn (86)
+## Playful hand-drawn (88)
 
 Illustration, doodles, stickers, hand lettering, paper-cut; friendly and fun.
 
@@ -1127,6 +1132,8 @@ Illustration, doodles, stickers, hand lettering, paper-cut; friendly and fun.
 | [motionsites-2026-11-29/travel-hotels/where-willarea.webp](motionsites-2026-11-29/travel-hotels/where-willarea.webp) | motionsites AI Trip Planner | cream paper ground, black grotesk headline, rounded prompt box, hand-drawn landmark illustration strip | place, rental, service |
 | [product-pages-2026-10-20/storehouse-1-colour-blob-morphs-per-product.webp](product-pages-2026-10-20/storehouse-1-colour-blob-morphs-per-product.webp) | My storehouse | mint blob shape, floating 3D objects, product list rows, light white card | fashion-shop, events |
 | [product-pages-2026-10-20/storehouse-2-list-beside-hero-product.webp](product-pages-2026-10-20/storehouse-2-list-beside-hero-product.webp) | My storehouse | blue blob shape, floating 3D objects, product list rows, light white card | fashion-shop, events |
+| [videos-2026-12-07-watch-later/chickpea-illustrated-pattern-hero-WC9Y-0646.jpg](videos-2026-12-07-watch-later/chickpea-illustrated-pattern-hero-WC9Y-0646.jpg) | Chickpea | black ink vegetable doodles over white, hand-lettered round logo, one blue Order now pill | food-shop |
+| [videos-2026-12-07-watch-later/neptunes-tap-house-illustrated-hero-WC9Y-0529.jpg](videos-2026-12-07-watch-later/neptunes-tap-house-illustrated-hero-WC9Y-0529.jpg) | Neptunes Taphouse | painted yellow logo splash, torn-edge food photo, fixed side tab ORDER NOW | food-shop |
 | [videos-ruben-stom-2026-11-22/wbVWftxYNzY-hero-doodles-blue-pen-underline.png](videos-ruben-stom-2026-11-22/wbVWftxYNzY-hero-doodles-blue-pen-underline.png) | Journey site | cream ground, scattered line doodles, big sans headline, blue pen underline | service, events, trainer |
 | [videos-ruben-stom-2026-11-22/wbVWftxYNzY-scroll-line-starts-drawing.png](videos-ruben-stom-2026-11-22/wbVWftxYNzY-scroll-line-starts-drawing.png) | Journey site | cream ground, doodles, headline scrolling away, pinned card and drawn line | service, events, trainer |
 
@@ -1234,7 +1241,7 @@ The type is the picture: huge or cropped wordmarks, letters filling the screen, 
 | [videos-2026-11-30/kalkbrenner-pixel-dissolve-scroll.jpg](videos-2026-11-30/kalkbrenner-pixel-dissolve-scroll.jpg) | Paul Kalkbrenner | full-bleed photos breaking into square pixel blocks, grey and acid-green and orange grounds, giant 2026 numbers | events, service |
 
 <a id="full-bleed-film"></a>
-## Full-bleed film (203)
+## Full-bleed film (204)
 
 A full-screen photo, video or 3D scene carries the page, type on top; immersive.
 
@@ -1428,6 +1435,7 @@ A full-screen photo, video or 3D scene carries the page, type on top; immersive.
 | [videos-2026-11-25/mvfo3pUiCCA-character-film-hero.png](videos-2026-11-25/mvfo3pUiCCA-character-film-hero.png) | Bloodmoon game site | pale misty ground, cut-out character, blurred icy backdrop, tiny nav | events |
 | [videos-2026-11-25/mvfo3pUiCCA-window-flythrough-oregon-hero.png](videos-2026-11-25/mvfo3pUiCCA-window-flythrough-oregon-hero.png) | Experience Oregon | full-bleed aerial dusk photo, airplane wing, centred headline, blue button, rounded frame | rental, place |
 | [videos-2026-11-30/aldworth-plan-to-real.webp](videos-2026-11-30/aldworth-plan-to-real.webp) | Aldworth & Partners (Nate Herk) | pencil blueprint on a desk, a steel frame rising from the paper, the finished glass tower | service, events, food-shop, place |
+| [videos-2026-12-07-watch-later/luciano-ice-cream-factory-film-opening-0XTd-0556.jpg](videos-2026-12-07-watch-later/luciano-ice-cream-factory-film-opening-0XTd-0556.jpg) | Lucianos | rough factory footage full screen, gloved hand at work, white script logo laid over it | food-shop |
 | [videos-ruben-stom-2026-11-22/aBdxnhKegRU-kendall-split-opening-wordmark-on-seam.png](videos-ruben-stom-2026-11-22/aBdxnhKegRU-kendall-split-opening-wordmark-on-seam.png) | Kendall | two full-height photos, spaced serif wordmark, wordmark on seam | fashion-shop, events, beauty |
 | [videos-ruben-stom-2026-11-22/doO2ANZL0J8-head-over-orbit-motion-blur.png](videos-ruben-stom-2026-11-22/doO2ANZL0J8-head-over-orbit-motion-blur.png) | Pollen | full-screen photo with heavy vertical motion blur, small caps nav, centred wordmark | fashion-shop |
 | [videos-ruben-stom-2026-11-22/doO2ANZL0J8-pollen-hero-resting-eye-contact.png](videos-ruben-stom-2026-11-22/doO2ANZL0J8-pollen-hero-resting-eye-contact.png) | Pollen | full-screen white stair hall photo, model looking at lens, tiny caps nav, centred wordmark | fashion-shop |
