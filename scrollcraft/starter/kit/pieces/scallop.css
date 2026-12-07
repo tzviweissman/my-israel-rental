@@ -1,0 +1,13 @@
+/* kit piece: scallop (Bawk Bawk). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* ── Scalloped edge (Bawk Bawk, 3 Dec 2026; README "Scalloped edge"): where a coloured band meets a cream one, its top
+   (.scallop-t) or foot (.scallop-b) is cut like a paper tray liner. The band overlaps its neighbour by --s, so the
+   neighbour's colour shows in the bites. Works on any background, photo or video, as a mask. */
+.scallop-t, .scallop-b { --s: 13px; position: relative; z-index: 1; }
+.scallop-t { margin-top: calc(-1 * var(--s)); }
+.scallop-b { margin-bottom: calc(-1 * var(--s)); }
+.scallop-t:not(.scallop-b) { -webkit-mask: radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 0 / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x, linear-gradient(#000 0 0) 0 var(--s) / 100% 100% no-repeat;
+  mask: radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 0 / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x, linear-gradient(#000 0 0) 0 var(--s) / 100% 100% no-repeat; }
+.scallop-b:not(.scallop-t) { -webkit-mask: radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 100% / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--s)) no-repeat;
+  mask: radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 100% / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--s)) no-repeat; }
+.scallop-t.scallop-b { -webkit-mask: radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 0 / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x, linear-gradient(#000 0 0) 0 var(--s) / 100% calc(100% - 2 * var(--s)) no-repeat, radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 100% / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x;
+  mask: radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 0 / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x, linear-gradient(#000 0 0) 0 var(--s) / 100% calc(100% - 2 * var(--s)) no-repeat, radial-gradient(var(--s) at 50% var(--s), #000 97%, #0000 100%) 50% 100% / calc(2 * var(--s)) calc(2 * var(--s)) repeat-x; }

@@ -1,0 +1,32 @@
+/* kit piece: tabs-numbers (3v.17). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3v.17 Tabs that change one panel's figures in place (sizes, packages, plans): price, hours, what's included roll to the
+   new value and the glow under the product changes colour. Same on laptop and phone.
+   <div class="tabs-numbers"> <div class="tn-tabs" role="tablist" aria-label="Plan">
+     <button role="tab" data-tn='{"price":"₪325","hours":"4"}' data-glow="#7fc4ec">Weekly, 4 hours</button>…</div>
+   <div class="tn-panel" role="tabpanel"> <div class="tn-stage"><span class="tn-glow"></span><img …></div>
+     <dl class="tn-figs"><div><dt>Hours</dt><dd data-tn-field="hours"></dd></div>…</dl> </div> </div>
+   Digits count up to the new number; words fade in. Fields start filled from the first tab. */
+@property --tn-c { syntax: '<color>'; inherits: false; initial-value: transparent; }
+.tabs-numbers { background: var(--card, #fff); color: var(--ink, #111); border-radius: 20px; padding: clamp(14px, 3vw, 28px); max-width: 100%; box-sizing: border-box; }
+.tn-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px; margin: -2px; }
+.tn-tabs::-webkit-scrollbar { display: none; }
+.tn-tabs [role="tab"] { flex: 0 0 auto; font: inherit; font-weight: 600; min-height: 44px; padding: .45rem 1.1rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; touch-action: manipulation; transition: background 250ms, color 250ms; }
+.tn-tabs [role="tab"][aria-selected="true"] { background: var(--ink, #111); border-color: var(--ink, #111); color: var(--ground, #fff); }
+.tn-tabs [role="tab"]:focus-visible { outline: 2px solid var(--accent, #167AB8); outline-offset: 2px; }
+.tn-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 4vw, 40px); align-items: center; margin-top: 20px; }
+.tn-stage { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; display: grid; place-items: center; }
+.tn-glow { position: absolute; inset: 0; --tn-c: var(--tn-glow, var(--accent, #167AB8)); background: radial-gradient(60% 60% at 50% 55%, var(--tn-c), transparent 72%); opacity: .7; transition: --tn-c 600ms ease; }
+.tn-stage img { position: relative; width: 78%; height: 78%; object-fit: cover; border-radius: 14px; }
+.tn-figs { margin: 0; display: grid; gap: 14px; }
+.tn-figs > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding-bottom: 10px; }
+.tn-figs dt { font-size: .95rem; opacity: .7; }
+.tn-figs dd { margin: 0; font-weight: 700; font-size: 1.35rem; text-align: right; font-variant-numeric: tabular-nums; }
+.tn-figs dd.tn-big { font-size: clamp(2rem, 6vw, 3rem); }
+/* a figure given in words ("Sent on WhatsApp") is not shouted like a number */
+.tn-figs dd.tn-big.tn-word { font-size: 1.05rem; }
+@media (max-width: 640px) {
+  .tn-panel { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+  .tn-stage { aspect-ratio: auto; padding: 22px 0; }
+  .tn-stage img { width: min(64%, 240px); height: auto; aspect-ratio: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .tn-glow, .tn-tabs [role="tab"] { transition: none; } }

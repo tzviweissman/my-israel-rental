@@ -1,0 +1,32 @@
+/* kit piece: stack-cards. Swap the colour tokens (--accent, --card, --ink) for the site's own. How it works: kit/README.md. */
+/* Cards pile up as you scroll: each .sc-card sticks a little lower than the one before and is turned a little, so it lands on it.
+   Pure CSS (no script). Use 3 or 4 cards (a longer stack is a long hold on a phone); nothing is hidden on a phone.
+   Each card: .sc-card > .sc-pic (img, beside the words, never under them) + .sc-body (.sc-num, h3, p). Reduced motion: plain stacked cards. */
+.stack-cards { --sc-top: 84px; --sc-step: 84px; overflow-x: clip; padding: 3rem 1.25rem 4rem; }
+.stack-cards > h2 { max-width: 960px; margin: 0 auto 1.5rem; }
+.sc-list { list-style: none; margin: 0 auto; padding: 0 0 12vh; max-width: 960px; display: grid; gap: 38vh; }
+.sc-card { position: sticky; top: calc(var(--sc-top) + var(--sc-i, 0) * var(--sc-step)); transform: rotate(var(--sc-turn, 0deg));
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 0; min-height: 280px; overflow: hidden; border-radius: 22px;
+  background: var(--card, #fff); color: var(--ink, #111827); box-shadow: 0 -10px 30px rgba(0,0,0,.10), 0 2px 0 var(--accent, #167AB8) inset; }
+.sc-card:nth-child(1) { --sc-i: 0; --sc-turn: -1.4deg; }
+.sc-card:nth-child(2) { --sc-i: 1; --sc-turn: 1.2deg; }
+.sc-card:nth-child(3) { --sc-i: 2; --sc-turn: -.8deg; }
+.sc-card:nth-child(4) { --sc-i: 3; --sc-turn: 1deg; }
+.sc-card:nth-child(5) { --sc-i: 4; --sc-turn: -1deg; }
+.sc-body { padding: 1.1rem 2rem 2rem 2.25rem; align-self: start; display: grid; grid-template-columns: 44px 1fr; column-gap: .9rem; align-items: center; }  /* number beside the title, so the title still shows when the next card lands */
+.sc-num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent, #167AB8); color: #fff; font-weight: 700; }
+.sc-body h3 { margin: 0; font-size: clamp(1.3rem, 1rem + 1vw, 1.6rem); line-height: 1.15; }
+.sc-body p { grid-column: 2; margin: .5rem 0 0; font-size: 1.05rem; opacity: .85; }
+.sc-pic { position: relative; min-height: 100%; }
+.sc-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 760px) {
+  .stack-cards { --sc-top: 72px; --sc-step: 66px; padding: 2rem 1rem 3rem; }
+  .sc-list { gap: 24vh; }
+  .sc-card { grid-template-columns: 1fr; grid-template-rows: auto 120px; min-height: 0; border-radius: 18px; }
+  .sc-body { order: -1; padding: .75rem 1rem 1.1rem; }  /* words first, picture last: the next card lands on words, never a picture over words */
+  .sc-body h3 { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-list { gap: 1rem; padding-bottom: 0; }
+  .sc-card { position: static; transform: none; }
+}

@@ -1,0 +1,5 @@
+/* kit piece: ground (P3). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* Ground follows the product (P3): sections with data-ground="#hex" (and data-ink) colour the page while they hold the
+   middle of the screen. Same on a phone. The colour change is not motion, so reduced motion keeps it, without the fade. */
+body.ground-on { transition: background-color .6s, color .6s; }   /* kit.js sets the colours inline; outside the sections the site's own stay */
+@media (prefers-reduced-motion: reduce) { body.ground-on { transition: none; } }

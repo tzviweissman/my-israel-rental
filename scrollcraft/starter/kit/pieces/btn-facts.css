@@ -1,0 +1,6 @@
+/* kit piece: btn-facts (3v.14). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3v.14 Three true facts right under the main button, small and plain. Every site. */
+.btn-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: .9rem 0 0; padding: 0; list-style: none; font-size: .88rem; }
+.btn-facts li { display: inline-block; }
+.btn-facts li::before { content: ''; width: .42em; height: .42em; border-radius: 50%; background: var(--accent, currentColor); }
+.btn-facts li::before { display: inline-block; vertical-align: middle; margin-inline-end: .45em; margin-bottom: .15em; }

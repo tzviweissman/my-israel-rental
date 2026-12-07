@@ -1,0 +1,11 @@
+/* kit piece: name-behind (O7). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* Name behind the subject (O7): the name, then the cut-out, then the words, in one grid cell. A laptop's mouse shifts the
+   two layers a few pixels; a phone and reduced motion keep them still (3al.7). */
+.name-behind { position: relative; display: grid; place-items: center; overflow: hidden; min-height: min(86svh, 760px); padding: 2rem 1rem; }
+.name-behind { grid-template-rows: 1fr auto; }
+.name-behind > * { grid-area: 1 / 1; }
+.nb-word { margin: 0; align-self: start; padding-top: 6svh; font-size: clamp(4rem, 19vw, 15rem); line-height: .9; font-weight: 800; letter-spacing: -.03em; color: var(--nb-ink, currentColor); white-space: nowrap; user-select: none; }
+.nb-obj { width: min(78vw, 520px); max-height: 64svh; object-fit: contain; align-self: end; position: relative; z-index: 1; }
+.nb-words { grid-area: 2 / 1; z-index: 2; text-align: center; padding-top: 1.2rem; }
+.nb-word, .nb-obj { transition: transform .25s ease-out; will-change: transform; }
+@media (max-width: 760px) { .nb-word { padding-top: 8svh; } .nb-obj { width: 86vw; max-height: 52svh; } }

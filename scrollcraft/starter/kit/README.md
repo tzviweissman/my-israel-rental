@@ -2,8 +2,38 @@
 
 Options moved out of docs/page-generation-rules.md (1 Dec 2026). The rulebook keeps the rule (when it applies, the check, the honesty limit); the description of each piece lives here. Pieces are built once in kit.css and kit.js and tried on test.html before a site copies the part it uses.
 
+**Files (7 Dec 2026).** Each piece is its own pair in `pieces/` (`ground.css` + `ground.js`; some are CSS only),
+and every piece's script needs `base.js` first (it gives `kit.still`, reduced motion asked for; `kit.mouse`, a
+mouse; `kit.seen(els, fn)`, once in view). A site copies `base.js` once and only the pieces it uses; `test.html`
+loads them all, in the order of its list. A new piece is a new pair plus one line in that list, so two chats adding
+pieces no longer edit the same file. Older notes that say "kit.css" or "kit.js" mean the matching file in `pieces/`.
+To try a piece alone before it joins test.html: `node scripts/check-kit.mjs <section id> --page _try-<name>.html`.
+
 Every part, in the kit or not, has its record in `docs/parts/README.md` (sites using it, judge scores, what live
 visitors did), written by `node scripts/parts.mjs`; this file says how each kit piece works.
+
+## Stack cards, tabs with figures, sizes to scale, occasion chooser, fill the tray (7 Dec 2026)
+
+The first batch lifted from the effects guide's "on a site" list (`docs/inspo/effects-desktop-phone.md` S3, M8, P12,
+M5, M4). Two of those labels were wrong (no such code on the named sites), so stack-cards, tabs-numbers and
+build-order are new code; size-scale and occasion come from Blazin' Boards and Cakes by Tova. Shown to Tzvi as the
+artifact "Five more kit effects". Every price stays in the business's own currency.
+
+- **Stack cards** (`section.stack-cards > ol.sc-list > li.sc-card > .sc-pic + .sc-body`, CSS only): each card sticks
+  a little lower and slightly turned, landing on the one before. 3 or 4 cards. Phone: the picture under the words, so
+  the next card lands on words. `--sc-top`, `--sc-step` tune it.
+- **Tabs with figures** (`.tabs-numbers` with `.tn-tabs[role=tablist]`, each tab `data-tn='{"price":"₪325",...}'`
+  and optional `data-glow`, figures in `dd[data-tn-field]`): digits count to the new figure, words fade in, the glow
+  under the picture changes colour. A figure in words is set small. Arrow keys, Home, End.
+- **Sizes to scale** (`section.size-scale[data-currency][data-img]` with `ol.ss-data > li[data-w][data-h][data-price]
+  [data-short]`): one picture drawn at each size's true width, with a 10 cm ruler. Laptop: pinned, the scroll steps
+  the sizes, a list beside it. Phone and reduced motion: size chips with the price.
+- **Occasion chooser** (`section.occasion` with `.oc-tabs` buttons, `.oc-fig` images and `.oc-panels` lists, the Nth
+  of each belonging together): a tap changes the photo, the products with prices and the button. Whole without JS.
+- **Fill the tray** (`section.build-order[data-slots][data-cols]` with `ul.bo-list > li[data-name][data-price]
+  [data-img][data-max]` and `a.bo-go`): + and - fill the tray's slots with cut-out pictures; the total is in the
+  button (spoken politely to screen readers), which stays dimmed until something is picked. Fires a `build-order`
+  event with the items and total. Needs cut-out pictures of each item.
 
 ## Ground colour, name behind, card grows, row pictures (7 Dec 2026)
 
@@ -94,7 +124,7 @@ or certain sizes for phones". Custom sites stay custom; what is already proven i
     all 3", after a customer-video row was planned as a swiping row against 3ab.2). It joins the kit only when
     `node scripts/check-kit.mjs <its section id>` passes (no script error, no sideways scroll, no words under a
     picture, phone taps 44 px and no zoom on tap, check-overlap and check-reviews-open on the test page, and since
-    7 Dec 2026: STUTTER, smooth on a phone slowed 4 times (no more than a quarter of frames over 50 ms, none over
+    7 Dec 2026: JUMP, the page does not scroll itself on load; STUTTER, smooth on a phone slowed 4 times (no more than a quarter of frames over 50 ms, none over
     250 ms); MOTION, nothing moves for a visitor who asked for less motion; PHONE, what the section's
     `data-kit-expect` says the phone and laptop show and hide; IPHONE, no error or sideways scroll in Safari's engine
     on an iPhone 13 size, with a picture) and its pictures from that check, at laptop, phone and iPhone size, have
@@ -103,7 +133,7 @@ or certain sizes for phones". Custom sites stay custom; what is already proven i
 ## 3v layouts (7) and effects (8 to 13, 16)
 
 **Layouts to choose from (7).** Pick by what the business has, never the same layout twice in a row on a
-page. They are in scrollcraft/starter/kit/kit.css, tried on kit/test.html.
+page. They are in scrollcraft/starter/kit/pieces/layouts.css, tried on kit/test.html.
 - **bento**: boxes of mixed sizes with the key one biggest and first. Suits shops, beauty, events.
 - **zigzag steps**: a picture and the words change sides each step, labelled "Step 1". Suits services,
   events, rentals ("how booking works"). It is one of the few places two lanes are right; one left edge
@@ -378,8 +408,8 @@ approved live site without Tzvi's yes.
    the bottom on a laptop, a strip at its top with the close button so it never covers the shop's own buttons. Back,
    Escape and the close button close it, the page keeps its scroll place, and the basket count shows what was added.
    The shop page, opened with `?sheet=1`, drops its menu bar (`#top`), footer and phone bar and its header gap
-   (`html.in-sheet`). Copy the "Order sheet" part of kit.js into the site's site.js (every page: the opener runs on
-   the others, the in-sheet part on the shop) and the part of kit.css into site.css. The starter shop sends WhatsApp
+   (`html.in-sheet`). Copy `pieces/order-sheet.js` into the site's site.js (every page: the opener runs on
+   the others, the in-sheet part on the shop) and `pieces/order-sheet.css` into site.css. The starter shop sends WhatsApp
    through `top.location` when the new tab is blocked, so it leaves the sheet. Shop page opens still count in the
    funnel (the frame's page is a visit like any other). Tried on Gifted Israel at phone and laptop size.
 2. **Site test** (universal; nothing to copy). Two versions of one part on a page: `data-ab="<test>"` (letters,

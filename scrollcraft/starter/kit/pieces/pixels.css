@@ -1,0 +1,8 @@
+/* kit piece: pixels (3as.4). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3as.4 Pixel dissolve (30 Nov 2026, from paulkalkbrenner.net): the hand-over from a full-bleed photo to the next
+   section without a shared object. Blocks in the next section's ground (--to) fill the photo's lower edge as it
+   leaves the screen. The photo's section is position: relative; .pixels is its last child. */
+.pixels { position: absolute; inset: auto 0 -1px 0; height: min(45%, 420px); display: grid; pointer-events: none;
+  grid-template-columns: repeat(var(--cols, 14), 1fr); grid-template-rows: repeat(var(--rows, 6), 1fr); }
+.pixels i { background: var(--to, #fff); opacity: 0; }
+.pixels i.on { opacity: 1; box-shadow: 0 0 0 .6px var(--to, #fff); }

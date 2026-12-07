@@ -1,0 +1,3 @@
+/* kit piece: tilt (3u.8). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3u.8 A small tilted label over a section heading, the site's own repeated touch. Shape per site. */
+.tilt { display: inline-block; transform: rotate(-4deg); padding: .3em .7em; border-radius: .35em; background: var(--accent); color: #fff; font: 700 .78rem/1 var(--font-body, sans-serif); letter-spacing: .04em; margin-bottom: .6rem; }

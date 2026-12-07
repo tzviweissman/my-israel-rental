@@ -1,0 +1,6 @@
+/* kit piece: roll (3v.10). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3v.10 Letters that roll up when you point at a link or button. kit.js splits the word; readers get it whole. */
+.roll { display: inline-flex; overflow: hidden; vertical-align: bottom; line-height: 1.2; }
+.roll > span { display: inline-block; white-space: pre; text-shadow: 0 1.2em currentColor; transition: transform 380ms cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--k) * 18ms); }
+a:hover .roll > span, button:hover .roll > span { transform: translateY(-1.2em); }
+@media (prefers-reduced-motion: reduce) { .roll > span { transition: none; } }

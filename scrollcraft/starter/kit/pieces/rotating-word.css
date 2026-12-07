@@ -1,0 +1,8 @@
+/* kit piece: rotating-word (3u.7). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3u.7 One rotating word in the headline. The pill sizes to the word in view. */
+.rot { position: relative; display: inline-grid; justify-items: start; vertical-align: bottom; line-height: 1.25; padding: 0 .28em .04em; border-radius: .3em; background: var(--wash, rgba(0,0,0,.06)); transition: width 450ms cubic-bezier(.2,.7,.2,1); overflow: hidden; }
+.rot > span { grid-area: 1 / 1; white-space: nowrap; transition: transform 450ms cubic-bezier(.2,.7,.2,1), opacity 300ms; }
+.rot > span[aria-hidden="true"] { opacity: 0; transform: translateY(1.2em); }
+.rot > span.out { opacity: 0; transform: translateY(-1.2em); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .rot, .rot > span { transition: none; } }

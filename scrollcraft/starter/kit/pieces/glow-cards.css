@@ -1,0 +1,10 @@
+/* kit piece: glow-cards (3v.8). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3v.8 Light on the cards: a soft light follows the mouse across a row of cards and their borders glow,
+   the neighbours' too. Mouse only; on a phone the cards are plain. Best on a dark or deep ground. */
+.glow-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.glow-cards > * { position: relative; border-radius: 18px; padding: 1px; background: var(--line, rgba(255,255,255,.12)); }
+.glow-cards > * > .in { position: relative; z-index: 1; height: 100%; box-sizing: border-box; border-radius: 17px; background: var(--card, #16181d); padding: 1.4rem; }
+.glow-cards > *::before, .glow-cards > *::after { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity 500ms; pointer-events: none; }
+.glow-cards > *::before { background: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), var(--glow, rgba(255,255,255,.55)), transparent 40%); }
+.glow-cards > *::after { z-index: 2; background: radial-gradient(600px circle at var(--mx, -999px) var(--my, -999px), var(--glow-soft, rgba(255,255,255,.07)), transparent 40%); }
+.glow-cards:hover > *::before, .glow-cards > *:hover::after { opacity: 1; }

@@ -1960,9 +1960,9 @@ scripts/check-site.mjs reads the page's `site-category` and checks its pattern: 
 After the first three ideas from the seven videos of 29 Oct (3k.8, check-blank, 3h.6), Tzvi took every other
 technique on the list. Notes: docs/ui-videos/notes/ (2TlIg3VokY8 uxpeak, m491R3ewNgE Kyle Skelly,
 ncQUil5c2Gw Jason Lee, QUI6Ug4cHnE Nate Herk, 5QM78yqpONI Mikey, DCwh7SIfWL4 Jack Roberts). The moving
-pieces are built once in `scrollcraft/starter/kit/` (kit.css, kit.js) and were watched on its test page
+pieces are built once in `scrollcraft/starter/kit/` (one file each in `kit/pieces/`, after `kit/base.js`) and were watched on its test page
 (`kit/test.html`, with buttons that replay each state) before any site got them. A site copies the part it
-uses into its own site.css and site.js and swaps in its own colours.
+uses (`kit/base.js` once, then each piece's .css and .js) into its own site.css and site.js and swaps in its own colours.
 
 **On the order page**
 1. **The button names the order** (already 3k.1 and R3k.7): the last button says what happens and the
@@ -2053,7 +2053,7 @@ hand-drawn circle and underline (15) taken out after seeing it. Do not bring tho
 **Layouts and effects to choose from, never the same set as the site built just before, and within the budget of 3h.20** (kit.css, kit.js, test.html): layouts bento, zigzag steps, callouts, pic-facts, peek-row; effects glow cards, fanned photos, rolling letters, circle reveal, curtain between pages (multi-page sites only), picture buttons, statement band. What each is and where it suits: scrollcraft/starter/kit/README.md, "3v".
 
 Every piece respects reduced motion and has a phone version. Copy only the pieces a site uses from
-kit.css and kit.js into its site.css and site.js, with the site's colour tokens.
+`kit/pieces/` (and `kit/base.js` once) into its site.css and site.js, with the site's colour tokens.
 
 **Tried and rejected.** A cap of four jumps in a one-page menu: Bun Intended and Michal Simkin have five
 and six and read fine, so the check does not count them. Comparing menu wording across pages failed every

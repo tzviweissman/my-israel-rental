@@ -14,7 +14,7 @@
  * docs/parts/site-sections.tsv (the live sites' sections, mapped without touching the pages) and its signature move in
  * docs/inspo/our-moves.tsv; judge scores: the last rating per site and the last section scores in docs/judge-notes.jsonl
  * (judge-lessons.mjs --add; a section's score goes to the part that section is); live numbers: docs/parts/live.json (scripts/parts-live.py, read from the live database).
- * A new part is a new row in parts.tsv (status site once a site has it, kit once it is in kit/kit.css).
+ * A new part is a new row in parts.tsv (status site once a site has it, kit once it is in kit/pieces/).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -121,7 +121,7 @@ const out = [
   'How a build uses it (Tzvi, 5 Dec 2026, "each build gets faster and better than the last"): pick each section from the parts',
   'below, best record for this kind of business first, and give it `data-part="<id>"`; a new idea becomes a new row. After',
   'judging, `node scripts/judge-lessons.mjs --add <build>` and this script put its scores on its parts; a fault found once',
-  'is fixed in the part (kit/kit.css or the site it lives in), never only in one site.', '',
+  'is fixed in the part (kit/pieces/ or the site it lives in), never only in one site.', '',
   `Live numbers: ${live.at ? `last ${live.days} days, read ${live.at}` : 'not read yet (scripts/parts-live.py)'}. "Acts per 100" is WhatsApp, phone, email and order taps per 100 visitors, shown from 20 visitors; "taps in it" is every tap made inside that part's own sections (sent since 6 Dec 2026); "reached" is the share of page views that scrolled to the part (from 20 page views, sent since 7 Dec 2026): a part few reach is a part to move up or a section above it to fix.`, '',
   `## Tried on our sites (${tried.length}), best first (acts per 100, then judges)`, '',
   '| part | kind | status | sites | section score | site rating | visitors | acts per 100 | taps in it | reached | orders |', '|---|---|---|---|---|---|---|---|---|---|---|',

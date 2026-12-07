@@ -1,0 +1,13 @@
+/* kit piece: nameslot (3as.3). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3as.3 Photo in the name (30 Nov 2026, from paulkalkbrenner.net and Form Studio): the opening photo shrinks from full
+   screen into a slot between the words of the business's name, then keeps changing photo there. An opening move for a
+   short name (one to three words) with three or more strong photos of what it offers; never a default.
+   <h1 class="nameslot"><span>Bun</span> <span class="nameslot-pic"><img src alt="…"><img src alt=""></span> <span>Intended</span></h1> */
+.nameslot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .22em; }
+.nameslot-pic { position: relative; display: inline-block; width: 1.7em; height: 1em; border-radius: .08em; overflow: hidden; }
+.nameslot-big { position: fixed; z-index: 50; top: 0; left: 0; width: 100vw; height: 100vh; overflow: hidden; pointer-events: none;
+  transition: top 1.3s cubic-bezier(.7, 0, .2, 1), left 1.3s cubic-bezier(.7, 0, .2, 1), width 1.3s cubic-bezier(.7, 0, .2, 1), height 1.3s cubic-bezier(.7, 0, .2, 1), border-radius 1.3s; }
+.nameslot-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nameslot-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
+.nameslot-pic img.on, .nameslot-pic img:first-child { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .nameslot-pic img { transition: none; } }

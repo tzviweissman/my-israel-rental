@@ -1,0 +1,10 @@
+/* kit piece: reels (3as.7). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3as.7 Customers' videos in a row (30 Nov 2026, from AnyVan's "Word on the street" and Blaze Smith): upright 9:16
+   clips from the owner's phone, the name under each; each plays muted while it is on screen, the round button for sound.
+   Never a swiping row: they are reviews, so all stay in view (3ab.2), two side by side on a phone, a row on a laptop.
+   <div class="reels"><figure><video src muted loop playsinline preload="none" poster></video><figcaption>Name</figcaption></figure>…</div> */
+.reels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 44%), 1fr)); justify-items: center; gap: 1.1rem .8rem; }
+.reels figure { margin: 0; position: relative; width: 100%; max-width: 240px; }
+.reels video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; display: block; background: #ddd; cursor: pointer; }
+.reels figcaption { padding: .5rem .2rem 0; font-weight: 600; font-size: .9rem; }
+.reels .sound { position: absolute; top: .4rem; right: .4rem; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: .95rem; cursor: pointer; }

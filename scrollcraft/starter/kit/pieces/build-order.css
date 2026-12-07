@@ -1,0 +1,38 @@
+/* kit piece: build-order. Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* Build-your-order picture: each item picked with + / − drops its cut-out into a free slot of a tray, and the running
+   total sits in the main button (which only links onward; it never says an order was sent). Laptop: picture beside the
+   choices. Phone: picture above, choices under it, button last, about one screen.
+   <section class="build-order" id="…" data-slots="6" data-cols="3" data-label="Choose your tray" data-empty="Pick your bakes first">
+     <h2 class="bo-title">…</h2>
+     <ul class="bo-list"><li data-name="Challah" data-price="25" data-img="cut.webp" data-max="2"></li> …</ul>
+     <a class="bo-go" href="…"></a>   (JS builds the tray, the rows and the total; fires "build-order" with {items,total}) */
+.build-order { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "title title" "pic list" "pic go"; gap: .75rem 2.5rem; align-items: start; align-content: center;
+  max-width: 1000px; margin-inline: auto; padding: 2.5rem 1.25rem; box-sizing: border-box; }
+.build-order > * { min-width: 0; }
+.bo-title { grid-area: title; margin: 0; font-size: clamp(1.5rem, 4vw, 2.6rem); line-height: 1.1; }
+.bo-pic { grid-area: pic; display: grid; place-items: center; align-self: stretch; }
+.bo-tray { --bo-h: 52svh; width: min(100%, calc(var(--bo-h) * var(--bo-cols, 3) / var(--bo-rows, 2))); aspect-ratio: var(--bo-cols, 3) / var(--bo-rows, 2); box-sizing: border-box; display: grid; gap: 8px; padding: 12px;
+  grid-template-columns: repeat(var(--bo-cols, 3), minmax(0, 1fr)); border-radius: 22px; background: var(--wash, rgba(0, 0, 0, .06)); border: 2px solid var(--line, rgba(0, 0, 0, .14)); }
+.bo-slot { position: relative; border-radius: 14px; border: 2px dashed var(--line, rgba(0, 0, 0, .16)); display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; }
+.bo-slot img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; }
+.bo-slot.in img { animation: bo-drop .45s cubic-bezier(.34, 1.4, .64, 1); }
+@keyframes bo-drop { from { transform: translateY(-40%) scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+.bo-list { grid-area: list; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.bo-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 4px 4px 4px 14px; border-radius: 14px; background: var(--card, #fff); border: 1px solid var(--line, rgba(0, 0, 0, .12)); }
+.bo-name { display: block; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.bo-price { display: block; font-size: .9em; opacity: .75; font-variant-numeric: tabular-nums; }
+.bo-step { display: flex; align-items: center; }
+.bo-step button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--accent, currentColor); background: transparent; color: inherit; font: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 0; touch-action: manipulation; }
+.bo-step button:hover:not(:disabled), .bo-step button:focus-visible { background: var(--accent, #111); color: var(--card, #fff); }
+.bo-step button:disabled { opacity: .35; cursor: default; }
+.bo-step .bo-minus:disabled { visibility: hidden; }   /* nothing to remove yet: the space stays so the row never jumps */
+.bo-count { min-width: 1.8em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bo-go { grid-area: go; display: flex; justify-content: center; align-items: center; gap: .6em; min-height: 52px; padding: .6rem 1.4rem; border-radius: 999px; background: var(--ink, #111); color: var(--ground, #fff); font: inherit; font-weight: 700; text-decoration: none; box-sizing: border-box; }
+.bo-go[aria-disabled="true"] { opacity: .55; }
+.bo-total { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .build-order { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "pic" "list" "go"; gap: .6rem; padding: 1.25rem 1rem; }
+  .bo-tray { --bo-h: 30svh; gap: 6px; padding: 8px; border-radius: 18px; }
+  .bo-pic { align-self: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .bo-slot.in img { animation: none; } }

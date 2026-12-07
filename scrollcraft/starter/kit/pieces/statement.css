@@ -1,0 +1,8 @@
+/* kit piece: statement (3v.16). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3v.16 A statement band between groups of sections: one big line in the owner's words, the business's
+   own words drifting slowly behind it. A pause: short, and it never holds the scroll. */
+.statement { position: relative; overflow: hidden; padding: clamp(3.5rem, 9vw, 7rem) var(--gutter, 1.25rem); text-align: center; }
+.statement p { position: relative; z-index: 1; margin: 0 auto; max-width: 18ch; font-weight: 700; font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.05; font-family: var(--font-head, inherit); }
+.statement .drift { position: absolute; top: 50%; left: 0; display: flex; gap: 3rem; white-space: nowrap; transform: translateY(-50%); font-weight: 700; font-size: clamp(4rem, 14vw, 11rem); line-height: 1; font-family: var(--font-head, inherit); opacity: .07; animation: drift 60s linear infinite; }
+@keyframes drift { from { transform: translate(0, -50%); } to { transform: translate(-50%, -50%); } }
+@media (prefers-reduced-motion: reduce) { .statement .drift { animation: none; } }

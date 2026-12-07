@@ -7,7 +7,7 @@ by hand: add or change a part in parts.tsv and run the script.
 How a build uses it (Tzvi, 5 Dec 2026, "each build gets faster and better than the last"): pick each section from the parts
 below, best record for this kind of business first, and give it `data-part="<id>"`; a new idea becomes a new row. After
 judging, `node scripts/judge-lessons.mjs --add <build>` and this script put its scores on its parts; a fault found once
-is fixed in the part (kit/kit.css or the site it lives in), never only in one site.
+is fixed in the part (kit/pieces/ or the site it lives in), never only in one site.
 
 Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is WhatsApp, phone, email and order taps per 100 visitors, shown from 20 visitors; "taps in it" is every tap made inside that part's own sections (sent since 6 Dec 2026); "reached" is the share of page views that scrolled to the part (from 20 page views, sent since 7 Dec 2026): a part few reach is a part to move up or a section above it to fix.
 
@@ -33,9 +33,9 @@ Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is Whats
 | **mirror-first-screen** First screen with mirror test | opening | site | clean-plus, elisheva-brandeis, the-gift-boutique, michal-simkin, noa-levi, ravit-hen |  | 3.5 | 20 | 5 |  |  |  |
 | **promise-bar** Promise bar and icon row | proof | site | blazin-boards, finest-cut, gremier-coffee, michal-balloons |  |  | 41 | 4.88 |  |  |  |
 | **bento** Bento grid | section | kit | cakes-by-tova |  | 3.57 | 5 |  |  |  |  |
-| **box-builder** Fill the box | builder | site | cakes-by-tova |  | 3.57 | 5 |  |  |  |  |
-| **occasion-chooser** Occasion chooser | section | site | cakes-by-tova |  | 3.57 | 5 |  |  |  |  |
-| **tabs-numbers** Tabs that change numbers in place | section | site | clean-plus, finest-cut, rena-lipschitz |  | 3.5 | 14 |  |  |  |  |
+| **box-builder** Fill the box | builder | kit | cakes-by-tova |  | 3.57 | 5 |  |  |  |  |
+| **occasion-chooser** Occasion chooser | section | kit | cakes-by-tova |  | 3.57 | 5 |  |  |  |  |
+| **tabs-numbers** Tabs that change numbers in place | section | kit | clean-plus, finest-cut, rena-lipschitz |  | 3.5 | 14 |  |  |  |  |
 | **cards-arrive** Cards arrive one by one | section | site | clean-plus, the-gift-boutique, michal-simkin, noa-levi |  | 3.5 | 10 |  |  |  |  |
 | **plan-by-tapping** Tap the rooms to build a plan | builder | site | clean-plus |  | 3.5 | 5 |  |  |  |  |
 | **light-switch** Light switch and flashlight | opening | site | hadassah-prys |  |  | 19 |  |  |  |  |
@@ -43,7 +43,7 @@ Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is Whats
 | **pic-facts** Picture beside four facts | section | kit | elisheva-brandeis, michal-balloons, ravit-hen |  |  | 17 |  |  |  |  |
 | **camera-fly-in** Camera flies into the place | opening | site | finest-cut, kashermybnb-kashering-services, ravit-hen |  |  | 15 |  |  |  |  |
 | **one-huge-object** Giant product over giant word | opening | kit | blazin-boards |  |  | 14 |  |  |  |  |
-| **scale-grow** Sizes grow at true scale | section | site | blazin-boards |  |  | 14 |  |  |  |  |
+| **scale-grow** Sizes grow at true scale | section | kit | blazin-boards |  |  | 14 |  |  |  |  |
 | **circle-reveal** Circle reveal second photo | effect | kit | michal-balloons, noa-levi |  |  | 11 |  |  |  |  |
 | **picture-buttons** Picture buttons swap hero | opening | kit | gifted-israel |  |  | 11 |  |  |  |  |
 | **category-icons** Category icon row | menu | site | gifted-israel |  |  | 11 |  |  |  |  |
@@ -53,7 +53,7 @@ Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is Whats
 | **cutout-tiles** Cut-out tiles | section | kit | noa-levi |  |  | 4 |  |  |  |  |
 | **pointer-reveal** Pointer plucks or reveals | effect | site | aaron-kaluszyner |  |  |  |  |  |  |  |
 
-## In the kit, not on a site yet (30)
+## In the kit, not on a site yet (31)
 
 - **photo-in-name** (opening, any): A full-screen photo shrinks into a slot between the words of the name and keeps swapping photos there.
 - **plan-to-real** (opening, cake, event, cleaning, building): The owner's sketch or plan turns into the finished thing as you scroll.
@@ -85,6 +85,7 @@ Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is Whats
 - **waphone-order** (order, food, service): A phone drawing shows the order text typing into a WhatsApp chat.
 - **gift-card** (order, any): Gift cards are bought on the order page, hidden until the owner turns it on.
 - **draw-line** (effect, service, rental): A route traces as you scroll with figures under it (route.js).
+- **stack-cards** (steps, service, any): Step or promise cards stick one a little lower and turned, landing on the one before; 3 or 4 cards.
 
 ## Ideas, not built yet (67), most sources first
 

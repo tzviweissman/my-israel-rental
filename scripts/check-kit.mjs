@@ -15,6 +15,7 @@
  *   TAP      on the phone, a button or link inside the section smaller than 44x44
  *   TAPZOOM  on the phone, tapping a button zooms the page
  * Added 6 Dec 2026 (Tzvi: "how do we make sure it's perfect before it's part of the kit"):
+ *   JUMP     the page scrolled itself on load (a piece calling scrollIntoView at start lands the visitor mid-page)
  *   STUTTER  on a phone with the processor slowed 4 times, scrolling through the section drops frames: over 25% of
  *            frames take more than 50 ms, or one takes more than 250 ms
  *   MOTION   with the visitor's "less motion" setting on, something in the section still moves (a transform, a clip or
@@ -38,6 +39,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const oi = args.indexOf('--out');
 const out = oi >= 0 ? args.splice(oi, 2)[1] : path.join(os.tmpdir(), 'check-kit');
+const pi = args.indexOf('--page');   // another page in the kit folder (a piece tried on its own before it joins test.html)
+const page = pi >= 0 ? args.splice(pi, 2)[1] : 'test.html';
 const only = args;
 fs.mkdirSync(out, { recursive: true });
 
@@ -55,7 +58,7 @@ const server = http.createServer((req, res) => {
   } else { res.writeHead(200, { 'Content-Type': type, 'Content-Length': size, 'Accept-Ranges': 'bytes' }); fs.createReadStream(file).pipe(res); }
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const url = `http://127.0.0.1:${server.address().port}/scrollcraft/starter/kit/test.html`;
+const url = `http://127.0.0.1:${server.address().port}/scrollcraft/starter/kit/${page}`;
 
 const browser = await chromium.launch();
 const fails = [];
@@ -68,6 +71,8 @@ for (const [name, opts] of [['laptop', { viewport: { width: 1440, height: 900 } 
   page.on('pageerror', (e) => fail('ERROR', name, e.message.slice(0, 120)));
   page.on('console', (m) => { if (m.type() === 'error') fail('ERROR', name, m.text().slice(0, 120)); });
   await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1000);
+  // JUMP: a piece that scrolls the page by itself on load (scrollIntoView on a tab row did, 7 Dec 2026) lands the visitor mid-page
+  { const y = await page.evaluate(() => scrollY); if (y > 2) fail('JUMP', name, `the page scrolled itself to ${Math.round(y)} px on load`); }
   const ids = only.length ? only : await page.$$eval('section[id]', (s) => s.map((e) => e.id));
   for (const id of ids) {
     const box = await page.evaluate((id) => { const e = document.getElementById(id); if (!e) return null;

@@ -66,7 +66,7 @@ read in the note or the code named.
 | P9 | Photo pins and shrinks to a frame | product | ready: kit .inset, choices.js data-shrink | any big photo |
 | P10 | Fixed frame, changing product | product | not built (small) | bakeries, menus by time of day |
 | P11 | Cut-out tiles | product | ready: kit .cutouts | services, categories |
-| P12 | Sizes grow at true scale | product | on a site (Blazin' Boards) | boards, cakes, trays by size |
+| P12 | Sizes grow at true scale | product | ready: kit size-scale | boards, cakes, trays by size |
 | P13 | Line-up on plinths or a ribbon | product | not built (small) | drinks, jars, a range |
 | P14 | Hands lay or offer the product | product | in the film pipeline (made-by-hand) | boards, cakes, flowers, cosmetics |
 | P15 | Card grows into the next scene | product | ready: kit .card-grow | sites with 2+ films or places |
@@ -74,11 +74,11 @@ read in the note or the code named.
 | M1 | Price list in rows | menus | on many sites | restaurants, salons, services |
 | M2 | List row shows its picture | menus | ready: kit .row-pics | menus, services, venues |
 | M3 | Hover lifts one, opens in place | menus | partly: shop.js sheet | shops, food |
-| M4 | Build-your-order picture | menus | on a site (Bawk Bawk, Cakes by Tova, Clean Plus) | platters, boxes, cleaning plans |
-| M5 | Occasion chooser | menus | on a site (Cakes by Tova) | bakeries, gifts, events |
+| M4 | Build-your-order picture | menus | ready: kit build-order | platters, boxes, cleaning plans |
+| M5 | Occasion chooser | menus | ready: kit occasion | bakeries, gifts, events |
 | M6 | Plate or tray as the menu | menus | not built (medium) | caterers, platters, set menus |
 | M7 | Chooser on two axes | menus | not built (medium) | 8+ items: coffee, drinks, sauces |
-| M8 | Tabs change numbers in place | menus | on a site (Clean Plus, Finest Cut) | packages, sizes |
+| M8 | Tabs change numbers in place | menus | ready: kit tabs-numbers | packages, sizes |
 | M9 | Two options side by side | menus | not built (small) | rentals, services with 2 models |
 | M10 | Price beside the booking, card over the edge | menus | not built (small) | services, rentals |
 | M11 | Quick quote or "which is for me" quiz | menus | not built (medium) | cleaners, caterers, coffee |
@@ -92,7 +92,7 @@ read in the note or the code named.
 | R5 | Customers' photos as a wall | proof | not built (small) | food, shops |
 | S1 | Story that ends at the button | steps | not built (medium) | any; bakery box, cleaner checklist |
 | S2 | Zigzag steps | steps | ready: kit .zigzag | services, events, rentals |
-| S3 | Cards that stack or arrive | steps | on a site (Clean Plus, Michal Simkin) | services with 3-4 promises |
+| S3 | Cards that stack or arrive | steps | ready: kit stack-cards | services with 3-4 promises |
 | S4 | A line that draws itself | steps | ready: route.js | movers, tours, delivery |
 | S5 | Numbered rows 01 to 05 | steps | on many sites | services, places |
 | S6 | Pinned timeline | steps | not built (small) | family businesses with a history |
@@ -145,7 +145,7 @@ read in the note or the code named.
 | X | 38 smaller ideas seen once | various | see the table at the end | |
 
 Totals (counted from this file with grep, 6 Dec 2026): 145 entries, 107 with full recipes and 38 in the closing
-table. Of the 107: ready in kit or starter 47, on a live site only 21, not built 33, and 6 partly (film pipeline,
+table. Of the 107: ready in kit or starter 52, on a live site only 16, not built 33, and 6 partly (film pipeline,
 shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an existing piece.
 
 ---
@@ -512,7 +512,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **From (1):** Blazin' Boards (site).
 - **Laptop:** scroll steps the size, the price beside it.
 - **Phone:** *(inferred)* size chips; each tap scales the one picture, price in the button.
-- **Status:** on a site: Blazin' Boards.
+- **Status:** ready: kit `pieces/size-scale` (test `#size-scale-demo`, 7 Dec 2026), lifted from Blazin' Boards.
 
 ### P13. Line-up on plinths or a ribbon
 - **Sees:** the whole range stands on plinths of different heights, or slides by in a ribbon.
@@ -587,13 +587,13 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
   (Jack Roberts' quote card).
 - **Laptop:** picture beside the choices, total in the button.
 - **Phone:** picture above, chips under it, total in the button; stays one screen where it can.
-- **Status:** on a site: Bawk Bawk, Cakes by Tova, Clean Plus (join the kit when a second site wants one, 3u.12).
+- **Status:** ready: kit `pieces/build-order` (a tray whose slots fill as items are added; test `#build-order-demo`, 7 Dec 2026). New code: Cakes by Tova's box swaps one photo and Clean Plus's is a plan board; Bawk Bawk's platter is not on main yet.
 
 ### M5. Occasion chooser
 - **Sees:** tapping Shabbat, Chanukah or a birthday changes the photo, three bakes with prices and the button.
 - **From (1):** Cakes by Tova (`#occasion`).
 - **Laptop / Phone:** the same; chips in one row on a phone.
-- **Status:** on a site: Cakes by Tova.
+- **Status:** ready: kit `pieces/occasion` (test `#occasion-demo`, 7 Dec 2026), lifted from Cakes by Tova's `#occasion`.
 
 ### M6. Plate or tray as the menu
 - **Sees:** one plate or tray, each dish a named part; tap a part to read it, or ring text round the plate.
@@ -616,7 +616,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **Sees:** tabs (sizes, packages) change one panel's figures in place; the glow under the product changes too.
 - **From (2):** `videos-2026-11-04` (modes tabs); `subtle-touches` 5 (glow changes with the choice).
 - **Laptop / Phone:** the same; tabs 44 px.
-- **Status:** on a site: Clean Plus, Finest Cut, Rena Lipschitz.
+- **Status:** ready: kit `pieces/tabs-numbers` (test `#tabs-numbers-demo`, 7 Dec 2026). Built new: on 7 Dec neither Clean Plus nor Finest Cut had tabs that change figures (the old label was wrong; Rena Lipschitz not checked).
 
 ### M9. Two options side by side
 - **Sees:** two models as cards with the same bars in the same order; one form lists both prices.
@@ -724,7 +724,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **Laptop:** sticky cards, each one a little lower and turned.
 - **Phone:** *(inferred)* `position: sticky` stacking is plain CSS and works on a phone; keep it to three or four
   cards so it is not a long hold.
-- **Status:** on a site: Clean Plus, Michal Simkin.
+- **Status:** ready: kit `pieces/stack-cards.css` (test `#stack-cards-demo`, 7 Dec 2026). Built new: on 7 Dec neither Clean Plus nor Michal Simkin had stacking cards in its code (the old label was wrong).
 - **Traps:** no row of equal boxes for facts or steps (awwwards-2026-11-27, rule change 2).
 
 ### S4. A line that draws itself

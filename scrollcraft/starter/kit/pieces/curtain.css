@@ -1,0 +1,10 @@
+/* kit piece: curtain (3v.12). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3v.12 A colour curtain between the site's own pages: slabs of the brand colour sweep up, the next page
+   opens behind them and they leave upwards. Links work the normal way without JS or with motion off. */
+.curtain { position: fixed; inset: 0; z-index: 9999; display: flex; pointer-events: none; }
+.curtain > i { flex: 1; margin-right: -1px; background: var(--curtain, var(--accent, #111)); transform: scaleY(0); transform-origin: bottom; }
+html.leaving .curtain > i { animation: slab-in 420ms cubic-bezier(.7,0,.3,1) both; animation-delay: calc(var(--k) * 60ms); }
+html.arriving .curtain > i { transform-origin: top; animation: slab-out 520ms cubic-bezier(.7,0,.3,1) both; animation-delay: calc(120ms + var(--k) * 60ms); }
+@keyframes slab-in { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes slab-out { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { html.leaving .curtain > i, html.arriving .curtain > i { animation: none; } }

@@ -1,0 +1,7 @@
+/* kit piece: swipe-draw (Bawk Bawk sauces). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* ── Swipe draw-in (Bawk Bawk sauces, 3 Dec 2026; README "Swipe draw-in"): each child of .swipe-draw holds an svg.smear
+   that draws out left to right once it is in view (kit.js adds .in), each row --d later. The drawn state is
+   inset(0 0 0 0), never none: a transition to none jumps instead of drawing (found 3 Dec 2026, every still looked right). */
+.swipe-draw .smear { display: block; clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.6, 0, .2, 1) calc(var(--d, 0s) + .15s); }
+.swipe-draw > :not(.in) .smear { clip-path: inset(0 100% 0 0); }
+@media (prefers-reduced-motion: reduce) { .swipe-draw > :not(.in) .smear { clip-path: inset(0 0 0 0); } }

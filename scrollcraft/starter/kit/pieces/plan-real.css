@@ -1,0 +1,16 @@
+/* kit piece: plan-real (3as.8). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3as.8 Plan to real (30 Nov 2026, from Nate Herk's architect site): the business's own plan (a sketch, floor plan,
+   table plan, cake drawing) becomes the finished thing as you scroll, built up from the bottom. The best version is a
+   generated scroll film from a matched pair of stills (3ae); this is the code version, for when it is not. Without
+   a drawing, kit.js draws one from the photo itself (an SVG pencil filter).
+   <section class="plan-real"><div class="pr-pin"><img class="pr-real" src alt><img class="pr-plan" src="sketch.webp"
+   alt="" aria-hidden="true"><h2 class="pr-words">…</h2></div></section> (leave out .pr-plan to have it drawn) */
+.plan-real { height: 230svh; position: relative; background: var(--paper, #F6F1E7); }
+.pr-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; --p: 0; }
+.pr-real, .pr-plan { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pr-plan { mix-blend-mode: multiply; }
+.pr-real { z-index: 1; -webkit-mask-image: linear-gradient(to top, #000 calc(var(--p) * 130% - 30%), transparent calc(var(--p) * 130%));
+  mask-image: linear-gradient(to top, #000 calc(var(--p) * 130% - 30%), transparent calc(var(--p) * 130%)); }
+.pr-words { position: absolute; z-index: 2; inset: auto 0 10% 0; margin: 0; text-align: center; padding: 0 1rem; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.35);
+  opacity: calc(var(--p) * 3 - 1.6); }
+@media (prefers-reduced-motion: reduce) { .plan-real { height: auto; } .pr-pin { position: relative; --p: 1 !important; } .pr-plan { display: none; } }

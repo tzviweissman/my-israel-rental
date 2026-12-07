@@ -1,0 +1,11 @@
+/* kit piece: faq-cards (3u.9). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3u.9 Question cards: each question a rounded card, + turns into x, the answer opens inside the card. */
+.faq-q { background: var(--card, #fff); border: 1px solid var(--line, rgba(0,0,0,.08)); border-radius: 18px; padding: 0 1.25rem; margin: 0 0 .75rem; interpolate-size: allow-keywords; }
+.faq-q summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; padding: 1rem 0; font-weight: 600; }
+.faq-q summary::-webkit-details-marker { display: none; }
+.faq-q summary::after { content: '+'; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.2rem; line-height: 1; transition: transform 250ms cubic-bezier(.2,.7,.2,1); }
+.faq-q[open] summary::after { transform: rotate(45deg); }
+.faq-q::details-content { block-size: 0; overflow: hidden; transition: block-size 300ms cubic-bezier(.2,.7,.2,1), content-visibility 300ms allow-discrete; }
+.faq-q[open]::details-content { block-size: auto; }
+.faq-q p { margin: 0 0 1.1rem; }
+@media (prefers-reduced-motion: reduce) { .faq-q::details-content, .faq-q summary::after { transition: none; } }

@@ -73,15 +73,15 @@ waphone-order	WhatsApp phone mock	order	food, service	kit.css .waphone; order fl
 platter-builder	Platter builder	builder	food	bawk-bawk; rules 3ag/1942 build-your-own	site	Wedges fill a round plate as the visitor picks flavours, with real price and one Add.
 order-slip	Order slip receipt	order	food	bawk-bawk; kit README	site	A receipt slip writes each choice line by line as the visitor picks.
 tray-counter	Tray counter	section	food	bawk-bawk; kit README	site	Each product sits in a foil pan with a taped label, the lead one twice the size.
-box-builder	Fill the box	builder	food, gift	cakes-by-tova (#chanukah); story-to-button idea; boxed-israel	site	The visitor picks size and filling and a baker's box fills with the real items while the tag swings to the price.
-occasion-chooser	Occasion chooser	section	food, gift, event	cakes-by-tova (#occasion); 3ah.5	site	Tapping Shabbat, Chanukah or a birthday changes the big photo, three bakes with prices and the button.
+box-builder	Fill the box	builder	food, gift	cakes-by-tova (#chanukah); story-to-button idea; boxed-israel; kit pieces/build-order	kit	The visitor picks size and filling and a baker's box fills with the real items while the tag swings to the price.
+occasion-chooser	Occasion chooser	section	food, gift, event	cakes-by-tova (#occasion); 3ah.5; kit pieces/occasion	kit	Tapping Shabbat, Chanukah or a birthday changes the big photo, three bakes with prices and the button.
 find-with-map	Map picker	section	food, shop	boxed-israel (#find)	site	A huge picked box on a map lets the visitor find where to collect or choose.
 plan-by-tapping	Tap the rooms to build a plan	builder	cleaning, home services	videos-2026-11-30 (Jack Roberts quote card); rules line 2822; clean-plus	site	Tapping the rooms of a home builds a cleaning plan and a price before any call.
 instant-quote	Instant quote card	order	service, rental	videos-2026-11-30 (pUu4G2lINnk); rules 3ar; 3z.3 free sample	idea	Two or three questions give a real price from the owner's own record and carry the answer into the order.
 price-with-booking	Prices beside booking form	order	service, rental	videos-2026-11-04 (e-bike booking); rules 3x.10	idea	The prices or total sit beside the form on a laptop and above the send button on a phone.
 hang-over-card	Card hangs over the section edge	edge	any	videos-2026-11-10 (Nate Herk); rules 3z.1	idea	A booking or order card sits a third to half over the next section.
 compare-cards	Compare two cards	section	service, rental	videos-2026-11-04 (e-bike)	idea	Two models as cards with the same bars in the same order and one form listing both prices.
-tabs-numbers	Tabs that change numbers in place	section	service, rental	videos-2026-11-04 (modes tabs)	site	Tabs (sizes or packages) change one panel's figures in place with a glow colour change.
+tabs-numbers	Tabs that change numbers in place	section	service, rental	videos-2026-11-04 (modes tabs); kit pieces/tabs-numbers	kit	Tabs (sizes or packages) change one panel's figures in place with a glow colour change.
 gift-card	Gift card on the page	order	any	rules 3k.14 (gift.js)	kit	Gift cards are bought on the order page, hidden until the owner turns it on.
 return-hook	Come-back hook	section	food, service	rules 3ap.1; cakes-by-tova	site	A For Chanukah row or Most people book again after 6 weeks shows what brings the customer back, plus Order again.
 benefit-headings	Headings say the benefit	section	any	videos-2026-11-12-landing-pages; rules 3ab.1	idea	Each heading states what the visitor gets on its own.
@@ -132,4 +132,5 @@ closing-band	Closing contact band	section	any	our live sites (site-sections.tsv)
 info-facts	Practical facts block	section	any	our live sites (site-sections.tsv)	site	Delivery areas, hours, payment and kosher facts in one plain block.
 price-menu	Menu or price list in rows	section	food, service	our live sites (site-sections.tsv)	site	Items in rows with name, short line and price, like a printed menu.
 story-text	Short story block	section	any	our live sites (site-sections.tsv)	site	A short about-us or story text, often beside one photo.
-scale-grow	Sizes grow at true scale	section	food, shop	blazin-boards	site	One object grows through its sizes at true scale as you scroll.
+scale-grow	Sizes grow at true scale	section	food, shop	blazin-boards; kit pieces/size-scale	kit	One object grows through its sizes at true scale as you scroll.
+stack-cards	Cards that stack as you scroll	steps	service, any	inspo S3 (Bettr, Kindi, Awake); kit pieces/stack-cards	kit	Step or promise cards stick one a little lower and turned, landing on the one before; 3 or 4 cards.

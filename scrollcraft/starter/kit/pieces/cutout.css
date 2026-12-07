@@ -1,0 +1,14 @@
+/* kit piece: cutout (3as.6). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3as.6 Cut-out tiles (30 Nov 2026, from Jack Roberts' AnyVan site): each service or product cut out (no ground) on
+   one flat brand colour, all tiles the same colour, so the grid reads as one set. The object breaks the tile's top
+   edge and lifts on hover. <div class="cutouts"><a class="cutout" href><img src="cut.webp" alt><b>Name</b></a>…</div>.
+   A photo shot on white can stand in with mix-blend-mode: multiply (.cutout.on-white). */
+.cutouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(46%, 220px), 1fr)); gap: clamp(2.9rem, 5vw, 4rem) clamp(.6rem, 2vw, 1.25rem); padding-top: 2.5rem; }
+.cutout { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 4.4; padding: 1rem 1.1rem;
+  background: var(--tile, #F2C14E); border-radius: 22px; color: var(--tile-ink, #111827); text-decoration: none; }
+.cutout img { position: absolute; left: 50%; bottom: 24%; width: 78%; height: 100%; object-fit: contain; object-position: bottom;
+  transform: translateX(-50%); filter: drop-shadow(0 14px 14px rgba(0,0,0,.18)); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.cutout.on-white img { mix-blend-mode: multiply; filter: none; }
+.cutout b { position: relative; font-size: clamp(1rem, 2.2vw, 1.25rem); }
+.cutout:hover img, .cutout:focus-visible img { transform: translateX(-50%) translateY(-10px) scale(1.04) rotate(-2deg); }
+@media (prefers-reduced-motion: reduce) { .cutout img { transition: none; } }

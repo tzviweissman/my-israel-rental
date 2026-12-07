@@ -1,0 +1,3 @@
+/* kit piece: depth (3u.6). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3u.6 Depth, laptops only: site.js moves [data-depth] pieces; near pieces (sharp) > 1, far (soft) < 1. */
+[data-depth] { will-change: transform; }

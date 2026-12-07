@@ -1,0 +1,40 @@
+/* kit piece: size-scale. Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* One product through its sizes at true relative scale. The site lists each size as data (.ss-data li: name, real width and
+   height, price); size-scale.js builds the picture, readout and controls and sets --ppc (pixels per cm) so a 40 cm size is drawn
+   twice as wide as a 20 cm one. Laptop (data-ss="pin"): the section is tall, .ss-pin sticks, the scroll steps through the sizes,
+   name and price beside the picture. Phone and reduced motion (data-ss="tap"): no pin; 44px chips, each tap scales the one picture. */
+.size-scale { --ss-accent: var(--accent, #167AB8); --ss-soft: color-mix(in srgb, currentColor 62%, transparent); --ppc: 6; position: relative; }
+.size-scale:not(.ss-on) .ss-pin > :not(.ss-data) { display: none; }
+.size-scale.ss-on .ss-data { display: none; }
+.ss-data { list-style: none; margin: 0; padding: 0; }
+.ss-pin { padding: 2rem 1.25rem; }
+.ss-title { margin: 0 0 1rem; font-size: clamp(1.6rem, 4vw, 3rem); line-height: 1.1; }
+.ss-stage { position: relative; height: 40svh; display: flex; align-items: flex-end; }
+.ss-pic { width: calc(var(--w) * var(--ppc) * 1px); height: calc(var(--h) * var(--ppc) * 1px); border-radius: 6px; overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0,0,0,.28); transition: width 520ms cubic-bezier(.2,.7,.2,1), height 520ms cubic-bezier(.2,.7,.2,1); flex: none; }
+.ss-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ss-ruler { position: relative; margin-top: .9rem; height: 2px; width: calc(10px * var(--ppc)); background: var(--ss-soft); }
+.ss-ruler::before, .ss-ruler::after { content: ""; position: absolute; top: -5px; width: 2px; height: 12px; background: var(--ss-soft); }
+.ss-ruler::after { right: 0; }
+.ss-ruler span { position: absolute; left: calc(100% + 10px); top: -.7em; font-size: .85rem; white-space: nowrap; color: var(--ss-soft); }
+.ss-info { margin-top: 1.6rem; }
+.ss-name { margin: 0; font-size: 1.15rem; font-weight: 600; }
+.ss-dims { margin: .15rem 0 0; color: var(--ss-soft); }
+.ss-price { margin: .3rem 0 0; font-size: clamp(2.2rem, 7vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.ss-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.2rem; }
+.ss-chips button, .ss-rail button { font: inherit; font-weight: 600; color: inherit; background: transparent; cursor: pointer; min-height: 44px; border: 1px solid currentColor; border-radius: 999px; padding: .45rem 1rem; }
+.ss-chips button[aria-pressed="true"], .ss-rail button[aria-pressed="true"] { background: var(--ink, #111); border-color: var(--ink, #111); color: var(--ground, #fff); }
+.ss-rail { display: none; }
+/* laptop: the picture left, the name, price and a rail of sizes right; the section is tall and the pin sticks */
+.size-scale[data-ss="pin"] { height: calc(100svh + var(--n, 5) * 55svh); }
+.size-scale[data-ss="pin"] .ss-pin { position: sticky; top: 0; height: 100svh; box-sizing: border-box; overflow: hidden; padding: 5rem max(4vw, calc((100vw - 1200px) / 2)) 3rem;
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr); grid-template-rows: auto 1fr auto; column-gap: 4vw; }
+.size-scale[data-ss="pin"] .ss-title { grid-column: 1 / -1; }
+.size-scale[data-ss="pin"] .ss-stage { height: auto; min-height: 0; grid-row: 2; align-items: flex-end; justify-content: center; }
+.size-scale[data-ss="pin"] .ss-ruler { grid-row: 3; justify-self: center; }
+.size-scale[data-ss="pin"] .ss-info { grid-column: 2; grid-row: 2 / 4; align-self: center; margin: 0; }
+.size-scale[data-ss="pin"] .ss-chips { display: none; }
+.size-scale[data-ss="pin"] .ss-rail { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 1.4rem; }
+.size-scale[data-ss="pin"] .ss-rail button { border-color: transparent; padding-inline: .2rem; }
+.size-scale[data-ss="pin"] .ss-rail button[aria-pressed="true"] { background: transparent; color: inherit; border-color: transparent; text-decoration: underline; text-underline-offset: 6px; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .ss-pic { transition: none; } }

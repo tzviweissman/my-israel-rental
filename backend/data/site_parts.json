@@ -133,7 +133,8 @@
   "info-facts": "Practical facts block",
   "price-menu": "Menu or price list in rows",
   "story-text": "Short story block",
-  "scale-grow": "Sizes grow at true scale"
+  "scale-grow": "Sizes grow at true scale",
+  "stack-cards": "Cards that stack as you scroll"
  },
  "sites": {
   "aidy-yaniv": {

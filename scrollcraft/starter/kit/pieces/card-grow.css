@@ -1,0 +1,14 @@
+/* kit piece: card-grow (P15). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* Card grows into the next scene (P15): .card-grow is tall; its .cg-pin sticks; .cg-card opens from a card to the whole
+   screen with the scroll (--k from 0 to 1) and is the next section. Phones the same. Reduced motion: no pin, the card shows open. */
+.card-grow { height: 240vh; position: relative; --k: 0; }
+/* the words before the card (.cg-before) leave as it grows over them, so nothing is read under a picture */
+.cg-before { opacity: calc(1 - var(--k) * 2.5); }
+/* the card's own words (.cg-after) come in once it is mostly open, so they are never squeezed into the small card */
+.cg-after { opacity: calc((var(--k) - .6) * 2.5); }
+.cg-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.cg-card { position: absolute; inset: 0;
+  clip-path: inset(calc(48% * (1 - var(--k))) calc(26% * (1 - var(--k))) calc(10% * (1 - var(--k))) round calc(22px * (1 - var(--k)))); }
+.cg-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .cg-card { clip-path: inset(calc(50% * (1 - var(--k))) calc(8% * (1 - var(--k))) calc(8% * (1 - var(--k))) round calc(18px * (1 - var(--k)))); } }
+@media (prefers-reduced-motion: reduce) { .card-grow { height: auto; } .cg-pin { position: relative; height: auto; min-height: 100svh; } .cg-card { clip-path: none; position: relative; min-height: 100svh; } .cg-before, .cg-after { opacity: 1; } }

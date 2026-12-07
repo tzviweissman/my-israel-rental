@@ -1,0 +1,7 @@
+/* kit piece: fan (3v.9). Swap the colour tokens for the site's own. How it works: kit/README.md. */
+/* 3v.9 A fanned stack of the owner's own photos under the headline: the mouse spreads it; on a phone it
+   spreads by itself once in view. Five photos or more, all theirs. kit.js sets --i on each photo. */
+.fan { position: relative; height: clamp(240px, 34vw, 400px); display: grid; place-items: center; --s: 0; }
+.fan > img { grid-area: 1 / 1; width: clamp(140px, 20vw, 230px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; box-shadow: 0 3px 30px rgba(0,0,0,.18);
+  transform: translateX(calc(var(--i) * var(--s) * clamp(40px, 9vw, 120px))) rotate(calc(var(--i) * (2deg + var(--s) * 5deg))); transition: transform 500ms cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { .fan > img { transition: none; } }

@@ -4,7 +4,42 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kit test page</title>
 <!-- rules 3u.12: every new moving piece is watched here, with buttons that fire each state, before a site gets it -->
-<link rel="stylesheet" href="kit.css">
+<!-- every kit piece, one file each (kit/pieces); a site copies only the ones it uses. A new piece adds its line here. -->
+<link rel="stylesheet" href="pieces/arrival.css">
+<link rel="stylesheet" href="pieces/depth.css">
+<link rel="stylesheet" href="pieces/rotating-word.css">
+<link rel="stylesheet" href="pieces/tilt.css">
+<link rel="stylesheet" href="pieces/faq-cards.css">
+<link rel="stylesheet" href="pieces/glow-cards.css">
+<link rel="stylesheet" href="pieces/fan.css">
+<link rel="stylesheet" href="pieces/roll.css">
+<link rel="stylesheet" href="pieces/iris.css">
+<link rel="stylesheet" href="pieces/curtain.css">
+<link rel="stylesheet" href="pieces/chips.css">
+<link rel="stylesheet" href="pieces/btn-facts.css">
+<link rel="stylesheet" href="pieces/statement.css">
+<link rel="stylesheet" href="pieces/layouts.css">
+<link rel="stylesheet" href="pieces/waphone.css">
+<link rel="stylesheet" href="pieces/worlds.css">
+<link rel="stylesheet" href="pieces/nameslot.css">
+<link rel="stylesheet" href="pieces/pixels.css">
+<link rel="stylesheet" href="pieces/inset.css">
+<link rel="stylesheet" href="pieces/cutout.css">
+<link rel="stylesheet" href="pieces/reels.css">
+<link rel="stylesheet" href="pieces/plan-real.css">
+<link rel="stylesheet" href="pieces/scallop.css">
+<link rel="stylesheet" href="pieces/swipe-draw.css">
+<link rel="stylesheet" href="pieces/huge-word.css">
+<link rel="stylesheet" href="pieces/order-sheet.css">
+<link rel="stylesheet" href="pieces/ground.css">
+<link rel="stylesheet" href="pieces/name-behind.css">
+<link rel="stylesheet" href="pieces/card-grow.css">
+<link rel="stylesheet" href="pieces/row-pics.css">
+<link rel="stylesheet" href="pieces/stack-cards.css">
+<link rel="stylesheet" href="pieces/tabs-numbers.css">
+<link rel="stylesheet" href="pieces/size-scale.css">
+<link rel="stylesheet" href="pieces/occasion.css">
+<link rel="stylesheet" href="pieces/build-order.css">
 <style>
   :root { --accent: #167AB8; --wash: rgba(22,122,184,.14); --ink: #111827; --card: #fff; }
   body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: #F9FAFB; }
@@ -154,12 +189,111 @@
     <li data-pic="../../../frontend/public/pages/bake-away/assets/buns.webp" data-alt="Cinnamon buns in a box">Cinnamon buns</li>
   </ul><img class="rp-preview" alt=""></div>
 </section>
+<!-- rules touched: motion moments (cards travel with turns, not a straight float), phone version (plain sticky stack, 4 cards max), reduced motion (plain cards), 44px taps, no words over pictures (picture beside the words) -->
+<section id="stack-cards-demo" class="stack-cards" aria-labelledby="sc-h" data-kit-expect='{"phone":{"show":".sc-card:nth-child(3)"},"laptop":{"show":".sc-card:nth-child(1)"}}'>
+  <h2 id="sc-h">Your plan in three steps</h2>
+  <ol class="sc-list">
+    <li class="sc-card"><div class="sc-pic"><img src="../../../frontend/public/pages/clean-plus/assets/room-day-wide.webp" alt="" loading="lazy"></div><div class="sc-body"><span class="sc-num" aria-hidden="true">1</span><h3>Pick your day and what you need</h3><p>On the plan at the top of this page or on Build your plan.</p></div></li>
+    <li class="sc-card"><div class="sc-pic"><img src="../../../frontend/public/pages/clean-plus/assets/clean-kitchen.webp" alt="" loading="lazy"></div><div class="sc-body"><span class="sc-num" aria-hidden="true">2</span><h3>Send it on WhatsApp</h3><p>Your plan is written out for you, ready to send to +972 58-713-0664.</p></div></li>
+    <li class="sc-card"><div class="sc-pic"><img src="../../../frontend/public/pages/clean-plus/assets/clean-bed.webp" alt="" loading="lazy"></div><div class="sc-body"><span class="sc-num" aria-hidden="true">3</span><h3>We confirm your first visit</h3><p>On WhatsApp, anywhere in Jerusalem.</p></div></li>
+  </ol>
+</section>
+<!-- rules touched: 3v.17 (tabs change one panel's figures), 3s (no sideways scroll, words never over pictures), 44px taps, prices in ₪ only, prefers-reduced-motion -->
+<section id="tabs-numbers-demo" aria-labelledby="h-tn" data-kit-expect='{"phone":{"show":".tn-tabs [role=tab]"},"laptop":{"show":".tn-figs"}}'>
+  <h2 id="h-tn" style="margin:0 0 16px">Home cleaning, your way</h2>
+  <div class="tabs-numbers">
+    <div class="tn-tabs" role="tablist" aria-label="How long">
+      <button type="button" role="tab" aria-selected="true" data-glow="#7fc4ec" data-tn='{"price":"₪325","hours":"4","often":"Every week"}'>Weekly, 4 hours</button>
+      <button type="button" role="tab" data-glow="#a7d8b8" data-tn='{"price":"Sent on WhatsApp","hours":"2","often":"Every week"}'>Weekly, 2 hours</button>
+      <button type="button" role="tab" data-glow="#f2c98a" data-tn='{"price":"Sent on WhatsApp","hours":"4","often":"Every two weeks"}'>Every two weeks</button>
+    </div>
+    <div class="tn-panel" role="tabpanel">
+      <div class="tn-stage"><span class="tn-glow"></span><img src="../../../scrollcraft/builds/clean-plus/assets/clean-kitchen.webp" alt="A clean, bright kitchen" width="960" height="960"></div>
+      <dl class="tn-figs">
+        <div><dt>Price</dt><dd class="tn-big" data-tn-field="price"></dd></div>
+        <div><dt>Hours a visit</dt><dd data-tn-field="hours"></dd></div>
+        <div><dt>How often</dt><dd data-tn-field="often"></dd></div>
+        <div><dt>Includes</dt><dd style="font-size:1rem;font-weight:500">Kitchen, bathrooms, bedrooms</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<!-- rules touched: 3u.12 kit piece tried on its test page; sideways scroll (phone 390); taps 44px; reduced motion (no pin); prices only in the business's one currency ($ for Blazin' Boards); one picture, no words over it -->
+<section id="size-scale-demo" class="size-scale" data-currency="$" data-img="../../../scrollcraft/builds/blazin-boards/assets/board-top.jpg" data-alt="A Blazin' Boards board" style="max-width:none;margin-inline:0;padding:0" data-kit-expect='{"phone":{"show":".ss-chips","hide":".ss-rail"},"laptop":{"show":".ss-rail","hide":".ss-chips"}}'>
+  <div class="ss-pin">
+    <h2 class="ss-title">Five sizes, to scale.</h2>
+    <ol class="ss-data">
+      <li data-w="20" data-h="15" data-price="75" data-short="Mini">Mini Board</li>
+      <li data-w="30" data-h="20" data-price="149" data-short="Small">Small Blazin' Board</li>
+      <li data-w="35" data-h="24" data-price="250" data-short="Medium">Medium Blazin' Board</li>
+      <li data-w="47" data-h="33" data-price="385" data-short="Large">Large Blazin' Board</li>
+      <li data-w="57" data-h="37" data-price="700" data-short="VIP">Extra Large VIP Board</li>
+    </ol>
+  </div>
+</section>
+<!-- rules touched: 3ah.5 (occasion chooser), 3s (no sideways scroll, words never over pictures), 44px taps, prices in ₪ only, prefers-reduced-motion -->
+<section id="occasion-demo" class="occasion" aria-labelledby="h-oc">
+  <div class="oc-head"><p class="oc-kicker" style="margin:0;font-weight:600">For every table</p>
+  <h2 id="h-oc" style="margin:.2rem 0 0">What's the occasion?</h2></div>
+  <div class="oc-tabs" role="tablist" aria-label="Choose an occasion">
+    <button type="button" role="tab" id="ocd-t1" aria-selected="true" aria-controls="ocd-p1">Shabbat</button>
+    <button type="button" role="tab" id="ocd-t2" aria-selected="false" aria-controls="ocd-p2">Chanukah</button>
+    <button type="button" role="tab" id="ocd-t3" aria-selected="false" aria-controls="ocd-p3">A birthday</button>
+  </div>
+  <div class="oc-fig">
+    <img class="on" src="../../../frontend/public/pages/cakes-by-tova/assets/p/1efa433907d9.webp" alt="A chocolate babka, sliced" width="900" height="1200">
+    <img src="../../../frontend/public/pages/cakes-by-tova/assets/p/dd7d9ca93aac.webp" alt="Filled doughnuts dusted with powdered sugar" width="900" height="1200" loading="lazy">
+    <img src="../../../frontend/public/pages/cakes-by-tova/assets/special.webp" alt="A letter cake topped with cream rosettes, strawberries and pink sprinkles" width="900" height="1200" loading="lazy">
+  </div>
+  <div class="oc-panels">
+    <div class="oc-p" id="ocd-p1" role="tabpanel" aria-labelledby="ocd-t1"><ul class="oc-l"><li><a href="#"><span>Challah</span><b>₪25</b></a></li><li><a href="#"><span>Chocolate babka</span><b>₪55</b></a></li><li><a href="#"><span>Loaf cake</span><b>₪55</b></a></li></ul><a class="btn" href="#">Order for Shabbat</a></div>
+    <div class="oc-p" id="ocd-p2" role="tabpanel" aria-labelledby="ocd-t2" hidden><ul class="oc-l"><li><a href="#"><span>Filled doughnuts, 6</span><b>₪50</b></a></li><li><a href="#"><span>Linzer cookies</span><b>₪60 a dozen</b></a></li><li><a href="#"><span>Frosted sugar cookies</span><b>₪50 a dozen</b></a></li></ul><a class="btn" href="#">Order for Chanukah</a></div>
+    <div class="oc-p" id="ocd-p3" role="tabpanel" aria-labelledby="ocd-t3" hidden><ul class="oc-l"><li><a href="#"><span>Decorated cake, cupcakes or cake pops</span><b>from ₪140</b></a></li><li><a href="#"><span>Cookies</span><b>₪50 a dozen</b></a></li><li><a href="#"><span>Pie</span><b>₪60</b></a></li></ul><a class="btn" href="#">Order a birthday cake</a></div>
+  </div>
+</section>
+<!-- build-order demo. Rules it touches: 3s (no words under pictures, check-overlap), 3ak.4 prices calm (₪ only), 3u.12 phone and laptop checked, 44 px taps, reduced motion (no drop-in) -->
+<section id="build-order-demo" class="build-order" data-slots="6" data-cols="3" data-label="Choose your bakes" data-empty="Pick your bakes first" data-kit-expect='{"phone":{"show":".bo-tray"},"laptop":{"show":".bo-tray"}}'>
+  <h2 class="bo-title">Fill your Shabbat tray</h2>
+  <ul class="bo-list">
+    <li data-name="Challah" data-price="25" data-img="../../../frontend/public/pages/cakes-by-tova/assets/cut-830b8adb4622.webp" data-max="3"></li>
+    <li data-name="Chocolate babka" data-price="55" data-img="../../../frontend/public/pages/cakes-by-tova/assets/cut-1efa433907d9.webp" data-max="2"></li>
+    <li data-name="Loaf cake" data-price="55" data-img="../../../frontend/public/pages/cakes-by-tova/assets/cut-a2cac588fe74.webp" data-max="2"></li>
+    <li data-name="Pie" data-price="60" data-img="../../../frontend/public/pages/cakes-by-tova/assets/cut-4cfa53bf4b43.webp" data-max="2"></li>
+  </ul>
+  <a class="bo-go" href="#build-order-demo"></a>
+</section>
 <section><h2>3v.12 The curtain between pages</h2><p><a href="test.html?page=2">Go to another page</a> (the slabs sweep up, the page opens behind them).</p></section>
 <div class="controls">
   <button id="replay">Replay arrival</button>
   <button id="toggle">Open/close questions</button>
 </div>
-<script src="kit.js"></script>
+<script src="base.js"></script>
+<script src="pieces/arrival.js"></script>
+<script src="pieces/depth.js"></script>
+<script src="pieces/rotating-word.js"></script>
+<script src="pieces/swipe-draw.js"></script>
+<script src="pieces/glow-cards.js"></script>
+<script src="pieces/fan.js"></script>
+<script src="pieces/roll.js"></script>
+<script src="pieces/iris.js"></script>
+<script src="pieces/curtain.js"></script>
+<script src="pieces/chips.js"></script>
+<script src="pieces/worlds.js"></script>
+<script src="pieces/nameslot.js"></script>
+<script src="pieces/pixels.js"></script>
+<script src="pieces/inset.js"></script>
+<script src="pieces/plan-real.js"></script>
+<script src="pieces/reels.js"></script>
+<script src="pieces/waphone.js"></script>
+<script src="pieces/order-sheet.js"></script>
+<script src="pieces/ground.js"></script>
+<script src="pieces/name-behind.js"></script>
+<script src="pieces/card-grow.js"></script>
+<script src="pieces/row-pics.js"></script>
+<script src="pieces/tabs-numbers.js"></script>
+<script src="pieces/size-scale.js"></script>
+<script src="pieces/occasion.js"></script>
+<script src="pieces/build-order.js"></script>
 <script>{ const ph = waPhone(document.querySelector('[data-waphone]')), boxes = [...document.querySelectorAll('[data-wa]')];
   const sync = () => ph.set(['Every Tuesday, 4 hours.', ...boxes.filter((b) => b.checked).map((b) => b.dataset.wa)]);
   boxes.forEach((b) => b.addEventListener('change', sync)); }</script>
