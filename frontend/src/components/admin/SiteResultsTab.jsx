@@ -148,14 +148,14 @@ export default function SiteResultsTab({ token }) {
       </Card>
 
       <Card title={t('admin.siteResults.partsTitle', 'What goes with more taps')} testid="site-results-parts"
-        hint={t('admin.siteResults.partsHint', 'Each part over every site built with it, beside all sites together ({{avg}} taps per 100 visitors). A hint, not proof: each site is a different business. "Taps in it" counts taps inside that part itself, counted from 6 Dec 2026.', { avg: fmt(avg) })}>
+        hint={t('admin.siteResults.partsHint', 'Each part over every site built with it, beside all sites together ({{avg}} taps per 100 visitors). A hint, not proof: each site is a different business. "Taps in it" counts taps inside that part itself, counted from 6 Dec 2026. "Reached" is the share of page views that scrolled to it, counted from 7 Dec 2026.', { avg: fmt(avg) })}>
         <Table
           head={[t('admin.siteResults.part', 'Part'), t('admin.siteResults.sites', 'Sites'), t('admin.siteResults.visitors', 'Visitors'),
-            t('admin.siteResults.tapsPer100', 'Taps per 100 visitors'), t('admin.siteResults.ordersPer100', 'Orders per 100 visitors'), t('admin.siteResults.tapsIn', 'Taps in it')]}
+            t('admin.siteResults.tapsPer100', 'Taps per 100 visitors'), t('admin.siteResults.ordersPer100', 'Orders per 100 visitors'), t('admin.siteResults.tapsIn', 'Taps in it'), t('admin.siteResults.reached', 'Reached')]}
           rows={d.parts.map((p) => [
             <span>{p.name}{p.few && <Few t={t} />}</span>, p.sites, p.visitors,
             <b style={{ color: avg != null && p.acts_per100 > avg ? '#1F8A50' : 'var(--ink)' }}>{fmt(p.acts_per100)}</b>,
-            fmt(p.orders_per100), p.taps_in_it || '–'])}
+            fmt(p.orders_per100), p.taps_in_it || '–', p.reach == null ? '–' : `${fmt(p.reach)}%`])}
         />
       </Card>
 
@@ -164,7 +164,7 @@ export default function SiteResultsTab({ token }) {
           hint={t('admin.siteResults.testsHint', 'Half the visitors see version A of a part, half see B. A winner is named only when each version has {{n}} visitors and the gap is too big to be chance. A and B show taps per 100 visitors · visitors.', { n: d.ab_min })}>
           <Table
             head={[t('admin.siteResults.site', 'Site'), t('admin.siteResults.result', 'Result'), 'A', 'B']}
-            rows={d.tests.map((x) => [
+            rows={[...(d.pooled_tests || []).map((x) => ({ ...x, name: t('admin.siteResults.pooled', '{{n}} sites together', { n: x.sites.length }) })), ...d.tests].map((x) => [
               <span>{x.name}<span className="block text-xs" style={{ color: 'var(--brand-muted)' }}>{t('admin.siteResults.test', 'Test')}: {x.test}</span></span>,
               <b style={{ color: x.verdict === 'a' || x.verdict === 'b' ? '#1F8A50' : 'var(--ink)' }}>
                 {t(`admin.siteResults.verdict_${x.verdict}`, { early: 'Too early', tie: 'No clear winner', a: 'A wins', b: 'B wins' }[x.verdict])}

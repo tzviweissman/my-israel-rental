@@ -86,8 +86,15 @@ const record = (p) => {
   const partTaps = used.reduce((a, s) => { const v = L[s]; if (!v) return a;
     const secs = sites.get(s).sections, bySec = Object.entries(v.taps_by_section || {}).filter(([k]) => secs.get(k) === p.id).reduce((x, [, n]) => x + n, 0);
     return a + (v.taps_by_part?.[p.id] || 0) + bySec; }, 0);
+  // reach: page views that got this part onto the screen (mir-taps.js, from 7 Dec 2026), over the sites' page views
+  // ponytail: a part on two sections of one page counts once per section; fine while a part is one section
+  let seen = 0, views = 0;
+  for (const s of used) { const R = L[s]?.reach; if (!R?.views) continue; views += R.views;
+    const secs = sites.get(s).sections;
+    seen += Math.min(R.views, (R.parts[p.id] || 0) + Object.entries(R.sections).filter(([k]) => secs.get(k) === p.id).reduce((x, [, n]) => x + n, 0)); }
   return { used, rating: mean(used.map((s) => rating.get(s)).filter(Boolean)), section: mean((sectionScore.get(p.id) || []).map((x) => x.score)),
-    visitors: vis, actPer100: vis >= 20 ? 100 * act / vis : null, orders: lv.reduce((a, v) => a + v.orders, 0), partTaps };
+    visitors: vis, actPer100: vis >= 20 ? 100 * act / vis : null, orders: lv.reduce((a, v) => a + v.orders, 0), partTaps,
+    reach: views >= 20 ? Math.round(100 * seen / views) : null };
 };
 
 if (args[0] === '--part') {
@@ -115,10 +122,10 @@ const out = [
   'below, best record for this kind of business first, and give it `data-part="<id>"`; a new idea becomes a new row. After',
   'judging, `node scripts/judge-lessons.mjs --add <build>` and this script put its scores on its parts; a fault found once',
   'is fixed in the part (kit/kit.css or the site it lives in), never only in one site.', '',
-  `Live numbers: ${live.at ? `last ${live.days} days, read ${live.at}` : 'not read yet (scripts/parts-live.py)'}. "Acts per 100" is WhatsApp, phone, email and order taps per 100 visitors, shown from 20 visitors; "taps in it" is every tap made inside that part's own sections (sent since 6 Dec 2026).`, '',
+  `Live numbers: ${live.at ? `last ${live.days} days, read ${live.at}` : 'not read yet (scripts/parts-live.py)'}. "Acts per 100" is WhatsApp, phone, email and order taps per 100 visitors, shown from 20 visitors; "taps in it" is every tap made inside that part's own sections (sent since 6 Dec 2026); "reached" is the share of page views that scrolled to the part (from 20 page views, sent since 7 Dec 2026): a part few reach is a part to move up or a section above it to fix.`, '',
   `## Tried on our sites (${tried.length}), best first (acts per 100, then judges)`, '',
-  '| part | kind | status | sites | section score | site rating | visitors | acts per 100 | taps in it | orders |', '|---|---|---|---|---|---|---|---|---|---|',
-  ...tried.map(({ p, r }) => `| **${p.id}** ${p.name} | ${p.kind} | ${p.status} | ${r.used.join(', ')} | ${f2(r.section)} | ${f2(r.rating)} | ${r.visitors || ''} | ${r.actPer100 == null ? '' : f2(r.actPer100)} | ${r.partTaps || ''} | ${r.orders || ''} |`), '',
+  '| part | kind | status | sites | section score | site rating | visitors | acts per 100 | taps in it | reached | orders |', '|---|---|---|---|---|---|---|---|---|---|---|',
+  ...tried.map(({ p, r }) => `| **${p.id}** ${p.name} | ${p.kind} | ${p.status} | ${r.used.join(', ')} | ${f2(r.section)} | ${f2(r.rating)} | ${r.visitors || ''} | ${r.actPer100 == null ? '' : f2(r.actPer100)} | ${r.partTaps || ''} | ${r.reach == null ? '' : r.reach + '%'} | ${r.orders || ''} |`), '',
   `## In the kit, not on a site yet (${ready.length})`, '',
   ...ready.map(({ p }) => `- **${p.id}** (${p.kind}, ${p.fits}): ${p.what}`), '',
   `## Ideas, not built yet (${ideas.length}), most sources first`, '',

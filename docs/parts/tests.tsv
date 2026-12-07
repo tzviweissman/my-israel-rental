@@ -1,0 +1,10 @@
+id	idea	a	b	fits	source	status	sites	result
+costs-in-basket	All costs before the form starts	delivery cost first seen in the order form or WhatsApp	a delivery line in the basket ("Delivery ₪0", or "from ₪25, confirmed by address") with any minimum order	shop food-shop	buyer-psychology A1 (4 videos, Baymard)	queued
+effort-line	Say the effort and the payment before step 1	the basket button alone	one line beside it: "3 short steps, about a minute, you pay <owner> directly"	shop food-shop	buyer-psychology A2 (2 videos)	queued
+best-sellers-first	Fewer choices first	the whole menu at once	about 6 of the owner's best sellers, then "See all <n>"	shop food-shop place (20+ items)	buyer-psychology B7 (2 videos)	queued
+repeat-action	Repeat the one action after each proof block	the main button in the bar and the closing band only	the same button again after reviews, services, the owner's story and the questions	any	buyer-psychology C14 ($50m home-service site)	queued
+why-field	Why we ask, beside the phone field	the phone field alone	"Only to confirm your order and delivery" under it	shop food-shop service	buyer-psychology A3 (Baymard)	queued
+proof-top	Proof on the first screen	proof first seen lower down	the rating with its count ("4.9 from 221") on the first screen	any with reviews	pro-sites guide 6.1; review checklist 19 (a rule for new sites since 6 Dec 2026, from videos, not yet proven on ours)	queued
+request-form-top	The request form on the first screen	a button that opens the form	the five-field form on the first screen or right under it	service	pro-sites guide 3; rule 3t service (since 6 Dec 2026, not yet proven on ours)	queued
+starting-price	A starting price for a service	no price until asked	"from ₪350" beside each service, when the owner gives one	service	pro-sites guide 6.3; rule 3t service (since 6 Dec 2026, not yet proven on ours)	queued
+sensible-defaults	The usual choice pre-chosen	nothing chosen	the usual size, delivery or pickup and the soonest open day pre-chosen (never a paid extra)	shop food-shop	buyer-psychology B9 (biases video)	queued

@@ -346,6 +346,8 @@ def with_week(fn):
 async def ensure_view_indexes() -> None:
     """Indexes matching how this collection is actually queried."""
     await db.site_taps.create_index([("owner_id", 1), ("day", -1)], background=True)
+    await db.site_reach.create_index([("business_id", 1), ("view", 1)], unique=True, background=True)
+    await db.site_reach.create_index([("business_id", 1), ("at", -1)], background=True)
     await db.page_view_counts.create_index([("entity_id", 1), ("day", 1), ("page", 1)], unique=True, background=True)
     await db.page_view_counts.create_index([("owner_id", 1), ("day", -1)], background=True)
     await db[COLLECTION].create_index([("owner_id", 1), ("at", -1)], background=True)

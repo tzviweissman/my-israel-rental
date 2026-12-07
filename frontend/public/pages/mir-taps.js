@@ -33,5 +33,33 @@
         body: JSON.stringify({ kind: kind, page: page, label: label || null, section: section, part: part, where: where }),
       }).catch(function () {});
     }, true);
+    // How far each visitor gets (Tzvi, 7 Dec 2026: "Do all 4"): every section of <main> (its id or place, the key
+    // the taps use) and every data-part whose top comes into the upper three quarters of the screen, sent when the
+    // page is hidden. One random id per page view; the server keeps one record per id and a later send only adds.
+    if (!('IntersectionObserver' in window)) return;
+    var view = Math.random().toString(36).slice(2, 10) + Date.now().toString(36), secs = [].slice.call(document.querySelectorAll('main section'));
+    var seenS = {}, seenP = {}, sent = '';
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var t = e.target, i = secs.indexOf(t);
+        if (i >= 0) seenS[t.id || String(i + 1)] = 1;
+        String(t.getAttribute('data-part') || '').split(/\s+/).forEach(function (p) { if (p) seenP[p] = 1; });
+        io.unobserve(t);
+      });
+    }, { rootMargin: '0px 0px -25% 0px' });
+    secs.concat([].slice.call(document.querySelectorAll('[data-part]'))).forEach(function (el) { io.observe(el); });
+    var send = function () {
+      var s = Object.keys(seenS), p = Object.keys(seenP), key = s.join() + '|' + p.join();
+      if (key === sent || key === '|') return;
+      sent = key;
+      fetch('/api/marketplace/business/' + slug + '/seen', {
+        method: 'POST', keepalive: true,
+        headers: { 'content-type': 'application/json', 'X-Visit-Source': sessionStorage.getItem('mir_src') || '', 'X-Visit-Lang': document.documentElement.lang || '', 'X-Visit-Ab': localStorage.getItem('mir_ab_' + slug) || '' },
+        body: JSON.stringify({ view: view, page: page, sections: s, parts: p }),
+      }).catch(function () {});
+    };
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') send(); });
+    window.addEventListener('pagehide', send);
   } catch (e) { /* no counting, the page is unchanged */ }
 })();

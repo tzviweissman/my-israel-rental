@@ -124,11 +124,14 @@ Prices are read with `get_cost` at the time, never from memory.
    A site that is already live (a redesign or a new round) starts from what its visitors did (Tzvi, 7 Dec 2026):
    from the main checkout, `backend/.venv/Scripts/python scripts/site-results.py <slug>` prints its taps per 100
    visitors against all sites, each of its parts above or below the average, its last change before and after, and
-   any site test. Copy those lines into FEEDBACK.md as `- results:`; the plan keeps the parts that are above and
+   any site test, and how far visitors got section by section (the biggest drop is the section to fix first). Copy
+   those lines into FEEDBACK.md as `- results:`; the plan keeps the parts that are above and
    reworks the ones below, unless the script says FEW VISITORS (then a hint, weighed beside the judges). A part the
    plan is unsure of can go live as a site test: both versions on the page, `data-ab="<test>"` on any element and
    `data-variant="a"` / `"b"` on the two; half the visitors see each, and Super Admin, Site results names a winner
-   (kit README, Site test).
+   (kit README, Site test). Every new site also runs the first queued test in `docs/parts/tests.tsv` that fits its
+   category, named by its id so it pools with the other sites running it (`site-results.py --tests` lists them;
+   7 Dec 2026). An approved live site gets a test only with Tzvi's yes.
    **Gate:** the record, the photo sheet, FEEDBACK.md and BLUEPRINT.md exist.
 1. **Look, ask once, start the working parts (free).** Look at every photo: duplicates, screenshots, small
    sizes, kinds (§3o.6, §3o.7). Mark each one shop-ready, re-light or styled shot (§3ag.1), and note any big

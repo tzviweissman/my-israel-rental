@@ -51,10 +51,17 @@ async def main(days: int) -> None:
         by_section = {r["_id"]: r["n"] async for r in db.site_taps.aggregate([
             {"$match": {"business_id": bid, "at": {"$gte": since}, "section": {"$type": "string"}}},
             {"$group": {"_id": "$section", "n": {"$sum": 1}}}])}
+        # how far page views got (mir-taps.js, from 7 Dec 2026): page views, and how many reached each part and section
+        reach = {"views": 0, "parts": {}, "sections": {}}
+        async for r in db.site_reach.find({"business_id": bid, "at": {"$gte": since}}, {"sections": 1, "parts": 1}):
+            reach["views"] += 1
+            for k in ("parts", "sections"):
+                for x in r.get(k) or []:
+                    reach[k][x] = reach[k].get(x, 0) + 1
         # store_orders.created_at is an ISO string (lead_events too), so it is compared as one
         orders = await db.store_orders.count_documents({"business_id": bid, "source": "website", "created_at": {"$gte": since.isoformat()}})
         out["sites"][slug] = {"visitors": visitors, "contact_taps": sum(taps.get(k, 0) for k in ("whatsapp", "phone", "email")),
-                              "order_taps": taps.get("order", 0), "orders": orders, "taps_by_part": by_part, "taps_by_section": by_section}
+                              "order_taps": taps.get("order", 0), "orders": orders, "taps_by_part": by_part, "taps_by_section": by_section, "reach": reach}
     dest = ROOT / "docs" / "parts" / "live.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf8")

@@ -53,17 +53,17 @@ Sections (line each starts on; read with that offset):
 - 3655: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
 - 3717: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
 - 3766: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3804: 4. What is reported to the owner instead (content gaps)
-- 3813: 5. How to write
-- 3858: 5a. Lessons from the practice pages
-- 3889: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3947: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3961: 6. Playbooks for the most common businesses
-- 3965: 7. Choosing the three options (automatic page builder only)
-- 3969: 8. Photos, video and the tools
-- 4157: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4169: 9. The scroll sections: what the practice pages become
-- 4173: 10. Open decisions (need Tzvi)
+- 3814: 4. What is reported to the owner instead (content gaps)
+- 3823: 5. How to write
+- 3868: 5a. Lessons from the practice pages
+- 3899: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3957: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3971: 6. Playbooks for the most common businesses
+- 3975: 7. Choosing the three options (automatic page builder only)
+- 3979: 8. Photos, video and the tools
+- 4167: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4179: 9. The scroll sections: what the practice pages become
+- 4183: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3800,6 +3800,16 @@ as 3ar); 3 is how rules are changed.
    A rule that catches a real defect (a broken photo, an overlap, a missing step that cost a round) is still added.
    Why: by 30 Nov 2026 the rulebook had grown from 3aj.14 to 3as in five days, mostly steps and gates, and no built
    site's rating moved past 3.6.
+   **Ideas that should sell more are tested before they become rules** (Tzvi, 7 Dec 2026: "how can we be self
+   improving ... in proven ways to convert better", then "Do all 4"). When: a study, a video or a "How we can do
+   better" point suggests one change a visitor would see (a line, a button, the order of things) that should bring more
+   taps or orders. It goes into `docs/parts/tests.tsv` (what A and B are, which sites it fits, its source), not into
+   this rulebook. Each new site runs the first queued test that fits its category, both versions under
+   `data-ab="<the test's id>"`, the same name on every site, so the sites pool into one verdict (Site results, "N sites
+   together"). The weekly report (`scripts/site-results.py --tests`) proposes each decided test to Tzvi; only after his
+   yes does a winner become the starter's default or a line in the rule it belongs to, and a loser stays in the list
+   with its numbers so it is never tried again. The ones already ruled from videos on 6 Dec (proof on the first screen,
+   a service's request form and starting price) are in the list too, to be proven on our own sites.
 
 ## 4. What is reported to the owner instead (content gaps)
 

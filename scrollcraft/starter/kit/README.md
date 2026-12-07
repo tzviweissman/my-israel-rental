@@ -362,3 +362,8 @@ approved live site without Tzvi's yes.
    backend/routes/admin/site_results.py). One test per site at a time; a new test name starts a fresh split. Opened
    as a file or in the owner's editor both versions show. When it is decided, keep the winner, delete the other and
    the `data-ab` mark, and write the result into the part's record (`docs/parts/README.md`).
+   **Pooled** (7 Dec 2026): a test name used on two or more sites is also judged on all of them together, so quiet
+   sites reach 150 visitors a version between them. New sites take their test from `docs/parts/tests.tsv` (the first
+   queued one that fits) and use its id as the name; `scripts/site-results.py --tests` reports them every week and
+   marks the decided ones for Tzvi (rule 3at.3). Every page also reports how far each page view got (mir-taps.js, the
+   `seen` call): Site results, "Reached" per part, and `site-results.py <slug>` section by section.

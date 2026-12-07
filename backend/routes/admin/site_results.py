@@ -8,6 +8,8 @@ and better sites". Read only, from what is already counted:
     the visitor's source and device and, since 6 Dec 2026, the section tapped in
   * page views of the site's own pages (page_view_counts), so the shop or order page is a funnel step
   * website orders: store_orders with source "website"
+  * reach (7 Dec 2026): site_reach, one record per page view with the sections and parts whose top came onto the
+    screen (mir-taps.js), so every visitor says how far they got, not only the few who tap
 
 The server cannot see which parts a site is built from or when it was published (no git, no frontend folder on
 Railway): scripts/parts.mjs writes those into backend/data/site_parts.json, refreshed weekly with the live numbers.
@@ -44,6 +46,21 @@ def ab_verdict(a: tuple[int, int], b: tuple[int, int]) -> str:
     if not se or abs(ra - rb) / se < 1.96:
         return "tie"
     return "a" if ra > rb else "b"
+
+
+def pool_tests(tests: list[dict]) -> list[dict]:
+    """One test run under the same name on two or more sites, judged on all of them together (Tzvi, 7 Dec 2026: "Do
+    all 4"): one quiet site never reaches AB_MIN visitors a version, several together can."""
+    pooled: dict[str, dict] = {}
+    for t in tests:
+        d = pooled.setdefault(t["test"], {"sites": [], "a": [0, 0], "b": [0, 0]})
+        d["sites"].append(t["slug"])
+        for k in "ab":
+            d[k][0] += t[k]["visitors"]
+            d[k][1] += t[k]["acts"]
+    return [{"test": t, "sites": d["sites"], "verdict": ab_verdict(tuple(d["a"]), tuple(d["b"])),
+             **{k: {"visitors": d[k][0], "acts": d[k][1], "per100": _per100(d[k][1], d[k][0])} for k in "ab"}}
+            for t, d in pooled.items() if len(d["sites"]) > 1]
 
 
 def _per100(n: int, of: int) -> float | None:
@@ -136,12 +153,25 @@ async def site_results(days: int = Query(30, ge=7, le=365), payload: dict = Depe
         for t, d in ab.items():
             tests.append({"slug": slug, "name": biz.get("name") or slug, "test": t, "verdict": ab_verdict(tuple(d["a"]), tuple(d["b"])),
                           **{k: {"visitors": v, "acts": n, "per100": _per100(n, v)} for k, (v, n) in d.items()}})
+        # reach: of the page views that reported, how many got each part and section onto the screen
+        # ponytail: reads every page view of the window in Python; an aggregation when sites have tens of thousands
+        views, part_seen, section_seen = 0, {}, {}
+        async for r in db.site_reach.find({"business_id": bid, "at": {"$gte": since}}, {"sections": 1, "parts": 1}):
+            views += 1
+            got = set(r.get("parts") or [])
+            for s in r.get("sections") or []:
+                section_seen[s] = section_seen.get(s, 0) + 1
+                got.update((meta.get("sections", {}).get(s) or "").split())
+            for p in got:
+                part_seen[p] = part_seen.get(p, 0) + 1
         sites.append({
             "slug": slug, "name": biz.get("name") or slug, "parts": meta.get("parts", []), "rating": meta.get("rating"),
             "visitors": visitors, "contact": contact, "order_taps": order_taps, "orders": orders,
             "shop_views": sum(n for p, n in pages.items() if p and p.startswith(SHOP_PAGES)),
             "contact_per100": _per100(contact, visitors), "acts_per100": _per100(contact + order_taps, visitors),
             "orders_per100": _per100(orders, visitors), "few": visitors < FEW, "part_taps": part_taps,
+            "reach_views": views, "part_seen": part_seen,
+            "section_reach": sorted(([k, _per100(n, views)] for k, n in section_seen.items()), key=lambda x: -x[1]),
             "change": await _before_after(bid, meta.get("published", []), now),
             "last_published": (meta.get("published") or [None])[-1],
         })
@@ -157,7 +187,8 @@ async def site_results(days: int = Query(30, ge=7, le=365), payload: dict = Depe
         v, a, o = sum(s["visitors"] for s in on), sum(s["contact"] + s["order_taps"] for s in on), sum(s["orders"] for s in on)
         parts.append({"part": pid, "name": info.get("names", {}).get(pid, pid), "sites": len(on), "visitors": v,
                       "acts_per100": _per100(a, v), "orders_per100": _per100(o, v),
-                      "taps_in_it": sum(s["part_taps"].get(pid, 0) for s in on), "few": v < FEW})
+                      "taps_in_it": sum(s["part_taps"].get(pid, 0) for s in on), "few": v < FEW,
+                      "reach": _per100(sum(s["part_seen"].get(pid, 0) for s in on), sum(s["reach_views"] for s in on))})
     parts.sort(key=lambda p: (not p["few"], p["acts_per100"] or 0), reverse=True)
     rows = lambda d: sorted(({"key": k, "visits": v[0], "acts": v[1], "per100": _per100(v[1], v[0])} for k, v in d.items()),
                             key=lambda r: -r["visits"])
@@ -168,5 +199,5 @@ async def site_results(days: int = Query(30, ge=7, le=365), payload: dict = Depe
         "funnel": {"visitors": all_v, "shop_views": sum(s["shop_views"] for s in sites),
                    "order_taps": sum(s["order_taps"] for s in sites), "orders": all_o},
         "sites": sites, "parts": parts, "sources": rows(by_source), "devices": rows(by_device),
-        "tests": tests, "ab_min": AB_MIN,
+        "tests": tests, "pooled_tests": pool_tests(tests), "ab_min": AB_MIN,
     }

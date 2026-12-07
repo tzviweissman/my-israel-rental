@@ -65,6 +65,34 @@ async def designed_site_tap(slug_or_id: str, body: TapIn, request: Request):
     return Response(status_code=204)
 
 
+class SeenIn(BaseModel):
+    view: str = Field(..., pattern=r"^[a-z0-9]{8,40}$")   # a random id per page view, made by mir-taps.js
+    page: Optional[str] = Field(None, max_length=40)
+    sections: list[str] = Field(default_factory=list, max_length=60)
+    parts: list[str] = Field(default_factory=list, max_length=60)
+
+
+@router.post("/business/{slug_or_id}/seen", status_code=204)
+async def designed_site_seen(slug_or_id: str, body: SeenIn, request: Request):
+    """How far one page view got (Tzvi, 7 Dec 2026: "Do all 4"): the sections and parts that came onto the screen,
+    sent by mir-taps.js when the page is hidden. One record per page view; a later send only adds to it. Only plain
+    names are kept (_name), never anything typed."""
+    check_rate(request, bucket="designed_seen", limit=150, window_seconds=600)
+    if view_tracking.is_bot(request.headers.get("user-agent") or ""):
+        return Response(status_code=204)
+    biz = await _resolve(slug_or_id)
+    if biz:
+        now = datetime.now(UTC)
+        keep = lambda xs: [x for x in dict.fromkeys(map(_name, xs)) if x]
+        await db.site_reach.update_one(
+            {"business_id": biz["_id"], "view": body.view},
+            {"$setOnInsert": {"page": view_tracking.page_name(body.page), "at": now, "day": view_tracking.il_day_of(now),
+                              **view_tracking.visit_facts(request)},
+             "$addToSet": {"sections": {"$each": keep(body.sections)}, "parts": {"$each": keep(body.parts)}}},
+            upsert=True)
+    return Response(status_code=204)
+
+
 # Taps that are someone getting in touch, counted the same on the owner's dashboard and on the admin People tab
 # (Tzvi, 19 Nov 2026: admin said 44, the owner's page said 4). A standard listing page's WhatsApp button is a
 # lead_events whatsapp_click; a designed site's buttons are site_taps.
