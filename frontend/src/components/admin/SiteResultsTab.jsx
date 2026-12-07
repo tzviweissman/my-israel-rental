@@ -51,7 +51,9 @@ const Few = ({ t }) => (
 );
 
 export default function SiteResultsTab({ token }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // before and after read in the page's direction: in Hebrew the arrow points left, toward the newer number
+  const toward = i18n.dir() === 'rtl' ? '←' : '→';
   const [days, setDays] = useState(30);
   const [d, setD] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -93,7 +95,7 @@ export default function SiteResultsTab({ token }) {
     const up = a != null && b != null && a > b;
     return (
       <span title={t('admin.siteResults.changeTip', '{{days}} days before and after {{date}}', { days: c.days, date: c.changed })}>
-        {c.changed}: {fmt(b)} → <b style={{ color: up ? '#1F8A50' : 'var(--ink)' }}>{fmt(a)}</b>
+        {c.changed}: {fmt(b)} {toward} <b style={{ color: up ? '#1F8A50' : 'var(--ink)' }}>{fmt(a)}</b>
       </span>
     );
   };
