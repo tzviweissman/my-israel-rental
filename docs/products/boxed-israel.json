@@ -1,0 +1,33 @@
+{
+  "business": "Boxed Israel",
+  "items": {
+    "basic": {
+      "name": "Boxed Israel Basic breakfast box",
+      "photo": "docs/products/boxed-israel/basic.jpg",
+      "view": "straight down from above",
+      "traits": "an open square white box lined with white paper printed with thin grey-green leaf drawings; inside, exactly two square bottles of iced coffee with white caps (light brown, with foam bubbles on the inside of the bottle), one at each side, two cinnamon buns with thick white frosting lines stacked in the middle, and teal chevron paper straws on teal shredded paper along the bottom. Nothing else in the box, no lid shown unless asked, no props outside it.",
+      "source": "the owner's own photo (Boxed Israel build gen/ext/p02-clean.png, watermark removed from the ground); traits from the re-light prompt that kept it faithful (gen/relight.py, 27 Nov 2026)."
+    },
+    "classic": {
+      "name": "Boxed Israel Classic breakfast box",
+      "photo": "docs/products/boxed-israel/classic.jpg",
+      "view": "straight down from above",
+      "traits": "an open square white box lined with white paper printed with thin grey-green leaf drawings; inside, one square bottle of orange juice and one of iced coffee (white caps) lying side by side at the top left, a cinnamon bun with white frosting lines in a round gold foil tin at the top right, two seeded rolls in a clear plastic bag at the bottom left, a clear rectangular tub of soup at the bottom right, and one teal chevron paper straw along the left side. Nothing else in the box, no props outside it.",
+      "source": "the owner's own photo (Boxed Israel build gen/ext/p03-clean.png, watermark removed); mistake 7 Dec 2026: restyled straight from this overhead photo, the box came back standing on its side on a plinth, so angled pictures start from classic-angled."
+    },
+    "classic-angled": {
+      "name": "Boxed Israel Classic breakfast box",
+      "photo": "docs/products/boxed-israel/classic-angled.jpg",
+      "view": "a low three-quarter view, about 35 degrees above, lid standing open behind",
+      "traits": "the same box and contents as the Classic: an open white box with its lid standing open behind, the leaf-print liner, orange juice and iced coffee bottles with white caps, the cinnamon bun with white frosting lines in its gold foil tin, the seeded rolls in a clear bag, the clear soup tub and the teal chevron straw, in the same places. Nothing else in the box, no props outside it.",
+      "source": "a generated three-quarter view made from the owner's overhead photo and checked against it (qwen-image-3/edit, 7 Dec 2026, verdict kept). Use it as Image 1 for any picture of the Classic at an angle; the overhead photo restyled to an angle stands the box on its side."
+    },
+    "family": {
+      "name": "Boxed Israel Family breakfast box",
+      "photo": "docs/products/boxed-israel/family.jpg",
+      "view": "straight down from above",
+      "traits": "an open white box with a kraft paper insert, lined with white paper printed with thin grey-green leaf drawings; inside, two chocolate chip muffins in brown paper cases at the top left, three square bottles with white caps below them (orange juice, iced coffee, pink berry smoothie, in that order), and a long crumb-topped chocolate babka loaf filling the whole right side in its own kraft tray. Nothing else in the box, no props outside it.",
+      "source": "the owner's own photo (Boxed Israel build gen/ext/p07-clean.png, watermark removed); traits from the re-light prompt (gen/relight.py, 27 Nov 2026)."
+    }
+  }
+}

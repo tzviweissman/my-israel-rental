@@ -175,6 +175,14 @@ def _with_product(model: str, args: dict, ref: str) -> dict:
     if p.get("view"):
         keep += (f" The real photo is taken {p['view']}; seen from any other angle it rests on its base as the real "
                  f"object would, never standing on its edge like a flat print.")
+        # An edit model keeps the photo's camera: restyled to a three-quarter plinth shot, the overhead Boxed Israel
+        # box came back standing on its side again (7 Dec 2026, 1.28 credits). Angle first, then style.
+        import re
+        if "above" in p["view"] and "three-quarter" not in p["view"] and re.search(r"three-quarter|3/4|degrees above|eye level|low angle|side view|"
+                                              r"front view|from the front|on a plinth", args.get("prompt", ""), re.I):
+            print(f"note: {ref}'s photo is taken {p['view']} and this prompt asks for another angle. Make one picture "
+                  f"that changes only the angle, save it as its own item ('-angled') and style from that "
+                  f"(docs/products/README.md)", file=sys.stderr)
     else:
         print(f"note: {ref} has no 'view' (how its photo is taken, e.g. 'from above'); add it to docs/products/",
               file=sys.stderr)

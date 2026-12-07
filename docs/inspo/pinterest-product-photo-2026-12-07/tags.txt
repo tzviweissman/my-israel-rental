@@ -1,0 +1,183 @@
+# L=light with a shape (beam, window or leaf shadow, spotlight, rim glow)  T=tone-on-tone set  P=raised on plinth/stone/block/step
+# O=box or pack shown open with contents  H=hand in frame  I=props from the product's world  D=dark ground
+# angle: a=three-quarter from above, e=eye level/straight on, o=overhead, x=not a product photo (diagram, ad text)
+setdesign 0 H I e
+setdesign 1 L D e
+setdesign 2 T I e
+setdesign 3 T I a
+setdesign 4 P T D e
+setdesign 5 T I e
+setdesign 6 L P e
+setdesign 7 T P e
+setdesign 8 P T D e
+setdesign 9 T D e
+setdesign 10 T I o
+setdesign 11 T e
+setdesign 12 P L e
+setdesign 13 L D e
+setdesign 14 P L T D e
+setdesign 15 L D T e
+setdesign 16 D e
+setdesign 17 P L D e
+setdesign 18 P D e
+setdesign 19 P D I e
+setdesign 20 P D T e
+setdesign 21 T D o
+setdesign 22 P D e
+setdesign 23 P L D e
+setdesign 24 P D e
+setdesign 25 L D e
+setdesign 26 P T e
+setdesign 27 L D e
+setdesign 28 D T e
+setdesign 29 P D e
+setdesign 30 L D e
+setdesign 31 x
+setdesign 32 P D e
+setdesign 33 T D o
+setdesign 34 L e
+setdesign 35 L P e
+setdesign 36 P D e
+setdesign 37 L D e
+setdesign 38 L P e
+setdesign 39 x
+setdesign 40 P D e
+setdesign 41 T I a
+setdesign 42 P T D e
+setdesign 43 D I e
+hardlight 0 x
+hardlight 1 L T e
+hardlight 2 L D e
+hardlight 3 L P I e
+hardlight 4 L P I e
+hardlight 5 L D e
+hardlight 6 L P e
+hardlight 7 D e
+hardlight 8 L P e
+hardlight 9 L T a
+hardlight 10 L T e
+hardlight 11 L T e
+hardlight 12 L T e
+hardlight 13 L T o
+hardlight 14 L D e
+hardlight 15 L e
+hardlight 16 L e
+hardlight 17 L D e
+hardlight 18 L e
+hardlight 19 T e
+hardlight 20 L e
+hardlight 21 L T a
+hardlight 22 L P D e
+hardlight 23 x
+hardlight 24 L P D e
+hardlight 25 T D a
+hardlight 26 L P I e
+hardlight 27 L e
+hardlight 28 L e
+hardlight 29 L P I e
+hardlight 30 L T a
+hardlight 31 L o
+hardlight 32 P D T e
+hardlight 33 L e
+hardlight 34 L e
+hardlight 35 L e
+giftbox 0 L O T a
+giftbox 1 P T e
+giftbox 2 a
+giftbox 3 O I a
+giftbox 4 O e
+giftbox 5 O I a
+giftbox 6 T e
+giftbox 7 H e
+giftbox 8 O I a
+giftbox 9 D o
+giftbox 10 O I T o
+giftbox 11 P T a
+giftbox 12 I a
+giftbox 13 O I L a
+giftbox 14 D a
+giftbox 15 D e
+giftbox 16 e
+giftbox 17 H L e
+giftbox 18 O D T a
+giftbox 19 O D I a
+giftbox 20 O T o
+giftbox 21 O T a
+giftbox 22 T D a
+giftbox 23 O T a
+giftbox 24 H O T a
+giftbox 25 T e
+giftbox 26 L T a
+giftbox 27 H e
+giftbox 28 O T o
+giftbox 29 O T I o
+giftbox 30 O T a
+giftbox 31 I a
+giftbox 32 O T I o
+giftbox 33 H a
+giftbox 34 T L a
+giftbox 35 O T a
+giftbox 36 O T a
+giftbox 37 a
+giftbox 38 O T D a
+giftbox 39 O I a
+giftbox 40 H e
+giftbox 41 O I a
+giftbox 42 O a
+giftbox 43 H e
+giftbox 44 D a
+giftbox 45 L P T e
+giftbox 46 T a
+giftbox 47 O T o
+giftbox 48 D e
+giftbox 49 P D e
+bakerybox 0 O T a
+bakerybox 1 I a
+bakerybox 2 H O a
+bakerybox 3 H O L a
+bakerybox 4 I e
+bakerybox 5 O T a
+bakerybox 6 x
+bakerybox 7 x
+bakerybox 8 O I L a
+bakerybox 9 D a
+bakerybox 10 I e
+bakerybox 11 O I a
+bakerybox 12 O a
+bakerybox 13 H O L a
+bakerybox 14 I a
+bakerybox 15 O T I L a
+bakerybox 16 O I a
+bakerybox 17 H O a
+bakerybox 18 I e
+bakerybox 19 O a
+bakerybox 20 I a
+bakerybox 21 O T a
+bakerybox 22 H O a
+bakerybox 23 a
+bakerybox 24 H O a
+bakerybox 25 x
+bakerybox 26 L I a
+bakerybox 27 L a
+bakerybox 28 a
+bakerybox 29 O D a
+bakerybox 30 O T a
+bakerybox 31 H L a
+bakerybox 32 H O T a
+bakerybox 33 e
+bakerybox 34 T a
+bakerybox 35 x
+bakerybox 36 T o
+bakerybox 37 O I e
+bakerybox 38 O I a
+bakerybox 39 T I e
+bakerybox 40 H O T a
+bakerybox 41 H O a
+bakerybox 42 L I e
+bakerybox 43 a
+bakerybox 44 O I a
+bakerybox 45 O I a
+bakerybox 46 O a
+bakerybox 47 L T e
+bakerybox 48 e
+bakerybox 49 H e
