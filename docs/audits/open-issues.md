@@ -763,3 +763,10 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - [Low] Super Admin Site results tab: part names show as slugs ("product-cards") in Hebrew and English. Decision for Tzvi. First seen 7 Dec 2026 (2026-12-07-ui-audit.md).
 - [Low] Finest Cuts home and shop: five closing-band and footer sentences at 13px on phones (readable.mjs). Not from this week's change. First seen 7 Dec 2026 (2026-12-07-ui-audit.md).
 - Still open, 7 Dec: 30 Nov High (`choice_line`); 3 Dec reminder index; test-i18n-parity's same 3 checks on main; 6 Dec shallow-clone publish dates fix awaiting merge.
+
+## Audit follow-up of 7 Dec 2026 (claude/audit-merge-4xxe1o)
+- Carried: every commit of "Audit fixes 2026-12-06" (#41, which carries #34 to #40), rebuilt on main 4a48f78d with no conflicts.
+- New fixes kept, with their commits on this branch: morning order email and text open that business's orders (4d0ae1e4 → 36b18881); parts.mjs keeps publish dates in a shallow clone (3c0feebb → 50a5e9ed; re-run here in a shallow clone, `site_parts.json` unchanged); Site results tab en dash (6ba8b6a2 → bfa942b0), Hebrew arrow (82c512dc → 35561503), sources and devices in words (5833d333 → 09e2be98), `var(--success)` (60d8bd12 → 1e095f77); Hebrew "שלכם" in the visit breakdown (c5a72a99 → 90b4cfd2).
+- The 7 Dec UI audit's note that its lines "could not be copied" into the gathered list is answered: they are above.
+- Dropped: nothing.
+- Still for Tzvi: Site results part names shown as slugs (7 Dec); the other bare `/dashboard?tab=orders` links (6 Dec dead-ends, Low); 30 Nov High (`choice_line` prices); 3 Dec reminder index; 2 Dec discount and +972 landline lines; worktree-docs drift.
