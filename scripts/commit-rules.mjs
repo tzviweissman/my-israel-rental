@@ -129,7 +129,13 @@ function mergeOne(f, rev) {
   const p = (n, s) => { const q = path.join(tmp, n); fs.writeFileSync(q, s); return q; };
   const r = git(['merge-file', '--diff3', '-p', p('mine', mine), p('base', from), p('theirs', lf(theirs))]);
   let out = r.stdout, bad = [];
-  out = out.replace(/<<<<<<< [^\n]*\n([\s\S]*?)\|\|\|\|\|\|\| [^\n]*\n([\s\S]*?)=======\n([\s\S]*?)>>>>>>> [^\n]*\n/g, (m, a, o, b) => {
+  out = out.replace(/// a fresh copy (detached, nothing else changed) is moved onto what it pushed, so the next session does not find the
+// pushed edits still showing as changes and wonder whether they reached main (Boxed Israel, 7 Dec 2026)
+const detached = git(['symbolic-ref', '-q', 'HEAD']).status !== 0;
+const left = git(['diff', '--name-only', commit]).stdout.trim() + git(['diff', '--cached', '--name-only', commit]).stdout.trim();
+if (detached && !left && git(['checkout', '-q', '--detach', commit]).status === 0) console.log('this copy is now at main');
+else if (left) console.log(`this copy still differs from main in: ${left.split('\n').join(', ')}`);
+
     const both = (a + b).split('\n').filter(Boolean);
     if (both.length && both.every(isContents)) return b;                   // a contents list: main's, rebuilt next
     // both sides only added, at the same spot (two new sections, 29 Nov 2026): keep both, main's first
@@ -224,9 +230,19 @@ const head = git(['rev-parse', 'origin/main']).stdout.trim();
 if (head !== commit) { console.error(`main is ${head}, not ${commit}`); process.exit(1); }
 fs.writeFileSync(RECORD, commit);
 console.log(`main is ${commit}`);
+<<<<<<< C:\Users\tzviw\AppData\Local\Temp\rules-merge-2ymIPA\mine
 // a fresh copy (detached, nothing else changed) is moved onto what it pushed, so the next session does not find the
 // pushed edits still showing as changes and wonder whether they reached main (Boxed Israel, 7 Dec 2026)
+// only this copy's own edits count (files changed since its HEAD); main's other new files are simply taken
 const detached = git(['symbolic-ref', '-q', 'HEAD']).status !== 0;
-const left = git(['diff', '--name-only', commit]).stdout.trim() + git(['diff', '--cached', '--name-only', commit]).stdout.trim();
-if (detached && !left && git(['checkout', '-q', '--detach', commit]).status === 0) console.log('this copy is now at main');
-else if (left) console.log(`this copy still differs from main in: ${left.split('\n').join(', ')}`);
+const mineNow = [...new Set(['diff', 'diff --cached'].flatMap((d) => git([...d.split(' '), '--name-only', 'HEAD']).stdout.split('\n').filter(Boolean)))];
+const left = mineNow.filter((f) => git(['diff', '--quiet', commit, '--', f]).status !== 0);
+if (detached && !left.length) {
+  if (mineNow.length) git(['checkout', '-q', 'HEAD', '--', ...mineNow]);  // each is already in the pushed commit
+  // a new file this push added is still untracked here and would block the checkout: drop it when main has it as is
+  for (const f of git(['ls-files', '--others', '--exclude-standard']).stdout.split('\n').filter(Boolean)) {
+    const there = git(['rev-parse', '-q', '--verify', `${commit}:${f}`]).stdout.trim();
+    if (there && there === git(['hash-object', f]).stdout.trim()) fs.unlinkSync(path.join(ROOT, f));
+  }
+  if (git(['checkout', '-q', '--detach', commit]).status === 0) console.log('this copy is now at main');
+} else if (left.length) console.log(`this copy keeps edits that are not on main: ${left.join(', ')}`);
