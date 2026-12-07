@@ -14,7 +14,9 @@ summarise from a title, a thumbnail, or a description.
 ## First: was this video already studied?
 
 Search the project's notes for each video's ID before opening anything
-(in MyIsraelRental: `grep -rl "<id1>\|<id2>" docs/inspo --include=*.md`).
+(in MyIsraelRental: `node scripts/studied-videos.mjs <id or url>...`, which prints STUDIED with the file and
+heading, or NEW). Search the plain ID text; on 7 Dec 2026 a pattern-matching scan of all IDs in the notes missed 2 of
+17 and they were studied again.
 On 25 Nov 2026 two of eight videos had been studied three days earlier,
 and watching them again cost about 10 minutes. For one already studied,
 read the old notes and only look for what they missed.
@@ -35,7 +37,8 @@ films, before and after), get the file and let ffmpeg do the looking:
   than playing on the computer"). Standing OK, no need to ask:
   `yt-dlp --no-update -f "bv*[height<=720]+ba/b[height<=720]" --merge-output-format mp4 -o <scratchpad>/<id>.mp4 <url>`
   (about 25 to 75 MB each at 720p). Never into the repo. This is for every video, talking heads too: one look at
-  `cuts.jpg` settles whether the pictures matter. The browser is only for a transcript yt-dlp could not get (429).
+  `cuts.jpg` settles whether the pictures matter. The browser is only for a transcript yt-dlp could not get (429), and for more than two of those,
+  `scripts/transcribe-video.py` on the downloaded file is faster.
 - `node scripts/video-frames.mjs <video> <outdir> --subs <id>.en.vtt` gives:
   - `cuts.jpg`: one frame at every cut, stamped with its time. The whole edit on one sheet, so nothing between your
     samples is missed.
@@ -152,6 +155,11 @@ Chrome (claude-in-chrome) read the other two at once. So:
   has opened, even when the segment count reads 0.
 - Do not retry yt-dlp after a 429, and do not reach for browser cookies to
   get past it (refused as unauthorized access).
+- **Many videos and a 429: transcribe the downloaded files here instead of using the browser** (7 Dec 2026). The video
+  download itself kept working through the 429, so get the `.mp4`, then
+  `python scripts/transcribe-video.py <video.mp4>...` (faster-whisper on the CPU, writes `<video>.txt` with times;
+  8 videos took a few minutes). The browser route is for one or two: a page saving the transcript as a file works
+  once per site, then the browser blocks further downloads (1 of 10 saved).
 
 ### 1. Find the video
 
