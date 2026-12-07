@@ -2,7 +2,7 @@
 /* Build-your-order picture: each item picked with + / − drops its cut-out into a free slot of a tray, and the running
    total sits in the main button (which only links onward; it never says an order was sent). Laptop: picture beside the
    choices. Phone: picture above, choices under it, button last, about one screen.
-   <section class="build-order" id="…" data-slots="6" data-cols="3" data-label="Choose your tray" data-empty="Pick your bakes first">
+   <section class="build-order" id="…" data-slots="6" data-cols="3" data-currency="₪" data-label="Choose your tray" data-empty="Pick your bakes first">
      <h2 class="bo-title">…</h2>
      <ul class="bo-list"><li data-name="Challah" data-price="25" data-img="cut.webp" data-max="2"></li> …</ul>
      <a class="bo-go" href="…"></a>   (JS builds the tray, the rows and the total; fires "build-order" with {items,total}) */
@@ -14,6 +14,8 @@
 .bo-tray { --bo-h: 52svh; width: min(100%, calc(var(--bo-h) * var(--bo-cols, 3) / var(--bo-rows, 2))); aspect-ratio: var(--bo-cols, 3) / var(--bo-rows, 2); box-sizing: border-box; display: grid; gap: 8px; padding: 12px;
   grid-template-columns: repeat(var(--bo-cols, 3), minmax(0, 1fr)); border-radius: 22px; background: var(--wash, rgba(0, 0, 0, .06)); border: 2px solid var(--line, rgba(0, 0, 0, .14)); }
 .bo-slot { position: relative; border-radius: 14px; border: 2px dashed var(--line, rgba(0, 0, 0, .16)); display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; }
+.bo-slot::before { content: ""; position: absolute; inset: 10%; background: var(--bo-ghost) center / contain no-repeat; filter: grayscale(1) brightness(1.15); opacity: .16; transition: opacity .3s; }
+.bo-slot[data-i]::before { opacity: 0; }
 .bo-slot img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; }
 .bo-slot.in img { animation: bo-drop .45s cubic-bezier(.34, 1.4, .64, 1); }
 @keyframes bo-drop { from { transform: translateY(-40%) scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }

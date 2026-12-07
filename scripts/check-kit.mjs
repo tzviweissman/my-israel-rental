@@ -69,7 +69,7 @@ for (const [name, opts] of [['laptop', { viewport: { width: 1440, height: 900 } 
   ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }]]) {
   const page = await (await browser.newContext(opts)).newPage();
   page.on('pageerror', (e) => fail('ERROR', name, e.message.slice(0, 120)));
-  page.on('console', (m) => { if (m.type() === 'error') fail('ERROR', name, m.text().slice(0, 120)); });
+  page.on('console', (m) => { if (m.type() === 'error') fail('ERROR', name, (m.text() + ' ' + (m.location().url || '')).slice(0, 200)); });
   await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1000);
   // JUMP: a piece that scrolls the page by itself on load (scrollIntoView on a tab row did, 7 Dec 2026) lands the visitor mid-page
   { const y = await page.evaluate(() => scrollY); if (y > 2) fail('JUMP', name, `the page scrolled itself to ${Math.round(y)} px on load`); }
@@ -178,7 +178,7 @@ for (const [name, opts] of [['laptop', { viewport: { width: 1440, height: 900 } 
     p.on('pageerror', (e) => fail('IPHONE', 'iphone', e.message.slice(0, 120)));
     await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(1000);
     for (const id of sections) { const b = await where(p, id); if (!b) continue;
-      await p.evaluate((y) => scrollTo(0, y), b.top); await p.waitForTimeout(400);
+      await p.evaluate((y) => scrollTo(0, y), b.top); await p.waitForTimeout(1000); // fades (ground: 0.6 s) finish first
       if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) fail('IPHONE', `${id} iphone`, 'the page scrolls sideways');
       await p.screenshot({ path: path.join(out, `${id}-iphone.jpg`), quality: 70 }); }
     await wb.close(); } }

@@ -8,6 +8,11 @@ mouse; `kit.seen(els, fn)`, once in view). A site copies `base.js` once and only
 loads them all, in the order of its list. A new piece is a new pair plus one line in that list, so two chats adding
 pieces no longer edit the same file. Older notes that say "kit.css" or "kit.js" mean the matching file in `pieces/`.
 To try a piece alone before it joins test.html: `node scripts/check-kit.mjs <section id> --page _try-<name>.html`.
+**Lifting a piece from a site** (7 Dec 2026, after two wrong labels and a wrong currency in one batch): first find
+the code in that site's files (`git grep` the effect's class or function in `frontend/public/pages/<slug>/` or
+`scrollcraft/builds/<slug>/`, or its branch if not merged); if it is not there, the piece is new code, so say so. Any
+piece that shows a price takes the currency from `data-currency` (the business's own, as its site shows it), never a
+symbol written into the script, and a brief to a helper says "the business's own currency", not a symbol.
 
 Every part, in the kit or not, has its record in `docs/parts/README.md` (sites using it, judge scores, what live
 visitors did), written by `node scripts/parts.mjs`; this file says how each kit piece works.
@@ -30,8 +35,9 @@ artifact "Five more kit effects". Every price stays in the business's own curren
   the sizes, a list beside it. Phone and reduced motion: size chips with the price.
 - **Occasion chooser** (`section.occasion` with `.oc-tabs` buttons, `.oc-fig` images and `.oc-panels` lists, the Nth
   of each belonging together): a tap changes the photo, the products with prices and the button. Whole without JS.
-- **Fill the tray** (`section.build-order[data-slots][data-cols]` with `ul.bo-list > li[data-name][data-price]
-  [data-img][data-max]` and `a.bo-go`): + and - fill the tray's slots with cut-out pictures; the total is in the
+- **Fill the tray** (`section.build-order[data-slots][data-cols][data-currency]` with `ul.bo-list > li[data-name][data-price]
+  [data-img][data-max]` and `a.bo-go`): + and - fill the tray's slots with cut-out pictures (an empty slot shows a faint grey outline of a bake, the list in
+  turn, so the empty tray already looks like an order); the total is in the
   button (spoken politely to screen readers), which stays dimmed until something is picked. Fires a `build-order`
   event with the items and total. Needs cut-out pictures of each item.
 

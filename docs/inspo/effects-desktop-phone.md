@@ -39,14 +39,14 @@ read in the note or the code named.
 | O2 | Connected slides film | opening | ready: slides.js | coffee, food with a process |
 | O3 | Product on one giant word | opening | ready: kit .huge-word | food, shops, one hero product |
 | O4 | Photo inside the name | opening | ready: kit .nameslot | short name, 3+ strong photos |
-| O5 | Split opening | opening | on a site (L.A. Cholent) | any; best acts per 100 of all parts |
+| O5 | Split opening | opening | on a site (Homespread, Bawk Bawk; both not merged yet) | any; best acts per 100 of all parts |
 | O6 | Branching hero, two halves | opening | not built (medium) | business with two offers |
 | O7 | Name behind the subject, layered | opening | ready: kit .name-behind | salons, fashion, bakeries |
 | O8 | Pieces at their own depth | opening | ready: kit.js data-depth, glide.js data-drift | food, sauces, gifts |
 | O9 | Light switch or flashlight | opening | on a site (Hadassah Prys) | bars, salons, restaurants by night |
 | O10 | Light sweeps in from dark | opening | in the film pipeline | bakeries, jewellery, products |
-| O11 | Day turns to night | opening | on a site (Hadassah Prys, Rena Lipschitz) | places open at night, rentals |
-| O12 | Camera flies into the place | opening | on a site (Finest Cut, KasherMyBnb) | rentals, venues, kitchens |
+| O11 | Day turns to night | opening | not built (no site has it, checked in the code 7 Dec 2026) | places open at night, rentals |
+| O12 | Camera flies into the place | opening | on a site (KasherMyBnb) | rentals, venues, kitchens |
 | O13 | Plan becomes the real thing | opening | ready: kit .plan-real | cakes, events, cleaning, building |
 | O14 | Pieces gather into a shape | opening | on a site (Michal Balloons) | events, balloons, gifts |
 | O15 | First screen arrives in beats | opening | ready: kit.js data-arrive | any page without a film |
@@ -61,7 +61,7 @@ read in the note or the code named.
 | P4 | Object travels down the page | product | ready: travel.js | a product with one clear shape |
 | P5 | Pinned story act round one object | product | ready: act.js | bread, bottles, one hero item |
 | P6 | Facts pinned on the product | product | ready: kit .callouts | sauces, cosmetics, platters |
-| P7 | Product taken apart, labelled | product | on a site (Boxed Israel) | layer cakes, sandwiches, jewellery |
+| P7 | Product taken apart, labelled | product | not built (no site has it, checked in the code 7 Dec 2026) | layer cakes, sandwiches, jewellery |
 | P8 | Product you can turn | product | not built (large); turn360.py makes frames | one main item |
 | P9 | Photo pins and shrinks to a frame | product | ready: kit .inset, choices.js data-shrink | any big photo |
 | P10 | Fixed frame, changing product | product | not built (small) | bakeries, menus by time of day |
@@ -84,8 +84,8 @@ read in the note or the code named.
 | M11 | Quick quote or "which is for me" quiz | menus | not built (medium) | cleaners, caterers, coffee |
 | M12 | An everyday object as the price control | menus | not built (medium) | any with a strong prop |
 | M13 | Product page that answers everything | menus | partly: shop.js sizes | shops |
-| M14 | Category icons row | menus | on a site (Gifted Israel) | shops with categories |
-| R1 | Reviews open, with who, where, what | proof | ready: reviews.js; on a site (L.A. Cholent) | all |
+| M14 | Category icons row | menus | not built (no site has it, checked in the code 7 Dec 2026) | shops with categories |
+| R1 | Reviews open, with who, where, what | proof | ready: reviews.js | all |
 | R2 | Real rating by the headline | proof | not built (small) | any with a Google rating |
 | R3 | Customers' videos | proof | ready: kit .reels | shops, services |
 | R4 | Numbers that count, with a line | proof | not built (small) | years, clients, items |
@@ -106,8 +106,8 @@ read in the note or the code named.
 | G8 | Shaped photo frames | gallery | not built (small) | jewellery, villas, cakes |
 | C1 | Order typed into a WhatsApp phone | ordering | ready: kit .waphone | food, services |
 | C2 | Order to your phone by QR | ordering | ready: qr.js | food, shops |
-| C3 | Receipt writes each choice | ordering | on a site (Bawk Bawk) | food |
-| C4 | Branches beside a map | ordering | on a site (American Crust) | 2+ places to buy |
+| C3 | Receipt writes each choice | ordering | on a site (Bawk Bawk, not merged yet) | food |
+| C4 | Branches beside a map | ordering | not built (no site has it, checked in the code 7 Dec 2026) | 2+ places to buy |
 | C5 | Contact panel over the page | ordering | not built (small) | services |
 | C6 | Gift card on the page | ordering | ready: gift.js | all |
 | F1 | Giant name closes the page | footer | ready: site.css .giant | all |
@@ -119,7 +119,7 @@ read in the note or the code named.
 | H2 | Pixel dissolve | hand-over | ready: kit .pixels | cleaners, trainers, no product to pour |
 | H3 | The product floods the screen | hand-over | not built (small code, medium film) | drinks, sauces, chocolate |
 | H4 | Shaped edge between sections | hand-over | ready: kit .scallop-t/-b (others not) | bakeries, food |
-| H5 | One strip of real facts | hand-over | on a site (Chicken Munch, The Brown Box) | food, shops |
+| H5 | One strip of real facts | hand-over | on a site (The Brown Box, as a moving price strip) | food, shops |
 | H6 | Curtain between pages | hand-over | ready: kit .curtain | multi-page sites |
 | H7 | Floor becomes the next ceiling | hand-over | not built (medium) | places, food tables |
 | H8 | Each section a different world | hand-over | rule-level, no piece | all |
@@ -144,8 +144,8 @@ read in the note or the code named.
 | T19 | Questions as cards | small touch | ready: kit .faq-q | all |
 | X | 38 smaller ideas seen once | various | see the table at the end | |
 
-Totals (counted from this file with grep, 6 Dec 2026): 145 entries, 107 with full recipes and 38 in the closing
-table. Of the 107: ready in kit or starter 52, on a live site only 16, not built 33, and 6 partly (film pipeline,
+Totals (counted from this file with grep, 6 Dec 2026; the "on a site" labels checked against each site's code on 7 Dec 2026, which moved 4 to not built): 145 entries, 107 with full recipes and 38 in the closing
+table. Of the 107: ready in kit or starter 52, on a live site only 12, not built 37, and 6 partly (film pipeline,
 shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an existing piece.
 
 ---
@@ -218,7 +218,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **Laptop:** halves slide left and right (code only, no paid clip).
 - **Phone:** halves stack top and bottom, and the product sits on the line, standing on both grounds, never wholly on
   one (3al.7; `check-opening-photo.mjs` fails it as SPLIT).
-- **Status:** on a site: L.A. Cholent, Homespread, Bawk Bawk.
+- **Status:** on a site: Homespread, Bawk Bawk (both not merged yet). L.A. Cholent's split was replaced by the slow-cooker dial (checked in the code 7 Dec 2026).
 - **Traps:** the phone product placement (Tzvi, 27 Nov 2026, Bawk Bawk).
 
 ### O6. Branching hero, two halves
@@ -287,7 +287,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **Laptop:** scroll-led crossfade of two matched stills or one clip; or a small mode switch in the menu bar.
 - **Phone:** plays by itself as the opening (3ac.1), or a tap switch. *(inferred)* show the time beside the logo only
   from real hours.
-- **Status:** on a site: Hadassah Prys, Rena Lipschitz.
+- **Status:** not built. Hadassah Prys only turns one room's lights on and off (O9); Rena Lipschitz opens on a sky (checked in the code 7 Dec 2026).
 - **Traps:** the two stills must match exactly (one generated from the other).
 
 ### O12. Camera flies into the place
@@ -299,7 +299,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **Suits:** rentals, venues, shops people visit, kitchen services.
 - **Laptop:** scroll-led clip in `film.js`, landing on the room with the button.
 - **Phone:** an upright clip that plays by itself and ends in the room (3ac.1).
-- **Status:** on a site: Finest Cut, KasherMyBnb.
+- **Status:** on a site: KasherMyBnb (`#walk`). Finest Cut's camera flies over a board, not into a place (checked in the code 7 Dec 2026).
 - **Traps:** places must look photographed; check generated views beside a real photo before any clip.
 
 ### O13. Plan becomes the real thing
@@ -464,7 +464,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **Suits:** layer cakes, sandwiches, rings, repair parts.
 - **Laptop:** scroll-led clip or Blender frames, labels in code.
 - **Phone:** *(inferred)* play the clip once when in view and list the labels under it; or a "Next layer" tap button.
-- **Status:** on a site: Boxed Israel.
+- **Status:** not built. Boxed Israel's box swings in 3D with items fading in; no labelled parts (checked in the code 7 Dec 2026).
 - **Traps:** each part moves along its own axis, nothing tumbles (videos-2026-11-01). Not on shop or menu pages (3al.8).
 
 ### P8. Product you can turn
@@ -659,7 +659,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 ### M14. Category icons row
 - **Sees:** one row of round icons, one per category, one tap each.
 - **From (1):** `product-pages-2026-10-20` (16). **Phone:** one swipeable row, 44 px *(inferred)*.
-- **Status:** on a site: Gifted Israel.
+- **Status:** not built. Gifted Israel has a row of tall photo cards and text chips, no icons (checked in the code 7 Dec 2026).
 
 ---
 
@@ -670,7 +670,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **From (2):** `videos-2026-11-12-landing-pages` (3ab); `videos-2026-11-25` (video 4, review with the item).
 - **Laptop:** two or three side by side, all visible.
 - **Phone:** stacked and open, never a swiping row (3ab.2, `check-reviews-open.mjs`).
-- **Status:** ready: `reviews.js`; on a site: L.A. Cholent, Michal Simkin.
+- **Status:** ready: `reviews.js`. No site shows who, where and what yet: L.A. Cholent and Michal Simkin show quotes without the item ordered (checked in the code 7 Dec 2026).
 
 ### R2. Real rating by the headline
 - **From (1):** 3ab.4. **Laptop / Phone:** "4.9 on Google, 224 reviews" beside the main button. Not built (small).
@@ -811,7 +811,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 
 ### C4. Branches beside a map
 - **From (1):** rules 3u.10. **Laptop:** the map stays while the list scrolls. **Phone:** the map sits above the list.
-  **Status:** on a site: American Crust, Clean Plus, Daniel; Boxed Israel's "find" map is a variant.
+  **Status:** not built. American Crust, Clean Plus, Daniel and Boxed Israel have text lists, a drawn outline or a drawn route, no map beside branches (checked in the code 7 Dec 2026).
 
 ### C5. Contact panel over the page
 - **Sees:** a panel opens over the page with name, tap chips for service and budget, message and send.
@@ -849,7 +849,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 
 ### F4. Ending is the opening backwards
 - **From (2):** Homespread; DRIP bottle cap off and on (`videos-2026-11-30-flow`). **Laptop / Phone:** one clip
-  played the other way. **Status:** on a site: Homespread.
+  played the other way. **Status:** on a site: Homespread (not merged yet; it plays mid-scroll in the loaf story, not at the end).
 
 ### F5. End on how it arrives
 - **Sees:** the last scene puts the product in its box, on the table, in a hand.
@@ -894,7 +894,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **From (4):** `videos-2026-11-08` (Bramble lime strip); `awwwards-2026-11-27` (16 of 40); `awwwards-food-2026-10-18`
   (Qissa gold band, KFC giant marquee); Chicken Munch, The Brown Box.
 - **Laptop / Phone:** slow, still under reduced motion, one per page (`data-strip`, 3an.4).
-- **Status:** on a site: Chicken Munch, The Brown Box.
+- **Status:** on a site: The Brown Box (`.ticker`, menu items with prices, in the closing band). Chicken Munch has only the still facts under the button (checked in the code 7 Dec 2026).
 
 ### H6. Curtain between pages
 - **From (2):** rules 3v.12; `videos-2026-11-30` (stairs and curve variants; Kalkbrenner's two-page change).

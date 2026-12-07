@@ -3,8 +3,8 @@
   const { still } = window.kit;
   // Build-your-order picture: every .build-order lists its items in <li data-name data-price data-img data-max>; this builds the
   // tray (data-slots slots, data-cols across), the rows with − / + and the total inside the .bo-go link. The link only goes onward.
-  const money = (n) => '₪' + n;
   for (const sec of document.querySelectorAll('.build-order')) {
+    const cur = sec.dataset.currency || '₪', money = (n) => cur + n; // the business's own currency, never converted
     const slots = +sec.dataset.slots || 6, cols = +sec.dataset.cols || 3, go = sec.querySelector('.bo-go');
     const items = [...sec.querySelectorAll('.bo-list > li')].map((li) => ({ li, name: li.dataset.name, price: +li.dataset.price, img: li.dataset.img, max: +li.dataset.max || slots }));
     const order = []; // item indexes, in the order they were added; slot k shows order[k]
@@ -12,6 +12,8 @@
     const tray = document.createElement('div'); tray.className = 'bo-tray'; tray.setAttribute('aria-hidden', 'true');
     tray.style.setProperty('--bo-cols', cols); tray.style.setProperty('--bo-rows', Math.ceil(slots / cols));
     const cells = Array.from({ length: slots }, () => { const s = document.createElement('div'); s.className = 'bo-slot'; tray.append(s); return s; });
+    // an empty slot shows a faint outline of a bake (the list in turn), so the empty tray already looks like an order
+    if (items.length) cells.forEach((c, k) => c.style.setProperty('--bo-ghost', `url(${JSON.stringify(new URL(items[k % items.length].img, location.href).href)})`));
     pic.append(tray); sec.querySelector('.bo-list').before(pic);
     items.forEach((it, i) => {
       it.li.className = 'bo-row';
