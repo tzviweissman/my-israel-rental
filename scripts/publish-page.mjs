@@ -93,6 +93,10 @@ const CHECK_ONLY = process.argv.includes('--check');
 {
   const live = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'frontend', 'public', 'pages', 'pages.json'), 'utf8')); } catch { return []; } })();
   const isNew = !live.includes(slug);
+  // A new site runs the first queued site test that fits it (rule 3at.3, docs/parts/tests.tsv; Tzvi, 7 Dec 2026).
+  // A warning, never a stop: a site may have a reason, and a live site is never given a test without Tzvi's yes.
+  if (isNew && !fs.readdirSync(SRC).some((f) => f.endsWith('.html') && /\sdata-ab="/.test(fs.readFileSync(path.join(SRC, f), 'utf8'))))
+    console.warn(`\nsite test: none on this new site. Add the first queued test in docs/parts/tests.tsv that fits it: a shop page shop_page(..., test="costs-in-basket"), any site again(...) after each proof section (repeat-action).\n`);
   const { spawnSync, spawn } = await import('node:child_process');
   const problems = [];
   // the commit check asks for the concept on every publish, so publishing does too: a batch once published five sites

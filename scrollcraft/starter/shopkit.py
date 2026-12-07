@@ -109,7 +109,8 @@ def card(it: dict, lazy: bool = True) -> str:
 
 def _shop_page(site, items: list[dict], cats: list[str], *, popular: str, wa: str, gig: str, lede: str, title_html: str,
               delivery_hint: str, lead_days: int = 1, addon: str = '', addon_line: str = '', note_label: str = 'Anything else',
-              featured: bool = False, popular_said: bool = False, free_over: float = 0, test: str = '') -> str:
+              featured: bool = False, popular_said: bool = False, free_over: float = 0, test: str = '',
+              delivery_fee: float = 0) -> str:
     """The shop page body: head, the most popular item's Add (the order test's #st-add), chips, groups, the product sheet,
     the three-step order. wa: the WhatsApp number in digits; gig: the listing's order form id; popular: an item id the
     owner calls most popular; addon: an item id offered once in the basket (3j.2), with addon_line its short reason.
@@ -122,8 +123,12 @@ def _shop_page(site, items: list[dict], cats: list[str], *, popular: str, wa: st
     needed, then "free". 0 (the default) leaves the delivery line as it was. Only a figure the owner gave.
     test (7 Dec 2026, new sites only; rule 3at.3, docs/parts/tests.tsv): a site test id run on the order. Built in:
     "costs-in-basket", where version a shows the delivery or pickup line in "Your order" only from step 2 and version
-    b from the first item added (the starter's look until now). Best with free_over, so the line is a real figure.
-    Off by default: an approved live site gets a test only with Tzvi's yes."""
+    b from the first item added (the starter's look until now). Best with delivery_fee or free_over, so the line is a real figure.
+    Off by default: an approved live site gets a test only with Tzvi's yes.
+    delivery_fee (7 Dec 2026, new sites): the owner's delivery fee, copied from their order settings (the dashboard's
+    order_settings.delivery_fee), which the server adds to every delivery order it saves (orders.py
+    delivery_fee_for). The basket shows it as a line, the total includes it (free from free_over), so what the
+    customer sees matches what is saved (check-order-data). 0 (the default) keeps "fee confirmed on WhatsApp"."""
     by = {i['id']: i for i in items}
     pop = by[popular]
     # the layout follows the number of products (shop research, 13 Nov 2026); shop.js keeps it right for the live list
@@ -184,7 +189,7 @@ def _shop_page(site, items: list[dict], cats: list[str], *, popular: str, wa: st
     </div>
   </dialog>
   <form id="form" novalidate>
-  <section class="sec is-empty" id="order" aria-labelledby="h-basket" data-wa="{wa}" data-gig="{gig}" data-name="{escape(site.short, True)}" data-addon="{addon}" data-lead-days="{lead_days}"{f' data-free-over="{free_over:g}"' if free_over else ''}{f' data-ab="{test}"' if test else ''}>
+  <section class="sec is-empty" id="order" aria-labelledby="h-basket" data-wa="{wa}" data-gig="{gig}" data-name="{escape(site.short, True)}" data-addon="{addon}" data-lead-days="{lead_days}"{f' data-free-over="{free_over:g}"' if free_over else ''}{f' data-delivery-fee="{delivery_fee:g}"' if delivery_fee else ''}{f' data-ab="{test}"' if test else ''}>
     <div class="wrap">
       <p class="o-empty">{escape(empty[0])} <a class="lnk" href="#cat">{escape(empty[1])}</a></p>
       <ol class="osteps" id="steps" aria-label="Order steps">

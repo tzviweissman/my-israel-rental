@@ -360,6 +360,7 @@ textarea.fld { min-height: 88px; resize: vertical; }
 .osteps .is-now button { color: var(--ink); border-bottom-color: var(--accent); }
 .osteps .is-done button { color: var(--ink); cursor: pointer; }
 html:not([data-ab-v=b]) #order[data-ab=costs-in-basket].at-1 .dl { display: none; }
+.again { text-align: center; margin: var(--s6) auto; padding: 0 var(--s4); }
 .blist, .sum ul { list-style: none; padding: 0; margin: var(--s4) 0 0; }
 .bl { display: flex; justify-content: space-between; gap: var(--s3); align-items: center; padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
 .bl > span:first-child { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }

@@ -54,9 +54,11 @@
   }
   var BIN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ORD = document.getElementById('order').dataset, WA = ORD.wa, GIG = ORD.gig, NAME = ORD.name, ADDON = ORD.addon || '';
-  var FIRST_DAYS = +(ORD.leadDays || 1), FREE_OVER = +(ORD.freeOver || 0);
+  var FIRST_DAYS = +(ORD.leadDays || 1), FREE_OVER = +(ORD.freeOver || 0), FEE = +(ORD.deliveryFee || 0);
   // the delivery line: the owner's free-delivery threshold when they gave one (shop_page(free_over=...))
-  function deliveryLine(t) { return !FREE_OVER ? 'fee confirmed on WhatsApp' : t >= FREE_OVER ? 'free' : money(FREE_OVER - t) + ' more for free delivery'; }
+  // and the owner's fee (shop_page(delivery_fee=...)), which the server adds to the saved total (orders.py delivery_fee_for)
+  function deliveryLine(t) { var more = FREE_OVER && t < FREE_OVER ? money(FREE_OVER - t) + ' more for free delivery' : ''; return FREE_OVER && t >= FREE_OVER ? 'free' : FEE ? money(FEE) + (more ? ' (' + more + ')' : '') : more || 'fee confirmed on WhatsApp'; }
+  function fee() { return pickup() || !total() || (FREE_OVER && total() >= FREE_OVER) ? 0 : FEE; }
   var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8001/api' : '/api';
   // by name, looked up each time: catalog.js adds products the owner added in the dashboard after load
   function byName(n) { return CAT.items.filter(function (it) { return it.name.toLowerCase() === n; })[0]; }
@@ -189,7 +191,7 @@
     document.getElementById('sum-list').innerHTML = html || '<li><span>Your basket is empty. Choose something above to add it.</span></li>';
     if (total()) mini += pickup() ? '<li class="dl"><span>Pickup</span><span>free</span></li>' : '<li class="dl"><span>Delivery</span><span>' + deliveryLine(total()) + '</span></li>';
     document.getElementById('sum-mini').innerHTML = mini || '<li><span>Nothing yet</span></li>';
-    document.getElementById('total').textContent = money(total());
+    document.getElementById('total').textContent = money(total() + fee());
     // one real add-on before ordering (3j.2): #order's data-addon, offered once the basket has something and not it, gone once added or declined
     var ad = document.getElementById('addon');
     if (ad) ad.hidden = !ADDON || !total() || !!q[ADDON] || declined;
@@ -246,7 +248,7 @@
     if (!check(true)) { for (var s1 = 1; s1 <= 3; s1++) if (!check(false, s1)) { check(true, s1); go(s1, true); break; } var bad = document.querySelector('.ostep:not([hidden]) .bad .fld'); if (bad) bad.focus(); return; }
     var out = ['Hi ' + NAME + ', I would like to order:'].concat(itemised());
     if (v('note')) out.push('Notes: ' + v('note'));
-    out.push('Total: ' + money(total()) + (pickup() ? '' : FREE_OVER && total() >= FREE_OVER ? ' (free delivery)' : ' (delivery fee to be confirmed)'));
+    out.push('Total: ' + money(total() + fee()) + (pickup() ? '' : fee() ? ' including ' + money(fee()) + ' delivery' : FREE_OVER && total() >= FREE_OVER ? ' (free delivery)' : ' (delivery fee to be confirmed)'));
     out.push(pickup() ? 'Pickup (please send me the address)' : 'Delivery to: ' + v('addr'));
     out.push((pickup() ? 'Pickup day: ' : 'Delivery day: ') + dayName({ weekday: 'long', day: 'numeric', month: 'long' }));
     out.push('Name: ' + v('me') + ', ' + v('ph'));
@@ -280,7 +282,7 @@
     [].forEach.call(document.querySelectorAll('#steps li'), function (li, i) { li.className = i + 1 < step ? 'is-done' : i + 1 === step ? 'is-now' : ''; if (i + 1 === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
     var pk = pickup(); document.getElementById('w-addr').hidden = pk; document.getElementById('h-pick').hidden = !pk; document.getElementById('when-l').textContent = pk ? 'Pickup day' : 'Delivery day';
     var day = v('when') ? dayName({ weekday: 'long' }) : '';
-    send.lastElementChild.textContent = step < 3 ? STEP_BTN[step] : (total() ? (day ? 'Send for ' + day : 'Send order on WhatsApp') + ', ' + money(total()) : 'Send order on WhatsApp');
+    send.lastElementChild.textContent = step < 3 ? STEP_BTN[step] : (total() ? (day ? 'Send for ' + day : 'Send order on WhatsApp') + ', ' + money(total() + fee()) : 'Send order on WhatsApp');
     send.classList.toggle('idle', !check(false, step));
     document.getElementById('send-note').textContent = STEP_NOTE[step];
     document.getElementById('back').hidden = step === 1;

@@ -366,5 +366,8 @@ approved live site without Tzvi's yes.
    sites reach 150 visitors a version between them. New sites take their test from `docs/parts/tests.tsv` (the first
    queued one that fits) and use its id as the name; `scripts/site-results.py --tests` reports them every week and
    marks the decided ones for Tzvi (rule 3at.3). The first one is built into the starter shop: `shop_page(..., test="costs-in-basket")` (version a shows
-   the delivery line in "Your order" from step 2, version b from the first item; best with `free_over`). Every page also reports how far each page view got (mir-taps.js, the
+   the delivery line in "Your order" from step 2, version b from the first item; best with `delivery_fee` or `free_over`). The second, for any site: `again(href, label)` in
+   sitekit, put after each proof section, repeats the main button for version b only (repeat-action). `shop_page(...,
+   delivery_fee=25)` copies the owner's fee from their order settings: the basket shows it and the total includes it,
+   as the server's saved total does. publish-page warns when a new site has no test. Every page also reports how far each page view got (mir-taps.js, the
    `seen` call): Site results, "Reached" per part, and `site-results.py <slug>` section by section.

@@ -415,6 +415,15 @@ def block(ground: str, ink: str, inner: str, *, sid: str = '', cls: str = '') ->
 '''
 
 
+def again(href: str, label: str, *, test: str = 'repeat-action') -> str:
+    """The site's one main action again, put right after a proof section (reviews, results, the owner's story), so a
+    visitor convinced there does not scroll back up for it. A site test while undecided (rule 3at.3,
+    docs/parts/tests.tsv "repeat-action"): version b shows it, version a shows nothing. Use the same label and href as
+    the first screen's button. test='' shows it to everyone (the winner, once decided). New sites only."""
+    ab, v = (f' data-ab="{test}"', ' data-variant="b"') if test else ('', '')
+    return f'  <p class="again"{ab}><a class="btn"{v} href="{escape(href, True)}">{escape(label)}</a></p>\n'
+
+
 def holidays(shop: str = 'shop.html') -> str:
     """The place a listing the site was not built with gets its own section (a new holiday menu, say), shown by
     public/pages/mir-listings.js only once the owner has one switched on (Cakes by Tova, 29 Nov 2026). Put it on the
