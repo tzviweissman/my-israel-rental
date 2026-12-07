@@ -224,3 +224,9 @@ const head = git(['rev-parse', 'origin/main']).stdout.trim();
 if (head !== commit) { console.error(`main is ${head}, not ${commit}`); process.exit(1); }
 fs.writeFileSync(RECORD, commit);
 console.log(`main is ${commit}`);
+// a fresh copy (detached, nothing else changed) is moved onto what it pushed, so the next session does not find the
+// pushed edits still showing as changes and wonder whether they reached main (Boxed Israel, 7 Dec 2026)
+const detached = git(['symbolic-ref', '-q', 'HEAD']).status !== 0;
+const left = git(['diff', '--name-only', commit]).stdout.trim() + git(['diff', '--cached', '--name-only', commit]).stdout.trim();
+if (detached && !left && git(['checkout', '-q', '--detach', commit]).status === 0) console.log('this copy is now at main');
+else if (left) console.log(`this copy still differs from main in: ${left.split('\n').join(', ')}`);
