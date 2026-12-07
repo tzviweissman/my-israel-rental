@@ -199,10 +199,27 @@
   // 3as.8 no drawing given: draw one from the photo (grey, its edges found, turned into dark lines on the paper)
   for (const pin of document.querySelectorAll('.pr-pin')) {
     if (pin.querySelector('.pr-plan')) continue;
-    if (!document.getElementById('pr-pencil')) document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pr-pencil" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="-5" intercept="1"/><feFuncG type="linear" slope="-5" intercept="1"/><feFuncB type="linear" slope="-4.4" intercept="1"/></feComponentTransfer></filter></svg>');
-    const plan = pin.querySelector('.pr-real').cloneNode();
-    plan.className = 'pr-plan'; plan.alt = ''; plan.setAttribute('aria-hidden', 'true'); plan.style.filter = 'url(#pr-pencil)';
-    pin.prepend(plan);
+    // drawn once into a picture (6 Dec 2026): as a live SVG filter it was redrawn every frame and a slowed phone dropped
+    // half its frames (check-kit STUTTER); the same grey, edges and dark lines, worked out once on a canvas
+    const real = pin.querySelector('.pr-real'), plan = document.createElement('img');
+    plan.className = 'pr-plan'; plan.alt = ''; plan.setAttribute('aria-hidden', 'true'); pin.prepend(plan);
+    const make = () => {
+      const w = Math.min(1400, real.naturalWidth), h = Math.round(real.naturalHeight * w / real.naturalWidth); if (!w) return;
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext('2d'); cx.drawImage(real, 0, 0, w, h);
+      const im = cx.getImageData(0, 0, w, h), d = im.data, g = new Float32Array(w * h);
+      for (let k = 0; k < w * h; k++) g[k] = (d[k * 4] + d[k * 4 + 1] + d[k * 4 + 2]) / 765;
+      // softened first (two 3x3 averages, by hand: Safari ignores canvas blur), so grain is not traced as lines
+      for (let pass = 0; pass < 2; pass++) { const t = g.slice(); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const k = y * w + x;
+        g[k] = (t[k - w - 1] + t[k - w] + t[k - w + 1] + t[k - 1] + t[k] + t[k + 1] + t[k + w - 1] + t[k + w] + t[k + w + 1]) / 9; } }
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        let e = 0;
+        if (x && y && x < w - 1 && y < h - 1) { const k = y * w + x; e = 8 * g[k] - g[k - 1] - g[k + 1] - g[k - w] - g[k + w] - g[k - w - 1] - g[k - w + 1] - g[k + w - 1] - g[k + w + 1]; }
+        const a = Math.max(0, Math.abs(e) - 0.02), o = (y * w + x) * 4, v = Math.max(0, Math.min(1, 1 - 9 * a));   // faint edges dropped
+        d[o] = d[o + 1] = v * 255; d[o + 2] = Math.min(255, (1 - 8 * a) * 255); d[o + 3] = 255;
+      }
+      cx.putImageData(im, 0, 0); cv.toBlob((b) => { if (b) plan.src = URL.createObjectURL(b); }, 'image/webp', 0.85);
+    };
+    if (real.complete && real.naturalWidth) make(); else real.addEventListener('load', make, { once: true });
   }
 
   // 3as.7 Customers' videos: each plays muted while most of it is on screen; the round button turns its sound on
@@ -278,6 +295,50 @@
       if (u.origin !== location.origin || nameOf(u) !== want) return;
       e.preventDefault(); open(u);
     });
+  }
+
+  // ---- 6 Dec 2026, four pieces from the studied videos (docs/inspo/effects-desktop-phone.md P3, O7, P15, M2) ----
+
+  // Ground follows the product (P3): the section holding the middle of the screen sets the page's colours
+  const grounds = [...document.querySelectorAll('[data-ground]')];
+  if (grounds.length) {
+    document.body.classList.add('ground-on');
+    const set = (el) => { const b = document.body.style; b.backgroundColor = el ? el.dataset.ground : ''; b.color = el ? el.dataset.ink || '' : ''; };
+    const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) set(e.target); }, { rootMargin: '-50% 0px -50% 0px' });
+    grounds.forEach((g) => io.observe(g));
+    // outside every coloured section the page keeps its own ground
+    const outside = () => { const m = innerHeight / 2; if (!grounds.some((g) => { const r = g.getBoundingClientRect(); return r.top <= m && r.bottom >= m; })) set(null); };
+    addEventListener('scroll', outside, { passive: true }); outside();
+  }
+
+  // Name behind the subject (O7): a laptop's mouse shifts the name and the cut-out apart; a phone keeps them still
+  if (mouse && !still) for (const nb of document.querySelectorAll('.name-behind')) {
+    const word = nb.querySelector('.nb-word'), obj = nb.querySelector('.nb-obj');
+    nb.addEventListener('pointermove', (e) => { const r = nb.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      if (word) word.style.transform = `translate(${(-x * 24).toFixed(1)}px, ${(-y * 10).toFixed(1)}px)`;
+      if (obj) obj.style.transform = `translate(${(x * 28).toFixed(1)}px, ${(y * 12).toFixed(1)}px)`; });
+    nb.addEventListener('pointerleave', () => { if (word) word.style.transform = ''; if (obj) obj.style.transform = ''; });
+  }
+
+  // Card grows into the next scene (P15): --k follows the scroll through the tall section, eased at both ends
+  const grows = [...document.querySelectorAll('.card-grow')];
+  if (grows.length && !still) {
+    let on = false;
+    const open = () => { on = false; for (const g of grows) {
+      const span = g.offsetHeight - innerHeight, t = Math.min(1, Math.max(0, -g.getBoundingClientRect().top / Math.max(1, span)));
+      g.style.setProperty('--k', (t * t * (3 - 2 * t)).toFixed(4)); } };
+    addEventListener('scroll', () => { if (!on) { on = true; requestAnimationFrame(open); } }, { passive: true });
+    addEventListener('resize', open); open();
+  }
+
+  // Menu row shows its picture (M2): thumbnails are made from data-pic; a laptop's mouse swaps the one preview
+  for (const list of document.querySelectorAll('.row-pics')) {
+    const rows = [...list.querySelectorAll('li[data-pic]')], prev = list.parentElement.querySelector('.rp-preview');
+    for (const li of rows) { const t = document.createElement('img'); t.className = 'rp-thumb'; t.src = li.dataset.pic; t.alt = ''; t.loading = 'lazy'; t.decoding = 'async'; li.prepend(t); }
+    if (!prev || !rows.length) continue;
+    const show = (li) => { rows.forEach((r) => r.classList.toggle('on', r === li)); prev.src = li.dataset.pic; prev.alt = li.dataset.alt || ''; };
+    show(rows[0]);
+    rows.forEach((li) => li.addEventListener('pointerenter', () => { if (mouse) show(li); }));
   }
 
 })();

@@ -14,6 +14,14 @@
  *   COVERED  a picture, video or canvas sits on top of words that are not part of it (the cut-out cake on the label)
  *   TAP      on the phone, a button or link inside the section smaller than 44x44
  *   TAPZOOM  on the phone, tapping a button zooms the page
+ * Added 6 Dec 2026 (Tzvi: "how do we make sure it's perfect before it's part of the kit"):
+ *   STUTTER  on a phone with the processor slowed 4 times, scrolling through the section drops frames: over 25% of
+ *            frames take more than 50 ms, or one takes more than 250 ms
+ *   MOTION   with the visitor's "less motion" setting on, something in the section still moves (a transform, a clip or
+ *            an opacity changes between two scroll positions, or a CSS animation runs)
+ *   PHONE    the section's data-kit-expect is not met: {"phone":{"show":"sel","hide":"sel"},"laptop":{...}} names what
+ *            each must show and must not (a phone keeps its own version, not the laptop's shrunk)
+ *   IPHONE   in WebKit as an iPhone (Safari's engine), a script error or a page that scrolls sideways
  * Saves <out>/<id>-<laptop|phone>-<n>.jpg, three screens through each section, to look at before saying it works.
  * Then runs check-overlap.mjs and check-reviews-open.mjs on the page, as a site would get.
  */
@@ -75,6 +83,7 @@ for (const [name, opts] of [['laptop', { viewport: { width: 1440, height: 900 } 
         const tw = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT);
         for (let t = tw.nextNode(); t; t = tw.nextNode()) {
           const el = t.parentElement; if (!t.textContent.trim() || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+          if (el.closest('[aria-hidden="true"]')) continue;  // decoration, as the name behind the product (6 Dec 2026), is meant to sit under it
           const range = document.createRange(); range.selectNodeContents(t);
           for (const r of range.getClientRects()) {
             if (r.width < 4 || r.bottom < 0 || r.top > innerHeight) continue;
@@ -106,6 +115,69 @@ for (const [name, opts] of [['laptop', { viewport: { width: 1440, height: 900 } 
     }
   }
 }
+
+// ---- the checks added 6 Dec 2026 ----
+const sections = only.length ? only : await (async () => { const p = await (await browser.newContext()).newPage(); await p.goto(url); const ids = await p.$$eval('section[id]', (s) => s.map((e) => e.id)); await p.close(); return ids; })();
+const where = (p, id) => p.evaluate((id) => { const e = document.getElementById(id); if (!e) return null; const r = e.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height }; }, id);
+
+// STUTTER: a slowed phone, scrolled through each section in small steps, frame times read by requestAnimationFrame
+{ const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  const p = await ctx.newPage(); await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(800);
+  const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  for (const id of sections) {
+    const b = await where(p, id); if (!b) continue;
+    const r = await p.evaluate(async ({ top, h }) => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      const from = Math.max(0, top - innerHeight / 2), to = top + Math.max(h, innerHeight) - innerHeight / 2, gaps = [];
+      scrollTo(0, from); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      let last = performance.now(), y = from;
+      while (y < to) { y += 12; scrollTo(0, y); await new Promise((r) => requestAnimationFrame(r)); const now = performance.now(); gaps.push(now - last); last = now; }
+      return { n: gaps.length, slow: gaps.filter((g) => g > 50).length, worst: Math.round(Math.max(0, ...gaps)) };
+    }, b);
+    if (r.n && (r.slow / r.n > 0.25 || r.worst > 250)) fail('STUTTER', `${id} phone`, `${Math.round(r.slow / r.n * 100)}% of frames over 50 ms, worst ${r.worst} ms (4x slower processor)`);
+  }
+  await ctx.close(); }
+
+// MOTION: reduced motion on, every element in the section compared at two scroll positions
+for (const [name, opts] of [['laptop', { viewport: { width: 1440, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
+  const p = await (await browser.newContext({ ...opts, reducedMotion: 'reduce' })).newPage();
+  await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(800);
+  for (const id of sections) {
+    const b = await where(p, id); if (!b) continue;
+    const snap = () => p.evaluate((id) => { const s = document.getElementById(id); const all = [s, ...s.querySelectorAll('*')];
+      return all.map((e) => { const c = getComputedStyle(e); return `${c.transform}|${c.clipPath}|${c.opacity}`; }).concat(String(document.getAnimations().filter((a) => s.contains(a.effect?.target) && a.playState === 'running' && !(a instanceof CSSTransition)).length)); }, id);
+    await p.evaluate((y) => scrollTo(0, y), Math.max(0, b.top - opts.viewport.height * 0.3)); await p.waitForTimeout(500); const a = await snap();
+    await p.evaluate((y) => scrollTo(0, y), b.top + Math.max(0, b.h - opts.viewport.height) * 0.7); await p.waitForTimeout(500); const z = await snap();
+    const moved = a.filter((v, i) => v !== z[i]).length;
+    if (moved || Number(z.at(-1)) > 0) fail('MOTION', `${id} ${name}`, `with "less motion" on, ${moved || z.at(-1)} thing(s) still move or animate`);
+  }
+  await p.context().close();
+}
+
+// PHONE: what each screen must show and hide (data-kit-expect on the section)
+for (const [name, opts] of [['laptop', { viewport: { width: 1440, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
+  const p = await (await browser.newContext(opts)).newPage(); await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(800);
+  for (const id of sections) {
+    const bad = await p.evaluate(({ id, name }) => { const s = document.getElementById(id); let x; try { x = JSON.parse(s?.dataset.kitExpect || 'null')?.[name]; } catch { return ['data-kit-expect is not JSON']; } if (!x) return [];
+      const vis = (sel) => [...s.querySelectorAll(sel)].some((e) => e.checkVisibility() && e.getBoundingClientRect().width > 0);
+      return [...(x.show ? [x.show].flat().filter((q) => !vis(q)).map((q) => `${q} should show`) : []), ...(x.hide ? [x.hide].flat().filter(vis).map((q) => `${q} should not show`) : [])]; }, { id, name });
+    for (const m of bad) fail('PHONE', `${id} ${name}`, m);
+  }
+  await p.context().close();
+}
+
+// IPHONE: Safari's engine as an iPhone
+{ const { webkit, devices } = createRequire(process.cwd() + '/')('playwright');
+  let wb; try { wb = await webkit.launch(); } catch { console.log('IPHONE  skipped: WebKit is not installed (npx playwright install webkit)'); }
+  if (wb) { const p = await (await wb.newContext({ ...devices['iPhone 13'] })).newPage();
+    p.on('pageerror', (e) => fail('IPHONE', 'iphone', e.message.slice(0, 120)));
+    await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(1000);
+    for (const id of sections) { const b = await where(p, id); if (!b) continue;
+      await p.evaluate((y) => scrollTo(0, y), b.top); await p.waitForTimeout(400);
+      if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) fail('IPHONE', `${id} iphone`, 'the page scrolls sideways');
+      await p.screenshot({ path: path.join(out, `${id}-iphone.jpg`), quality: 70 }); }
+    await wb.close(); } }
+
 await browser.close();
 
 for (const s of ['check-overlap.mjs', 'check-reviews-open.mjs']) {

@@ -5,6 +5,30 @@ Options moved out of docs/page-generation-rules.md (1 Dec 2026). The rulebook ke
 Every part, in the kit or not, has its record in `docs/parts/README.md` (sites using it, judge scores, what live
 visitors did), written by `node scripts/parts.mjs`; this file says how each kit piece works.
 
+## Ground colour, name behind, card grows, row pictures (7 Dec 2026)
+
+From the inspo recipes (`docs/inspo/effects-desktop-phone.md` P3, O7, P15, M2). Shown to Tzvi as the artifact
+"Four new kit effects".
+
+- **Ground colour follows the product** (`data-ground="#hex" data-ink="#hex"` on any block): while the block crosses
+  the middle of the screen, the page colour and text colour fade to its own (0.6 s; instant under reduced motion), and
+  go back once no such block is in the middle. Written as inline body colours, not CSS variables, because sites
+  already use `--ground` and `--ink` for their own colours. Pick colours from the product photo; the ink must pass
+  contrast on its ground.
+- **Name behind the product** (`section.name-behind` with `p.nb-word` (aria-hidden: the name is also in real text),
+  `img.nb-obj` (a cut-out picture), `div.nb-words`): a word about a fifth of the screen wide sits behind the
+  product; the button sits under it. On a laptop the word drifts slightly with the pointer; still on phones.
+- **Card grows into the next scene** (`section.card-grow > .cg-pin > .cg-before + .cg-card > img + .cg-after`): a
+  pinned photo card opens to fill the screen as the visitor scrolls; the words before it fade out first, and the
+  words on it appear only once it is mostly open, so words never sit on a half-open picture. Under reduced motion it
+  is a plain full photo with its words.
+- **Menu rows with pictures** (`ul.row-pics > li[data-pic][data-alt]` inside `.row-pics-wrap`, plus
+  `img.rp-preview`): on a phone each row gets a 56 px thumbnail; on a laptop with a mouse the thumbnails hide and one
+  large preview beside the list changes as the pointer moves over the rows.
+
+The pencil plan (3as.8) is now drawn once on a canvas when its photo loads, instead of by a live SVG filter: the
+filter was redrawn on every frame and a slowed phone dropped half its frames (STUTTER below).
+
 ## Kit base, scalloped edge, swipe draw-in (5 Dec 2026)
 
 Tzvi, 5 Dec 2026: "keep the more custom way but still have a way to build faster like of certain things we know work
@@ -69,8 +93,12 @@ or certain sizes for phones". Custom sites stay custom; what is already proven i
     and named in a comment at the top of its test section, so a clash is found on paper (Tzvi, 30 Nov 2026: "Do
     all 3", after a customer-video row was planned as a swiping row against 3ab.2). It joins the kit only when
     `node scripts/check-kit.mjs <its section id>` passes (no script error, no sideways scroll, no words under a
-    picture, phone taps 44 px and no zoom on tap, check-overlap and check-reviews-open on the test page) and its
-    pictures from that check, at laptop and phone size, have been looked at.
+    picture, phone taps 44 px and no zoom on tap, check-overlap and check-reviews-open on the test page, and since
+    7 Dec 2026: STUTTER, smooth on a phone slowed 4 times (no more than a quarter of frames over 50 ms, none over
+    250 ms); MOTION, nothing moves for a visitor who asked for less motion; PHONE, what the section's
+    `data-kit-expect` says the phone and laptop show and hide; IPHONE, no error or sideways scroll in Safari's engine
+    on an iPhone 13 size, with a picture) and its pictures from that check, at laptop, phone and iPhone size, have
+    been looked at. Before a site uses it for a real business, Tzvi looks at it on his own phone.
 
 ## 3v layouts (7) and effects (8 to 13, 16)
 

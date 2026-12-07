@@ -41,7 +41,7 @@ read in the note or the code named.
 | O4 | Photo inside the name | opening | ready: kit .nameslot | short name, 3+ strong photos |
 | O5 | Split opening | opening | on a site (L.A. Cholent) | any; best acts per 100 of all parts |
 | O6 | Branching hero, two halves | opening | not built (medium) | business with two offers |
-| O7 | Name behind the subject, layered | opening | not built (small) | salons, fashion, bakeries |
+| O7 | Name behind the subject, layered | opening | ready: kit .name-behind | salons, fashion, bakeries |
 | O8 | Pieces at their own depth | opening | ready: kit.js data-depth, glide.js data-drift | food, sauces, gifts |
 | O9 | Light switch or flashlight | opening | on a site (Hadassah Prys) | bars, salons, restaurants by night |
 | O10 | Light sweeps in from dark | opening | in the film pipeline | bakeries, jewellery, products |
@@ -57,7 +57,7 @@ read in the note or the code named.
 | O20 | One object changes into each kind | opening | not built (medium) | shops with several kinds |
 | P1 | Each product brings its own world | product | ready: kit .worlds | 3 to 5 best sellers |
 | P2 | One colour panel per product line | product | ready: site.css .panels | flavours, cake lines, cleaning types |
-| P3 | Ground colour follows the product | product | not built (small) | juice, sweets, colourful ranges |
+| P3 | Ground colour follows the product | product | ready: kit data-ground | juice, sweets, colourful ranges |
 | P4 | Object travels down the page | product | ready: travel.js | a product with one clear shape |
 | P5 | Pinned story act round one object | product | ready: act.js | bread, bottles, one hero item |
 | P6 | Facts pinned on the product | product | ready: kit .callouts | sauces, cosmetics, platters |
@@ -69,10 +69,10 @@ read in the note or the code named.
 | P12 | Sizes grow at true scale | product | on a site (Blazin' Boards) | boards, cakes, trays by size |
 | P13 | Line-up on plinths or a ribbon | product | not built (small) | drinks, jars, a range |
 | P14 | Hands lay or offer the product | product | in the film pipeline (made-by-hand) | boards, cakes, flowers, cosmetics |
-| P15 | Card grows into the next scene | product | not built (small) | sites with 2+ films or places |
+| P15 | Card grows into the next scene | product | ready: kit .card-grow | sites with 2+ films or places |
 | P16 | Photo travels between sections | product | not built (medium) | any, laptop-led |
 | M1 | Price list in rows | menus | on many sites | restaurants, salons, services |
-| M2 | List row shows its picture | menus | not built (small) | menus, services, venues |
+| M2 | List row shows its picture | menus | ready: kit .row-pics | menus, services, venues |
 | M3 | Hover lifts one, opens in place | menus | partly: shop.js sheet | shops, food |
 | M4 | Build-your-order picture | menus | on a site (Bawk Bawk, Cakes by Tova, Clean Plus) | platters, boxes, cleaning plans |
 | M5 | Occasion chooser | menus | on a site (Cakes by Tova) | bakeries, gifts, events |
@@ -145,7 +145,7 @@ read in the note or the code named.
 | X | 38 smaller ideas seen once | various | see the table at the end | |
 
 Totals (counted from this file with grep, 6 Dec 2026): 145 entries, 107 with full recipes and 38 in the closing
-table. Of the 107: ready in kit or starter 43, on a live site only 21, not built 37, and 6 partly (film pipeline,
+table. Of the 107: ready in kit or starter 47, on a live site only 21, not built 33, and 6 partly (film pipeline,
 shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an existing piece.
 
 ---
@@ -241,7 +241,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **Suits:** salons, fashion, trainers, bakeries with one strong photo.
 - **Laptop:** three PNG layers with alpha; the mouse and scroll shift them a few pixels each.
 - **Phone:** off (3al.7). *(inferred)* keep the same three layers still, so the name-behind look stays.
-- **Status:** not built yet (small: code; the layers cost one image edit).
+- **Status:** ready: kit `.name-behind` (test `#name-behind-demo`, 7 Dec 2026). Needs a cut-out product picture.
 - **Traps:** cut layers with GPT Image (Nano Banana fills white, Ruben 15). Add props by generating them into the
   picture first so the light matches, then cut.
 
@@ -409,7 +409,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
   (22 of 37 change ground every section).
 - **Laptop / Phone:** *(inferred)* set `body` background from the section in the middle of the screen
   (IntersectionObserver), with a 600 ms colour transition. Cheap on phones too.
-- **Status:** not built yet (small).
+- **Status:** ready: kit `data-ground` / `data-ink` (test `#ground-demo`, 7 Dec 2026).
 - **Traps:** 3aa.3 asks for one ground; the note reads this as "one ground that travels". Check readable contrast at
   every colour.
 
@@ -538,7 +538,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **Laptop:** a `clip-path: inset()` that opens the card to the full screen with the scroll; its content is the next
   section.
 - **Phone:** *(inferred)* the same clip-path is cheap; if it stutters, show the card full width above the section.
-- **Status:** not built yet (small).
+- **Status:** ready: kit `.card-grow` (test `#card-grow-demo`, 7 Dec 2026).
 
 ### P16. Photo travels between sections
 - **Sees:** one framed photo slides across as the words change and swaps picture as it lands.
@@ -568,7 +568,7 @@ shop.js, rule-level). Of the 38: 32 not built, 6 close to or covered by an exist
 - **Laptop:** hover swaps one preview photo in a fixed spot.
 - **Phone:** Signal-A's phone keeps "the ruled rows with a thumbnail right; very legible"
   (`awwwards-2026-11-27/sites.md`): each row shows its own small photo.
-- **Status:** not built yet (small).
+- **Status:** ready: kit `.row-pics` (test `#row-pics-demo`, 7 Dec 2026).
 - **Traps:** previews that follow the cursor over the text were a named fault (DesignCourse, videos-2026-11-30); keep
   the preview beside the list, pushed inside the screen near edges.
 
