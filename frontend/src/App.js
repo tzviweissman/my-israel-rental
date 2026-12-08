@@ -62,7 +62,8 @@ startVersionWatcher();
  */
 function FloatingContact() {
   const { pathname } = useLocation();
-  if (pathname === '/' || isSignupPath(pathname)) return null;
+  // nor on the Super Admin console, where a help bubble to our own number only covers the numbers (7 Dec 2026)
+  if (pathname === '/' || isSignupPath(pathname) || pathname.startsWith('/admin')) return null;
   return <WhatsAppButton />;
 }
 

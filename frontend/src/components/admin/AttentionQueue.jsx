@@ -15,9 +15,11 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { AlertTriangle, Clock, ImageOff, BadgeCheck, MailWarning, ChevronRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { API } from '../../App';
 
 export default function AttentionQueue({ token, onNavigate }) {
+  const { t } = useTranslation();
   const [data, setData] = useState(null);
 
   useEffect(() => {
@@ -45,21 +47,21 @@ export default function AttentionQueue({ token, onNavigate }) {
       key: 'requests-expiring',
       n: data.requests_expiring_unanswered,
       Icon: Clock,
-      text: (n) => `${n} request${n === 1 ? '' : 's'} expiring within 3 days with no responses`,
+      text: (n) => t('admin.attention.requests', { count: n }),
       go: 'requests',
     },
     {
       key: 'chats-unanswered',
       n: data.chats_unanswered,
       Icon: AlertTriangle,
-      text: (n) => `${n} conversation${n === 1 ? '' : 's'} with no reply for 3 days`,
+      text: (n) => t('admin.attention.chats', { count: n }),
       go: 'chats',
     },
     {
       key: 'services-no-photo',
       n: data.services_without_photo,
       Icon: ImageOff,
-      text: (n) => `${n} published service${n === 1 ? '' : 's'} with no photo`,
+      text: (n) => t('admin.attention.noPhoto', { count: n }),
       go: 'services',
       // Services tab applies this as a client-side filter on arrival —
       // otherwise the count is trivia the admin can't act on (dead-ends
@@ -75,7 +77,7 @@ export default function AttentionQueue({ token, onNavigate }) {
       // row was describing a queue of applicants that has never had a
       // member. It now says what it counts: trading businesses that have
       // not been looked at yet.
-      text: (n) => `${n} trading business${n === 1 ? '' : 'es'} not verified yet`,
+      text: (n) => t('admin.attention.unverified', { count: n }),
       go: 'services',
       // See `filter` note on services-no-photo above (finding #3).
       filter: 'unverified',
@@ -84,7 +86,7 @@ export default function AttentionQueue({ token, onNavigate }) {
       key: 'emails-bounced',
       n: data.emails_bounced_7d,
       Icon: MailWarning,
-      text: (n) => `${n} email${n === 1 ? '' : 's'} bounced in the last 7 days`,
+      text: (n) => t('admin.attention.bounced', { count: n }),
       // Points at Email health, not Settings — the row is only useful if it
       // lands on the bounce list it is describing.
       go: 'email-health',
@@ -103,7 +105,7 @@ export default function AttentionQueue({ token, onNavigate }) {
         className="px-4 py-2 text-xs font-bold uppercase tracking-wide"
         style={{ background: 'rgb(var(--brand-primary-rgb) / 0.06)', color: 'var(--brand-primary)' }}
       >
-        Needs attention
+        {t('admin.attention.title')}
       </p>
       {rows.map(({ key, n, Icon, text, go, filter }) => (
         <button

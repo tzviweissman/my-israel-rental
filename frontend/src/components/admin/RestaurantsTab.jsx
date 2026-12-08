@@ -52,6 +52,7 @@ export default function RestaurantsTab({ token }) {
   const [usageDays, setUsageDays] = useState('7');
   const [subs, setSubs] = useState([]);
   const [rows, setRows] = useState(null);
+  const [shown, setShown] = useState(30);   // 30 at a time: all 200 were 62,000px of scrolling on a phone (7 Dec 2026)
   const [total, setTotal] = useState(0);
   const [status, setStatus] = useState('listed');
   const [city, setCity] = useState('');
@@ -106,6 +107,7 @@ export default function RestaurantsTab({ token }) {
 
   const load = useCallback(() => {
     setRows(null);
+    setShown(30);
     axios.get(`${API}/admin/restaurants`, {
       ...auth, params: { status, city: city || undefined, verified: unverified ? false : undefined, q: q || undefined, limit: 200 },
     }).then((r) => { setRows(r.data.items); setTotal(r.data.total); }).catch(() => setRows([]));
@@ -328,7 +330,7 @@ export default function RestaurantsTab({ token }) {
       )}
 
       <div className="text-sm text-gray-500">{rows ? `${total} places` : ''}</div>
-      {!rows ? <Loader2 className="animate-spin text-gray-400" /> : rows.map((r) => (
+      {!rows ? <Loader2 className="animate-spin text-gray-400" /> : rows.slice(0, shown).map((r) => (
         <div key={r.id} className="rounded-xl border bg-white p-4" style={{ borderColor: BORDER }}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
@@ -375,6 +377,12 @@ export default function RestaurantsTab({ token }) {
           {editing === r.id && <Editor row={r} onCancel={() => setEditing(null)} onSave={(f) => patch(r.id, f)} />}
         </div>
       ))}
+      {rows && rows.length > shown && (
+        <button type="button" onClick={() => setShown((n) => n + 30)} data-testid="restaurants-more"
+          className="w-full rounded-xl border bg-white py-3 text-sm font-medium" style={{ borderColor: BORDER }}>
+          Show 30 more ({rows.length - shown} left)
+        </button>
+      )}
     </div>
   );
 }

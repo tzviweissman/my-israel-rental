@@ -147,10 +147,10 @@ export const ChatsTab = ({ token }) => {
             >
               <button
                 onClick={() => setExpandedChat(isExpanded ? null : idx)}
-                className="w-full flex items-center justify-between px-5 py-4 hover:bg-gray-50 transition-colors"
+                className="w-full flex flex-wrap items-center justify-between gap-y-2 px-4 sm:px-5 py-4 hover:bg-gray-50 transition-colors"
                 data-testid={`chat-toggle-${idx}`}
               >
-                <div className="flex items-center gap-4 text-left flex-1 min-w-0">
+                <div className="flex items-center gap-4 text-start w-full sm:w-auto sm:flex-1 min-w-0">
                   <div className={`p-2 rounded-lg ${unresp ? 'bg-red-600' : ''}`} style={{ backgroundColor: unresp ? undefined : 'var(--brand-primary)' }}>
                     {unresp ? <BellRing size={16} color="#fff" /> : <MessageCircle size={16} color="var(--gold)" />}
                   </div>
@@ -161,7 +161,7 @@ export const ChatsTab = ({ token }) => {
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 shrink-0">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 w-full sm:w-auto ps-12 sm:ps-0 sm:shrink-0">
                   {conv.last_message_time && (
                     <span
                       className="text-[11px] text-gray-500 inline-flex items-center gap-1"

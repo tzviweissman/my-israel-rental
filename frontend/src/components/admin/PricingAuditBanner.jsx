@@ -26,7 +26,7 @@ export default function PricingAuditBanner({
 
   return (
     <div
-      className="mb-4 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3"
+      className="mb-4 flex flex-wrap sm:flex-nowrap items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3"
       data-testid="pricing-audit-banner"
     >
       <AlertTriangle size={18} className="text-amber-600 shrink-0 mt-0.5" />
@@ -58,7 +58,7 @@ export default function PricingAuditBanner({
           )}
         </div>
       </div>
-      <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+      <div className="flex flex-wrap sm:flex-nowrap gap-2 w-full sm:w-auto shrink-0">
         <button
           onClick={handleAutoFixPricing}
           disabled={autoFixing}

@@ -1436,3 +1436,12 @@ body.orders-bare .fab-peek-left { display: none !important; }
   .orders-print table { page-break-inside: auto; }
   .orders-print tr { page-break-inside: avoid; }
 }
+
+/* Super Admin on a phone (Tzvi, 7 Dec 2026: "optimized for mobile use"). A check of all 18 tabs at 390px found
+   buttons 24-30px tall, 13px checkboxes and 10px labels on the listing and booking cards: hard to hit with a thumb
+   and to read. Only inside the console, only below the sm breakpoint, so the laptop layout is unchanged. */
+@media (max-width: 639px) {
+  .admin-console button, .admin-console [role="button"], .admin-console select { min-height: 40px; }
+  .admin-console input[type="checkbox"], .admin-console input[type="radio"] { width: 20px; height: 20px; }
+  .admin-console .text-\[9px\], .admin-console .text-\[10px\] { font-size: 12px; }
+}

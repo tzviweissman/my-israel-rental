@@ -3335,6 +3335,19 @@ const en = {
         kpiOpenRequests: 'Open requests',
         // A5 — email health moved to its own System tab.
         emailHealth: 'Email health',
+        attention: {
+          title: "Needs attention",
+          requests_one: "{{count}} request expiring within 3 days with no responses",
+          requests_other: "{{count}} requests expiring within 3 days with no responses",
+          chats_one: "{{count}} conversation with no reply for 3 days",
+          chats_other: "{{count}} conversations with no reply for 3 days",
+          noPhoto_one: "{{count}} published service with no photo",
+          noPhoto_other: "{{count}} published services with no photo",
+          unverified_one: "{{count}} trading business not verified yet",
+          unverified_other: "{{count}} trading businesses not verified yet",
+          bounced_one: "{{count}} email bounced in the last 7 days",
+          bounced_other: "{{count}} emails bounced in the last 7 days",
+        },
         siteResultsTab: "Site results",
         siteResults: {
           few: "few visitors",
