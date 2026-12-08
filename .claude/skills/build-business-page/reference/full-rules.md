@@ -38,32 +38,32 @@ Sections (line each starts on; read with that offset):
 - 2594: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
 - 2617: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
 - 2661: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
-- 2732: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2767: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2810: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2888: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 2954: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3449: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3478: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3544: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3578: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3626: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3679: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3691: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3722: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3784: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3833: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3881: 4. What is reported to the owner instead (content gaps)
-- 3890: 5. How to write
-- 3935: 5a. Lessons from the practice pages
-- 3966: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4024: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4038: 6. Playbooks for the most common businesses
-- 4042: 7. Choosing the three options (automatic page builder only)
-- 4046: 8. Photos, video and the tools
-- 4234: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4246: 9. The scroll sections: what the practice pages become
-- 4250: 10. Open decisions (need Tzvi)
+- 2749: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2784: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2827: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2905: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 2971: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3468: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3497: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3563: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3597: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3645: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3698: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3710: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3741: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3803: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3852: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3900: 4. What is reported to the owner instead (content gaps)
+- 3909: 5. How to write
+- 3954: 5a. Lessons from the practice pages
+- 3985: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4043: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4057: 6. Playbooks for the most common businesses
+- 4061: 7. Choosing the three options (automatic page builder only)
+- 4065: 8. Photos, video and the tools
+- 4253: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4265: 9. The scroll sections: what the practice pages become
+- 4269: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2728,6 +2728,23 @@ of a site published before 2 Dec 2026.
    `- journey: <travel|world|grow>: <what>, from <first section> to <last>` (Boxed Israel: `grow: the gift box, from
    the spelled-out name to the box range, where it becomes the Classic Box card`). Checked by
    `node scripts/check-concept.mjs <build>` (Journey).
+   **The carrier is the show, not a passenger** (Tzvi, 8 Dec 2026: "our rules should automatically use what makes a 5
+   so our sites look better the first time"; the study is `docs/what-makes-a-5.md`). On 7 of the 9 sites our judges
+   scored 4 or more, the product that goes down the page does something new on every screen. Sweet Tape's rolls sit
+   inside the giant words, roll across and pile up under the name at the end. Palmo's coconut grows and cracks.
+   Odyssée ends on a pearl with the name on it. Ours carried the same picture at the same size beside each section
+   ("the box holds on the right"), and three rounds of polish moved it by nothing. So every `from <section>:` line in
+   `## Body` also says three things:
+   - `does: <what the carrier does there>`: it opens, spills, stacks, turns, sits in a word, lands. It is never what it
+     did in the section before.
+   - `size: S|M|L|XL`: how much of the screen it takes (S under 15%, M 15 to 35, L 35 to 60, XL over 60). Two
+     neighbouring sections never share a size, and at least one section is XL.
+   - `word: <the word>` on at least two sections: the carrier touches or sits inside a word at least a quarter of the
+     screen tall (CRAV's burger in its title, Still's can through its wordmark).
+
+   The last section's `does:` is the payoff: the carrier lands with the business's name. Asked of builds first judged
+   on or after 8 Dec 2026 (and builds with no judging yet). Checked by `check-concept.mjs` (Carrier); that the moves
+   look good is a LOOK on check-joins' sheets.
 
 ## 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
 
@@ -3056,18 +3073,20 @@ is asked of a site published before 22 Nov 2026.
      round-4 asks were for motion it already had or an opening Tzvi kept still.
    - The `Alike:` line names the two most alike sections as a note for the builder; it caps no score.
    - When two judges differ by more than 1 on an area, a third is asked.
-   - The median of each area is taken, and their average plus the calibration is the `Rating:`.
-   - It passes at 4 or more, with no area under 3.5, so one weak area cannot hide behind the rest.
-   - **The calibration:** every verdict Tzvi gives on a judged site goes into `docs/judge-calibration.json`. It
-     records his words and the number they mean on the scale (5 is one of the best of its kind anywhere, 4 is clearly
-     professional, 3 is a decent small-business site). The average gap over the last five entries, never above 0, is
-     added to every later rating, once there are three entries or more (30 Nov 2026: one verdict on one site took
-     0.42 off every site). In the Cook loop's words, "the user's estimate is the truth". Beside his verdicts,
-     `docs/judge-juries.json` keeps what two of our fresh judges gave real Awwwards Sites of the Day, with the same
-     brief and anchors and not told what they were, next to the real jury's score out of 10 (2 Dec 2026: Odyssée
-     4.23, Sweet Tape 4.39 and ESR Bespoke 4.16, where the juries gave 7.38, 7.36 and 7.31). `judges.mjs` prints the
-     average under every rating, so a 4 is read as it is: a quarter point under a Site of the Day. It changes no
-     rating and no judge is shown it. Add a row when a new award site is studied.
+   - The median of each area is taken, and their weighted average is the judges' number. Stretched onto the true scale
+     (the calibration, below), it is the `Rating:`, written with both: `Rating: 4.13/5 (judges 3.78)`. A `Rating:`
+     line from before 8 Dec 2026 that gives only the judges' number still matches, so sites already made stay as they are.
+   - It passes at 4 or more, with no area under 3.5 on the true scale, so one weak area cannot hide behind the rest.
+   - **The calibration** (Tzvi, 8 Dec 2026: "our judges are skewed and need to be changed a bit"). The judges squeeze
+     the scale: Awwwards Sites of the Day came back 4.16 to 4.39, and sites Tzvi called a 3 came back 3.0 to 3.42,
+     so nothing could ever score a 5. `judges.mjs` stretches the judges' number along the straight line that best
+     fits every site whose true score is known. These are Tzvi's verdicts in `docs/judge-calibration.json` (his words
+     and the number they mean: 5 is one of the best of its kind anywhere, 4 is clearly professional, 3 is a decent
+     small-business site) and the juried award sites in `docs/judge-juries.json`, each a 5. On 8 Dec 2026 the line
+     put Sweet Tape at 5, the top-sites list at 4.5 to 4.7, and our built sites at 3.7 to 4.1. Every new verdict or
+     jury row moves the line, so add one whenever Tzvi rates a judged site or a new award site is scored. In the Cook
+     loop's words, "the user's estimate is the truth". The log (`docs/judge-notes.jsonl`) and forecast misses stay on
+     the judges' own scale.
    - Checked by `scripts/judges.mjs`, which check-build and publish-page run.
 
 5. **Colour against the inspo, measured.** `scripts/inspo-beside.py` also compares each still with its inspo picture

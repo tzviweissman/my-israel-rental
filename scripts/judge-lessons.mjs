@@ -37,7 +37,8 @@ export function parseJudgings(text, site, file) {
     const heading = part.split('\n')[0].trim();
     const judges = [...part.matchAll(JUDGE)].map((m) => [...m[1].matchAll(/(\d(?:\.\d+)?)/g)].map((x) => Number(x[1])).filter((n) => n >= 1 && n <= 5));
     if (!judges.some((j) => j.length >= 5) || /calibration/i.test(heading)) continue;   // calibration scores the references
-    const all = judges.flat(), r = /^Rating:\s*(\d(?:\.\d+)?)\s*\/\s*5/im.exec(part);
+    // the judges' own number: "Rating: 4.13/5 (judges 3.78)" since the stretch (8 Dec 2026), "Rating: 3.78/5" before it
+    const all = judges.flat(), r = /^Rating:.*?\(judges\s+(\d(?:\.\d+)?)\)/im.exec(part) || /^Rating:\s*(\d(?:\.\d+)?)\s*\/\s*5/im.exec(part);
     const kind = /grey|page plan|plan on paper/i.test(heading) ? 'plan' : /paper/i.test(heading) ? 'paper'
       : file === 'review.md' || /site|built/i.test(heading) ? 'built' : 'first';
     const notes = part.split('\n').slice(1).filter((l) => !JUDGE_LINE.test(l) && !/^Rating\s*:/i.test(l)).join('\n').trim().slice(0, 2000);
@@ -56,8 +57,12 @@ export function parseJudgings(text, site, file) {
 
 export function add(dir) {
   const site = path.basename(path.resolve(dir));
-  const found = ['gen/board/judged.md', 'review.md'].flatMap((f) => { const p = path.join(dir, f); return fs.existsSync(p) ? parseJudgings(fs.readFileSync(p, 'utf8'), site, path.basename(f)) : []; });
-  const keep = readLog().filter((r) => r.site !== site);
+  const files = ['gen/board/judged.md', 'review.md'].filter((f) => fs.existsSync(path.join(dir, f)));
+  const found = files.flatMap((f) => parseJudgings(fs.readFileSync(path.join(dir, f), 'utf8'), site, path.basename(f)));
+  // only the files this copy has are re-read: a copy without the site's judged.md (another worktree has it) keeps its
+  // rows (8 Dec 2026: a run on Clean Plus from a copy with only review.md dropped its four first-screen judgings)
+  const here = new Set(files.map((f) => path.basename(f)));
+  const keep = readLog().filter((r) => r.site !== site || !here.has(r.file));
   fs.writeFileSync(LOG, [...keep, ...found].map((r) => JSON.stringify(r)).join('\n') + '\n');
   return found.length;
 }

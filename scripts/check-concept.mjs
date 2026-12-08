@@ -44,6 +44,27 @@ import { library } from './section-library.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 
+// The carrier's part in each section after the opening (3ae.3, 8 Dec 2026): "- #id: from <section>: ... does: <what it
+// does> ... size: S|M|L|XL ... word: <word>". New action and new size each section, one XL, a word on two or more.
+export function carrierProblems(body) {
+  const rows = body.split('\n').filter((l) => /^\s*[-*]\s*[^:\n]{1,40}:\s*from\s+[^:\n]{2,60}:/i.test(l));
+  if (!rows.length) return [];
+  const out = [], names = rows.map((l) => (/^\s*[-*]\s*([^:\n]+):/.exec(l) || [])[1].trim());
+  const does = rows.map((l) => ((/\bdoes:\s*([^|;\n]+)/i.exec(l) || [])[1] || '').trim().toLowerCase());
+  const size = rows.map((l) => ((/\bsize:\s*(XL|S|M|L)\b/i.exec(l) || [])[1] || '').toUpperCase());
+  const missing = names.filter((_, i) => !does[i] || !size[i]);
+  if (missing.length) out.push(`Carrier: ${missing.join(', ')} say${missing.length === 1 ? 's' : ''} no "does: <what the carrier does here>" and "size: S|M|L|XL" on the from line: on the best sites the carrier does something new on every screen (3ae.3)`);
+  const verb = (d) => d.split(/\s+/).find((w) => !/^(the|a|an|it|box|she|he|they|then)$/.test(w)) || '';
+  const same = names.filter((_, i) => i && does[i] && verb(does[i]) === verb(does[i - 1]));
+  if (same.length) out.push(`Carrier: ${same.join(', ')} repeat${same.length === 1 ? 's' : ''} what the carrier did in the section before ("${verb(does[names.indexOf(same[0])])}"): give it a new action (3ae.3)`);
+  const twin = names.filter((_, i) => i && size[i] && size[i] === size[i - 1]);
+  if (twin.length) out.push(`Carrier: ${twin.join(', ')} keep${twin.length === 1 ? 's' : ''} the size of the section before: change the size from screen to screen (3ae.3)`);
+  if (!size.includes('XL') && !missing.length) out.push('Carrier: no section shows the carrier XL (over 60% of the screen); the best sites give it one huge moment (3ae.3)');
+  const words = rows.filter((l) => /\bword:\s*\S/i.test(l)).length;
+  if (words < 2) out.push(`Carrier: ${words} section${words === 1 ? '' : 's'} put the carrier against a giant word ("word: <the word>"); two or more do (3ae.3)`);
+  return out;
+}
+
 export function checkConcept(dir) {
   const file = path.join(dir, 'CONCEPT.md');
   if (!fs.existsSync(file)) return ['no CONCEPT.md in the build folder (see scripts/check-concept.mjs for what it holds)'];
@@ -215,6 +236,12 @@ export function checkConcept(dir) {
     if (!/^\s*(travel|world|grow)\s*:.*\bfrom\b.*\bto\b/i.test(j)) problems.push('Journey: no "- journey: <travel|world|grow>: <what>, from <first section> to <last>" line in ## Body: name the one thing that carries the visitor from the opening to the footer (3ae.3)');
     const hand = (part('Body').match(/\bfrom [^:\n]{2,60}:/gi) || []).length;
     if (hand < 2) problems.push(`Journey: ${hand} section${hand === 1 ? '' : 's'} in ## Body say what they take from the one before ("from <section>: <what carries>"); every section after the opening does (3ae.3)`);
+    // the carrier does something new on every screen, at a new size, and meets the giant words (3ae.3, Tzvi, 8 Dec 2026:
+    // "our rules should automatically use what makes a 5"). Builds first judged before that day are not held to it.
+    const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+    const jd = path.join(dir, 'gen', 'board', 'judged.md');
+    const first = fs.existsSync(jd) ? Math.min(...[...fs.readFileSync(jd, 'utf8').matchAll(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* (20\d\d)\b/g)].map((m) => Date.UTC(+m[3], MON.indexOf(m[2]), +m[1]))) : Infinity;
+    if (first >= Date.UTC(2026, 11, 8)) problems.push(...carrierProblems(part('Body')));
   }
   if (!newer.has('R3aj.15')) {
     // the signature returns through the page (rules 3aj.15, 26 Nov 2026)

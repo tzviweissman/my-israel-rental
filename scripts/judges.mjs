@@ -7,14 +7,14 @@
  *   Judge 1: layout 4, light 4, colour 3.5, type 4, detail 4, motion 4
  *   Judge 2: layout 4.5, light 4, colour 4, type 4, detail 3.5, motion 4
  * The median of each area is taken; the rating is their weighted average (WEIGHT below: layout with flow, motion and
- * wow 1.5, light and detail 0.5, colour and type 1) plus the calibration (docs/judge-calibration.json,
- * never above 0). It passes at 4 or more with no area under 3.5 (one weak area cannot hide behind the rest). When two
- * judges differ by more than 1 on an area, a third is asked. review.md's "Rating: N/5" line must say the result.
+ * wow 1.5, light and detail 0.5, colour and type 1), stretched onto the true scale (calibration() below). It passes
+ * at 4 or more with no area under 3.5 (one weak area cannot hide behind the rest). When two judges differ by more than
+ * 1 on an area, a third is asked. review.md's line says both: "Rating: 4.13/5 (judges 3.78)".
  *
  * docs/judge-calibration.json: [{"date", "site", "judged": 4.2, "tzvi": 3, "words": "very basic"}, ...]. Every
- * verdict Tzvi gives on a judged site is added, his words and the number they mean on the judge's scale
- * (5 one of the best of its kind anywhere, 4 clearly professional, 3 a decent small-business site). The offset is the
- * average of tzvi minus judged over the last five, so the judges are held to his eye.
+ * verdict Tzvi gives on a judged site is added, his words and the number they mean
+ * (5 one of the best of its kind anywhere, 4 clearly professional, 3 a decent small-business site). With the juried
+ * award sites (docs/judge-juries.json, each a 5) they set the stretch, so the judges are held to his eye.
  *
  * FEEDBACK.md in a build: every correction Tzvi gives about it, his exact words, one per line:
  *   - open: "the iron floats away, it needs to look natural" (22 Nov 2026)
@@ -184,15 +184,28 @@ export function anchorList() {
 const SINCE_VERSUS = Date.UTC(2026, 11, 1), SINCE_FEEL = Date.UTC(2026, 11, 3), SINCE_GAPS = Date.UTC(2026, 11, 4);
 const median = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
+// The judges squeeze the scale (Tzvi, 8 Dec 2026: "our judges are skewed and need to be changed a bit"): Awwwards Sites
+// of the Day, the brief's own "one of the best of its kind anywhere", came back 4.16 to 4.39, and sites Tzvi called a
+// 3 came back 3.0 to 3.42. So the judges' number is stretched along the straight line that best fits every site whose
+// true score we know: Tzvi's verdicts (docs/judge-calibration.json, his number) and the juried award sites
+// (docs/judge-juries.json, each a 5). Each new verdict or jury row moves the line. Needs a known 3-ish and a known 5,
+// else the judges' number stands. The log (judge-notes.jsonl) and forecast misses stay on the judges' own scale.
 export function calibration() {
   try {
-    const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'judge-calibration.json'), 'utf8')).slice(-5);
-    // one verdict is one site's story, not a trend (30 Nov 2026: Tzvi's single "3" on Cakes by Tova took 0.42 off every
-    // site); his verdicts also set the anchors (docs/judge-anchors), which carry them into every judging anyway
-    if (rows.length < 3) return 0;
-    return Math.min(0, rows.reduce((s, r) => s + (r.tzvi - r.judged), 0) / rows.length);
-  } catch { return 0; }
+    const read = (f) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', f), 'utf8')); } catch { return []; } };
+    const pts = [...read('judge-calibration.json').filter((r) => r.judged && r.tzvi).map((r) => [r.judged, r.tzvi]),
+      ...read('judge-juries.json').filter((r) => r.judged).map((r) => [r.judged, 5])];
+    if (!pts.some((p) => p[1] <= 3.5) || !pts.some((p) => p[1] >= 4.5)) return null;
+    const n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
+    const b = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0);
+    return b > 0 ? { a: my - b * mx, b, n } : null;
+  } catch { return null; }
 }
+// the judges' number on the true scale, 1 to 5
+export function onScale(x, c = calibration()) {
+  return c ? Math.round(Math.min(5, Math.max(1, c.a + c.b * x)) * 100) / 100 : Math.round(x * 100) / 100;
+}
+const scaleNote = (c) => c ? `stretched from ${c.n} sites of known score` : 'no stretch';
 
 // Our judges held against real juries (2 Dec 2026; the Awwwards jury skill scored recent Sites of the Day with its own
 // critic and kept the gap). docs/judge-juries.json: [{"date","site","url","jury": 7.38, "judged": 4.4, "feel"}], each
@@ -251,13 +264,15 @@ export function judgeReview(text, opts = {}) {
   const cap = { ROUGH: 3.75, SLOW: 3.5 }[(feel[1] || '').toUpperCase()];
   const capped = cap < med.motion ? `motion ${med.motion} held at ${cap}: the phone measured ${feel[1]}` : '';
   if (capped) med.motion = cap;
-  const off = calibration();
-  const rating = Math.round((areas.reduce((s, a) => s + med[a] * WEIGHT[a], 0) / areas.reduce((s, a) => s + WEIGHT[a], 0) + off) * 100) / 100;
-  const low = areas.filter((a) => med[a] + off < (FLOOR[a] || 3.5) && !(a === 'motion' && capped));   // a held motion score lowers the rating; it is not also the weak area
+  const cal = calibration(), off = 0;
+  const raw = Math.round(areas.reduce((s, a) => s + med[a] * WEIGHT[a], 0) / areas.reduce((s, a) => s + WEIGHT[a], 0) * 100) / 100;
+  const rating = onScale(raw, cal);
+  const low = areas.filter((a) => onScale(med[a], cal) < (FLOOR[a] || 3.5) && !(a === 'motion' && capped));   // a held motion score lowers the rating; it is not also the weak area
   const said = Number((/^Rating:\s*(\d(?:\.\d+)?)\s*\/\s*5/m.exec(text) || [])[1]);
-  const why = rating < 4 ? `rated ${rating} of 5 after calibration ${off.toFixed(2)} (areas ${areas.map((a) => `${a} ${med[a]}`).join(', ')}): do every gap in the fix list below in one round, then judge again until 4 (3aj.4)`
-    : low.length ? `${low.join(', ')} under 3.5 after calibration: one weak area cannot hide behind the rest (3aj.4)`
-    : !(Math.abs(said - rating) < 0.06) ? `review.md's "Rating:" line must say ${rating}/5 (median per area, calibration ${off.toFixed(2)})` : '';
+  // a Rating: line written before the stretch says the judges' own number; it still matches (sites already made stay as they are)
+  const why = rating < 4 ? `rated ${rating} of 5 (judges ${raw}, ${scaleNote(cal)}; areas ${areas.map((a) => `${a} ${med[a]}`).join(', ')}): do every gap in the fix list below in one round, then judge again until 4 (3aj.4)`
+    : low.length ? `${low.join(', ')} under 3.5 on the true scale: one weak area cannot hide behind the rest (3aj.4)`
+    : !(Math.abs(said - rating) < 0.06 || Math.abs(said - raw) < 0.06) ? `review.md's "Rating:" line must say "Rating: ${rating}/5 (judges ${raw})"` : '';
   // what a visitor would retell about the first screen (Tzvi, 28 Nov 2026, from Cakes by Tova: ten rounds of polish
   // left a forgettable opening at 3.4). Judgings from before this line was asked have none and are not held to it.
   const tell = (now_.match(/^Remember\s*:.*$/gim) || []).map((l) => l.replace(/^Remember\s*:\s*/i, '').trim());
@@ -290,7 +305,7 @@ export function judgeReview(text, opts = {}) {
     ? 'the judges gave no "Gap:" lines: send judges.mjs --brief as it is now, so each section under 4.5 comes back as exact changes (3aj.4)' : '';
   const short = rating < 4 && forecast?.rating !== undefined && forecast.rating < 4
     ? `the judges forecast ${forecast.rating} once their gaps are done: ask them again for the gaps that reach 4 before building any (3aj.4)` : '';
-  return { why: noGaps || short || why || forget || noIdea, rating, med, off, tell, sections, alike, ideas, capped, feel: feel[0], gaps, reach, forecast, prev };
+  return { why: noGaps || short || why || forget || noIdea, rating, raw, cal, med, off, tell, sections, alike, ideas, capped, feel: feel[0], gaps, reach, forecast, prev };
 }
 
 // "Forecast: layout N, light N, ..." lines: the median per area, weighted as the rating is
@@ -303,7 +318,8 @@ export function forecastOf(part, off = 0, kind = 'built') {
   const med = Object.fromEntries(areas.map((a) => [a, median(rows.map((r) => r[a]).filter((v) => v >= 1 && v <= 5))]));
   const raw = Math.round((areas.reduce((s, a) => s + med[a] * WEIGHT[a], 0) / areas.reduce((s, a) => s + WEIGHT[a], 0) + off) * 100) / 100;
   const m = forecastMiss(kind);
-  return { med, raw, miss: m, rating: Math.round((raw + (m.n >= 3 ? m.miss : 0)) * 100) / 100 };
+  // raw and the miss stay on the judges' scale (the log's); the corrected forecast is put on the true scale like a rating
+  return { med, raw, miss: m, rating: onScale(raw + (m.n >= 3 ? m.miss : 0)) };
 }
 
 // How far forecasts of one kind (plan, first, paper, built) have missed the built site's real rating so far (Tzvi, 8 Dec
@@ -426,7 +442,7 @@ function showParts(j, dir) {
     if (plan) console.log(`the idea as planned (CONCEPT.md): ${plan.slice(0, 220)}`);
   }
   const jury = juries();
-  if (jury && j.rating !== undefined) console.log(`award sites with these judges: ${jury.judged} (${jury.n} Sites of the Day, real juries ${jury.jury}/10); this site is ${(j.rating - jury.judged >= 0 ? '+' : '') + (j.rating - jury.judged).toFixed(2)} beside them`);
+  if (jury && j.rating !== undefined) console.log(`award sites with these judges: ${onScale(jury.judged, j.cal)} (judges ${jury.judged}) (${jury.n} Sites of the Day, real juries ${jury.jury}/10); this site is ${(j.raw - jury.judged >= 0 ? '+' : '') + (j.raw - jury.judged).toFixed(2)} beside them on the judges' own scale`);
   if (j.forecast) console.log(`forecast once the gaps are done: ${j.forecast.rating}/5${j.forecast.miss.n >= 3 ? ` (the judges said ${j.forecast.raw}; their last ${j.forecast.miss.n} forecasts missed by ${j.forecast.miss.miss} on average)` : ` (${j.forecast.miss.n} of 3 past forecasts known, so not yet corrected)`}; ${Object.entries(j.forecast.med).map(([a, v]) => `${a} ${v}`).join(', ')}`);
   if (j.prev && j.rating !== undefined) console.log(`last round's forecast was ${j.prev.rating}; judged ${j.rating} (${(j.rating - j.prev.rating >= 0 ? '+' : '') + (j.rating - j.prev.rating).toFixed(2)})`);
   if (j.sections?.length) console.log(`sections, weakest first: ${j.sections.map(([k, v]) => `${k} ${v}`).join(', ')}`);
@@ -523,8 +539,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     ok('a board with no Feel line is not held to it', !/Feel/.test(judgeReview(J(4.5)).why));
     ok('SMOOTH caps nothing', judgeReview(J(4.5, 'Feel: SMOOTH, on a phone'), { built: true }).med.motion === 4.5);
     ok('ROUGH holds motion at 3.75', judgeReview(J(4.5, '- Feel 1: ROUGH, on a phone'), { built: true }).med.motion === 3.75);
-    ok('SLOW holds motion at 3.5 and lowers the rating', judgeReview(J(4.5, 'Feel: SLOW, on a phone'), { built: true }).rating === 4.3);
-    ok('light and detail weigh half, motion and wow one and a half', judgeReview('Judge 1: layout 4, light 3, colour 4, type 4, detail 3, motion 4, wow 4\nJudge 2: layout 4, light 3, colour 4, type 4, detail 3, motion 4, wow 4\nRating: 3.87/5\n').rating === 3.87);
+    ok('SLOW holds motion at 3.5 and lowers the rating', judgeReview(J(4.5, 'Feel: SLOW, on a phone'), { built: true }).raw === 4.3);
+    ok('light and detail weigh half, motion and wow one and a half', judgeReview('Judge 1: layout 4, light 3, colour 4, type 4, detail 3, motion 4, wow 4\nJudge 2: layout 4, light 3, colour 4, type 4, detail 3, motion 4, wow 4\nRating: 3.87/5\n').raw === 3.87);
     ok('a cap never raises a score', judgeReview(J(3.5, 'Feel: ROUGH, on a phone') + 'Rating: 4.36/5', { built: true }).med.motion === 3.5);
     ok('UNMEASURED caps nothing', judgeReview(J(4.5, 'Feel: UNMEASURED (no graphics chip)'), { built: true }).med.motion === 4.5);
     ok('most judges unclear on the idea fails', /could not say/.test(judgeReview(J(4.5, 'Rating: 4.5/5\nIdea 1: unclear\nIdea 2: Unclear.\n')).why));
@@ -541,15 +557,22 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     ok('variants: a best under 4.5 asks for new versions', /make new versions/.test(judgeVariants(V.replace(/Reach.*\n/g, '')).why));
     const F = 'Forecast 1: layout 4, light 4, colour 4, type 4, detail 4, motion 4, wow 4.5\nForecast 2: layout 4, light 3.5, colour 4, type 4, detail 4, motion 4, wow 4\n';
     const f = judgeReview(J(3, G + F));
-    ok('the forecast is the weighted median', f.forecast && Math.abs(f.forecast.rating - 4.03) < 0.02 && !/forecast/.test(f.why));
+    ok('the forecast is the weighted median', f.forecast && Math.abs(f.forecast.raw - 4.03) < 0.02 && !/forecast/.test(f.why));
     ok('a forecast under 4 asks the judges again', /forecast 3\.\d+/.test(judgeReview(J(3, G + F.replace(/ 4(,|\n)/g, ' 3.5$1')).replace(/4\.5,/g, '3.5,')).why));
-    ok('the last round\'s forecast is held against this one', Math.abs(judgeReview(J(3, G + F) + J(4.5)).prev.rating - 4.03) < 0.02);
+    ok('the last round\'s forecast is held against this one', Math.abs(judgeReview(J(3, G + F) + J(4.5)).prev.raw - 4.03) < 0.02);
     const L = [{ site: 'a', kind: 'plan', forecast: 4.3, heading: 'p' }, { site: 'b', kind: 'built', rating: 3.5, forecast: 4.2, heading: 'r1' },
       { site: 'a', kind: 'built', rating: 3.8, heading: 'r1' }, { site: 'b', kind: 'built', rating: 3.9, heading: 'r2' }];
     ok('a forecast is held against the next built judging of its own site', JSON.stringify(forecastPairs(L).map((p) => [p.kind, p.judged])) === '[["plan",3.8],["built",3.9]]');
     ok('the miss is the mean of judged minus forecast', forecastMiss('plan', L).miss === -0.5 && forecastMiss('built', L).n === 1);
     ok('a plan forecast without light or detail is weighed', forecastOf('Forecast 1: layout 4, colour 4, motion 4, wow 4\nForecast 2: layout 4, colour 4, motion 4, wow 4\n', 0, 'none').raw === 4);
-    console.log(process.exitCode ? 'self-test failed' : 'self-test: 21 of 21 pass'); process.exit();
+    const C = { a: -2.133, b: 1.658, n: 6 };
+    ok('the stretch puts the best award site at 5 and a basic site near 3', onScale(4.39, C) === 5 && Math.abs(onScale(3.42, C) - 3.54) < 0.02);
+    ok('the stretch stays between 1 and 5', onScale(1, C) === 1 && onScale(4.9, C) === 5 && onScale(3.9, null) === 3.9);
+    const cal = calibration();
+    ok('the files give a stretch: a known 3 and juried 5s', cal && cal.b > 1 && onScale(3.0, cal) < 3.2 && onScale(4.3, cal) > 4.7);
+    const R = 'Judge 1: layout 4, light 4, colour 4, type 4, detail 4, motion 4, wow 4\nJudge 2: layout 4, light 4, colour 4, type 4, detail 4, motion 4, wow 4\n';
+    ok('a Rating line with the judges\' own number from before the stretch still matches', !/Rating/.test(judgeReview(R + 'Rating: 4/5\n').why) && !/Rating/.test(judgeReview(R + `Rating: ${onScale(4)}/5 (judges 4)\n`).why));
+    console.log(process.exitCode ? 'self-test failed' : 'self-test: 25 of 25 pass'); process.exit();
   }
   if (process.argv[2] === '--variants') {
     const v = judgeVariants(fs.readFileSync(process.argv[3], 'utf8'));
@@ -571,7 +594,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   // a judging file on its own, such as a build's gen/board/judged.md (rules 3aj.10): only the rating, no feedback check
   if (/\.md$/i.test(dir)) {
     const j = judgeReview(fs.readFileSync(dir, 'utf8'));
-    console.log(j.rating !== undefined ? `rating ${j.rating}/5 (calibration ${j.off.toFixed(2)})` : 'no rating yet'); showParts(j);
+    console.log(j.rating !== undefined ? `rating ${j.rating}/5 (judges ${j.raw}, ${scaleNote(j.cal)})` : 'no rating yet'); showParts(j);
     if (j.why) console.log(`- ${j.why}`);
     // a build's board (gen/board/judged.md): its plan and first-screen forecasts are logged too
     if (/[\\/]gen[\\/]board[\\/]judged\.md$/i.test(path.resolve(dir))) await logJudgings(path.resolve(dir, '..', '..', '..'));
@@ -580,7 +603,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const review = path.join(dir, 'review.md');
   const j = fs.existsSync(review) ? judgeReview(fs.readFileSync(review, 'utf8'), { built: true }) : { why: 'no review.md' };
   const fb = feedbackProblems(dir);
-  console.log(j.rating !== undefined ? `rating ${j.rating}/5 (calibration ${j.off.toFixed(2)})` : 'no rating yet'); showParts(j, dir);
+  console.log(j.rating !== undefined ? `rating ${j.rating}/5 (judges ${j.raw}, ${scaleNote(j.cal)})` : 'no rating yet'); showParts(j, dir);
   for (const p of [j.why, ...fb].filter(Boolean)) console.log(`- ${p}`);
   process.exitCode = j.why || fb.length ? 1 : 0;
   await logJudgings(dir);

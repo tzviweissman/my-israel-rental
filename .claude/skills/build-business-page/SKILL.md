@@ -54,7 +54,7 @@ Browser pane for previews, always with `?as=owner`, never a sign-in.
 - **Ideas on Fable.** Phase 3's ideas (opening ideas, the "Own:" idea,
   film stories, headlines) are written by one subagent with `model: "fable"`,
   given the record, the photo sheet, CONCEPT.md's `- weakest:` line (§3aj.23), `REFERENCES.md` and the digest's §3g, §3h,
-  §3n, §3t, §3ag and §3ah, with REFERENCES.md's `## Why they are a 5`, the pro-sites guide's row for the site's category and its two effects tables (`docs/inspo/videos-2026-12-06-pro-sites/README.md` sections 2, 3, 6.3 and 6.4; 6 Dec 2026), so every idea names the category points it serves and each effect's phone cost and phone version, plus the section rules a plan most often breaks (3b.3 one
+  §3n, §3t, §3ag and §3ah, with REFERENCES.md's `## Why they are a 5`, `docs/what-makes-a-5.md` (what every site our judges scored 4 or more does; each idea says what the product does on each screen, at what size, and which giant words it meets, 3ae.3), the pro-sites guide's row for the site's category and its two effects tables (`docs/inspo/videos-2026-12-06-pro-sites/README.md` sections 2, 3, 6.3 and 6.4; 6 Dec 2026), so every idea names the category points it serves and each effect's phone cost and phone version, plus the section rules a plan most often breaks (3b.3 one
   solid button a screen, 3z.1 a card over an edge, 3u.3 the price a piece,
   check-fits' one screen a section). It writes them; you check them with the step's scripts as usual.
   This is the one exception to "subagents run on Sonnet".
