@@ -47,7 +47,9 @@ for (const [w, h] of [[390, 844], [360, 640], [1024, 768], [1280, 650], [1366, 7
           // a repeat is the same button in the same kind of place (each size card's), not the bar's smaller copy
           const key = (el.parentElement?.className || '') + '|' + el.className + '|' + text.replace(/\d+/g, '#');
           const prev = seen.get(key) || { text, cls: String(el.className), heights: new Set(), lines: 1 };
-          prev.heights.add(Math.round(r.height));
+          // the layout height, which a scroll effect's scale or tilt on a parent does not change (Clean Plus's board
+          // shrinks in as it arrives: one 32px toggle read 38 / 35 / 32, 8 Dec 2026); bounding box only for SVG
+          prev.heights.add(Math.round(el.offsetHeight ?? r.height));
           prev.lines = Math.max(prev.lines, lines);
           seen.set(key, prev);
         }
