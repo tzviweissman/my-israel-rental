@@ -5,8 +5,8 @@
 // Rebuilds each commit, in order, on origin/main (git merge-tree + commit-tree), parse-checks
 // every changed .js/.jsx/.py in the result, and prints the new head. --push sends it to main
 // (it restarts the live site: ask Tzvi first), then run scripts/wait-deploy.mjs <head>.
-import { execFileSync, spawnSync } from 'node:child_process';
-import { withContents, START } from './contents.mjs';
+import { execFileSync } from 'node:child_process';
+import { withContents, START, merge3, isContents } from './contents.mjs';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -24,21 +24,14 @@ if (!commits.length) { console.log('usage: node scripts/push-onto-main.mjs <comm
 const tmp = mkdtempSync(join(tmpdir(), 'push-onto-main-'));
 // untrimmed (git() trims, which would drop a file's last newline)
 const show = (rev, f) => { try { return execFileSync('git', ['show', `${rev}:${f}`], { cwd: root, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] }).replace(/\r\n/g, '\n'); } catch { return ''; } };
-const isContents = (l) => /^- \d+: /.test(l);
 function settle(c, base, out) {
   const files = out.split('\n\n')[0].split('\n').slice(1).map((l) => l.split('\t')[1]).filter(Boolean);
   const env = { ...process.env, GIT_INDEX_FILE: join(tmp, 'index') };
   execFileSync('git', ['read-tree', out.split('\n')[0]], { cwd: root, env });
   for (const f of [...new Set(files)]) {
-    const p = (n, s) => { const q = join(tmp, n); writeFileSync(q, s); return q; };
     const [mine, old, theirs] = [show(c, f), show(`${c}^`, f), show(base, f)];
-    const r = spawnSync('git', ['merge-file', '--diff3', '-p', p('m', mine), p('o', old), p('t', theirs)], { cwd: root, encoding: 'utf8' });
-    let bad = false;
-    let text = r.stdout.replace(/<<<<<<< [^\n]*\n([\s\S]*?)\|\|\|\|\|\|\| [^\n]*\n([\s\S]*?)=======\n([\s\S]*?)>>>>>>> [^\n]*\n/g, (m, a, o, b) => {
-      if ((a + b).split('\n').filter(Boolean).every(isContents)) return b;
-      bad = true; return m;
-    });
-    if (bad) { console.log(`CONFLICT putting ${c} on main, in ${f}: settle it by hand, keeping both sides' new lines\n${out}`); process.exit(1); }
+    let { text, bad } = merge3(mine, old, theirs);
+    if (bad.length) { console.log(`CONFLICT putting ${c} on main, in ${f}: settle it by hand, keeping both sides' new lines\n${out}`); process.exit(1); }
     if (text.includes(START)) text = withContents(text);
     const now = new Set(text.split('\n')), was = new Set(old.split('\n'));
     const lost = [...mine.split('\n'), ...theirs.split('\n')].filter((l) => l.trim() && !was.has(l) && !isContents(l) && !now.has(l));

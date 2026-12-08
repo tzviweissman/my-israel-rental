@@ -14,19 +14,19 @@ not here.
 
 | Family | Pictures | What it looks like | Suits most |
 |---|---|---|---|
-| [Warm editorial](#warm-editorial) | 225 | Cream or paper ground, serif or elegant type, magazine layout, photo-led and calm. | place, events, food-shop |
-| [Dark studio](#dark-studio) | 283 | Black or near-black ground, a lit product or subject, cinematic and premium. | service, events, fashion-shop |
-| [Quiet minimal](#quiet-minimal) | 243 | White or pale ground, lots of empty space, small calm type, few colours. | fashion-shop, service, beauty |
-| [Bold colour](#bold-colour) | 233 | Whole screens of saturated flat colour, loud and poster-like, colour per product or section. | events, food-shop, service |
+| [Warm editorial](#warm-editorial) | 227 | Cream or paper ground, serif or elegant type, magazine layout, photo-led and calm. | place, events, food-shop |
+| [Dark studio](#dark-studio) | 286 | Black or near-black ground, a lit product or subject, cinematic and premium. | service, events, fashion-shop |
+| [Quiet minimal](#quiet-minimal) | 245 | White or pale ground, lots of empty space, small calm type, few colours. | fashion-shop, service, beauty |
+| [Bold colour](#bold-colour) | 238 | Whole screens of saturated flat colour, loud and poster-like, colour per product or section. | events, food-shop, service |
 | [Playful hand-drawn](#playful-hand-drawn) | 88 | Illustration, doodles, stickers, hand lettering, paper-cut; friendly and fun. | events, food-shop, place |
-| [Giant type](#giant-type) | 95 | The type is the picture: huge or cropped wordmarks, letters filling the screen, raw type-first grids. | events, service, fashion-shop |
-| [Full-bleed film](#full-bleed-film) | 204 | A full-screen photo, video or 3D scene carries the page, type on top; immersive. | place, rental, events |
+| [Giant type](#giant-type) | 96 | The type is the picture: huge or cropped wordmarks, letters filling the screen, raw type-first grids. | events, service, fashion-shop |
+| [Full-bleed film](#full-bleed-film) | 208 | A full-screen photo, video or 3D scene carries the page, type on top; immersive. | place, rental, events |
 | [Tech and data](#tech-data) | 56 | Readouts, wireframes, number grids, tiny mono labels, maps; engineering or futuristic. | service, events, rental |
-| [Soft gradient](#soft-gradient) | 116 | Pastel or glowing gradients, frosted glass, soft 3D shapes; the modern AI or SaaS look. | service, beauty, events |
-| [App interface](#app-interface) | 88 | Product screens, card grids, directories, forms and dashboards from software. | service, trainer, rental |
+| [Soft gradient](#soft-gradient) | 117 | Pastel or glowing gradients, frosted glass, soft 3D shapes; the modern AI or SaaS look. | service, beauty, events |
+| [App interface](#app-interface) | 90 | Product screens, card grids, directories, forms and dashboards from software. | service, trainer, rental |
 
 <a id="warm-editorial"></a>
-## Warm editorial (225)
+## Warm editorial (227)
 
 Cream or paper ground, serif or elegant type, magazine layout, photo-led and calm.
 
@@ -34,6 +34,8 @@ Cream or paper ground, serif or elegant type, magazine layout, photo-led and cal
 |---|---|---|---|
 | [awwwards-2026-11-27/sheets/spyker-cars-desktop.webp](awwwards-2026-11-27/sheets/spyker-cars-desktop.webp) | Spyker | white ground, car collage, small labels, big text menu | service |
 | [awwwards-2026-11-27/sheets/the-vineyard-hotel-desktop.webp](awwwards-2026-11-27/sheets/the-vineyard-hotel-desktop.webp) | Vineyard Hotel | full-bleed hotel film, cream and sage bands, booking bar, Sleep Eat Meet Play slider | place, rental |
+| [awwwards-2026-12-08/sheets/tengile-malamala-desktop.webp](awwwards-2026-12-08/sheets/tengile-malamala-desktop.webp) | Tengile MalaMala | safari film with typed headline, cream serif text, offset photos, green fixed footer | place, rental |
+| [awwwards-2026-12-08/sheets/where-opportunity-takes-root-desktop.webp](awwwards-2026-12-08/sheets/where-opportunity-takes-root-desktop.webp) | Where Opportunity Takes Root | cream ground, scattered photos around a serif title, full-screen film statistics | service |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/era-sheet.webp](awwwards-anatomy-2026-10-22/events-sports-homes/era-sheet.webp) | ERA Residence | cream and sky blue grounds, tall condensed serif caps, pink flower cut-outs, floor plan grid | rental |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/monarque-sheet.webp](awwwards-anatomy-2026-10-22/events-sports-homes/monarque-sheet.webp) | Monarque | burgundy and navy grounds, stone grey, serif caps, small floating photos, giant name footer | events, place |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/single-era-apartments-list.webp](awwwards-anatomy-2026-10-22/events-sports-homes/single-era-apartments-list.webp) | ERA Residence | cream ground, huge condensed serif caps, floor plan cards, thin filter bar, flower corner | rental |
@@ -259,7 +261,7 @@ Cream or paper ground, serif or elegant type, magazine layout, photo-led and cal
 | [videos-ruben-stom-2026-11-22/vQm2DcpFjaM-floor-plan-section-text-left-video-right.png](videos-ruben-stom-2026-11-22/vQm2DcpFjaM-floor-plan-section-text-left-video-right.png) | Linden | off-white ground, small eyebrow, serif heading, framed floor plan card right | rental, service |
 
 <a id="dark-studio"></a>
-## Dark studio (283)
+## Dark studio (286)
 
 Black or near-black ground, a lit product or subject, cinematic and premium.
 
@@ -273,6 +275,9 @@ Black or near-black ground, a lit product or subject, cinematic and premium.
 | [awwwards-2026-11-27/sheets/overworld-audio-desktop.webp](awwwards-2026-11-27/sheets/overworld-audio-desktop.webp) | Overworld Audio | enter with sound gate, dark 3D scene, tiny labels | events |
 | [awwwards-2026-11-27/sheets/pragen-hatlen-desktop.webp](awwwards-2026-11-27/sheets/pragen-hatlen-desktop.webp) | Pragen Hatlen | wireframe watch intro, dark product shots, bracketed numbered menu, bottom interest bar | fashion-shop |
 | [awwwards-2026-11-27/sheets/twks-1-desktop.webp](awwwards-2026-11-27/sheets/twks-1-desktop.webp) | twks | black ground, full-bleed campaign photos, tiny caps menu | service |
+| [awwwards-2026-12-08/sheets/casa-momo-desktop.webp](awwwards-2026-12-08/sheets/casa-momo-desktop.webp) | Casa Momo | dark green ground, serif name over film, offset apartment photos, floating furniture, cream flip | place, rental |
+| [awwwards-2026-12-08/sheets/monet-100-desktop.webp](awwwards-2026-12-08/sheets/monet-100-desktop.webp) | Monet 100 | dim house front, huge counter numerals, enter ring on door | events |
+| [awwwards-2026-12-08/sheets/sobha-privy-collection-desktop.webp](awwwards-2026-12-08/sheets/sobha-privy-collection-desktop.webp) | Sobha Privy | black 3D ribbon, italic script words, swapping VILLAS PENTHOUSES background | place |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/belgradearbor-sheet.webp](awwwards-anatomy-2026-10-22/events-sports-homes/belgradearbor-sheet.webp) | Belgrade Arbor | deep forest green ground, tall condensed serif, cut-out photo shapes, lime accent tab | rental |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/loamhouse-sheet.webp](awwwards-anatomy-2026-10-22/events-sports-homes/loamhouse-sheet.webp) | Loam House | dark moody room photos, light serif with italics, numbered sections, site plan | rental |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/sobha-sheet.webp](awwwards-anatomy-2026-10-22/events-sports-homes/sobha-sheet.webp) | Sobha Privy Collection | black film opening, thin serif caps with script, white gallery of three photos | rental |
@@ -550,7 +555,7 @@ Black or near-black ground, a lit product or subject, cinematic and premium.
 | [videos-ruben-stom-2026-11-22/WficN4HcfKw-northmill-hero-frosted-card.png](videos-ruben-stom-2026-11-22/WficN4HcfKw-northmill-hero-frosted-card.png) | Northmill | dim gym photo, wide light caps wordmark, frosted dark card lower right, vertical nav | trainer, service |
 
 <a id="quiet-minimal"></a>
-## Quiet minimal (243)
+## Quiet minimal (245)
 
 White or pale ground, lots of empty space, small calm type, few colours.
 
@@ -568,6 +573,8 @@ White or pale ground, lots of empty space, small calm type, few colours.
 | [awwwards-2026-11-27/sheets/odyssee-desktop.webp](awwwards-2026-11-27/sheets/odyssee-desktop.webp) | Odyssee clinic | portrait film opening, off-white ground, collage of different-sized photos, pearl wordmark close | beauty |
 | [awwwards-2026-11-27/sheets/santal-desktop.webp](awwwards-2026-11-27/sheets/santal-desktop.webp) | Santal | architecture photos, text tunnel, black and white, counter loader | place |
 | [awwwards-2026-11-27/sheets/signal-a-studio-desktop.webp](awwwards-2026-11-27/sheets/signal-a-studio-desktop.webp) | Signal-A | white ground, ruled project rows with hover pictures, footer word strip | service |
+| [awwwards-2026-12-08/sheets/197-historias-ilustradas-desktop.webp](awwwards-2026-12-08/sheets/197-historias-ilustradas-desktop.webp) | 197 Historias | white page, mono text intro, grid of illustrated portraits | events |
+| [awwwards-2026-12-08/sheets/noho-desktop.webp](awwwards-2026-12-08/sheets/noho-desktop.webp) | Noho | beige ground, coloured tile grid, product cards with price and Buy, giant happy modern footer | fashion-shop |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/noart-sheet.webp](awwwards-anatomy-2026-10-22/events-sports-homes/noart-sheet.webp) | No Art | white ground, tiny mono caps labels, row of tall product photos, globe line drawing | fashion-shop, events |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/single-noart-shop-first-screen.webp](awwwards-anatomy-2026-10-22/events-sports-homes/single-noart-shop-first-screen.webp) | No Art | white ground, five tall lifestyle product photos, tiny mono labels and prices | fashion-shop |
 | [awwwards-anatomy-2026-10-22/services/dado-d-sheet.webp](awwwards-anatomy-2026-10-22/services/dado-d-sheet.webp) | Studio Dado | white ground, huge sans studio name, small photo cards, warm brown footer block | service |
@@ -801,7 +808,7 @@ White or pale ground, lots of empty space, small calm type, few colours.
 | [videos-ruben-stom-2026-11-22/vQm2DcpFjaM-linden-line-drawing-start-frame.png](videos-ruben-stom-2026-11-22/vQm2DcpFjaM-linden-line-drawing-start-frame.png) | Linden | black and white line drawing of villa on white, mountains, calm | rental, place |
 
 <a id="bold-colour"></a>
-## Bold colour (233)
+## Bold colour (238)
 
 Whole screens of saturated flat colour, loud and poster-like, colour per product or section.
 
@@ -814,6 +821,11 @@ Whole screens of saturated flat colour, loud and poster-like, colour per product
 | [awwwards-2026-11-27/sheets/neutomni-desktop.webp](awwwards-2026-11-27/sheets/neutomni-desktop.webp) | Neutomni | red accent, wheel rolling over steps, ticket-shaped prices, mixed-type headline | service |
 | [awwwards-2026-11-27/sheets/psp-production-desktop.webp](awwwards-2026-11-27/sheets/psp-production-desktop.webp) | PSP Production | pink then dark film then white, condensed type with italic serif, tap to roll | events |
 | [awwwards-2026-11-27/sheets/sweet-tape-desktop.webp](awwwards-2026-11-27/sheets/sweet-tape-desktop.webp) | Sweet Tape | lime and green brand colour, 3D tape rolls, giant slogan words | fashion-shop |
+| [awwwards-2026-12-08/sheets/agrumea-farm-desktop.webp](awwwards-2026-12-08/sheets/agrumea-farm-desktop.webp) | Agrumea Farm | jars tilted in 3D, maroon shape, curved orange text, % loader | food-shop |
+| [awwwards-2026-12-08/sheets/chande-bootcamp-2026-desktop.webp](awwwards-2026-12-08/sheets/chande-bootcamp-2026-desktop.webp) | Chande Bootcamp | green pixel mosaic, collage of photos and stickers, big dates | events |
+| [awwwards-2026-12-08/sheets/daddy-yankee-desktop.webp](awwwards-2026-12-08/sheets/daddy-yankee-desktop.webp) | Daddy Yankee | flat blue ground, cut-out portrait before giant cream monogram, ENTER gate | events |
+| [awwwards-2026-12-08/sheets/kiss-branding-desktop.webp](awwwards-2026-12-08/sheets/kiss-branding-desktop.webp) | Kiss Branding | crowd film, giant white type, flat red screen, rolling menu | service |
+| [awwwards-2026-12-08/sheets/warm-fuzzy-desktop.webp](awwwards-2026-12-08/sheets/warm-fuzzy-desktop.webp) | Warm and Fuzzy | film hero, yellow and orange blocks, giant name with a rolling 3D cube | service |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/boomball-sheet.webp](awwwards-anatomy-2026-10-22/events-sports-homes/boomball-sheet.webp) | Boom Ball | cream paper ground, hot pink condensed words, navy and mustard blocks, giant logo footer | events, trainer |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/kortrijkxpo-sheet.webp](awwwards-anatomy-2026-10-22/events-sports-homes/kortrijkxpo-sheet.webp) | Kortrijk Xpo | flat red hero, red slanted shapes on white, rounded lowercase sans, one colour | events, service |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/single-sixes-booking-card-hero.webp](awwwards-anatomy-2026-10-22/events-sports-homes/single-sixes-booking-card-hero.webp) | Sixes Social Cricket | maroon ground, cream booking card, pink button, blue stripes, heavy condensed caps | events, trainer, place |
@@ -1138,7 +1150,7 @@ Illustration, doodles, stickers, hand lettering, paper-cut; friendly and fun.
 | [videos-ruben-stom-2026-11-22/wbVWftxYNzY-scroll-line-starts-drawing.png](videos-ruben-stom-2026-11-22/wbVWftxYNzY-scroll-line-starts-drawing.png) | Journey site | cream ground, doodles, headline scrolling away, pinned card and drawn line | service, events, trainer |
 
 <a id="giant-type"></a>
-## Giant type (95)
+## Giant type (96)
 
 The type is the picture: huge or cropped wordmarks, letters filling the screen, raw type-first grids.
 
@@ -1152,6 +1164,7 @@ The type is the picture: huge or cropped wordmarks, letters filling the screen, 
 | [awwwards-2026-11-27/sheets/format-desktop.webp](awwwards-2026-11-27/sheets/format-desktop.webp) | Format | poster layouts morphing on scroll, black and white, desktop only | service |
 | [awwwards-2026-11-27/sheets/unbelievably-crap-desktop.webp](awwwards-2026-11-27/sheets/unbelievably-crap-desktop.webp) | Unbelievably Crap | black white red, ink splashes, giant type, desktop only | events |
 | [awwwards-2026-11-27/sheets/viv-desktop.webp](awwwards-2026-11-27/sheets/viv-desktop.webp) | ViV | photo reshuffle, huge logo, white ground, artist grid | events |
+| [awwwards-2026-12-08/sheets/santioni-spirits-desktop.webp](awwwards-2026-12-08/sheets/santioni-spirits-desktop.webp) | Santioni Spirits | charcoal ground, age gate, giant condensed type, YES NO boxes | food-shop |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/nickho-sheet.webp](awwwards-anatomy-2026-10-22/events-sports-homes/nickho-sheet.webp) | Nick Ho | black and white with yellow, heavy condensed caps, cloud of logos, race list | trainer, service |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/offforum-sheet.webp](awwwards-anatomy-2026-10-22/events-sports-homes/offforum-sheet.webp) | OFFF Forum | giant black logo footer, serif caps over dark event photo, plain white strip | events |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/perflab-sheet.webp](awwwards-anatomy-2026-10-22/events-sports-homes/perflab-sheet.webp) | The Performance Lab | huge grotesque caps, black and white alternate, small orange red accent, big numbers | trainer, service |
@@ -1241,7 +1254,7 @@ The type is the picture: huge or cropped wordmarks, letters filling the screen, 
 | [videos-2026-11-30/kalkbrenner-pixel-dissolve-scroll.jpg](videos-2026-11-30/kalkbrenner-pixel-dissolve-scroll.jpg) | Paul Kalkbrenner | full-bleed photos breaking into square pixel blocks, grey and acid-green and orange grounds, giant 2026 numbers | events, service |
 
 <a id="full-bleed-film"></a>
-## Full-bleed film (204)
+## Full-bleed film (208)
 
 A full-screen photo, video or 3D scene carries the page, type on top; immersive.
 
@@ -1256,6 +1269,10 @@ A full-screen photo, video or 3D scene carries the page, type on top; immersive.
 | [awwwards-2026-11-27/sheets/milledollars-desktop.webp](awwwards-2026-11-27/sheets/milledollars-desktop.webp) | MilleDollars | logo splash, full-screen video reel, tiny labels | events |
 | [awwwards-2026-11-27/sheets/preymaker-desktop.webp](awwwards-2026-11-27/sheets/preymaker-desktop.webp) | Preymaker | showreel opening, big two-across work videos, partner list | events |
 | [awwwards-2026-11-27/sheets/realevate-desktop.webp](awwwards-2026-11-27/sheets/realevate-desktop.webp) | Realevate | single-screen counter loader, swapping property photos, huge word marquee | rental |
+| [awwwards-2026-12-08/sheets/delta-cafes-desktop.webp](awwwards-2026-12-08/sheets/delta-cafes-desktop.webp) | Delta Cafes | coffee factory film, colourful pack row, pack picker on cream, footer reveal | food-shop |
+| [awwwards-2026-12-08/sheets/seasats-desktop.webp](awwwards-2026-12-08/sheets/seasats-desktop.webp) | Seasats | calm sea film, coloured side menu, pinned film scenes, turning 3D boat | service |
+| [awwwards-2026-12-08/sheets/tuscan-journey-weekend-max-mara-desktop.webp](awwwards-2026-12-08/sheets/tuscan-journey-weekend-max-mara-desktop.webp) | Tuscan Journey | green loading screen, 3D train room, start button, film-strip edge | fashion-shop |
+| [awwwards-2026-12-08/sheets/white-desert-desktop.webp](awwwards-2026-12-08/sheets/white-desert-desktop.webp) | White Desert | huge ANTARCTICA word over film, ice slice wipe, sliding camp cards, orange side tab | place, rental |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/single-loamhouse-one-room-per-screen.webp](awwwards-anatomy-2026-10-22/events-sports-homes/single-loamhouse-one-room-per-screen.webp) | Loam House | full-screen room photo, light serif headline, big numbers, pill buttons | rental |
 | [awwwards-anatomy-2026-10-22/food/whitedesert.webp](awwwards-anatomy-2026-10-22/food/whitedesert.webp) | White Desert | giant photo and ice film screens, light serif over snow, orange side tab, white airy sections | rental, place |
 | [awwwards-anatomy-2026-10-22/services/lpas-d-sheet.webp](awwwards-anatomy-2026-10-22/services/lpas-d-sheet.webp) | LPAS | full-screen studio film, white sans headline over photo, narrow strip of building | service |
@@ -1517,7 +1534,7 @@ Readouts, wireframes, number grids, tiny mono labels, maps; engineering or futur
 | [motionsites-2026-11-29/stores-fashion/vertex-hero-marquee.webp](motionsites-2026-11-29/stores-fashion/vertex-hero-marquee.webp) | motionsites Vertex | near-black ground, white heavy caps headline, curved wall of storefront screens in purple and pink, front browser mockup | service, fashion-shop |
 
 <a id="soft-gradient"></a>
-## Soft gradient (116)
+## Soft gradient (117)
 
 Pastel or glowing gradients, frosted glass, soft 3D shapes; the modern AI or SaaS look.
 
@@ -1528,6 +1545,7 @@ Pastel or glowing gradients, frosted glass, soft 3D shapes; the modern AI or Saa
 | [awwwards-2026-11-27/sheets/emotion-agency-1-desktop.webp](awwwards-2026-11-27/sheets/emotion-agency-1-desktop.webp) | Emotion | sound gate, lilac ground, 3D scene, rounded type | service |
 | [awwwards-2026-11-27/sheets/polpharma-biologics-desktop.webp](awwwards-2026-11-27/sheets/polpharma-biologics-desktop.webp) | Polpharma | 3D molecule, coloured sections, shapes sliding over sections, pinned pillars | service |
 | [awwwards-2026-11-27/sheets/the-way-meditation-desktop.webp](awwwards-2026-11-27/sheets/the-way-meditation-desktop.webp) | The Way | calm 3D scene, chapter dots, line-by-line text, store badges | trainer |
+| [awwwards-2026-12-08/sheets/continuance-desktop.webp](awwwards-2026-12-08/sheets/continuance-desktop.webp) | Continuance | grey boot screen, metal 3D object, ghost title, tiny mono labels | service |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/reelmotion-sheet.webp](awwwards-anatomy-2026-10-22/events-sports-homes/reelmotion-sheet.webp) | Reel Motion | pale lilac blue gradient ground, white rounded cards, black pill buttons, three price cards | trainer, service |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/single-reelmotion-three-prices.webp](awwwards-anatomy-2026-10-22/events-sports-homes/single-reelmotion-three-prices.webp) | Reel Motion | pale blue gradient ground, three white price cards, black pill buttons, best value tag | service, trainer |
 | [awwwards-anatomy-2026-10-22/services/townhouse-d-sheet.webp](awwwards-anatomy-2026-10-22/services/townhouse-d-sheet.webp) | Townhouse | warm off white ground fading into painted isometric town scenes, big sans headlines, white floating cards | service |
@@ -1641,13 +1659,15 @@ Pastel or glowing gradients, frosted glass, soft 3D shapes; the modern AI or Saa
 | [videos-2026-11-10/sites/motionsites-hero-programs.jpg](videos-2026-11-10/sites/motionsites-hero-programs.jpg) | Remote Dev Collective and AURA/WELL | glowing purple orb hero, glass cards, thin large headline, four photo program cards | service, trainer |
 
 <a id="app-interface"></a>
-## App interface (88)
+## App interface (90)
 
 Product screens, card grids, directories, forms and dashboards from software.
 
 | Picture | Site | Look | Suits |
 |---|---|---|---|
 | [awwwards-2026-11-27/sheets/a24-desktop.webp](awwwards-2026-11-27/sheets/a24-desktop.webp) | A24 concept | film library as discs, off-white ground, pill nav, rolling counter | events |
+| [awwwards-2026-12-08/sheets/butter-desktop.webp](awwwards-2026-12-08/sheets/butter-desktop.webp) | Butter | 3D keychain hero, dark product windows, giant glossy wordmark footer | service |
+| [awwwards-2026-12-08/sheets/premotio-desktop.webp](awwwards-2026-12-08/sheets/premotio-desktop.webp) | Premotio | 3D ring of poster cards, white ground, sticky list, cards rearrange | service |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/single-boomball-dated-ticket-rows.webp](awwwards-anatomy-2026-10-22/events-sports-homes/single-boomball-dated-ticket-rows.webp) | Boom Ball | cream paper ground, dated rows with pink pill buttons, greyed sold out rows | events, trainer |
 | [awwwards-anatomy-2026-10-22/events-sports-homes/single-coquelicots-calendar-in-page.webp](awwwards-anatomy-2026-10-22/events-sports-homes/single-coquelicots-calendar-in-page.webp) | Coquelicots | mint green ground, booking calendar card, dark green summary box, rounded sans | rental, place |
 | [awwwards-categories-2026-10-18/dontmatter-2-contact-panel-over-blur.webp](awwwards-categories-2026-10-18/dontmatter-2-contact-panel-over-blur.webp) | Dont Matter | blurred pale ground, white form panel, underlined fields, chip choices, black send bar | service |
@@ -1736,7 +1756,7 @@ Product screens, card grids, directories, forms and dashboards from software.
 | [videos-ruben-stom-2026-11-22/5EABQy-8uwo-grid-drag-a.png](videos-ruben-stom-2026-11-22/5EABQy-8uwo-grid-drag-a.png) | Lumiere Studio | dark ground, wall of small page thumbnails, draggable tile grid | service, fashion-shop |
 | [videos-ruben-stom-2026-11-22/5EABQy-8uwo-grid-drag-b-after-inertia.png](videos-ruben-stom-2026-11-22/5EABQy-8uwo-grid-drag-b-after-inertia.png) | Lumiere Studio | dark ground, wall of small page thumbnails, draggable tile grid | service, fashion-shop |
 
-## Looked at and left out (214)
+## Looked at and left out (234)
 
 Pictures in site folders that are not someone else's website. Whole folders of ads and film stills
 are left out too: `ad-videos-2026-11-04`, `ad-videos-2026-11-07`, `pinterest-ads-2026-11-02`, `pinterest-business-ad-2026-11-24`, `pro-references`, `pinterest-restaurants-ad-2026-11-25`, `pinterest-pasta-posters-2026-11-25`, `bar-breaking-2026-11-02`, `pinterest-burnt-2026-11-18`, `pinterest-burnt-reveal-2026-11-23`, `product-films-2026-10-21`, `product-shots-2026-10-22`, `pinterest-product-photo-2026-12-07`, `videos-2026-11-01`, `sameness-2026-11-17`, `videos-2026-12-05-ai-builds`, `videos-2026-12-06-pro-sites`.
@@ -1912,6 +1932,26 @@ are left out too: `ad-videos-2026-11-04`, `ad-videos-2026-11-07`, `pinterest-ads
 - `awwwards-2026-11-27/sheets/two26-studio-phone.webp`: phone view of Two26; tagged on its desktop sheet
 - `awwwards-2026-11-27/sheets/unbelievably-crap-phone.webp`: phone view of Unbelievably Crap; tagged on its desktop sheet
 - `awwwards-2026-11-27/sheets/viv-phone.webp`: phone view of ViV; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/197-historias-ilustradas-phone.webp`: phone view of 197 Historias; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/agrumea-farm-phone.webp`: phone view of Agrumea Farm; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/butter-phone.webp`: phone view of Butter; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/casa-momo-phone.webp`: phone view of Casa Momo; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/chande-bootcamp-2026-phone.webp`: phone view of Chande Bootcamp; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/continuance-phone.webp`: phone view of Continuance; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/daddy-yankee-phone.webp`: phone view of Daddy Yankee; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/delta-cafes-phone.webp`: phone view of Delta Cafes; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/kiss-branding-phone.webp`: phone view of Kiss Branding; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/monet-100-phone.webp`: phone view of Monet 100; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/noho-phone.webp`: phone view of Noho; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/premotio-phone.webp`: phone view of Premotio; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/santioni-spirits-phone.webp`: phone view of Santioni Spirits; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/seasats-phone.webp`: phone view of Seasats; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/sobha-privy-collection-phone.webp`: phone view of Sobha Privy; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/tengile-malamala-phone.webp`: phone view of Tengile MalaMala; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/tuscan-journey-weekend-max-mara-phone.webp`: phone view of Tuscan Journey; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/warm-fuzzy-phone.webp`: phone view of Warm and Fuzzy; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/where-opportunity-takes-root-phone.webp`: phone view of Where Opportunity Takes Root; tagged on its desktop sheet
+- `awwwards-2026-12-08/sheets/white-desert-phone.webp`: phone view of White Desert; tagged on its desktop sheet
 - `awwwards-categories-2026-10-18/rialto-1-blue-logo-loader.webp`: loader screen only
 - `compare-2026-11-19/blind/site-C.jpg`: ours: Cakes by Tova in the blind comparison
 - `compare-2026-11-19/calm-before-after.jpg`: ours: Cakes by Tova before and after calming

@@ -8,6 +8,8 @@
  * the bottom of the screen to the line at the top, taking 8 frames. Each join gets one frame sheet (jpg, 8 in a row).
  *   EMPTY  a frame where under 3% of the screen (between fixed bars at its top and bottom) differs from its one main colour: nothing of
  *          the business's own is there to carry the visitor across (the "how much ink" of record-owner-video's phone check)
+ *   SIZE   at 1366x768, the carrier ([data-travel]) in a scene is two sizes or more under CONCEPT.md's "size:" for it
+ *          (S under 15% of the screen, M to 35, L to 60, XL over): a planned huge moment shipped small (3ae.3)
  * That the carrier stays the same thing and the next scene comes from where it is heading is a LOOK: look at the sheets.
  *
  *   node scripts/check-joins.mjs <url> [more urls] [--out <dir>]      exit 1 when any join has an empty frame
@@ -28,6 +30,12 @@ const OUT = path.resolve(oi >= 0 ? argv[oi + 1] : path.join(os.tmpdir(), 'check-
 const urls = argv.filter((a, i) => /^(https?|file):/.test(a) && (oi < 0 || i !== oi + 1));
 if (!urls.length) { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 16).join('\n')); process.exit(1); }
 const FRAMES = 8, MIN_INK = 0.03;
+// the plan's carrier sizes, from the CONCEPT.md beside a file:// page or given with --concept: "- #far: from ... size: XL"
+const ci = argv.indexOf('--concept');
+const conceptFile = ci >= 0 ? argv[ci + 1] : urls[0] && urls[0].startsWith('file:') ? path.join(path.dirname(fileURLToPath(urls[0].replace(/[?#].*$/, ''))), 'CONCEPT.md') : '';
+const plan = {};
+if (conceptFile && fs.existsSync(conceptFile)) for (const m of fs.readFileSync(conceptFile, 'utf8').matchAll(/^\s*[-*]\s*([^:\n]{1,40}):\s*from\s+[^\n]*?\bsize:\s*(XL|S|M|L)\b/gim)) plan[m[1].trim()] = m[2].toUpperCase();
+const SIZE_RANK = ['S', 'M', 'L', 'XL'], SIZE_OF = (s) => s > 0.6 ? 'XL' : s > 0.35 ? 'L' : s >= 0.15 ? 'M' : 'S';
 const SIZES = [{ kind: 'laptop', viewport: { width: 1366, height: 768 } },
   { kind: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }];
 
@@ -44,7 +52,7 @@ const inkOf = (png, top, bottom) => scratch.evaluate(([src, top, bottom]) => new
   let ink = 0; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 60) ink++;
   done(ink / (w * h)); }; im.src = src; }), ['data:image/png;base64,' + png.toString('base64'), top, bottom]);
 
-let failed = 0;
+let failed = 0, sizeFailed = 0;
 for (const url of urls) {
   const tag = (url.replace(/[?#].*$/, '').replace(/\/(index\.html)?$/, '').split(/[\\/]/).slice(-2).join('-') || 'page').replace(/[^\w-]+/g, '_');
   for (const { kind, ...size } of SIZES) {
@@ -72,6 +80,21 @@ for (const url of urls) {
     }).map((e) => e.getBoundingClientRect());
     return [Math.max(0, ...bars.filter((r) => r.top <= 4).map((r) => r.bottom)), Math.min(innerHeight, ...bars.filter((r) => r.top > 4).map((r) => r.top))]; });
     const vh = size.viewport.height;
+    // the carrier's real size in each scene, laptop only, beside the plan's size: lines (3ae.3, Tzvi, 8 Dec 2026: "Do all
+    // 3"): the largest visible [data-travel] box, with the scene's middle at the middle of the screen
+    if (kind === 'laptop') for (const sc of scenes) {
+      await p.evaluate((y) => scrollTo(0, y), Math.max(0, sc.top + vh * 0.25)); await p.waitForTimeout(700);
+      const share = await p.evaluate(() => Math.max(0, ...[...document.querySelectorAll('[data-travel]')].map((e) => {
+        const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+        if (s.visibility === 'hidden' || +s.opacity < 0.1) return 0;
+        const w = Math.max(0, Math.min(innerWidth, r.right) - Math.max(0, r.left)), h = Math.max(0, Math.min(innerHeight, r.bottom) - Math.max(0, r.top));
+        return w * h / (innerWidth * innerHeight);
+      })));
+      const got = SIZE_OF(share), want = plan[sc.name];
+      const short = want && SIZE_RANK.indexOf(got) < SIZE_RANK.indexOf(want) - 1;
+      if (short) sizeFailed++;
+      if (want || share) console.log(`${short ? 'SIZE ' : 'size '} ${sc.name}: carrier ${(share * 100).toFixed(0)}% of the screen (${got})${want ? `, planned ${want}` : ''}`);
+    }
     for (let j = 1; j < scenes.length; j++) {
       const line = scenes[j].top, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'joins-')), inks = [];
       for (let f = 0; f < FRAMES; f++) {
@@ -99,4 +122,5 @@ for (const url of urls) {
 }
 await browser.close();
 console.log(failed ? `${failed} join(s) go empty: put something of the business's own across each (rules 3ae.3)` : 'every join keeps something on screen; look at the sheets for the carrier and where the next scene comes from');
-process.exit(failed ? 1 : 0);
+if (sizeFailed) console.log(`${sizeFailed} scene(s) show the carrier two sizes or more under the plan: make the planned moment as big as CONCEPT.md says (rules 3ae.3)`);
+process.exit(failed || sizeFailed ? 1 : 0);

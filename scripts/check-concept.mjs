@@ -65,6 +65,18 @@ export function carrierProblems(body) {
   return out;
 }
 
+// the plan judges' "Carrier: <section> N, ..." lines: the median per section; under 3.5 is a moment to make stronger
+export function carrierScores(part) {
+  const lines = [...part.matchAll(/^[-*\s]*Carrier\s*\d*\s*:(.*)$/gim)];
+  if (lines.length < 2) return ['Carrier: the newest "## Page plan on paper" part has fewer than two "Carrier: <section> N, ..." lines: the plan judges (judge-lessons.mjs --brief-plan) score each section\'s carrier moment (3ae.3)'];
+  const per = {};
+  for (const m of lines) for (const x of m[1].matchAll(/([#\w-]+)\s+(\d(?:\.\d+)?)/g)) (per[x[1]] ||= []).push(Number(x[2]));
+  const med = (v) => { const s = [...v].sort((a, b) => a - b), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  const weak = Object.entries(per).map(([k, v]) => [k, med(v)]).filter(([, v]) => v < 3.5);
+  const ask = [...part.matchAll(/^[-*\s]*Weakest carrier\s*\d*\s*:(.*)$/gim)].map((m) => m[1].trim());
+  return weak.length ? [`Carrier: the plan judges score the carrier moment in ${weak.map(([k, v]) => `${k} ${v}`).join(', ')} under 3.5: make it a new action before building${ask.length ? ` (they asked: ${ask[0]})` : ''} (3ae.3)`] : [];
+}
+
 export function checkConcept(dir) {
   const file = path.join(dir, 'CONCEPT.md');
   if (!fs.existsSync(file)) return ['no CONCEPT.md in the build folder (see scripts/check-concept.mjs for what it holds)'];
@@ -291,6 +303,9 @@ export function checkConcept(dir) {
       const day = headingDays('## ' + (heads[heads.length - 1] || ''))[0] || 0, fc = forecastOf(plan[plan.length - 1], 0, 'plan');
       if (fc && fc.rating < 4) problems.push(`Plan: its judges forecast ${fc.rating} for the built site${fc.miss.n >= 3 ? ` (they said ${fc.raw}; plan forecasts have missed by ${fc.miss.miss} on average)` : ''}: put their changes into the plan and judge it again until it forecasts 4 or more, before building (3aj.33)`);
       else if (!fc && day >= Date.UTC(2026, 11, 8)) problems.push('Plan: the newest "## Page plan on paper" part has fewer than two "Forecast:" lines: the judges given judge-lessons.mjs --brief-plan forecast the built site (3aj.33)');
+      // each section's carrier moment scored on paper (3ae.3, Tzvi, 8 Dec 2026: "Do all 3"); a plan written with does:
+      // lines is held to it, and a moment under 3.5 is made stronger before building
+      if (day >= Date.UTC(2026, 11, 8) && /\bdoes:/i.test(part('Body') || '')) problems.push(...carrierScores(plan[plan.length - 1]));
     }
   }
   if (!before && !newer.has('R3aj.34') && /^\s*[-*]\s*first screens\s*:.*["“][^"”]+["”]/im.test(s)) {

@@ -48,6 +48,9 @@ a real shadow, no two neighbours the same kind of shot); the demo files named ar
 | row-pics | one small square per menu row, same angle and ground | Bake Away babka, challah |
 | reels | 3 to 5 short tall clips (4 to 8 s, 9:16, loop cleanly, no words in the clip), one action each | Aidy Yaniv pour-* |
 | motif-cursor | no photo: a 24 to 48 px SVG of the brand's motif with a dark outline | The Whipped Cup cloud |
+| gl-pic | one strong photo from the site's own address, its subject in the middle (the ripple and lens play there); for lens a cut-out on a plain ground works best | Bake Away challah, Gift Boutique gift-4, Blazin' Boards board-cut |
+| scroll-list | one photo per line, the same framing and light, sized for a tall frame (about 4:5) | Bake Away challah, babka, buns, trays; Gift Boutique gift-1 to 3 |
+| pull (scene) | the product cut out (transparent webp) over a ground of its own; no photo for buttons | Blazin' Boards board-cut |
 
 A new piece that runs on pictures adds its row here when it joins test.html.
 
@@ -188,6 +191,28 @@ or certain sizes for phones". Custom sites stay custom; what is already proven i
 
 **How a site is built**
 
+## 3D picture, scroll list, pointer pull (8 Dec 2026)
+
+Tzvi, 8 Dec 2026 ("Do all 3"), after the Awwwards counts (`docs/inspo/awwwards-2026-11-27`, `-12-08`): WebGL on 36 of
+60 winners, a list that swaps a picture on about 10 of 57, and none of it in the kit. Each has two demos that look
+different on test.html; a site changes the look and one behaviour (3c.17).
+
+- **3D picture** (`gl-pic`): `<figure class="gl-pic" data-gl="ripple|bend|lens" data-gl-strength="1"><img></figure>`.
+  One small WebGL shader, no library. ripple: rings spread from the pointer; lens: the picture swells under it; bend:
+  the picture bends and splits its colours a little with scroll speed. A laptop runs all three; a phone runs bend only,
+  at half size (ripple and lens follow a pointer, and a full-size canvas stuttered on a slowed phone), and keeps the
+  plain photo otherwise. The `<img>` stays for its alt text and shows with no WebGL or less motion. The picture must
+  be on the site's own address. Settings: `data-gl-strength`, `--gl-radius`.
+- **Scroll list** (`scroll-list`): `<section class="scroll-list" data-sl-swap="fade|wipe|rise"><div class="sl-frame">
+  imgs, one per line</div><ol class="sl-list"><li>…</li></ol></section>`. Laptop: the picture holds still while the
+  lines pass it, and the line crossing the middle of the screen picks it (no mouse needed, unlike row-pics). Phone
+  and less motion: each line shows its own picture above it. Settings: `--sl-side` (-1 puts the picture left),
+  `--sl-dim`, `--sl-speed`, `--sl-radius`.
+- **Pointer pull** (`pull`): `data-pull="0.3"` on a button leans it toward a nearby pointer (`data-pull-r` px,
+  default 90), `data-pull-in` on its words leads it, `data-pull-tilt="14"` tips it in 3D; `data-pull-scene` with
+  `data-pull-depth="26"` / `"-14"` layers moves them with the pointer, opposite signs read as near and far. Mouse
+  only, never with less motion; everything eases back when the pointer leaves (`--pull-ease`).
+
 ## 3u.12 how a new piece joins the kit
 
 12. **New motion is tried on a test page first** (ncQUil5c2Gw): any moving piece not already in the kit
@@ -237,6 +262,9 @@ budget of 3h.20.
     picture (Cakes / Boxes / Platters, Hair / Nails, rooms).
 16. **Statement band** (`.statement`): one big line in the owner's words between groups of sections, the
     business's own words drifting slowly behind it. A pause, short, never holding the scroll.
+    **Three to remember** (`.statement.remember` with an `h2` and an `ol` of three; 8 Dec 2026): the closing band
+    for 3af.5, CONCEPT.md's three things each on its own card in heading-size type (3ab.7), leaning a little each way
+    on a laptop, straight on a phone. Change the lean, card colour and type per site (3c.17).
 
 ## 3x.1 the product you can turn
 

@@ -1,0 +1,7 @@
+/* kit piece: gl-pic (8 Dec 2026). How it works: kit/README.md.
+   <figure class="gl-pic" data-gl="ripple|bend|lens" data-gl-strength="1"><img src alt></figure>
+   The figure sets the picture's size and shape (--gl-radius); the canvas covers it once WebGL is ready. */
+.gl-pic { position: relative; margin: 0; overflow: hidden; border-radius: var(--gl-radius, 0); }
+.gl-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gl-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.gl-pic.gl-on img { visibility: hidden; }

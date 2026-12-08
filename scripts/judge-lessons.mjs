@@ -188,6 +188,11 @@ given as three pictures side by side, its start, its midpoint and its end (scrip
 those, and say so if a moment has no such picture, because then it cannot be judged. Our past judges asked for
 these most often. Your Forecast line here is the score the FINISHED site will get once it is built as drawn with your
 gaps done; it is held against the built site's judging, so a plan is built only once it forecasts 4 or more.
+The carrier (the product that goes down the page) is the show on the best sites: each section's "from" line says what it
+does there ("does:"), its size ("size: S|M|L|XL") and the giant word it meets ("word:"). Add one line exactly
+"Carrier: <section> N, <section> N, ..." scoring each section's carrier moment on the same 1 to 5 scale (would a visitor
+notice a new moment, or the same object moved along?), and one line "Weakest carrier: <section> | change: <a stronger
+action for the carrier there>".
 After your bullets, add one line per section: "<section>: misses <lesson ids>" or "<section>: ok".
 ${top().map((t) => `- ${t.id}: ${t.rule}`).join('\n')}`);
   } else if (a[0] === '--top') {
