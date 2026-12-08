@@ -10,6 +10,23 @@
 // t('some.key', 'English fallback') and silently render the fallback forever
 // if the key goes missing.
 const en = {
+      // "Get your own website" on the dashboard overview (components/dashboard/SiteRequestCard.jsx).
+      siteRequest: {
+        admin: { title: 'Website requests', noWants: 'Nothing chosen' },
+        title: 'Get your own website',
+        lead: 'A website designed for your business alone, with your photos, your products and its own look. We already have what you added here, so there are only three questions.',
+        sentLead: 'We have your request and will message you to plan your website.',
+        start: 'Tell us what you want',
+        change: 'Change my answers',
+        wantsQ: 'What should it do most?',
+        want: { orders: 'Take orders', bookings: 'Take bookings', show: 'Show my work', stand_out: 'Stand out from others' },
+        exampleQ: 'A website you like (optional)',
+        noteQ: 'Anything else we should know? (optional)',
+        send: 'Send',
+        cancel: 'Cancel',
+        notNow: 'Not now',
+        failed: 'Could not send. Please try again.',
+      },
       // The "Fill it in for me" box on an empty business page (components/onboarding/FillForMe.jsx).
       fillForMe: {
         title: 'Let us fill in your page for you',

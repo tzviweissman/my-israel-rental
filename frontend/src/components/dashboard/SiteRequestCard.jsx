@@ -1,0 +1,138 @@
+/**
+ * "Get your own website" (Tzvi, 8 Dec 2026: "Start with 1 and 2"). The door in the app for a custom site; before
+ * this, site orders came only from outside. It asks only what the business record does not already hold (what the
+ * site should do, a site they like, a free line): the build reads the page answers, photos and products itself
+ * (routes/marketplace/site_requests.py, scrollcraft/starter/fetch_business.py). No price is shown here.
+ */
+import React, { useContext, useEffect, useState } from 'react';
+import axios from 'axios';
+import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
+import { Globe, Loader2, X } from 'lucide-react';
+import { API, AuthContext } from '../../App';
+import { useOnboarding } from '../onboarding/OnboardingProvider';
+import { apiErrorMessage } from '../../utils/apiError';
+
+const ID = 'box.siteRequest';
+const WANTS = ['orders', 'bookings', 'show', 'stand_out'];
+const box = 'rounded-2xl border p-4 sm:p-5 mb-6 relative';
+const boxStyle = { background: 'var(--surface)', borderColor: 'var(--brand-border)' };
+const primary = 'px-4 py-2 rounded-lg text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60 min-h-[44px]';
+const primaryStyle = { background: 'var(--action)', color: 'var(--action-ink)' };
+const inputCls = 'mt-1 w-full px-3 py-2 rounded-lg border text-base sm:text-sm';
+const inputStyle = { borderColor: 'var(--brand-border)', background: 'var(--surface)' };
+
+export default function SiteRequestCard() {
+  const { t } = useTranslation();
+  const { token } = useContext(AuthContext);
+  const ctx = useOnboarding();
+  const [biz, setBiz] = useState(undefined); // undefined loading, null none
+  const [sent, setSent] = useState(null);
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState({ wants: [], example_url: '', note: '' });
+  const [busy, setBusy] = useState(false);
+  const auth = { headers: { Authorization: `Bearer ${token}` } };
+
+  useEffect(() => {
+    if (!token) return;
+    axios.get(`${API}/marketplace/businesses`, auth)
+      .then(({ data }) => {
+        const b = (data || []).find((x) => x.active) || null;
+        setBiz(b);
+        if (b) axios.get(`${API}/marketplace/businesses/${b.id}/site-request`, auth).then(({ data: r }) => setSent(r || null)).catch(() => {});
+      })
+      .catch(() => setBiz(null));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token]);
+
+  if (!biz || (!sent && ctx?.dismissed?.has(ID))) return null;
+
+  const edit = () => {
+    setForm({ wants: sent?.wants || [], example_url: sent?.example_url || '', note: sent?.note || '' });
+    setOpen(true);
+  };
+  const toggle = (w) => setForm((f) => ({ ...f, wants: f.wants.includes(w) ? f.wants.filter((x) => x !== w) : [...f.wants, w] }));
+  const send = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      const { data } = await axios.post(`${API}/marketplace/businesses/${biz.id}/site-request`, form, auth);
+      setSent(data);
+      setOpen(false);
+    } catch (err) {
+      toast.error(apiErrorMessage(err, t('siteRequest.failed', 'Could not send. Please try again.')));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className={box} style={boxStyle} data-testid="site-request">
+      {!sent && !open && ctx?.dismiss && (
+        <button type="button" onClick={() => ctx.dismiss(ID)} aria-label={t('siteRequest.notNow', 'Not now')}
+          className="absolute top-2 end-2 p-2 rounded-lg" style={{ color: 'var(--brand-muted)' }}>
+          <X size={18} />
+        </button>
+      )}
+      <div className="flex items-start gap-3 pe-8">
+        <Globe size={22} className="shrink-0 mt-1" style={{ color: 'var(--gold)' }} aria-hidden="true" />
+        <div className="min-w-0">
+          <h2 className="text-lg font-semibold" style={{ fontFamily: 'var(--font-head)', color: 'var(--ink)' }}>
+            {t('siteRequest.title', 'Get your own website')}
+          </h2>
+          <p className="text-sm mt-1" style={{ color: 'var(--brand-muted)' }}>
+            {sent && !open
+              ? t('siteRequest.sentLead', 'We have your request and will message you to plan your website.')
+              : t('siteRequest.lead', 'A website designed for your business alone, with your photos, your products and its own look. We already have what you added here, so there are only three questions.')}
+          </p>
+        </div>
+      </div>
+
+      {!open && (
+        <button type="button" onClick={edit} className={`${primary} mt-4`} style={sent ? { color: 'var(--gold)' } : primaryStyle} data-testid="site-request-open">
+          {sent ? t('siteRequest.change', 'Change my answers') : t('siteRequest.start', 'Tell us what you want')}
+        </button>
+      )}
+
+      {open && (
+        <form onSubmit={send} className="mt-4 space-y-4">
+          <fieldset>
+            <legend className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>{t('siteRequest.wantsQ', 'What should it do most?')}</legend>
+            <div className="flex flex-wrap gap-2 mt-2">
+              {WANTS.map((w) => (
+                <button key={w} type="button" aria-pressed={form.wants.includes(w)} onClick={() => toggle(w)}
+                  className="px-3 py-2 rounded-full border text-sm min-h-[44px]"
+                  style={form.wants.includes(w)
+                    ? { background: 'var(--ink)', color: '#fff', borderColor: 'var(--ink)' }
+                    : { borderColor: 'var(--brand-border)', color: 'var(--ink)' }}>
+                  {t(`siteRequest.want.${w}`, { orders: 'Take orders', bookings: 'Take bookings', show: 'Show my work', stand_out: 'Stand out from others' }[w])}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <label className="block text-sm font-semibold" style={{ color: 'var(--ink)' }}>
+            {t('siteRequest.exampleQ', 'A website you like (optional)')}
+            <input dir="ltr" type="text" inputMode="url" value={form.example_url} maxLength={300}
+              onChange={(e) => setForm({ ...form, example_url: e.target.value })}
+              placeholder="www.example.com" className={inputCls} style={inputStyle} />
+          </label>
+          <label className="block text-sm font-semibold" style={{ color: 'var(--ink)' }}>
+            {t('siteRequest.noteQ', 'Anything else we should know? (optional)')}
+            <textarea dir="auto" rows={3} value={form.note} maxLength={600}
+              onChange={(e) => setForm({ ...form, note: e.target.value })} className={inputCls} style={inputStyle} />
+          </label>
+          <div className="flex flex-wrap gap-2">
+            <button type="submit" disabled={busy} className={primary} style={primaryStyle} data-testid="site-request-send">
+              {busy && <Loader2 size={14} className="animate-spin" />}
+              {t('siteRequest.send', 'Send')}
+            </button>
+            <button type="button" onClick={() => setOpen(false)} disabled={busy}
+              className="px-4 py-2 rounded-lg text-sm font-semibold min-h-[44px]" style={{ color: 'var(--brand-muted)' }}>
+              {t('siteRequest.cancel', 'Cancel')}
+            </button>
+          </div>
+        </form>
+      )}
+    </section>
+  );
+}

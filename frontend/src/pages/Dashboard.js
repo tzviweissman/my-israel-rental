@@ -48,6 +48,7 @@ import useIsWide from '../hooks/useIsWide';
 import OnboardingProvider from '../components/onboarding/OnboardingProvider';
 import SetupChecklist from '../components/onboarding/SetupChecklist';
 import FillForMe from '../components/onboarding/FillForMe';
+import SiteRequestCard from '../components/dashboard/SiteRequestCard';
 import ShowMeAroundOffer from '../components/onboarding/ShowMeAroundOffer';
 import { useOnboarding } from '../components/onboarding/OnboardingProvider';
 import AttentionStrip from '../components/dashboard/AttentionStrip';
@@ -435,6 +436,7 @@ const Dashboard = () => {
                 {/* Above the list: an empty page is filled in one go, not row by row (16 Nov 2026). */}
                 <FillForMe />
                 <SetupChecklist />
+                <SiteRequestCard />
                 {setupAllDone && (
                   <div className="mb-6 text-sm">
                     <ShowMeAroundOffer moment="complete" eligible={setupAllDone} inline />

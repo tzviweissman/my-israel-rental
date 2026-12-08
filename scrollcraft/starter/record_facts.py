@@ -52,6 +52,10 @@ def owner_said(biz):
 def facts(record):
     biz, gigs = record.get('business') or {}, record.get('listings') or []
     out, ask, phones = owner_said(biz), [], {}
+    req = record.get('site_request') or {}
+    if req:  # what they asked for in the dashboard's "Get your own website" (routes/marketplace/site_requests.py)
+        out += [f"OWNER WANTS the site to: {', '.join(req.get('wants') or []) or '(not said)'}"]
+        out += [f"OWNER WANTS {k}: {req[k]}" for k in ('example_url', 'note') if req.get(k)]
     for k, v in biz.items():
         if v and isinstance(v, str) and any(s in k for s in ('phone', 'whatsapp')):
             phones.setdefault(digits(v), []).append('business.' + k)
@@ -100,4 +104,6 @@ if __name__ == '__main__':
         assert said == ['OWNER SAID customers are: olim', 'OWNER SAID what sets them apart: kosher, speed',
                         'OWNER SAID lead_time: 2 days', 'OWNER SAID instagram: https://instagram.com/x',
                         'OWNER SAID 1 review(s) with permission: Dina'], said
+        out, _ = facts({'site_request': {'wants': ['orders'], 'example_url': 'https://x.com', 'note': ''}})
+        assert out[:2] == ['OWNER WANTS the site to: orders', 'OWNER WANTS example_url: https://x.com'], out
         print('ok')

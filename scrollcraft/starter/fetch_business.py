@@ -45,7 +45,8 @@ async def main():
     gigs = [g async for g in db.marketplace_gigs.find({"business_id": biz["_id"]})]
     drop = {"embedding"}
     record = {"business": {k: v for k, v in biz.items() if k not in drop},
-              "listings": [{k: v for k, v in g.items() if k not in drop} for g in gigs]}
+              "listings": [{k: v for k, v in g.items() if k not in drop} for g in gigs],
+              "site_request": await db.site_requests.find_one({"_id": biz["_id"]})}  # the dashboard's website order
     os.makedirs(SRC, exist_ok=True)
     with open(os.path.join(OUT, 'src', 'record.json'), 'w', encoding='utf8') as f:
         json.dump(record, f, default=str, ensure_ascii=False, indent=1)

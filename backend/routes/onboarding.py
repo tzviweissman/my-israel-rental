@@ -75,6 +75,7 @@ DISMISSIBLE_IDS: frozenset[str] = frozenset({
     "checklist.collapsed",
     # The "Fill it in for me" box on an empty business page (FillForMe.jsx).
     "box.fillForMe",
+    "box.siteRequest",
 })
 
 

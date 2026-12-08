@@ -10,6 +10,23 @@
 // t('some.key', 'English fallback') and silently render the fallback forever
 // if the key goes missing.
 const he = {
+      // "Get your own website" on the dashboard overview (components/dashboard/SiteRequestCard.jsx).
+      siteRequest: {
+        admin: { title: 'בקשות לאתר', noWants: 'לא נבחר כלום' },
+        title: 'אתר משלכם',
+        lead: 'אתר שמעוצב רק בשביל העסק שלכם, עם התמונות שלכם, המוצרים שלכם ומראה משלו. כבר יש לנו את מה שהוספתם כאן, אז יש רק שלוש שאלות.',
+        sentLead: 'קיבלנו את הבקשה ונשלח לכם הודעה כדי לתכנן את האתר.',
+        start: 'ספרו לנו מה אתם רוצים',
+        change: 'שינוי התשובות',
+        wantsQ: 'מה הכי חשוב שהאתר יעשה?',
+        want: { orders: 'לקבל הזמנות', bookings: 'לקבוע תורים', show: 'להראות את העבודה שלי', stand_out: 'לבלוט מול אחרים' },
+        exampleQ: 'אתר שאתם אוהבים (לא חובה)',
+        noteQ: 'עוד משהו שכדאי שנדע? (לא חובה)',
+        send: 'שליחה',
+        cancel: 'ביטול',
+        notNow: 'לא עכשיו',
+        failed: 'השליחה נכשלה. נסו שוב.',
+      },
       // The "Fill it in for me" box on an empty business page (components/onboarding/FillForMe.jsx).
       fillForMe: {
         title: 'נמלא לכם את העמוד',

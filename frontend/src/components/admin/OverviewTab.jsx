@@ -8,6 +8,7 @@ import AttentionQueue from './AttentionQueue';
 import DemandByPerson from './DemandByPerson';
 import SiteSections from './SiteSections';
 import GrowthCharts from './GrowthCharts';
+import SiteRequestsList from './SiteRequestsList';
 import { formatDate } from '../../utils/formatDate';
 import { formatShownPrice, shownPrice } from '../../utils/listingPrice';
 
@@ -215,6 +216,7 @@ export const OverviewTab = ({ dashboard, token, onNavigate }) => {
         </div>
       )}
 
+      <SiteRequestsList token={token} />
       <GrowthCharts token={token} />
       <VisitBreakdown API={API} token={token} everyone className="mb-8" />
       <DemandByPerson token={token} range={range} />
