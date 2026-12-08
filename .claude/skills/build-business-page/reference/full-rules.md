@@ -43,27 +43,27 @@ Sections (line each starts on; read with that offset):
 - 2759: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 2837: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 2903: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3384: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3413: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3479: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3513: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3561: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3614: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3626: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3657: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3719: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3768: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3816: 4. What is reported to the owner instead (content gaps)
-- 3825: 5. How to write
-- 3870: 5a. Lessons from the practice pages
-- 3901: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3959: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3973: 6. Playbooks for the most common businesses
-- 3977: 7. Choosing the three options (automatic page builder only)
-- 3981: 8. Photos, video and the tools
-- 4169: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4181: 9. The scroll sections: what the practice pages become
-- 4185: 10. Open decisions (need Tzvi)
+- 3388: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3417: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3483: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3517: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3565: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3618: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3630: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3661: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3723: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3772: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3820: 4. What is reported to the owner instead (content gaps)
+- 3829: 5. How to write
+- 3874: 5a. Lessons from the practice pages
+- 3905: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3963: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3977: 6. Playbooks for the most common businesses
+- 3981: 7. Choosing the three options (automatic page builder only)
+- 3985: 8. Photos, video and the tools
+- 4173: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4185: 9. The scroll sections: what the practice pages become
+- 4189: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2993,7 +2993,11 @@ is asked of a site published before 22 Nov 2026.
      site or board from 4 Dec 2026 that rates under 4. For the first screen and every section under 4.5, each judge
      writes one to four `Gap: <section> | top: <what the best sites of its kind do> | ours: <what ours does> | change:
      <the exact change>` lines (what, where, how big, which photo or colour, what moves and how far) and `Reach:
-     <section> N`, the score once those gaps are done. `judges.mjs` prints one fix list, weakest section first, every
+     <section> N`, the score once those gaps are done, and one `Forecast: layout N, light N, ...` line, the Judge line it
+     would give the whole site with its gaps done (Tzvi, 8 Dec 2026: "have the judges themselves be able to know what our
+     exact score will be with their suggestions"). `judges.mjs` weighs the forecasts as it weighs a rating; under 4, the
+     judges are asked for more gaps before any is built, and the next judging prints last round's forecast beside the
+     real score, so a judge who promises too much shows. `judges.mjs` prints one fix list, weakest section first, every
      judge's gaps under it, and marks a change nobody can build ("add depth", "make it pop") VAGUE: that judge is asked
      again, never guessed for. The round does every gap at once, then judges again; a judging under 4 with no `Gap:`
      lines does not pass. judge.json's `built` (what already moves, shown in `bursts` as six frames 150 ms apart) and

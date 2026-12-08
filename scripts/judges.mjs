@@ -106,6 +106,11 @@ screen), which photo or colour, and what moves, when and how far. "Add depth", "
 dynamic" or "a tactile moment" are not changes. Never ask for anything in the "Already built" or "Declined" lists below.
 then for each of those sections one line exactly: Reach: <section> N, the score it would get if every Gap for it were done
 (be honest: if your gaps would not take it to 4.5, add the gap that would),
+then one line exactly:
+Forecast: layout N, light N, colour N, type N, detail N, motion N, wow N
+the Judge line you would give this whole site once every Gap you listed is done and nothing else changes. It decides
+whether the builder builds your gaps or asks again, so be strict: it is held against your next judging of the result.
+If it leaves any area under 4, add the gap that would lift it,
 then one line "To a 5:" naming the one or two changes that would make it one of the most striking sites of its kind.
 When you are judging first screens for the owner to pick between (not a finished site), add one line
 "Film: yes, <why>" when this screen could reach a 4 only with a generated scroll film (moving clips), or "Film: no, <why>"
@@ -274,9 +279,25 @@ export function judgeReview(text, opts = {}) {
   // lines, and "Reach: <section> N", what the section scores once its gaps are done. A change in words nobody can build
   // is marked vague, to be asked again, never guessed at.
   const { gaps, reach } = parseGaps(now_);
+  // the judges' own forecast of the whole site once their gaps are done (Tzvi, 8 Dec 2026: "if we can have the judges
+  // themselves be able to know what our exact score will be with their suggestions we won't need to keep remaking the
+  // sites"): a round is built only when the forecast reaches 4, and each forecast is held against the next judging
+  const forecast = forecastOf(now_, off);
+  const prevAt = text.lastIndexOf('\n## ', last - 1), prev = last > 0 ? forecastOf(text.slice(Math.max(0, prevAt), last), off) : null;
   const noGaps = when >= SINCE_GAPS && rating < 4 && !gaps.length
     ? 'the judges gave no "Gap:" lines: send judges.mjs --brief as it is now, so each section under 4.5 comes back as exact changes (3aj.4)' : '';
-  return { why: noGaps || why || forget || noIdea, rating, med, off, tell, sections, alike, ideas, capped, feel: feel[0], gaps, reach };
+  const short = rating < 4 && forecast?.rating !== undefined && forecast.rating < 4
+    ? `the judges forecast ${forecast.rating} once their gaps are done: ask them again for the gaps that reach 4 before building any (3aj.4)` : '';
+  return { why: noGaps || short || why || forget || noIdea, rating, med, off, tell, sections, alike, ideas, capped, feel: feel[0], gaps, reach, forecast, prev };
+}
+
+// "Forecast: layout N, light N, ..." lines: the median per area, weighted as the rating is
+function forecastOf(part, off) {
+  const rows = [...part.matchAll(/^[-*\s]*Forecast\s*\d*\s*:(.*)$/gim)].map((m) => Object.fromEntries(AREAS.map((a) => [a, Number((new RegExp(`${a}\\s*(\\d(?:\\.\\d+)?)`, 'i').exec(m[1]) || [])[1])])));
+  const full = rows.filter((r) => AREAS.every((a) => r[a] >= 1 && r[a] <= 5));
+  if (full.length < 2) return null;
+  const med = Object.fromEntries(AREAS.map((a) => [a, median(full.map((r) => r[a]))]));
+  return { med, rating: Math.round((AREAS.reduce((s, a) => s + med[a] * WEIGHT[a], 0) / AREAS.reduce((s, a) => s + WEIGHT[a], 0) + off) * 100) / 100 };
 }
 
 // Mockups of one section judged side by side before any is built (3aj.30, Tzvi 3 Dec 2026: "Do all 4"): each judge's
@@ -379,6 +400,8 @@ function showParts(j, dir) {
   }
   const jury = juries();
   if (jury && j.rating !== undefined) console.log(`award sites with these judges: ${jury.judged} (${jury.n} Sites of the Day, real juries ${jury.jury}/10); this site is ${(j.rating - jury.judged >= 0 ? '+' : '') + (j.rating - jury.judged).toFixed(2)} beside them`);
+  if (j.forecast) console.log(`forecast once the gaps are done: ${j.forecast.rating}/5 (${AREAS.map((a) => `${a} ${j.forecast.med[a]}`).join(', ')})`);
+  if (j.prev && j.rating !== undefined) console.log(`last round's forecast was ${j.prev.rating}; judged ${j.rating} (${(j.rating - j.prev.rating >= 0 ? '+' : '') + (j.rating - j.prev.rating).toFixed(2)})`);
   if (j.sections?.length) console.log(`sections, weakest first: ${j.sections.map(([k, v]) => `${k} ${v}`).join(', ')}`);
   for (const a of j.alike || []) console.log(`alike (fix, not a cap): ${a}`);
   // one fix list for the whole round, weakest section first, every judge's gaps under it: done all together, then judged
@@ -489,7 +512,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     const v = judgeVariants(V);
     ok('variants: best, reach and its gaps', v.best === 'B' && Math.abs(v.reach - 4.625) < 0.01 && v.gaps.length === 1 && !v.why);
     ok('variants: a best under 4.5 asks for new versions', /make new versions/.test(judgeVariants(V.replace(/Reach.*\n/g, '')).why));
-    console.log(process.exitCode ? 'self-test failed' : 'self-test: 15 of 15 pass'); process.exit();
+    const F = 'Forecast 1: layout 4, light 4, colour 4, type 4, detail 4, motion 4, wow 4.5\nForecast 2: layout 4, light 3.5, colour 4, type 4, detail 4, motion 4, wow 4\n';
+    const f = judgeReview(J(3, G + F));
+    ok('the forecast is the weighted median', f.forecast && Math.abs(f.forecast.rating - 4.03) < 0.02 && !/forecast/.test(f.why));
+    ok('a forecast under 4 asks the judges again', /forecast 3\.\d+/.test(judgeReview(J(3, G + F.replace(/ 4(,|\n)/g, ' 3.5$1')).replace(/4\.5,/g, '3.5,')).why));
+    ok('the last round\'s forecast is held against this one', Math.abs(judgeReview(J(3, G + F) + J(4.5)).prev.rating - 4.03) < 0.02);
+    console.log(process.exitCode ? 'self-test failed' : 'self-test: 18 of 18 pass'); process.exit();
   }
   if (process.argv[2] === '--variants') {
     const v = judgeVariants(fs.readFileSync(process.argv[3], 'utf8'));
