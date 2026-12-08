@@ -12,7 +12,7 @@
  * them. It turns on the commit check (.githooks). Safe to run twice.
  */
 import { execSync } from 'node:child_process';
-import { copyFileSync, existsSync, symlinkSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, symlinkSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 const git = (c) => execSync(`git ${c}`, { encoding: 'utf8' }).trim();
@@ -56,10 +56,17 @@ if (args.includes('--full')) {
 } else {
   const named = args.includes('--site') ? args[args.indexOf('--site') + 1].split(',') : [];
   const m = git('rev-parse --abbrev-ref HEAD').match(/^site[/-](.+?)(-\d+)?$/);
-  const sites = [...new Set([...named, ...(m ? [m[1]] : [])])].filter((s) => existsSync(join(here, 'scrollcraft/builds', s)) || named.includes(s));
+  // Sites kept by an earlier run stay kept: a second run used to replace them, deleting another site's media from
+  // this copy mid-publish (8 Dec 2026, shared by another chat). The kit test page's pictures are always kept, or
+  // check-kit fails on 404s in every fresh copy (8 Dec 2026).
+  let before = [];
+  try { before = [...git('sparse-checkout list').matchAll(/^\/scrollcraft\/builds\/([^/*]+)\/\*\*$/gm)].map((x) => x[1]); } catch {}
+  let kit = [];
+  try { kit = [...readFileSync(join(here, 'scrollcraft/starter/kit/test.html'), 'utf8').matchAll(/builds\/([a-z0-9-]+)\//g)].map((x) => x[1]); } catch {}
+  const sites = [...new Set([...before, ...named, ...(m ? [m[1]] : []), ...kit])].filter((s) => existsSync(join(here, 'scrollcraft/builds', s)) || named.includes(s));
   const media = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'mp4', 'webm', 'mov', 'avif'];
   const patterns = ['/*', ...media.map((e) => `!/scrollcraft/builds/**/*.${e}`), ...sites.map((s) => `/scrollcraft/builds/${s}/**`)];
   // Per-copy setting only: sparse-checkout keeps it in this worktree's own config, never the main checkout's.
   execSync(`git sparse-checkout set --no-cone ${patterns.map((p) => `"${p}"`).join(' ')}`, { stdio: ['ignore', 'pipe', 'pipe'] });
-  say(true, `other sites' pictures and videos left out${sites.length ? ` (kept: ${sites.join(', ')})` : ''}. Need one? node scripts/setup-worktree.mjs --site <slug>; everything: --full`);
+  say(true, `other sites' pictures and videos left out${sites.length ? ` (kept: ${sites.join(', ')})` : ''}. Need another? node scripts/setup-worktree.mjs --site <slug> adds it (sites kept already stay); everything: --full`);
 }

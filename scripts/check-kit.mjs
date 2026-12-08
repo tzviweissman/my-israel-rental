@@ -23,6 +23,7 @@
  *   PHONE    the section's data-kit-expect is not met: {"phone":{"show":"sel","hide":"sel"},"laptop":{...}} names what
  *            each must show and must not (a phone keeps its own version, not the laptop's shrunk)
  *   IPHONE   in WebKit as an iPhone (Safari's engine), a script error or a page that scrolls sideways
+ *            (a section using CSS 3D also gets a LOOK line, not a failure: WebKit here draws 3D flat)
  * Added 8 Dec 2026 (Tzvi: "Add all 3 improvements"; a faint ripple and a striped lens passed every check above):
  *   POINTER  on a laptop, a piece made to answer the mouse (POINTER_PIECES below, or any element with data-kit-pointer)
  *            shows almost no change when the mouse crosses it: under 0.5% of its pixels change visibly
@@ -219,6 +220,10 @@ for (const [name, opts] of [['laptop', { viewport: { width: 1440, height: 900 } 
     for (const id of sections) { const b = await where(p, id); if (!b) continue;
       await p.evaluate((y) => scrollTo(0, y), b.top); await p.waitForTimeout(1000); // fades (ground: 0.6 s) finish first
       if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) fail('IPHONE', `${id} iphone`, 'the page scrolls sideways');
+      // WebKit on Windows draws CSS 3D flat (8 Dec 2026: turn3d's board lost its edge and depth here), so this picture
+      // cannot judge a 3D piece: say so instead of passing it silently
+      if (await p.evaluate((id) => [document.getElementById(id), ...document.getElementById(id).querySelectorAll('*')].some((e) => getComputedStyle(e).transformStyle === 'preserve-3d'), id))
+        console.log(`LOOK     ${id} iphone  uses CSS 3D, which the iPhone test here draws flat: look at it on a real iPhone before a site uses it`);
       await p.screenshot({ path: path.join(out, `${id}-iphone.jpg`), quality: 70 }); }
     await wb.close(); } }
 

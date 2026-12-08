@@ -244,7 +244,12 @@ different on test.html; a site changes the look and one behaviour (3c.17).
 - **Settings.** `--t3-gloss: 0` for a matte product. `--t3-scale` is set at .78 on a small laptop and .6 on a phone. Phones get no gloss, because moving it repaints every frame, which made the slowed-phone check stutter.
 - **Phone.** The same story, not a cut-down one: the object holds the top 46% of the screen on the section's own ground, and the step cards (`--t3-card`) slide up under it.
 - **Less motion.** It rests at its first angle.
-- **Ours.** The object must be this business's own product, never a stock shape. Decide the back face per site: the name in the brand's type, the price list, or the other side of the product.
+- **Ours.** The object must be this business's own product, never a stock shape. The back face is where a site becomes its own: the best award objects show something new when they turn (Seasats' boat, premotio's cards). So the back carries something only this business has, from its real facts, never only its name in another colour. For example:
+  - a cake box lid with the baker's handwritten note;
+  - a business card with what it bakes and who bakes it (the Bake Away demo);
+  - a board's underside with its brand mark burned into the wood;
+  - a gift card with the shop's price list.
+  Write it in CONCEPT.md's scroll story line as "made ours by ..." (3aa.38).
 - **Demos.** `#turn3d-demo` (Bake Away's card on cream, turning on its upright axis) and `#turn3d-demo-2` (Blazin' Boards' board lying flat, half a turn, on dark green).
 
 **POINTER in check-kit.** On a laptop, the mouse crosses every piece that should answer it, and the check fails if under 0.5% of the piece's pixels change. The pieces it tests are fan, glow-cards, name-behind, light-switch, pluck, gl-pic ripple or lens, pull, and anything marked `data-kit-pointer`. Before this, a ripple too faint to see passed every check. A new mouse piece is added to `POINTER_PIECES` in `scripts/check-kit.mjs`, or its demo gets `data-kit-pointer`.
