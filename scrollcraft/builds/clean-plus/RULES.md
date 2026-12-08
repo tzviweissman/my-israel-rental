@@ -282,3 +282,7 @@ R3r.4 n/a: nothing pointed out twice on this site yet
 <!-- Reviewed 2026-11-17: the owner gave the right phone number, 058-713-0664, now on every page and in the WhatsApp links; nothing else changed, every rule above still holds. -->
 
 Re-checked 2026-11-29: re-read every rule the 29 Nov 2026 changes could touch (2-hour option and its price wording, typing phone, kitchen wipe, dots-only area map with no route, narrow-window layout, taps, hover states, one type scale, quiet facts row, thin areas strip, no price count-up); corrected R3g.13, R3.11, R3.12, R3z.1, R3v.6 and R3v.7; every scripted rule rerun by publish-page --check
+
+Re-checked 2026-12-08: site.css: phone facts line under the main button light on navy, was grey 2.25:1 (UI audit 30 Nov); no rule affected
+
+Re-checked 2026-12-08: site.css: phone facts line under the main button light on navy, was grey 2.25:1 (UI audit 30 Nov); no rule affected

@@ -198,7 +198,7 @@
     document.getElementById('steps').hidden = !cnt; document.getElementById('sum').classList.toggle('is-empty', !cnt);
     document.getElementById('sum-list').innerHTML = html || '<li><span>Nothing yet</span></li>';
     var tc = curs(), tt = totals(), tb = document.getElementById('total');
-    tb.innerHTML = tc.length ? tc.map(function (c) { var n = tc.length === 1 && MirCode.code() ? MirCode.after(tt[c]) : tt[c]; return (both() ? '<span class="ordn">Order ' + (c === 'USD' ? 1 : 2) + ': </span>' : '') + '<span data-order-total data-currency="' + c + '">' + money(n, c) + '</span>'; }).join('') + (deliveryOn ? '<span class="dnote"> + delivery</span>' : '') : '0';
+    tb.innerHTML = tc.length ? tc.map(function (c) { var n = tc.length === 1 && MirCode.code() ? MirCode.after(tt[c]) : tt[c]; return (both() ? '<span class="ordn">Order ' + (c === 'USD' ? 1 : 2) + ': </span>' : '') + '<span data-order-total data-currency="' + c + '">' + money(n, c) + '</span>'; }).join(both() ? '<br>' : '') + (deliveryOn ? '<span class="dnote"> + delivery</span>' : '') : '0';
     send.firstElementChild.textContent = step < 3 ? NEXT[step] : totalText() !== '0' ? 'Send my order on WhatsApp, ' + totalText() : 'Send my order on WhatsApp';
     var b = {}; for (var k2 in q) if (q[k2]) b[k2] = q[k2]; window.cmBasket.set(b);
     var tb = totals(), bt = tb.USD && tb.ILS ? money(tb.USD, 'USD') + ' + ' + money(tb.ILS, 'ILS') : MirCode.code() ? money(MirCode.after(tb.USD + tb.ILS), tb.USD ? 'USD' : 'ILS') : money(tb.USD + tb.ILS, tb.USD ? 'USD' : 'ILS');

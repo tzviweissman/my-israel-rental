@@ -425,3 +425,5 @@ Re-checked 2026-12-01: 1 Dec 2026 (Tzvi: "Merge them"): Shop and Send a gift are
 Re-checked 2026-12-01: 1 Dec: one Shop with an Israel / gift-from-abroad switch; menu and footer list Home, Shop, Contact
 
 Re-checked 2026-12-01: 1 Dec: the switch sits above the heading in the words' column on a laptop
+
+Re-checked 2026-12-08: site.css: shop featured photo capped at 45% between 761 and 1099px so the words and the Israel/abroad switch fit (UI audit 2 Dec); no rule affected

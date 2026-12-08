@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;800&family=Heebo:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/pages/chicken-munch/site.css?v=mwgum6ju">
+<link rel="stylesheet" href="/pages/chicken-munch/site.css?v=mxetiek3">
 <style>
   /* phone and other fields at 16px so iPhones do not zoom in; grid cells may shrink */
   .fld, input[type=tel].fld, input[type=date].fld { font-size: 16px; min-width: 0; }
@@ -104,7 +104,7 @@
   <a class="btn" href="/business/chicken-munch/order" tabindex="-1" data-mir-key="t-6a348caa-3">Order now</a>
 </div>
 
-<script src="/pages/chicken-munch/site.js?v=mwgum6ju"></script>
+<script src="/pages/chicken-munch/site.js?v=mxetiek3"></script>
 <script>
 (function () {
   // ── the order: saved to his shop first (a tracking link), then WhatsApp.
@@ -198,7 +198,7 @@
     document.getElementById('steps').hidden = !cnt; document.getElementById('sum').classList.toggle('is-empty', !cnt);
     document.getElementById('sum-list').innerHTML = html || '<li><span>Nothing yet</span></li>';
     var tc = curs(), tt = totals(), tb = document.getElementById('total');
-    tb.innerHTML = tc.length ? tc.map(function (c) { var n = tc.length === 1 && MirCode.code() ? MirCode.after(tt[c]) : tt[c]; return (both() ? '<span class="ordn">Order ' + (c === 'USD' ? 1 : 2) + ': </span>' : '') + '<span data-order-total data-currency="' + c + '">' + money(n, c) + '</span>'; }).join('') + (deliveryOn ? '<span class="dnote"> + delivery</span>' : '') : '0';
+    tb.innerHTML = tc.length ? tc.map(function (c) { var n = tc.length === 1 && MirCode.code() ? MirCode.after(tt[c]) : tt[c]; return (both() ? '<span class="ordn">Order ' + (c === 'USD' ? 1 : 2) + ': </span>' : '') + '<span data-order-total data-currency="' + c + '">' + money(n, c) + '</span>'; }).join(both() ? '<br>' : '') + (deliveryOn ? '<span class="dnote"> + delivery</span>' : '') : '0';
     send.firstElementChild.textContent = step < 3 ? NEXT[step] : totalText() !== '0' ? 'Send my order on WhatsApp, ' + totalText() : 'Send my order on WhatsApp';
     var b = {}; for (var k2 in q) if (q[k2]) b[k2] = q[k2]; window.cmBasket.set(b);
     var tb = totals(), bt = tb.USD && tb.ILS ? money(tb.USD, 'USD') + ' + ' + money(tb.ILS, 'ILS') : MirCode.code() ? money(MirCode.after(tb.USD + tb.ILS), tb.USD ? 'USD' : 'ILS') : money(tb.USD + tb.ILS, tb.USD ? 'USD' : 'ILS');

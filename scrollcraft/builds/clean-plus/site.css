@@ -1249,8 +1249,8 @@ section.sec.pics { background: radial-gradient(50% 60% at 15% 70%, rgba(232, 160
   .pick-plan .wa-bub .sentence, .pick-plan .wa-bub .sentence b { font-size: 26px; }
   .pick h2 { font-size: 52px !important; }
 }
-/* the facts under the main button: one quiet line, never a bullet list (round 4: the judges read bullets as a template) */
-.hero .btn-facts { gap: var(--s1) var(--s4); margin: var(--s3) 0 0; font-size: 14px; color: var(--soft); }
+/* the facts under the main button: one quiet line, never a bullet list (round 4: the judges read bullets as a template). No colour here: light on the navy phone card (line 551), ink on laptops (line 1001); the grey that was here read 2.25:1 on navy (UI audit 30 Nov 2026) */
+.hero .btn-facts { gap: var(--s1) var(--s4); margin: var(--s3) 0 0; font-size: 14px; }
 .hero .btn-facts li { padding-left: 10px; }
 .hero .btn-facts li::before { width: 4px; height: 4px; top: .75em; }
 /* the thin band between the photos and the gallery */
