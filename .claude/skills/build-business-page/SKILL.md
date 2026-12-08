@@ -42,7 +42,7 @@ all-keyframe and scrubbed by the scroll; live code only where reacting to the
 mouse is the point, Higgsfield only for what Blender cannot model (real food,
 people, places). The answer goes on CONCEPT.md's `- motion:` line. Before any of it, write the page's one scroll story
 (§3aa.38): `- scroll story: <story>; carried by <act, traveller, film, slide-over, card grow or story to button>;
-made ours by <what changed>`, so the whole page is one immersive journey to the order button, never blocks plus an effect. A live piece
+made ours by <what changed>`, so the whole page is one immersive journey to the order button, never blocks plus an effect. Before proposing any new piece, run `node scripts/piece-usage.mjs`: it lists every starter and kit piece we already have and how many sites use it, unused ones first. A live piece
 over a rendered film (a pupil that follows the mouse) gets its spot from the render,
 never by eye: `write_anchors()` in `scrollcraft/starter/blender_anchors.py` writes
 `anchors.json` and the page reads it. Check a scroll film with

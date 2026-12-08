@@ -2563,7 +2563,7 @@ part where one exists, so it is there without being remembered.
     (`travel.js`, one object down the page), the scroll film (`film.js`), the slide-over (3an.3), the card that grows
     into the next scene, or story to button (3ao.1). Reused as an idea, never as the exact effect (3c.17): the object,
     timing and look are the business's own, and the "made ours by" part names what changed. The page works at once
-    with no loader screen, and the phone gets the same story in a form that fits it.
+    with no loader screen, and the phone gets the same story in a form that fits it. At least one moment in the story is something only this business would do with its own object (Honey Lab's bee lands on the flower and then on the jar, `docs/inspo/videos-2026-11-30-flow`; the cholent lid lifts a little each scene), named in the "made ours by" part, never only a colour or timing change.
 
 ## 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
 
