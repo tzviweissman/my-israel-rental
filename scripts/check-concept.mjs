@@ -38,7 +38,7 @@ import { checkReferences } from './check-references.mjs';
 import { brandClashes } from './brand-pairs.mjs';
 import { checkIdeas } from './check-ideas.mjs';
 import { newerRules, judgedFrom, headingDays, SINCE_3AR } from './rule-dates.mjs';
-import { judgeReview } from './judges.mjs';
+import { judgeReview, forecastOf } from './judges.mjs';
 import { top } from './judge-lessons.mjs';
 import { library } from './section-library.mjs';
 
@@ -246,6 +246,15 @@ export function checkConcept(dir) {
       const gone = files.filter((f) => !fs.existsSync(path.join(dir, f)));
       if (files.length < 3) problems.push('Moments: the newest "## Page plan on paper" part has no "Moments: <start> <midpoint> <end> ..." line: every moment the - motion: line names (the opening\'s arrival, the signature moving) is drawn as three pictures and given to the plan\'s judges (3aj.35)');
       else if (gone.length) problems.push(`Moments: ${gone.join(', ')} not found in the build folder (3aj.35)`);
+    }
+    // the plan's judges forecast the BUILT site, corrected by how far plan forecasts have missed so far; a plan is built
+    // only at 4 or more (Tzvi, 8 Dec 2026: "add the forecast to the judges when they judge a new site plan before we
+    // even build anything"). Plans judged before that day had no Forecast line and are not held to it.
+    if (plan.length) {
+      const heads = [...jt.matchAll(/^##\s*Page plan on paper\b([^\n]*)/gim)].map((m) => m[1]);
+      const day = headingDays('## ' + (heads[heads.length - 1] || ''))[0] || 0, fc = forecastOf(plan[plan.length - 1], 0, 'plan');
+      if (fc && fc.rating < 4) problems.push(`Plan: its judges forecast ${fc.rating} for the built site${fc.miss.n >= 3 ? ` (they said ${fc.raw}; plan forecasts have missed by ${fc.miss.miss} on average)` : ''}: put their changes into the plan and judge it again until it forecasts 4 or more, before building (3aj.33)`);
+      else if (!fc && day >= Date.UTC(2026, 11, 8)) problems.push('Plan: the newest "## Page plan on paper" part has fewer than two "Forecast:" lines: the judges given judge-lessons.mjs --brief-plan forecast the built site (3aj.33)');
     }
   }
   if (!before && !newer.has('R3aj.34') && /^\s*[-*]\s*first screens\s*:.*["“][^"”]+["”]/im.test(s)) {

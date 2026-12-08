@@ -128,6 +128,8 @@ label or picked item at risk of being cut off on a 390 px phone?
 Light and photography cannot be judged on paper: do not score them, and do not lower other areas for them.
 Answer with one line first, exactly:
 Plan: layout N, colour N, motion N, wow N
+then one line exactly: Forecast: layout N, colour N, motion N, wow N, the scores the FINISHED site will get once it is
+built as planned with every change below done. Be strict: it is held against the built site's judging,
 then a list headed "To a 5:" of every change the plan needs to be one of the most striking sites of its kind,
 each naming its section and saying exactly what to build.`;
 // Versions of one screen side by side (rules 3aj.18, 27 Nov 2026): the judges rank them before one is chosen, so a
@@ -292,12 +294,37 @@ export function judgeReview(text, opts = {}) {
 }
 
 // "Forecast: layout N, light N, ..." lines: the median per area, weighted as the rating is
-function forecastOf(part, off) {
+// a plan's forecast has no light or detail (PLAN_BRIEF): the areas every judge gave are weighed, layout, motion and wow
+// at least. kind says what it is held against later; the correction is what such forecasts have missed by so far
+export function forecastOf(part, off = 0, kind = 'built') {
   const rows = [...part.matchAll(/^[-*\s]*Forecast\s*\d*\s*:(.*)$/gim)].map((m) => Object.fromEntries(AREAS.map((a) => [a, Number((new RegExp(`${a}\\s*(\\d(?:\\.\\d+)?)`, 'i').exec(m[1]) || [])[1])])));
-  const full = rows.filter((r) => AREAS.every((a) => r[a] >= 1 && r[a] <= 5));
-  if (full.length < 2) return null;
-  const med = Object.fromEntries(AREAS.map((a) => [a, median(full.map((r) => r[a]))]));
-  return { med, rating: Math.round((AREAS.reduce((s, a) => s + med[a] * WEIGHT[a], 0) / AREAS.reduce((s, a) => s + WEIGHT[a], 0) + off) * 100) / 100 };
+  const areas = AREAS.filter((a) => rows.filter((r) => r[a] >= 1 && r[a] <= 5).length >= 2 && rows.every((r) => !(r[a] >= 1) || r[a] <= 5));
+  if (rows.length < 2 || !['layout', 'motion', 'wow'].every((a) => areas.includes(a))) return null;
+  const med = Object.fromEntries(areas.map((a) => [a, median(rows.map((r) => r[a]).filter((v) => v >= 1 && v <= 5))]));
+  const raw = Math.round((areas.reduce((s, a) => s + med[a] * WEIGHT[a], 0) / areas.reduce((s, a) => s + WEIGHT[a], 0) + off) * 100) / 100;
+  const m = forecastMiss(kind);
+  return { med, raw, miss: m, rating: Math.round((raw + (m.n >= 3 ? m.miss : 0)) * 100) / 100 };
+}
+
+// How far forecasts of one kind (plan, first, paper, built) have missed the built site's real rating so far (Tzvi, 8 Dec
+// 2026: "continually improve on the forecasts so it can get more and more accurate"): each forecast logged by
+// judge-lessons.mjs --add, against the next built judging of the same site. The mean of the newest eight; it corrects
+// every new forecast of that kind once three are known.
+export function forecastMiss(kind, log = null) {
+  try {
+    log ||= fs.readFileSync(path.join(ROOT, 'docs', 'judge-notes.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+    const v = forecastPairs(log).filter((p) => p.kind === kind).slice(-8).map((p) => p.judged - p.forecast);
+    return { n: v.length, miss: v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) / 100 : 0 };
+  } catch { return { n: 0, miss: 0 }; }
+}
+export function forecastPairs(log) {
+  const out = [];
+  log.forEach((r, i) => {
+    if (typeof r.forecast !== 'number') return;
+    const next = log.slice(i + 1).find((x) => x.site === r.site && x.kind === 'built');
+    if (next) out.push({ site: r.site, kind: r.kind, heading: r.heading, forecast: r.forecast, judged: next.rating, gaps: r.gaps || [] });
+  });
+  return out;
 }
 
 // Mockups of one section judged side by side before any is built (3aj.30, Tzvi 3 Dec 2026: "Do all 4"): each judge's
@@ -400,7 +427,7 @@ function showParts(j, dir) {
   }
   const jury = juries();
   if (jury && j.rating !== undefined) console.log(`award sites with these judges: ${jury.judged} (${jury.n} Sites of the Day, real juries ${jury.jury}/10); this site is ${(j.rating - jury.judged >= 0 ? '+' : '') + (j.rating - jury.judged).toFixed(2)} beside them`);
-  if (j.forecast) console.log(`forecast once the gaps are done: ${j.forecast.rating}/5 (${AREAS.map((a) => `${a} ${j.forecast.med[a]}`).join(', ')})`);
+  if (j.forecast) console.log(`forecast once the gaps are done: ${j.forecast.rating}/5${j.forecast.miss.n >= 3 ? ` (the judges said ${j.forecast.raw}; their last ${j.forecast.miss.n} forecasts missed by ${j.forecast.miss.miss} on average)` : ` (${j.forecast.miss.n} of 3 past forecasts known, so not yet corrected)`}; ${Object.entries(j.forecast.med).map(([a, v]) => `${a} ${v}`).join(', ')}`);
   if (j.prev && j.rating !== undefined) console.log(`last round's forecast was ${j.prev.rating}; judged ${j.rating} (${(j.rating - j.prev.rating >= 0 ? '+' : '') + (j.rating - j.prev.rating).toFixed(2)})`);
   if (j.sections?.length) console.log(`sections, weakest first: ${j.sections.map(([k, v]) => `${k} ${v}`).join(', ')}`);
   for (const a of j.alike || []) console.log(`alike (fix, not a cap): ${a}`);
@@ -517,7 +544,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     ok('the forecast is the weighted median', f.forecast && Math.abs(f.forecast.rating - 4.03) < 0.02 && !/forecast/.test(f.why));
     ok('a forecast under 4 asks the judges again', /forecast 3\.\d+/.test(judgeReview(J(3, G + F.replace(/ 4(,|\n)/g, ' 3.5$1')).replace(/4\.5,/g, '3.5,')).why));
     ok('the last round\'s forecast is held against this one', Math.abs(judgeReview(J(3, G + F) + J(4.5)).prev.rating - 4.03) < 0.02);
-    console.log(process.exitCode ? 'self-test failed' : 'self-test: 18 of 18 pass'); process.exit();
+    const L = [{ site: 'a', kind: 'plan', forecast: 4.3, heading: 'p' }, { site: 'b', kind: 'built', rating: 3.5, forecast: 4.2, heading: 'r1' },
+      { site: 'a', kind: 'built', rating: 3.8, heading: 'r1' }, { site: 'b', kind: 'built', rating: 3.9, heading: 'r2' }];
+    ok('a forecast is held against the next built judging of its own site', JSON.stringify(forecastPairs(L).map((p) => [p.kind, p.judged])) === '[["plan",3.8],["built",3.9]]');
+    ok('the miss is the mean of judged minus forecast', forecastMiss('plan', L).miss === -0.5 && forecastMiss('built', L).n === 1);
+    ok('a plan forecast without light or detail is weighed', forecastOf('Forecast 1: layout 4, colour 4, motion 4, wow 4\nForecast 2: layout 4, colour 4, motion 4, wow 4\n', 0, 'none').raw === 4);
+    console.log(process.exitCode ? 'self-test failed' : 'self-test: 21 of 21 pass'); process.exit();
   }
   if (process.argv[2] === '--variants') {
     const v = judgeVariants(fs.readFileSync(process.argv[3], 'utf8'));

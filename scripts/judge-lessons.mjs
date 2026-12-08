@@ -19,7 +19,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { JUDGE_BRIEF } from './judges.mjs';
+import { JUDGE_BRIEF, forecastOf, forecastPairs, parseGaps } from './judges.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const LOG = path.join(ROOT, 'docs', 'judge-notes.jsonl'), OUT = path.join(ROOT, 'docs', 'judge-lessons.md');
@@ -38,7 +38,7 @@ export function parseJudgings(text, site, file) {
     const judges = [...part.matchAll(JUDGE)].map((m) => [...m[1].matchAll(/(\d(?:\.\d+)?)/g)].map((x) => Number(x[1])).filter((n) => n >= 1 && n <= 5));
     if (!judges.some((j) => j.length >= 5) || /calibration/i.test(heading)) continue;   // calibration scores the references
     const all = judges.flat(), r = /^Rating:\s*(\d(?:\.\d+)?)\s*\/\s*5/im.exec(part);
-    const kind = /paper/i.test(heading) ? 'paper' : /grey|page plan|plan on paper/i.test(heading) ? 'plan'
+    const kind = /grey|page plan|plan on paper/i.test(heading) ? 'plan' : /paper/i.test(heading) ? 'paper'
       : file === 'review.md' || /site|built/i.test(heading) ? 'built' : 'first';
     const notes = part.split('\n').slice(1).filter((l) => !JUDGE_LINE.test(l) && !/^Rating\s*:/i.test(l)).join('\n').trim().slice(0, 2000);
     // each section's score ("Sections: menu 3.5, special 3.25/3.5"), the mean of its judges, for the parts library
@@ -46,7 +46,10 @@ export function parseJudgings(text, site, file) {
     const secs = {};
     for (const m of part.matchAll(/^Sections\s*\d*\s*:(.*)$/gim)) for (const x of m[1].matchAll(/([a-z][\w-]*)\s+(\d(?:\.\d+)?)(?:\/(\d(?:\.\d+)?))?/gi)) (secs[x[1]] ||= []).push(...[x[2], x[3]].filter(Boolean).map(Number));
     const sections = Object.fromEntries(Object.entries(secs).map(([k, v]) => [k, Math.round(v.reduce((p, q) => p + q, 0) / v.length * 100) / 100]));
-    out.push({ site, file, heading, kind, rating: r ? Number(r[1]) : Math.round(all.reduce((a, b) => a + b, 0) / all.length * 100) / 100, notes, ...(Object.keys(sections).length ? { sections } : {}) });
+    // the judges' own forecast of the built site, uncorrected, and the changes it was promised for (Tzvi, 8 Dec 2026)
+    const fc = forecastOf(part, 0, 'none'), gaps = parseGaps(part).gaps.map((g) => g.change).filter(Boolean);
+    out.push({ site, file, heading, kind, rating: r ? Number(r[1]) : Math.round(all.reduce((a, b) => a + b, 0) / all.length * 100) / 100, notes, ...(Object.keys(sections).length ? { sections } : {}),
+      ...(fc ? { forecast: fc.raw, gaps } : {}) });
   }
   return out;
 }
@@ -109,6 +112,15 @@ between paper and built means the early judging is learning to predict the finis
 |---|---|---|---|---|---|
 ${site.join('\n')}
 
+## How close the forecasts came
+
+Each judging's \`Forecast:\` line (the score the judges promise once their gaps are done, or for a plan, once it is
+built as drawn) against the next built judging of the same site. judges.mjs adds the mean miss of the newest eight of
+a kind to every new forecast of that kind once three are known. A miss below zero means the judges promised too much;
+the changes of the worst misses are the kind of change that looks better in words than on the screen.
+
+${forecastTable(log)}
+
 ## Not yet a theme
 
 Notes that match no theme. File each under a theme (add its words) or add a theme to docs/judge-themes.json.
@@ -116,6 +128,21 @@ Notes that match no theme. File each under a theme (add its words) or add a them
 ${loose.length ? loose.join('\n') : 'None.'}
 `);
   return rows;
+}
+
+function forecastTable(log) {
+  const pairs = forecastPairs(log);
+  if (!pairs.length) return 'None yet: the first forecasts were asked on 8 Dec 2026.';
+  const kinds = [...new Set(pairs.map((p) => p.kind))].map((k) => { const v = pairs.filter((p) => p.kind === k).map((p) => p.judged - p.forecast);
+    return `| ${k} | ${v.length} | ${(v.reduce((a, b) => a + b, 0) / v.length).toFixed(2)} | ${Math.max(...v.map(Math.abs)).toFixed(2)} |`; });
+  const worst = [...pairs].sort((a, b) => (a.judged - a.forecast) - (b.judged - b.forecast)).slice(0, 3)
+    .map((p) => `- ${p.site}, ${p.heading.slice(0, 80)}: forecast ${p.forecast}, judged ${p.judged}${p.gaps.length ? `; promised for: ${p.gaps.slice(0, 3).map((g) => g.slice(0, 90)).join(' / ')}` : ''}`);
+  return `| Forecast of | Known | Mean miss | Largest miss |
+|---|---|---|---|
+${kinds.join('\n')}
+
+The furthest off:
+${worst.join('\n')}`;
 }
 
 export const top = () => rank().slice(0, TOP).map((r) => r.t);
@@ -147,7 +174,9 @@ This is a PLAN, judged before the site is built: each section is a rough layout 
 will be used (grey only for pictures still to be made). Score it as if it were built as drawn. A moment that moves is
 given as three pictures side by side, its start, its midpoint and its end (scripts/moment-frames.mjs): judge the motion from
 those, and say so if a moment has no such picture, because then it cannot be judged. Our past judges asked for
-these most often; after your bullets, add one line per section: "<section>: misses <lesson ids>" or "<section>: ok".
+these most often. Your Forecast line here is the score the FINISHED site will get once it is built as drawn with your
+gaps done; it is held against the built site's judging, so a plan is built only once it forecasts 4 or more.
+After your bullets, add one line per section: "<section>: misses <lesson ids>" or "<section>: ok".
 ${top().map((t) => `- ${t.id}: ${t.rule}`).join('\n')}`);
   } else if (a[0] === '--top') {
     for (const t of top()) console.log(`- lesson ${t.id}: ${t.rule}`);
