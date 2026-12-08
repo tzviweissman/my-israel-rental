@@ -91,8 +91,8 @@ for (const url of args) {
       // a row of three or more alike buttons is a set of choices (filters, sizes), not actions
       if (b.parentElement && [...b.parentElement.children].filter((x) => x.tagName === b.tagName).length >= 3) return false;
       const t = (b.innerText || b.value || '').trim(), c = rgb(getComputedStyle(b).backgroundColor), r = b.getBoundingClientRect();
-      return t.length > 1 && t.length <= 40 && c.length && (c[3] ?? 1) > 0.9 && r.height >= 32 && r.width >= 80;
-    }).map((b) => ({ fill: rgb(getComputedStyle(b).backgroundColor).slice(0, 3), radius: Math.min(parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0, b.getBoundingClientRect().height / 2), text: (b.innerText || b.value).trim().slice(0, 30), on: onDark(b) }));
+      return t.length > 1 && t.length <= 40 && c.length && (c[3] ?? 1) > 0.9 && (b.offsetHeight || r.height) >= 32 && (b.offsetWidth || r.width) >= 80;
+    }).map((b) => ({ fill: rgb(getComputedStyle(b).backgroundColor).slice(0, 3), radius: Math.min(parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0, (b.offsetHeight || b.getBoundingClientRect().height) / 2), text: (b.innerText || b.value).trim().slice(0, 30), on: onDark(b) }));
     return { fonts, grounds: secs.map(ground).filter(Boolean), buttons };
   })) });
   await p.close();

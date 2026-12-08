@@ -34,7 +34,9 @@ still running (`RemoteTrigger` list_runs) and say so.
 - Then merge the branch into the working branch (report, `open-issues.md`,
   screenshots and the fixes you kept) and, with Tzvi's go-ahead to push,
   into `main`. Two runs may both have edited `open-issues.md`: keep every
-  line from both.
+  issue from both, one line each under `## Open` or `## Fixed`, merging
+  repeats; never add a dated section (8 Dec 2026: the list had grown to 795
+  lines of repeats).
 - **One audit PR open at a time.** After opening your pull request, close
   every older open audit PR (`Audit fixes <date>`) whose fixes are all
   carried in yours or already on `main`, with a one-line comment naming
