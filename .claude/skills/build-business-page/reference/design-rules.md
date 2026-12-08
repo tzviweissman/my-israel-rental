@@ -12,8 +12,8 @@ Sections (line each starts on; read with that offset):
 - 270: Part 8 — Copy
 - 281: Part 9 — Quality gate (score before returning a page)
 - 352: Part 10 — From the design and persuasion study (Tzvi, 7 Oct 2026)
-- 415: Appendix: worked example (L.A. Cholent)
-- 439: Approved fonts (Latin and Hebrew)
+- 418: Appendix: worked example (L.A. Cholent)
+- 442: Approved fonts (Latin and Hebrew)
 <!-- /contents -->
 
 These are instructions for the AI that builds business and listing pages on MyIsraelRental.
@@ -404,10 +404,13 @@ Parts 1 to 9; where one seems to clash, the note says how they fit.
     `svh`, a main tile sets its photo beside its words. Measured, not judged.
     Full text: `docs/page-generation-rules.md` 3c rule 12.
 
-**Three questions for the owner**, asked with the FAQ request and only when
-the page does not already answer them: what do customers worry about before
-ordering; what happens in the first days after they get it; do you have a
-photo of it being used, served or delivered. Missing answers go on the
+**Questions for the owner**, asked with the FAQ request, before the site
+goes live, and only when the page does not already answer them: what do
+customers worry about before ordering; what happens in the first days after
+they get it; do you have a photo of it being used, served or delivered; the
+practical facts (payment, each delivery area and its fee, order cutoff and
+days, minimum, changes and cancelling); three to five customer messages with
+who each came from. Full text: `docs/page-generation-rules.md` 3c. Missing answers go on the
 owner checklist (Part 9), like any other missing content.
 
 ---
