@@ -54,6 +54,15 @@ a real shadow, no two neighbours the same kind of shot); the demo files named ar
 
 A new piece that runs on pictures adds its row here when it joins test.html.
 
+## Piece word (8 Dec 2026)
+
+- **Piece word** (`pieces/piece-word.js`, script only): `kit.pieceWord(host, word, {full})` draws a word in the
+  business's own product pieces (cut-outs listed in the host's `data-src`), packed close, each with its own shadow; a new
+  word settles in left to right. `kit.pieceWordPair(left, right, word)` cuts the word in two and draws both halves at
+  one letter size, so a product can drop into the gap between them. Lifted from Boxed Israel's name in treats; a site
+  changes the pieces, the face (`data-font`) and what the gap holds. Pictures: the product cut out with no ground,
+  three to eight pieces, all lit from one side.
+
 ## Light switch, receipt, price strip, motif cursor, pluck (7 Dec 2026, second batch)
 
 Lifted from the effects guide's checked "on a site" list (O9, C3, H5, T2, T3). Each was tried alone on its

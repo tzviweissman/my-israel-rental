@@ -65,6 +65,21 @@ export function carrierProblems(body) {
   return out;
 }
 
+// Pinned scenes counted on paper (Boxed Israel, 8 Dec 2026: the story plan pinned #far, #way and #door after a pinned
+// opening, four in all, and check-one-scroll only caught it on the built page). A plan section row ("- #id: from ...")
+// is pinned when it says pinned, pins or held for, or when the "- motion:" line says every scene is pinned and names it; the opening
+// counts as one unless the plan says it is not pinned. More than three fails, as check-one-scroll does on the page.
+export function pinnedProblems(body) {
+  const rows = body.split('\n').filter((l) => /^\s*[-*]\s*[^:\n]{1,40}:\s*from\s+[^:\n]{2,60}:/i.test(l));
+  const motion = (/^\s*[-*]\s*motion:(.*)$/im.exec(body) || [])[1] || '';
+  const all = /\bevery (scroll )?scene\b[^.]*\bpinned\b/i.test(motion);
+  const name = (l) => /^\s*[-*]\s*([^:\n]+):/.exec(l)[1].trim();
+  const held = rows.filter((l) => /\b(pinned|pins|held for)\b/i.test(l) || (all && motion.includes(name(l)))).map(name);
+  const opening = /\bopening\b[^.]{0,60}\bnot pinned\b/i.test(body) ? 0 : 1;
+  if (held.length + opening <= 3) return [];
+  return [`Pinned scenes: the plan pins ${held.join(', ')}${opening ? ' after a pinned opening' : ''}, ${held.length + opening} in all; at most three, each after the opening at most 1.6 screens (check-one-scroll). Let one play as it scrolls in instead`];
+}
+
 // the plan judges' "Carrier: <section> N, ..." lines: the median per section; under 3.5 is a moment to make stronger
 export function carrierScores(part) {
   const lines = [...part.matchAll(/^[-*\s]*Carrier\s*\d*\s*:(.*)$/gim)];
@@ -133,6 +148,7 @@ export function checkConcept(dir) {
     const by = (/carried by([^;]*)/i.exec(story) || [])[1] || '';
     if (!story.trim()) problems.push('Scroll story: no "- scroll story: <story>; carried by <piece>; made ours by <what changed>" line (rules 3aa.38)');
     else if (!/\b(act|travel|film|slide|card|button)/i.test(by) || !/made ours by\s*\S/i.test(story)) problems.push('Scroll story: say "carried by" one of the starter\'s immersive pieces (act, traveller, film, slide-over, card grow, story to button) and "made ours by <what changed>" (rules 3aa.38)');
+    if (story.trim()) problems.push(...pinnedProblems(part('Body')));
   }
   if (!/different from all \d+ other pages/.test(part('Not alike'))) problems.push('Not alike: paste the passing line from scripts/check-fingerprints.mjs');
   // Tzvi, 22 Nov 2026 ("All 7", from two design videos): rules 3aj.2 and 3aj.3, not asked of a site made before them

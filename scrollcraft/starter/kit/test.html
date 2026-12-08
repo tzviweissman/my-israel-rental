@@ -322,6 +322,12 @@
   <p>On a laptop the mouse pointer is the business's motif; <a id="mc-link" href="#">links</a> and <button id="mc-btn" class="btn">buttons</button> get the pink one, the field keeps its text cursor. Phones are untouched.</p>
   <p><input id="mc-field" type="text" placeholder="Your name" aria-label="Your name"></p>
 </section>
+<!-- piece-word demo (lifted from Boxed Israel 8 Dec 2026): a name in the product's own pieces, cut in two at one letter size -->
+<section id="piece-word-demo" style="position:relative;max-width:none;min-height:70vh;background:#F3E3CF;overflow:hidden" data-kit-expect='{"phone":{"show":"canvas"},"laptop":{"show":"canvas"}}'>
+  <h2 style="position:relative;z-index:1">A word in the product's own pieces</h2>
+  <div id="pw-l" style="position:absolute;left:2vw;top:30%;width:40vw" data-max="220" aria-hidden="true" data-src="../../../frontend/public/pages/cakes-by-tova/assets/cut-1efa433907d9.webp,../../../frontend/public/pages/cakes-by-tova/assets/cut-4cfa53bf4b43.webp,../../../frontend/public/pages/cakes-by-tova/assets/cut-830b8adb4622.webp"></div>
+  <div id="pw-r" style="position:absolute;right:2vw;top:30%;width:40vw" aria-hidden="true" data-src="../../../frontend/public/pages/cakes-by-tova/assets/cut-1efa433907d9.webp,../../../frontend/public/pages/cakes-by-tova/assets/cut-4cfa53bf4b43.webp,../../../frontend/public/pages/cakes-by-tova/assets/cut-830b8adb4622.webp"></div>
+</section>
 <!-- pluck demo (lifted 7 Dec 2026; tried alone on _try-pluck.html) -->
 <section id="pluck-demo" class="pluck" data-lines="7" data-dir="h" data-kit-expect='{"phone":{"show":"canvas"},"laptop":{"show":"canvas"}}'>
   <canvas class="pl-cv" aria-hidden="true"></canvas>
@@ -407,6 +413,8 @@
 <script src="pieces/light-switch.js"></script>
 <script src="pieces/receipt.js"></script>
 <script src="pieces/pluck.js"></script>
+<script src="pieces/piece-word.js"></script>
+<script>kit.pieceWordPair(document.getElementById('pw-l'), document.getElementById('pw-r'), 'SAVTA');</script>
 <script src="pieces/gl-pic.js"></script>
 <script src="pieces/scroll-list.js"></script>
 <script src="pieces/pull.js"></script>
