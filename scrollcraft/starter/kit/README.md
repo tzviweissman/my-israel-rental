@@ -16,6 +16,14 @@ symbol written into the script, and a brief to a helper says "the business's own
 A picture path a script puts in a CSS variable (`--x: url(...)`) is read from the stylesheet's folder, not the page's,
 so make it absolute first (`new URL(src, location.href).href`); build-order's outlines 404'd until it was. check-kit's
 ERROR line names the missing file.
+**Reuse the idea, never the exact effect** (Tzvi, 8 Dec 2026: "for the motion effects and wow moments make sure we
+can reuse the idea but it won't be the exact idea"). When a site uses a motion piece or a wow moment from this kit,
+it keeps the idea and changes how it shows: at least its look (the site's own motif, colours, type, picture) and one
+behaviour (what lights or moves, its order or path, its timing, or what starts it), so no visitor sees the demo or
+another site's version. Example: light-switch lit bulb by bulb for a salon, candle by candle on scroll for a
+restaurant, window by window for a hotel. That is why pieces take settings (data- attributes, CSS variables) rather
+than fixed looks. CONCEPT.md's `## Effects` line names the piece and what changed ("light-switch, candles on scroll").
+Quiet pieces (a tab, a price strip) may stay as they are; the rule is for what a visitor notices (3c.17).
 
 Every part, in the kit or not, has its record in `docs/parts/README.md` (sites using it, judge scores, what live
 visitors did), written by `node scripts/parts.mjs`; this file says how each kit piece works.
@@ -29,13 +37,17 @@ Lifted from the effects guide's checked "on a site" list (O9, C3, H5, T2, T3). E
   `button.ls-switch[aria-pressed][data-on][data-off]`): needs the same room photographed dark and lit. Laptop: the
   room starts dim and a soft light follows the mouse; the switch lights or dims the whole room. Phone: one light sweep
   by itself, then lit; the room is 52svh so the switch is on the same screen. Reduced motion or no script: lit, still.
-  When: salons, bars, restaurants by night, anything whose light is the point (O9). Hadassah Prys's bulb-by-bulb
-  lighting needs each bulb's position and is not in the piece.
+  When: salons, bars, restaurants by night, anything whose light is the point (O9). Optional spots (8 Dec 2026):
+  `data-ls-spots` (and `data-ls-spots-tall` for the phone picture) on `.ls-room`, `[[x%, y%, radius%], ...]` measured on
+  the picture in lighting order, light it spot by spot on laptop and phone (Hadassah Prys's mirror), then fully; the
+  switch plays it backwards. Picture position follows the img's object-position.
 - **Receipt** (`section.receipt[data-currency][data-title][data-empty]` with `.rc-choices` of `fieldset.rc-group`
   holding radios, checkboxes or buttons with `data-rc-name` / `data-rc-price`, and `aside.rc-slip > a.rc-go`): a paper
   slip writes each pick as a line with the total (aria-live), fires `receipt` with the lines and total, and only
   links onward. Laptop: the slip sticks beside the choices. Phone: a compact slip pinned at the section's foot. When:
-  food built from choices (sandwich, bowl, platter); a set number of items is Fill the tray instead.
+  food built from choices (sandwich, bowl, platter); a set number of items is Fill the tray instead. The slip takes the
+  brand's look from `--rc-paper`, `--rc-ink`, `--rc-font`, `--rc-head-font`, `--rc-edge`, `--rc-tilt`, `--rc-radius`,
+  `--rc-shadow` (8 Dec 2026): a deli slip, a bakery tag on kraft paper and a florist's card should not look alike.
 - **Price strip** (`.price-strip[tabindex=0] > .ps-track > ul.ps-list` twice, the second `aria-hidden`; CSS only):
   real items with prices run in a loop, `--ps-time` sets the pace, it stops on hover and focus. Reduced motion: still
   and wrapped. When: food and shops, once per page, real prices in the business's own currency (H5).
