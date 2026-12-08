@@ -3387,7 +3387,7 @@ const en = {
           taps: "Taps",
           per100: "Per 100",
           testsTitle: "Site tests",
-          testsHint: "Half the visitors see version A of a part, half see B. A winner is named only when each version has {{n}} visitors and the gap is too big to be chance. A and B show taps per 100 visitors · visitors.",
+          testsHint: "Half the visitors see version A of a part, half see B. A winner is named only when each version has {{n}} visitors and the gap is too big to be chance. A and B show tappers per 100 visitors · visitors.",
           test: "Test",
           result: "Result",
           verdict_early: "Too early",
