@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 192: 3. Sections and worlds
-- 357: 4. Photos and media
-- 388: 5. Prices and savings
-- 411: 6. Order and booking flow
-- 438: 7. Motion
-- 470: 8. Phone
-- 486: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 493: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 504: 9. Finish
-- 509: Retired
+- 362: 4. Photos and media
+- 393: 5. Prices and savings
+- 421: 6. Order and booking flow
+- 448: 7. Motion
+- 480: 8. Phone
+- 496: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 503: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 514: 9. Finish
+- 519: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -109,7 +109,7 @@ R4.1 | Missing data reads as deliberate ("Ask for a quote" instead of a missing 
 R3g.13 | The first screen holds a picture, a headline of 2 to 5 words that says what the customer gets, at most one short line (where the business is: the line or the small label, not both; trust goes there or right under the button) and one button; the header does not count | 3g.13, 3 hero, 5b.1, 3b.1, 3e.2, 3t | LOOK: 1440x900 and 390x844 screenshots of every page's first screen, counting the pieces of text
 R3g.18 | The first screen shows what the business offers before any scroll: one kind may be shown by the picture or the words; two or more different kinds are each named in the headline or big words, or the line directly under it (3ah.1); the home page lists them in <meta name="offers"> | 3g.18 | script: check-says-offer plus LOOK: with one kind, a stranger can say what is sold from the 1366x800 and 390x844 first screens
 R3b.2 | Proof (price, credential or rating) touches the main button; for food a kosher band sits just after the opening, not crowding the button, and the certificate is stated at most twice as a sentence or band (a small identical kosher tag on items does not count) | 3b.2, 3b, 3s.9 | LOOK: first screen and the next; count the kosher sentences and bands on every page
-R3b.3 | One solid action per screen: header button and phone bar repeat it; the header button is outline when the hero shows a solid one; everything else is outline, link or tile | 3b.3 | LOOK: every screen position while scrolling
+R3b.3 | One solid action per screen: header button and phone bar repeat it; the header button is outline when the hero shows a solid one; everything else is outline, link or tile; the solid one is how most of the owner's customers come in, and it comes back after each proof block | 3b.3 | LOOK: every screen position while scrolling
 R3h.20 | A scroll-driven opening runs at 60 fps, is at least 3 screens long, shows the product on a plain ground of its own world (never on a photo of the same kind of product), keeps the product and photos whole, and loads the first screen first | 3h (smooth, slow enough, clean) | script: check-opening-scroll (SMOOTH, SLOW); LOOK at the sheet for ground, cut-offs and late pictures
 R3h.21 | Effects, never too much: the opening film may hold the page for its length; any other section that holds the page while the scroll changes it is at most a screen and a half, at most three in all; longer turning becomes a tap; nothing stands between a phone visitor and the products or the order | 3h.20 | script: check-one-scroll
 R3h.22 | A film starts as one storyboard sheet of rough line drawings (one row per concept, 3 to 4 panels), approved by Tzvi before any photoreal still; only the chosen concept is made as stills | 3h.6 (Sketch first) | LOOK: gen/storyboard.png named in the film brief, Tzvi's pick quoted; n/a for a site with no generated film when:film
@@ -202,6 +202,7 @@ R3g.11 | Fonts come from the approved Latin + Hebrew list, licence checked | 3g.
 R3p.3 | Not alike: no heading face shared with another site, no shared body face plus script, no two brand colours alike, design different on at least 4 of 6, effects overlap at most 2 points | 3p.2, 3p.3, 3p.4 | script: prints
 R3p.5 | One small touch only this business would have, from their product, tagline or craft; when it is something seen it is the first of the three decorations and is written first on the "- treatments:" line (3ai.2) | 3p.5, 3ai | script: concept (the `- touch:` line) plus LOOK that it works and is on the treatments line
 R3q.1 | CONCEPT.md is complete: which idea was chosen and why (the ideas are in IDEAS.md), the five wow answers, an Effects line per kind, the "Not alike" line (the first screens, avoids, board and page plan lines: R3aj.2, R3aj.3, R3aj.8) | 3q | script: concept
+R3q.2 | CONCEPT.md's `## Words` holds every heading, line and button in order, written before design, with one line naming the visitor's wish and its real answer beside it | 3q | LOOK: the site's words against ## Words
 R5a.7 | One peak per page, and at most one held scroll section that is it (R3ad.1's two signature sections are a different thing); the ending resolves on the action; not carried over from another business | 5a.6, 5a.7, 9, 3 signature | LOOK: name the one signature and the one peak
 R9.1 | The page's signature section is used only when their own photos or items support it; a page without the right material stays still (the automatic page builder; a hand-built site follows 3f.2) | 9 | LOOK
 R3f.2 | The effect budget is written in CONCEPT.md and ticked on captured frames: one signature moment (held where it fits 1280x650, otherwise playing as the page scrolls), the opening's arrival, the five moments of the motion line (3e.16c) and any picked treatment that moves; no number of accents is asked | 3f.2, 3ai | LOOK: CONCEPT.md list against frames
@@ -240,6 +241,9 @@ R3z.5 | A site on a dark ground has one light section (questions, prices or how 
 R3ab.1 | Every h1 to h3 says what the visitor gets on its own, never only a section label ("How it works", "Our services", "Why choose us" and their Hebrew); "Questions" and contact headings allowed | 3ab.1 | script: `node scripts/check-headings.mjs <urls>`
 R3ab.2 | Real reviews are stacked and fully shown on a phone, never in a swiping row, moving ribbon or fold-out | 3ab.2 | script: `node scripts/check-reviews-open.mjs <urls>`; n/a with no reviews
 R3ab.3 | Each review shows the first name the owner may show and where it was left (with a link when the source has one), a photo only with permission; a press mention is the outlet's own sentence, never a bare logo | 3ab.3 | LOOK: read every review; n/a with no reviews
+R3ab.5 | One real review or photo for each kind of customer the owner serves; a kind with none is left out | 3ab.5 | LOOK; n/a with no reviews
+R3ab.6 | The real mix of reviews is shown with the owner's replies; no bad review removed | 3ab.6 | LOOK; ask the owner; n/a with no reviews
+R3ab.7 | Three reasons "why us" in the owner's own words near the top; none given means none shown | 3ab.7 | LOOK; `message-to-owner.md` asked it
 R3ad.4 | Planned before any layout: each home section named for the business's own things, from its category in docs/inspo/awwwards-anatomy-2026-10-22 with the real site it follows, on a "- sections:" line in CONCEPT.md "## Body"; no slot names ("How it works", "Gallery", "About") | 3ad.4, 3t | LOOK: CONCEPT.md ## Body against the home page
 R3ad.1 | At least two sections after the opening take a form only this business could have, shaped by its own data or main task (not a card grid in new colours), each on a "- signature:" line (its #id, what the visitor does or sees, and from: what data or task) in CONCEPT.md "## Body"; the showpiece (R3ah.5) may be one of the two | 3ad.1, 3ah.5 | script: `node scripts/check-signature-body.mjs <build>` plus LOOK that each is this business's own
 R3ad.2 | The menu bar, steps and closing band are written for this site, not the starter's markup in new colours (60% or more of a part's classed elements shared with a live page fails) | 3ad.2, 3p.1 | script: `node scripts/check-body-alike.mjs <build>`
@@ -252,6 +256,7 @@ R3af.1 | A choice (3ai.2): when picked, one drawn mark taken from the business's
 R3af.2 | Optional: owners are not asked for a note; when an owner offers a short note in their own words and a photo, it is signed with their name beside their real photos, planned on a "- owner:" line; never written for them, not a decoration | 3af.2, 2 | LOOK: the note's words against what the owner sent; n/a when none was offered
 R3af.3 | A choice (3ai.2): when picked, and the site has four or more photos of their own work, one set is laid loose (tilted, overlapping, labelled by hand) and can be dragged or tapped to flip to what it is and its price; a tap is enough on a phone, still under reduced motion, planned on a "- loose:" line; n/a when not picked | 3af.3, 3s, 3ai | LOOK: tap and drag at laptop and phone, reduced motion on
 R3af.4 | A choice (3ai.2): when picked, and there are three or more kinds, styles or flavours, each is on its own card in its own colour from that product, with its own cut-out picture and one line of character, planned on a "- cards:" line; n/a when not picked. Whatever is picked, kinds are never a grey list of names | 3af.4, 3g.19, 3ai | LOOK: the cards against the "- cards:" line
+R3af.5 | CONCEPT.md's `- remember:` line names three things to leave knowing, and the first screen and the closing band both carry them | 3af.5 | LOOK: first screen and closing band against the line
 R3ag.1 | Product photos look shot for a shop: one plain ground, one soft light, no foil, counter, hand or flash; owner phone photos re-lit with relight_photo.py, each checked beside the original with product-match-sheet.py, all to the same ground | 3ag.1, 3c.12 | LOOK: the photo sheet beside the originals
 R3ag.2 | Every product sold with its price is a card led by its photo, 200 px or wider at a laptop, never a small thumbnail beside a list | 3ag.2 | script: `node scripts/check-look.mjs <home url>` (SMALL)
 R3ag.3 | The home page's sections use two grounds taking turns, three at most | 3ag.3, 3ad.3 | script: `node scripts/check-look.mjs <home url>` (GROUNDS)
@@ -396,6 +401,11 @@ R3j.3 | A free taster, sample, consultation or quote the owner really offers is 
 R3j.4 | Group discounts (students, soldiers, first order, olim) only when the owner offers them, said once near the price; they are standing, so no end date is needed | 3j.4 | LOOK; n/a if none
 R3j.5 | Come-back features only if real: a stamp card the owner runs, a Reorder button; no streaks, valueless points, or reminders for something not started | 3j.5, 3c.10, 3e.21 | LOOK; n/a if none
 R3j.6 | The natural pick among three sizes/packages is shown, but no invented option to make another look good | 3j.6 | LOOK
+R3j.15 | Before step 1 the basket shows the delivery fee (or the owner's range), any minimum and any surcharge; "confirmed on WhatsApp" only when the owner cannot say | 3j.7 | LOOK: open the basket with one item
+R3j.16 | One line beside the basket's button gives the real step count, about how long, and how paying works | 3j.8 | LOOK
+R3j.17 | A field whose reason is not obvious (phone, date) has one short line under it saying why it is asked | 3j.9 | LOOK: every field of the order form
+R3j.18 | On a phone, with each field open, the next or send button can still be seen or is one short scroll away | 3j.10 | LOOK: 390x844 with touch, focus each field
+R3j.19 | The owner's strongest items open and close the list; "Best seller" only when the owner says so; a paid extra never comes chosen | 3j.11 | LOOK
 R3j.7 | Never: a struck-through or "was" price that is not real, prices changed to .90/.99 endings, an endorsement they do not have | 3j Never, 3j (Show the deal) | LOOK: every struck-through price traced to the same items bought separately at real prices, or a price really charged before
 R3j.8 | A saving is shown only when true like for like: same contents, same product line, worked out per unit in a table of every option, and the bigger option's unit price is lower than EVERY smaller option, measured against the cheapest | 3j (Show the deal) 1 to 4 | LOOK: write the per-unit table into RULES.md or CONCEPT.md and check each badge against it
 R3j.9 | A lone saving among many products is not shown, but each small group (single/double pack, 4/8 box, service with its add-on) shows its own | 3j (Show the deal) 5 | LOOK: judge each saving by its group
@@ -424,7 +434,7 @@ R3l.3 | Choices belong to the item: options appear once it is added, only for it
 R3l.4 | Three or more alike items are compared at a glance: only what differs, side by side | 3l.4 | LOOK
 R3l.6 | A picture is of the item as it is sold now; no picture beats a misleading one | 3l.6 | LOOK
 R3l.7 | Read each item alone: a customer can tell what they get and what they can choose without reading another item | 3l.7 | LOOK
-R3e.9 | Buttons have a disabled state (rest, hover and pressed: R3s.1); fields have focus and error states with a message; every action confirms ("Sent", "Copied"); anything hover-only has a phone version | 3e.9, 3s.1 | script: site STATE and FLOW plus LOOK at disabled, focus and confirmation
+R3e.9 | Buttons have a disabled state (rest, hover and pressed: R3s.1); fields have focus and error states with a message; every action confirms ("Sent", "Copied"); anything hover-only has a phone version; labels above fields, an error beside its field naming the rule and keeping what was typed, an odd address warns without blocking | 3e.9, 3s.1 | script: site STATE and FLOW plus LOOK at disabled, focus and confirmation
 R3e.19 | Every flow has a visible end: a clear "Done" screen after ordering, lists that end, "Save and finish later" on long forms; progress shows only true numbers | 3e.19, 3e.20 | LOOK: finish a test order
 R3s.16 | Fewer choices first: a plain question ("How many people?") before a long list; the sensible option is chosen on purpose | 3s.16 | LOOK
 R3s.18 | Not available shows the nearest real alternative; every choice list has a way out ("None", "Other", "I'm not sure") | 3s.18 | LOOK

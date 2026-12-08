@@ -8,62 +8,62 @@ Sections (line each starts on; read with that offset):
 - 226: 3. (cont.) The sections every page has (Tzvi, 6 Oct 2026)
 - 268: 3a. Look through it, fix it, then show it (Tzvi, 5 Oct 2026)
 - 336: 3b. The category checklist (from the Inspo study)
-- 378: 3c. From the design and persuasion study (Tzvi, 7 Oct 2026)
-- 503: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
-- 620: 0b. The build order, learned from the last builds (Tzvi, 15 Oct 2026)
-- 761: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
-- 818: 3g. From the six design videos (Tzvi, 14 Oct 2026)
-- 990: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after a video of a fruit-juice site, PULP)
-- 1303: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
-- 1339: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
-- 1454: 3k. A website, not a page (Tzvi, 19 Oct 2026)
-- 1533: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
-- 1565: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
-- 1592: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
-- 1641: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
-- 1678: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
-- 1752: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
-- 1777: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
-- 1814: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
-- 1931: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
-- 1967: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
-- 2018: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
-- 2072: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 2145: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 2227: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 2252: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 2292: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 2523: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
-- 2547: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
-- 2554: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
-- 2577: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2621: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
-- 2692: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2725: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2768: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2846: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 2912: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3407: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3436: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3502: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3536: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3584: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3637: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3649: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3680: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3742: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3791: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3839: 4. What is reported to the owner instead (content gaps)
-- 3848: 5. How to write
-- 3893: 5a. Lessons from the practice pages
-- 3924: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3982: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3996: 6. Playbooks for the most common businesses
-- 4000: 7. Choosing the three options (automatic page builder only)
-- 4004: 8. Photos, video and the tools
-- 4192: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4204: 9. The scroll sections: what the practice pages become
-- 4208: 10. Open decisions (need Tzvi)
+- 381: 3c. From the design and persuasion study (Tzvi, 7 Oct 2026)
+- 509: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
+- 628: 0b. The build order, learned from the last builds (Tzvi, 15 Oct 2026)
+- 769: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
+- 826: 3g. From the six design videos (Tzvi, 14 Oct 2026)
+- 998: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after a video of a fruit-juice site, PULP)
+- 1311: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
+- 1347: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
+- 1483: 3k. A website, not a page (Tzvi, 19 Oct 2026)
+- 1562: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
+- 1594: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
+- 1621: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
+- 1670: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
+- 1707: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
+- 1781: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
+- 1810: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
+- 1847: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
+- 1964: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
+- 2000: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
+- 2051: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
+- 2105: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
+- 2178: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 2260: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 2285: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 2325: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 2556: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
+- 2585: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
+- 2592: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
+- 2615: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
+- 2659: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
+- 2730: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2765: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2808: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2886: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 2952: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3447: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3476: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3542: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3576: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3624: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3677: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3689: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3720: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3782: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3831: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3879: 4. What is reported to the owner instead (content gaps)
+- 3888: 5. How to write
+- 3933: 5a. Lessons from the practice pages
+- 3964: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4022: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4036: 6. Playbooks for the most common businesses
+- 4040: 7. Choosing the three options (automatic page builder only)
+- 4044: 8. Photos, video and the tools
+- 4232: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4244: 9. The scroll sections: what the practice pages become
+- 4248: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -356,6 +356,9 @@ fixed using only the business's own words and facts.
 3. **One solid ACTION per screen.** The header button and the phone bar repeat
    the same action; over a hero that already shows a solid button the header
    button is outline. Everything else is an outline, a link or a small tile. Wording and destination: 5b.2.
+   Which action is the solid one follows how most of the owner's customers come in (see the menu, order, ask for a
+   quote), asked of the owner; the others stay quiet. That same one action comes back after each proof block (the
+   reviews, the services, the story, the questions), on a laptop too, never a second competing action (Tzvi, 8 Dec 2026).
 4. **With few photos, facts carry the page:** a list of what they offer, the
    key facts, nothing padded.
 5. **For a place, hours and where come before the description.**
@@ -480,6 +483,9 @@ code. Each rule names what it prevents.
 - What do customers worry about before they order or book?
 - What happens in the first days after they get it?
 - Do you have a photo of it being used, served or delivered?
+- How do most customers come to you: from the menu, with an order, or asking for a quote (3b.3)? Which kinds of
+  customer do you serve, such as families, offices or simchas (3ab.5)? What are three reasons people choose you, in
+  your words (3ab.7)?
 - The practical facts: how customers pay; each delivery area with its fee, and what is outside it; by when an order
   must come in and on which days it arrives; any minimum order; until when an order can be changed or cancelled.
   Never write a delivery area or fee the owner has not given, and say how the rest is priced (8 Dec 2026: L.A.
@@ -533,6 +539,8 @@ draft with sources: `docs/ui-videos/draft-rules.md`.
 9. Every button has rest, hover, pressed and disabled states; every field has
    focus and error states with a message; every action shows a confirmation
    ("Sent", "Copied"). Anything hover-only has a visible version on phones.
+   Labels sit above their fields, never only inside them; an error sits beside its field, names the rule ("a phone
+   number has 9 or 10 digits") and keeps what was typed; an unusual address warns but never blocks (Tzvi, 8 Dec 2026).
 
 **Cards, type and spacing**
 10. A card has one reading order: the name largest, one emphasised fact
@@ -1366,6 +1374,27 @@ words, and bundles with the real saving (below). Added:
    size). Never invent an option to make another look good, and "Most
    popular" only when the owner says so.
 
+**The order form hides nothing** (Tzvi, 8 Dec 2026: "Yes" to the 18 psychology ideas of 7 Dec; notes in
+`docs/inspo/videos-2026-12-07-buyer-psychology/`). Sites first published from 8 Dec 2026:
+7. **Every cost before the form.** The basket shows the delivery fee, any minimum order and any surcharge before step 1,
+   from the owner's answers (the owner questions, 3c). With no fee given, ask for a range ("from ₪25, set by address");
+   "fee confirmed on WhatsApp" only when the owner truly cannot say.
+8. **The effort and the payment before step 1.** One line beside the basket's button says how many steps, about how
+   long, and how paying works ("3 short steps, about a minute, you pay L.A. Cholent directly"), from the real step count
+   and the owner's real payment methods.
+9. **Why we ask.** A field whose reason is not obvious gets one short line under it (phone: "only to confirm your
+   order"; date: "so we can check we're free"). Name and email need none.
+10. **On a phone the keyboard never hides the next button.** With each field open on a phone screen, the next or send
+   button can still be seen or is one short scroll away.
+
+**Choosing:**
+11. **The strongest open and close the list.** The owner's real best items come first and last, never only in the
+   middle. "Best seller" only when the owner says so. The usual size, the usual delivery or pickup and the soonest open
+   day come chosen (3k.10), each changed with one tap; a paid extra never comes chosen (3j.2).
+
+Tried as site tests before they become rules: about six best sellers first with "See all 38" one tap away on a large
+menu, and saying on the page how to change or cancel (Tzvi, 5 Dec 2026: for food sites it may matter little).
+
 Never: invented scarcity or countdowns ("only 3 left", "ends tonight"), a
 "was" price that was never charged, changing their prices to .90 or .99
 endings, or an endorsement they do not have. These break trust and the hard
@@ -1772,6 +1801,10 @@ time; never design from defaults.
 CONCEPT.md is also where the effect budget (3f.2) and the effect sources
 (3g.17) are written. The style sheet is BRAND.md (3x.7), its one home. `BRIEF.md` is retired: CONCEPT.md
 replaces it everywhere (Tzvi, 22 Oct 2026).
+
+**The words come first** (Tzvi, 8 Dec 2026). Before any design, CONCEPT.md's `## Words` holds every heading, line and
+button of the site in order as plain text; a line with no job is cut. Among them, one line names the visitor's wish in
+their own words ("Need a cake for tomorrow?") with the real answer right beside it.
 
 
 ## 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
@@ -2543,6 +2576,11 @@ agency's own and are not repeated anywhere.
 4. **A real rating near the top.** When the business has a real rating (Google, our reviews), its score, its count and
    its source sit on the first screen beside the headline or main button ("4.9 on Google, 224 reviews"). This is how 3b.2
    is done for a rating; with no real rating nothing stands in its place.
+5. **Proof for each kind of buyer** (Tzvi, 8 Dec 2026, with 6 and 7). One real review or photo for each kind of customer
+   the owner serves (a family, an office, a simcha); a kind with no real one is left out, never filled in.
+6. **Critical reviews stay, with the owner's reply.** The real mix is shown; a bad review is never removed to make the
+   page look perfect.
+7. **Three reasons "why us" near the top,** in the owner's own words, asked of the owner. None given means none shown.
 
 ## 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
 
@@ -2721,6 +2759,8 @@ The owner's note (2) is optional and not asked for: used only when the owner off
    character, under a heading in the business's voice ("Choose your weapon", Buck's Sauce). Never a grey list of names
    with one photo that swaps. Planned on a `- cards:` line (each product, its colour, its line), or "- cards: n/a" for a
    business with fewer than three.
+5. **Three things to remember** (Tzvi, 8 Dec 2026). CONCEPT.md's `- remember:` line names the three things a visitor
+   should leave knowing; the first screen and the closing band both carry them.
 
 ## 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
 

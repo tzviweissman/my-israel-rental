@@ -84,6 +84,8 @@ For each item answer PASS or FAIL with where and what you saw.
 23. Side-by-side cards end level: their prices and buttons sit on one line.
 24. In each section, the headings and text start on one or two left edges (a second column counts as one more);
     a third edge that is not a column fails. (Not a script: a script cannot tell a column from a stray edge.)
+25. The squint test: blur the first screen (squint, or a 10px blur in DevTools). Three spots stand out, in this order:
+    the headline, the main button, the proof. Anything brighter than the button fails (Tzvi, 8 Dec 2026).
 
 Report: a numbered list of FAILs only, each with page, screen size, what you
 saw and what would fix it. Say "all pass" if none.

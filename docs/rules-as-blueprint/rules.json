@@ -4464,6 +4464,122 @@
    "built_by": "the How we can do better points after each build look the lesson up first",
    "confirmed_by": "judge-lessons.mjs marks weak lessons",
    "status": "built"
+  },
+  {
+   "id": "R3ab.5",
+   "rule": "One real review or photo per kind of customer",
+   "how": [
+    "OWNER",
+    "GEN"
+   ],
+   "built_by": "owner questions ask for messages and who sent them",
+   "confirmed_by": "LOOK",
+   "gremier_retry": false,
+   "status": "planned"
+  },
+  {
+   "id": "R3ab.6",
+   "rule": "Critical reviews kept with the owner's reply",
+   "how": [
+    "OWNER"
+   ],
+   "built_by": "real reviews as given",
+   "confirmed_by": "LOOK",
+   "gremier_retry": false,
+   "status": "planned"
+  },
+  {
+   "id": "R3ab.7",
+   "rule": "Three reasons why us in the owner's words near the top",
+   "how": [
+    "ASK",
+    "GEN"
+   ],
+   "built_by": "owner questions ask for three reasons",
+   "confirmed_by": "LOOK",
+   "gremier_retry": false,
+   "status": "planned"
+  },
+  {
+   "id": "R3af.5",
+   "rule": "Three things to remember on the first screen and the closing band",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "CONCEPT - remember: line",
+   "confirmed_by": "LOOK",
+   "gremier_retry": false,
+   "status": "planned"
+  },
+  {
+   "id": "R3q.2",
+   "rule": "All the words written in order before design, with the visitor's wish and its answer",
+   "how": [
+    "GEN"
+   ],
+   "built_by": "CONCEPT ## Words",
+   "confirmed_by": "LOOK",
+   "gremier_retry": false,
+   "status": "planned"
+  },
+  {
+   "id": "R3j.15",
+   "rule": "Every cost (delivery fee or range, minimum, surcharge) shown in the basket before step 1",
+   "how": [
+    "ASK",
+    "KIT"
+   ],
+   "built_by": "owner questions give the fees; shop basket delivery line",
+   "confirmed_by": "LOOK",
+   "gremier_retry": false,
+   "status": "planned"
+  },
+  {
+   "id": "R3j.16",
+   "rule": "One line beside the basket button: step count, about how long, how paying works",
+   "how": [
+    "ASK",
+    "KIT"
+   ],
+   "built_by": "shop basket line from the real steps and payment methods",
+   "confirmed_by": "LOOK",
+   "gremier_retry": false,
+   "status": "planned"
+  },
+  {
+   "id": "R3j.17",
+   "rule": "A short why-we-ask line under each field whose reason is not obvious",
+   "how": [
+    "KIT"
+   ],
+   "built_by": "order form field hints",
+   "confirmed_by": "LOOK",
+   "gremier_retry": false,
+   "status": "planned"
+  },
+  {
+   "id": "R3j.18",
+   "rule": "On a phone the keyboard never hides the next button",
+   "how": [
+    "KIT",
+    "EYE"
+   ],
+   "built_by": "order form layout on a phone",
+   "confirmed_by": "LOOK",
+   "gremier_retry": false,
+   "status": "planned"
+  },
+  {
+   "id": "R3j.19",
+   "rule": "The strongest items open and close the list; paid extras never pre-chosen",
+   "how": [
+    "ASK",
+    "GEN"
+   ],
+   "built_by": "Phase 5 orders the menu from the owner's best sellers",
+   "confirmed_by": "LOOK",
+   "gremier_retry": false,
+   "status": "planned"
   }
  ]
 }
