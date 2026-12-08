@@ -147,6 +147,7 @@ h1, h2, h3 { font-weight: 400; letter-spacing: .005em; }
 .rev { opacity: 0; transform: translateX(-34px); transition: opacity 450ms var(--out), transform 480ms var(--out); }
 .rev.r { transform: translateX(34px); }
 .rev.in { opacity: 1; transform: none; }
+.sec { overflow-x: clip; }   /* .rev.r starts 34px right; iPhone WebKit ignores body's clip, so each section clips its own (8 Dec 2026) */
 /* heading H1: each line rises from behind a mask */
 .ln { display: block; clip-path: inset(0 0 -.1em 0); padding-bottom: .14em; margin-bottom: -.14em; }   /* a mask by clip-path, not overflow: the line is whole once it has risen */
 .ln > span { display: block; transform: translateY(108%); transition: transform 380ms var(--out); }

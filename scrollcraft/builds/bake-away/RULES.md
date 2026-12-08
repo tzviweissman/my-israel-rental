@@ -240,3 +240,5 @@ R3v.14 pass: From ₪16 a doughnut, Delivery in Jerusalem, Cash, bit or bank tra
 <!-- 15 Nov 2026: shop layout merged onto the new order form (fee and minimum from the listing); rules looked at again. -->
 
 Re-checked 2026-12-02: free-delivery code now takes the delivery fee off the page's total and WhatsApp message (one line in fee()); nothing else changed
+
+Re-checked 2026-12-08: one-line change: .sec overflow-x clip so cards sliding in from the right no longer widen the page on iPhones; no layout, copy or motion rule affected
