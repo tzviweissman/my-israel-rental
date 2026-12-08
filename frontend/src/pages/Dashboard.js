@@ -436,7 +436,9 @@ const Dashboard = () => {
                 {/* Above the list: an empty page is filled in one go, not row by row (16 Nov 2026). */}
                 <FillForMe />
                 <SetupChecklist />
-                <SiteRequestCard />
+                {/* Hidden until website orders and their payment are ready (Tzvi, 8 Dec 2026):
+                    admins and local builds only. */}
+                {(user?.role === 'admin' || process.env.NODE_ENV === 'development') && <SiteRequestCard />}
                 {setupAllDone && (
                   <div className="mb-6 text-sm">
                     <ShowMeAroundOffer moment="complete" eligible={setupAllDone} inline />
