@@ -6,3 +6,18 @@
 .statement .drift { position: absolute; top: 50%; left: 0; display: flex; gap: 3rem; white-space: nowrap; transform: translateY(-50%); font-weight: 700; font-size: clamp(4rem, 14vw, 11rem); line-height: 1; font-family: var(--font-head, inherit); opacity: .07; animation: drift 60s linear infinite; }
 @keyframes drift { from { transform: translate(0, -50%); } to { transform: translate(-50%, -50%); } }
 @media (prefers-reduced-motion: reduce) { .statement .drift { animation: none; } }
+
+/* Three to remember (3af.5, 3ab.7; 8 Dec 2026): the closing band carries CONCEPT.md's "- remember:" three, each one
+   short claim in heading-size type on its own card, never a small bullet list (Bucks Sauce's stacked claim cards,
+   docs/inspo/awwwards-food-2026-10-18/bucks-sauce-2*). Markup:
+   <div class="statement remember"><h2>Why people order again</h2><ol><li>Raw kit, your crock pot</li><li>...</li><li>...</li></ol></div>
+   Cards lean a little each way on a laptop and stack straight on a phone. --rm-card and --rm-ink are the site's own. */
+.statement.remember h2 { position: relative; z-index: 1; margin: 0 auto 1.5rem; font-size: clamp(1rem, 2vw, 1.25rem); letter-spacing: .08em; text-transform: uppercase; font-family: var(--font-body, inherit); font-weight: 600; }
+.statement.remember ol { position: relative; z-index: 1; list-style: none; margin: 0 auto; padding: 0; display: grid; gap: .75rem; max-width: 34rem; counter-reset: rm; }
+.statement.remember li { counter-increment: rm; display: flex; align-items: baseline; gap: .75rem; padding: 1rem 1.25rem; border-radius: 14px; background: var(--rm-card, #fff); color: var(--rm-ink, inherit); text-align: start; font-family: var(--font-head, inherit); font-weight: 700; font-size: clamp(1.5rem, 4.2vw, 2.6rem); line-height: 1.05; box-shadow: 0 10px 30px -18px rgba(0,0,0,.35); }
+.statement.remember li::before { content: counter(rm); font-size: .45em; opacity: .5; }
+@media (min-width: 760px) {
+  .statement.remember ol { gap: 1.25rem; }
+  .statement.remember li:nth-child(odd) { transform: rotate(-1.2deg); }
+  .statement.remember li:nth-child(even) { transform: rotate(1.2deg) translateX(1.5rem); }
+}

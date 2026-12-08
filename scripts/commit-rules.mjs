@@ -31,7 +31,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FILES as CONTENTS_FILES } from './contents.mjs';
+import { FILES as CONTENTS_FILES, merge3, isContents } from './contents.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -52,7 +52,6 @@ const run = (cmd, args, opt = {}) => { const r = spawnSync(cmd, args, { cwd: ROO
 const git = (args, opt = {}) => spawnSync('git', args, { cwd: ROOT, encoding: 'utf8', ...opt });
 const lf = (s) => s.replace(/\r\n/g, '\n');
 const show = (rev, f) => { const r = git(['show', `${rev}:${f}`]); return r.status === 0 ? r.stdout : null; };
-const isContents = (line) => /^- \d+: /.test(line);
 
 // A rule number main already gave to another rule is refused before anything is saved (29 Nov 2026: two sessions
 // both wrote rule 3aj.29 within the hour, and the second had to renumber every rules file by hand).
@@ -135,29 +134,8 @@ function mergeOne(f, rev) {
   const held = theirsAdded.every((l) => mineLines.has(l) || (mine.split('\n').some((m) => m !== l && m.startsWith(head(l))) && near.push(l)));
   if (held && near.length) console.log(`${f}: taken as already here, edited again in this change:\n  ${near.map((l) => l.slice(0, 100) + '...').join('\n  ')}`);
   const from = held ? lf(theirs) : lf(base);
-  const p = (n, s) => { const q = path.join(tmp, n); fs.writeFileSync(q, s); return q; };
-  const r = git(['merge-file', '--diff3', '-p', p('mine', mine), p('base', from), p('theirs', lf(theirs))]);
-  let out = r.stdout, bad = [];
-  out = out.replace(/<<<<<<< [^\n]*\n([\s\S]*?)\|\|\|\|\|\|\| [^\n]*\n([\s\S]*?)=======\n([\s\S]*?)>>>>>>> [^\n]*\n/g, (m, a, o, b) => {
-    const both = (a + b).split('\n').filter(Boolean);
-    if (both.length && both.every(isContents)) return b;                   // a contents list: main's, rebuilt next
-    // both sides only added, at the same spot (two new sections, 29 Nov 2026): keep both, main's first
-    // a line both added is kept once, and a line this copy edited replaces main's (8 Dec 2026: merged against an old
-    // base, R3ab.5-7 were "added" by both sides and every one came out twice)
-    if (!o.trim()) {
-      const start = (l) => l.slice(0, 60);
-      let bl = b.split('\n');
-      const rest = a.split('\n').filter((l) => {
-        if (!l.trim() || bl.includes(l)) return false;
-        const i = bl.findIndex((x) => x.trim() && start(x) === start(l));
-        if (i === -1) return true;
-        bl[i] = l; return false;
-      });
-      b = bl.join('\n'); a = rest.length ? rest.join('\n') + '\n' : '';
-      return a ? b + (a.startsWith('#') && !b.endsWith('\n\n') ? '\n' : '') + a : b;   // a blank only before a heading
-    }
-    bad.push(a.split('\n')[0]); return m;
-  });
+  // both sides adding at one spot (two new sections, 29 Nov; R3ab.5-7 doubled, 8 Dec 2026): see merge3 in contents.mjs
+  const { text: out, bad } = merge3(mine, from, lf(theirs), { bothAdded: true });
   return { add, bad, out: out.replace(/\n/g, eol) };
 }
 // A new section whose number main already gave another new section takes the next free one, in every rules file

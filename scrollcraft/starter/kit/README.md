@@ -237,6 +237,9 @@ budget of 3h.20.
     picture (Cakes / Boxes / Platters, Hair / Nails, rooms).
 16. **Statement band** (`.statement`): one big line in the owner's words between groups of sections, the
     business's own words drifting slowly behind it. A pause, short, never holding the scroll.
+    **Three to remember** (`.statement.remember` with an `h2` and an `ol` of three; 8 Dec 2026): the closing band
+    for 3af.5, CONCEPT.md's three things each on its own card in heading-size type (3ab.7), leaning a little each way
+    on a laptop, straight on a phone. Change the lean, card colour and type per site (3c.17).
 
 ## 3x.1 the product you can turn
 
