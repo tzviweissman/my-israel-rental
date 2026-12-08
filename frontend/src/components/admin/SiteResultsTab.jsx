@@ -163,7 +163,7 @@ export default function SiteResultsTab({ token }) {
 
       {d.tests?.length > 0 && (
         <Card title={t('admin.siteResults.testsTitle', 'Site tests')} testid="site-results-tests"
-          hint={t('admin.siteResults.testsHint', 'Half the visitors see version A of a part, half see B. A winner is named only when each version has {{n}} visitors and the gap is too big to be chance. A and B show taps per 100 visitors · visitors.', { n: d.ab_min })}>
+          hint={t('admin.siteResults.testsHint', 'Half the visitors see version A of a part, half see B. A winner is named only when each version has {{n}} visitors and the gap is too big to be chance. A and B show tappers per 100 visitors · visitors.', { n: d.ab_min })}>
           <Table
             head={[t('admin.siteResults.site', 'Site'), t('admin.siteResults.result', 'Result'), 'A', 'B']}
             rows={[...(d.pooled_tests || []).map((x) => ({ ...x, name: t('admin.siteResults.pooled', '{{n}} sites together', { n: x.sites.length }) })), ...d.tests].map((x) => [
