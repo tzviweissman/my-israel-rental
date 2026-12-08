@@ -130,19 +130,26 @@ ${loose.length ? loose.join('\n') : 'None.'}
   return rows;
 }
 
-function forecastTable(log) {
+export function forecastTable(log) {
   const pairs = forecastPairs(log);
   if (!pairs.length) return 'None yet: the first forecasts were asked on 8 Dec 2026.';
   const kinds = [...new Set(pairs.map((p) => p.kind))].map((k) => { const v = pairs.filter((p) => p.kind === k).map((p) => p.judged - p.forecast);
     return `| ${k} | ${v.length} | ${(v.reduce((a, b) => a + b, 0) / v.length).toFixed(2)} | ${Math.max(...v.map(Math.abs)).toFixed(2)} |`; });
   const worst = [...pairs].sort((a, b) => (a.judged - a.forecast) - (b.judged - b.forecast)).slice(0, 3)
     .map((p) => `- ${p.site}, ${p.heading.slice(0, 80)}: forecast ${p.forecast}, judged ${p.judged}${p.gaps.length ? `; promised for: ${p.gaps.slice(0, 3).map((g) => g.slice(0, 90)).join(' / ')}` : ''}`);
+  // which kinds of change keep their promise (Tzvi, 8 Dec 2026, "Do all 4"): each theme's mean miss over the forecasts
+  // whose gaps asked for it. Read it once ten forecasts are known; then the plan writer leads with the themes that lift
+  // as promised, and a theme that keeps falling short is answered another way (3at.1, 3at.2)
+  const byTheme = themes().map((t) => { const v = pairs.filter((p) => p.gaps.some((g) => hits(t, g))).map((p) => p.judged - p.forecast);
+    return v.length ? [t.id, v.length, v.reduce((a, b) => a + b, 0) / v.length] : null; }).filter(Boolean).sort((a, b) => b[2] - a[2]);
+  const promise = `\n\nWhich kinds of change keep their promise (${pairs.length < 10 ? `${pairs.length} of 10 forecasts known: not yet to be trusted` : 'best first'}):\n\n`
+    + (byTheme.length ? `| Change asked for | Forecasts | Mean miss |\n|---|---|---|\n${byTheme.map(([id, n, m]) => `| ${id} | ${n} | ${m >= 0 ? '+' : ''}${m.toFixed(2)} |`).join('\n')}` : 'No forecast gap matches a theme yet.');
   return `| Forecast of | Known | Mean miss | Largest miss |
 |---|---|---|---|
 ${kinds.join('\n')}
 
 The furthest off:
-${worst.join('\n')}`;
+${worst.join('\n')}${promise}`;
 }
 
 export const top = () => rank().slice(0, TOP).map((r) => r.t);

@@ -43,27 +43,27 @@ Sections (line each starts on; read with that offset):
 - 2759: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 2837: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 2903: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3397: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3426: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3492: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3526: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3574: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3627: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3639: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3670: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3732: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3781: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3829: 4. What is reported to the owner instead (content gaps)
-- 3838: 5. How to write
-- 3883: 5a. Lessons from the practice pages
-- 3914: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 3972: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 3986: 6. Playbooks for the most common businesses
-- 3990: 7. Choosing the three options (automatic page builder only)
-- 3994: 8. Photos, video and the tools
-- 4182: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4194: 9. The scroll sections: what the practice pages become
-- 4198: 10. Open decisions (need Tzvi)
+- 3398: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3427: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3493: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3527: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3575: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3628: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3640: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3671: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3733: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3782: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3830: 4. What is reported to the owner instead (content gaps)
+- 3839: 5. How to write
+- 3884: 5a. Lessons from the practice pages
+- 3915: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 3973: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 3987: 6. Playbooks for the most common businesses
+- 3991: 7. Choosing the three options (automatic page builder only)
+- 3995: 8. Photos, video and the tools
+- 4183: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4195: 9. The scroll sections: what the practice pages become
+- 4199: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3335,9 +3335,10 @@ is asked of a site published before 22 Nov 2026.
      anything"). When: every plan judged from 8 Dec 2026. The plan is built only once the forecast, corrected by how far
      past plan forecasts missed, is 4 or more; under it, the gaps go into the plan and it is judged again.
    - The forecasts learn (Tzvi, 8 Dec 2026: "continually improve on the forecasts so it can get more and more
-     accurate"): `judge-lessons.mjs --add <build>`, run after every judging, logs each forecast, and each is held against
-     the next built judging of its site. `docs/judge-lessons.md` ("How close the forecasts came") shows the mean miss per
-     stage and the changes behind the furthest misses, and `judges.mjs` adds the mean miss of the newest eight of a kind
+     accurate"): every time `judges.mjs` reads a build's review.md or board, it logs each forecast in it, and each is held
+     against the next built judging of its site. `docs/judge-lessons.md` ("How close the forecasts came") shows the mean
+     miss per stage, the changes behind the furthest misses, and from ten forecasts on, which kinds of change keep their
+     promise: the plan writer leads with those, and `judges.mjs` adds the mean miss of the newest eight of a kind
      to every new forecast of that kind once three are known.
    - gen/board/judged.md holds it under `## Page plan on paper, <date>` with its `Judge N:` lines and `Rating:`.
    - Why: Bawk Bawk's grey-box page passed, then the built site sat at 3.5 for four rounds on notes about its photos

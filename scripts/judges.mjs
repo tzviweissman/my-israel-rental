@@ -573,6 +573,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     const j = judgeReview(fs.readFileSync(dir, 'utf8'));
     console.log(j.rating !== undefined ? `rating ${j.rating}/5 (calibration ${j.off.toFixed(2)})` : 'no rating yet'); showParts(j);
     if (j.why) console.log(`- ${j.why}`);
+    // a build's board (gen/board/judged.md): its plan and first-screen forecasts are logged too
+    if (/[\\/]gen[\\/]board[\\/]judged\.md$/i.test(path.resolve(dir))) await logJudgings(path.resolve(dir, '..', '..', '..'));
     process.exit(j.why ? 1 : 0);
   }
   const review = path.join(dir, 'review.md');
@@ -581,4 +583,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   console.log(j.rating !== undefined ? `rating ${j.rating}/5 (calibration ${j.off.toFixed(2)})` : 'no rating yet'); showParts(j, dir);
   for (const p of [j.why, ...fb].filter(Boolean)) console.log(`- ${p}`);
   process.exitCode = j.why || fb.length ? 1 : 0;
+  await logJudgings(dir);
+}
+
+// every judging read here goes into docs/judge-notes.jsonl at once, so no forecast is left out of the record that
+// corrects the next ones (Tzvi, 8 Dec 2026, "Do all 4"; until then only judge-lessons.mjs --add at a build's end did)
+async function logJudgings(dir) {
+  // its own process: judge-lessons imports this file, and importing it back from here while this file still runs hangs
+  const { spawnSync } = await import('node:child_process');
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'judge-lessons.mjs'), '--add', path.resolve(dir)], { encoding: 'utf8' });
+  const said = (r.stdout || '').split('\n')[0];
+  console.log(r.status === 0 && said ? `(${said} to docs/judge-notes.jsonl)` : `(not logged: ${(r.stderr || said || 'no output').trim().split('\n')[0]})`);
 }
