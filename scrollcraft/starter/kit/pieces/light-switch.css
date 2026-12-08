@@ -1,6 +1,6 @@
 /* kit piece: light-switch (O9). Markup to copy (swap the pictures and words; colours come from --ink, --ground, --accent):
 <section class="light-switch" aria-labelledby="ls-h">
-  <div class="ls-room">
+  <div class="ls-room" data-ls-spots='[[70.9,52.7,1.2],[68.9,50.9,1.3]]' data-ls-spots-tall='[[37.6,31.4,2.5],[33.2,30.1,2.9]]'>   (spots optional: x%, y%, radius% of the picture, in lighting order; leave out for the plain light)
     <picture class="ls-off"><source media="(max-width:760px)" srcset="dark-tall.webp"><img src="dark-wide.webp" alt="" ></picture>
     <picture class="ls-lit"><source media="(max-width:760px)" srcset="lit-tall.webp"><img src="lit-wide.webp" alt="Describe the lit room"></picture>
   </div>
@@ -9,6 +9,7 @@
 </section>
    Laptop (mouse): the room is dim, a soft light follows the pointer and fades when it leaves; the button lights or dims the
    whole room. Phone: the light sweeps across once by itself, then the room is lit; the 44 px button still switches it.
+   With spots: on both, the room lights spot by spot in that order (bulbs, candles, windows), then fully; the switch plays it back.
    Reduced motion / no script: the room is lit, nothing moves. Several on one page work independently. */
 .light-switch { position: relative; max-width: 1100px; margin: 0 auto; padding: 0 var(--gutter, 1rem) 1.25rem; }
 .ls-room { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: var(--ink, #111); }

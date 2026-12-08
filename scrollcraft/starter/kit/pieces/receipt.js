@@ -6,8 +6,10 @@
   for (const sec of document.querySelectorAll('.receipt')) {
     const cur = sec.dataset.currency || '₪', money = (n) => cur + (+n).toFixed(2).replace(/\.00$/, '');
     const slip = sec.querySelector('.rc-slip'), go = slip.querySelector('.rc-go');
-    slip.insertAdjacentHTML('afterbegin', '<p class="rc-head"></p><ul class="rc-lines"></ul><p class="rc-sum"><span>Total</span><output class="rc-total" aria-live="polite"></output></p>');
+    slip.insertAdjacentHTML('afterbegin', '<p class="rc-head"></p><ul class="rc-lines"></ul><p class="rc-sum"><span class="rc-total-word"></span><output class="rc-total" aria-live="polite"></output></p>');
     slip.querySelector('.rc-head').textContent = sec.dataset.title || 'Your slip';
+    slip.querySelector('.rc-total-word').textContent = sec.dataset.total || 'Total'; // the brand's words: data-title, data-empty, data-total, data-foot
+    if (sec.dataset.foot) { const f = document.createElement('p'); f.className = 'rc-foot'; f.textContent = sec.dataset.foot; go.before(f); }
     const ul = slip.querySelector('.rc-lines'), tot = slip.querySelector('.rc-total');
     go.addEventListener('click', (e) => { if (go.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
     const opts = [...sec.querySelectorAll('[data-rc-name]')], isIn = (o) => o.tagName === 'INPUT';
