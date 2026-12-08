@@ -125,9 +125,14 @@ runs through it, the motion with numbers) and the best sites of its kind. Nothin
 Check: does every section have a different ground or shape from the one before; is the showpiece full-screen with no
 empty area; does the thread show in every section; is there a second big moment after the opening; is any card,
 label or picked item at risk of being cut off on a 390 px phone?
+The carrier (the product that goes down the page) is the show on the best sites: on each section's "from" line the plan
+says what it does there ("does:"), its size ("size: S|M|L|XL") and the giant word it meets ("word:"). Picture each one:
+would a visitor notice it as a new moment, or as the same object moved along?
 Light and photography cannot be judged on paper: do not score them, and do not lower other areas for them.
 Answer with one line first, exactly:
 Plan: layout N, colour N, motion N, wow N
+then one line exactly: Carrier: <section> N, <section> N, ... scoring each section's carrier moment from 1 to 5 on the
+same scale, then one line "Weakest carrier: <section> | change: <a stronger action for the carrier there>",
 then one line exactly: Forecast: layout N, colour N, motion N, wow N, the scores the FINISHED site will get once it is
 built as planned with every change below done. Be strict: it is held against the built site's judging,
 then a list headed "To a 5:" of every change the plan needs to be one of the most striking sites of its kind,
