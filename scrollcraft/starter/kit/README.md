@@ -47,7 +47,8 @@ Lifted from the effects guide's checked "on a site" list (O9, C3, H5, T2, T3). E
   links onward. Laptop: the slip sticks beside the choices. Phone: a compact slip pinned at the section's foot. When:
   food built from choices (sandwich, bowl, platter); a set number of items is Fill the tray instead. The slip takes the
   brand's look from `--rc-paper`, `--rc-ink`, `--rc-font`, `--rc-head-font`, `--rc-edge`, `--rc-tilt`, `--rc-radius`,
-  `--rc-shadow` (8 Dec 2026): a deli slip, a bakery tag on kraft paper and a florist's card should not look alike.
+  `--rc-shadow` (8 Dec 2026): a deli slip, a bakery tag on kraft paper and a florist's card should not look alike. Its words too: `data-title`,
+  `data-empty`, `data-total` and `data-foot` (a sign-off above the button, laptop only), in the site's voice.
 - **Price strip** (`.price-strip[tabindex=0] > .ps-track > ul.ps-list` twice, the second `aria-hidden`; CSS only):
   real items with prices run in a loop, `--ps-time` sets the pace, it stops on hover and focus. Reduced motion: still
   and wrapped. When: food and shops, once per page, real prices in the business's own currency (H5).

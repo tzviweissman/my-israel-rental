@@ -1,10 +1,11 @@
 /* kit piece: receipt. Swap the colour tokens for the site's own. How it works: kit/README.md.
    The slip takes the brand's look from these (set them on the section): --rc-paper (slip colour or texture), --rc-ink, --rc-font,
    --rc-head-font, --rc-edge (top edge, e.g. "8px dotted red" or "0"), --rc-tilt, --rc-radius, --rc-shadow. A deli slip, a
-   bakery tag on kraft paper and a florist's card should not look alike. */
+   bakery tag on kraft paper and a florist's card should not look alike. Its words are the brand's too: data-title,
+   data-empty, data-total and data-foot (a sign-off line above the button), written in the site's own voice. */
 /* A paper slip writes each pick as a line with the total, in the business's own currency. It only shows: the link under it goes onward and never says an order was sent.
    Laptop: slip beside the choices, sticky. Phone: compact slip pinned to the bottom of the section (names only, total, button), choices scroll above it.
-   <section class="receipt" id="…" data-currency="₪" data-title="Your slip" data-empty="Pick to start your slip">
+   <section class="receipt" id="…" data-currency="₪" data-title="Your slip" data-empty="Pick to start your slip" data-total="Total" data-foot="(optional sign-off line)">
      <h2 class="rc-title">…</h2>
      <div class="rc-choices">
        <fieldset class="rc-group" data-rc-group="Bread"><legend>Bread</legend>
@@ -37,12 +38,13 @@
 .rc-sum { display: flex; justify-content: space-between; margin: .6rem 0 0; font-weight: 700; font-size: 1.15em; }
 .rc-go { display: flex; justify-content: center; align-items: center; min-height: 48px; margin-top: .9rem; padding: .5rem 1.2rem; border-radius: 999px; box-sizing: border-box; background: var(--ink, #111); color: var(--ground, #fff);
   font: 700 1rem system-ui, sans-serif; text-decoration: none; }
+.rc-foot { margin: .7rem 0 0; text-align: center; font-family: var(--rc-head-font, inherit); opacity: .8; }
 .rc-go[aria-disabled="true"] { opacity: .55; }
 @media (max-width: 760px) {
   .receipt { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "choices" "slip"; gap: .8rem; padding: 1.25rem 1rem 0; }
   .rc-choices { padding-bottom: .5rem; }
   .rc-slip { top: auto; bottom: 0; z-index: 2; transform: none; margin-inline: -1rem; padding: .7rem 1rem .8rem; font-size: .85rem; box-shadow: 0 -8px 20px rgba(0, 0, 0, .14); border-top-width: 5px; }
-  .rc-head { display: none; }
+  .rc-head, .rc-foot { display: none; }
   .rc-lines { min-height: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; }
   .rc-lines li { border: 0; padding: 0; gap: 0; }
   .rc-lines .rc-g, .rc-lines .rc-p { display: none; }
