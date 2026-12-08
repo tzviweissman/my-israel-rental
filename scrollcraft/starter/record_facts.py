@@ -55,7 +55,11 @@ def facts(record):
     req = record.get('site_request') or {}
     if req:  # what they asked for in the dashboard's "Get your own website" (routes/marketplace/site_requests.py)
         out += [f"OWNER WANTS the site to: {', '.join(req.get('wants') or []) or '(not said)'}"]
-        out += [f"OWNER WANTS {k}: {req[k]}" for k in ('example_url', 'note') if req.get(k)]
+        out += [f"OWNER WANTS a look like: {u}" for u in req.get('links') or []]
+        if req.get('pictures'):
+            out.append(f"OWNER WANTS a look like their {len(req['pictures'])} picture(s) in src/inspo/ (fetch_business.py)")
+        if req.get('note'):
+            out.append(f"OWNER WANTS note: {req['note']}")
     for k, v in biz.items():
         if v and isinstance(v, str) and any(s in k for s in ('phone', 'whatsapp')):
             phones.setdefault(digits(v), []).append('business.' + k)
@@ -104,6 +108,7 @@ if __name__ == '__main__':
         assert said == ['OWNER SAID customers are: olim', 'OWNER SAID what sets them apart: kosher, speed',
                         'OWNER SAID lead_time: 2 days', 'OWNER SAID instagram: https://instagram.com/x',
                         'OWNER SAID 1 review(s) with permission: Dina'], said
-        out, _ = facts({'site_request': {'wants': ['orders'], 'example_url': 'https://x.com', 'note': ''}})
-        assert out[:2] == ['OWNER WANTS the site to: orders', 'OWNER WANTS example_url: https://x.com'], out
+        out, _ = facts({'site_request': {'wants': ['orders'], 'links': ['https://x.com'], 'pictures': ['a', 'b'], 'note': ''}})
+        assert out[:3] == ['OWNER WANTS the site to: orders', 'OWNER WANTS a look like: https://x.com',
+                           'OWNER WANTS a look like their 2 picture(s) in src/inspo/ (fetch_business.py)'], out
         print('ok')

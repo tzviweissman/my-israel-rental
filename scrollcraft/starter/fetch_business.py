@@ -97,6 +97,15 @@ async def main():
         for q in g.get("faqs") or []:
             print(f"  FAQ {q}")
     print(f"{len(files)} photos in {SRC}, sheet at {os.path.join(OUT, 'sheet.jpg')}")
+    # Looks the owner likes, from the dashboard's "Get your own website" (inspiration, never shown on their site)
+    for i, u in enumerate((record.get("site_request") or {}).get("pictures") or []):
+        os.makedirs(os.path.join(OUT, 'src', 'inspo'), exist_ok=True)
+        try:
+            urllib.request.urlretrieve(full(u), os.path.join(OUT, 'src', 'inspo', 'i%02d.jpg' % (i + 1)))
+        except Exception as e:  # noqa: BLE001
+            print('  could not fetch inspo', u, type(e).__name__)
+    if (record.get("site_request") or {}).get("pictures"):
+        print(f"owner's inspiration pictures in {os.path.join(OUT, 'src', 'inspo')}: look at them before the ideas")
     # what the order form must send, and what to check against their flyers (record_facts.py)
     print('\n'.join(facts(json.loads(json.dumps(record, default=str)))[0]))
 

@@ -15,4 +15,14 @@ def test_text_is_bounded():
     with pytest.raises(ValidationError):
         SiteRequestIn(note='x' * 601)
     with pytest.raises(ValidationError):
-        SiteRequestIn(example_url='x' * 301)
+        SiteRequestIn(links=['x' * 301])
+
+
+def test_inspo_links_and_pictures():
+    r = SiteRequestIn(links=['www.example.com', ' ', 'https://pin.it/abc'],
+                      pictures=['https://res.cloudinary.com/dirvyboe9/image/upload/v1/a.jpg'])
+    assert r.links == ['https://www.example.com', 'https://pin.it/abc']
+    with pytest.raises(ValidationError):
+        SiteRequestIn(pictures=['https://evil.example/a.jpg'])
+    with pytest.raises(ValidationError):
+        SiteRequestIn(links=['javascript:alert(1) <x>'])

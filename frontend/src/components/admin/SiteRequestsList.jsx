@@ -35,8 +35,17 @@ export default function SiteRequestsList({ token }) {
               <p className="text-gray-600 mt-1" dir="auto">
                 {(r.wants || []).map((w) => t(`siteRequest.want.${w}`, w)).join(', ') || t('siteRequest.admin.noWants', 'Nothing chosen')}
               </p>
-              {r.example_url && (
-                <p className="mt-1 break-all"><a href={r.example_url} target="_blank" rel="noopener noreferrer" className="underline" dir="ltr">{r.example_url}</a></p>
+              {(r.links || []).map((l) => (
+                <p key={l} className="mt-1 break-all"><a href={l} target="_blank" rel="noopener noreferrer" className="underline" dir="ltr">{l}</a></p>
+              ))}
+              {(r.pictures || []).length > 0 && (
+                <div className="flex flex-wrap gap-2 mt-2">
+                  {r.pictures.map((u) => (
+                    <a key={u} href={u} target="_blank" rel="noopener noreferrer">
+                      <img src={u} alt="" className="w-16 h-16 object-cover rounded-lg border" style={{ borderColor: 'var(--brand-border)' }} />
+                    </a>
+                  ))}
+                </div>
               )}
               {r.note && <p className="mt-1 whitespace-pre-line" dir="auto">{r.note}</p>}
               <p className="mt-1 text-gray-500" dir="auto">

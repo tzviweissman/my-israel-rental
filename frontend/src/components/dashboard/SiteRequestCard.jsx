@@ -1,17 +1,18 @@
 /**
  * "Get your own website" (Tzvi, 8 Dec 2026: "Start with 1 and 2"). The door in the app for a custom site; before
  * this, site orders came only from outside. It asks only what the business record does not already hold (what the
- * site should do, a site they like, a free line): the build reads the page answers, photos and products itself
+ * site should do, looks they like as links or pictures, a free line): the build reads the page answers, photos and products itself
  * (routes/marketplace/site_requests.py, scrollcraft/starter/fetch_business.py). No price is shown here.
  */
 import React, { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import { Globe, Loader2, X } from 'lucide-react';
+import { Globe, ImagePlus, Loader2, X } from 'lucide-react';
 import { API, AuthContext } from '../../App';
 import { useOnboarding } from '../onboarding/OnboardingProvider';
 import { apiErrorMessage } from '../../utils/apiError';
+import { uploadFilesFast } from '../../utils/fastUpload';
 
 const ID = 'box.siteRequest';
 const WANTS = ['orders', 'bookings', 'show', 'stand_out'];
@@ -29,7 +30,8 @@ export default function SiteRequestCard() {
   const [biz, setBiz] = useState(undefined); // undefined loading, null none
   const [sent, setSent] = useState(null);
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ wants: [], example_url: '', note: '' });
+  const [form, setForm] = useState({ wants: [], links: [''], pictures: [], note: '' });
+  const [uploading, setUploading] = useState(false);
   const [busy, setBusy] = useState(false);
   const auth = { headers: { Authorization: `Bearer ${token}` } };
 
@@ -48,15 +50,30 @@ export default function SiteRequestCard() {
   if (!biz || (!sent && ctx?.dismissed?.has(ID))) return null;
 
   const edit = () => {
-    setForm({ wants: sent?.wants || [], example_url: sent?.example_url || '', note: sent?.note || '' });
+    setForm({ wants: sent?.wants || [], links: sent?.links?.length ? sent.links : [''], pictures: sent?.pictures || [], note: sent?.note || '' });
     setOpen(true);
   };
   const toggle = (w) => setForm((f) => ({ ...f, wants: f.wants.includes(w) ? f.wants.filter((x) => x !== w) : [...f.wants, w] }));
+  const addPictures = async (files) => {
+    const room = 6 - form.pictures.length;
+    if (!files.length || room <= 0) return;
+    setUploading(true);
+    try {
+      const done = await uploadFilesFast(files.slice(0, room), API, token);
+      setForm((f) => ({ ...f, pictures: [...f.pictures, ...done.map((d) => d.url).filter(Boolean)].slice(0, 6) }));
+    } catch (err) {
+      toast.error(apiErrorMessage(err, t('siteRequest.uploadFailed', 'Could not add that picture. Please try again.')));
+    } finally {
+      setUploading(false);
+    }
+  };
+  const setLink = (i, v) => setForm((f) => ({ ...f, links: f.links.map((x, j) => (j === i ? v : x)) }));
   const send = async (e) => {
     e.preventDefault();
     setBusy(true);
     try {
-      const { data } = await axios.post(`${API}/marketplace/businesses/${biz.id}/site-request`, form, auth);
+      const body = { ...form, links: form.links.map((x) => x.trim()).filter(Boolean) };
+      const { data } = await axios.post(`${API}/marketplace/businesses/${biz.id}/site-request`, body, auth);
       setSent(data);
       setOpen(false);
     } catch (err) {
@@ -110,19 +127,55 @@ export default function SiteRequestCard() {
               ))}
             </div>
           </fieldset>
-          <label className="block text-sm font-semibold" style={{ color: 'var(--ink)' }}>
-            {t('siteRequest.exampleQ', 'A website you like (optional)')}
-            <input dir="ltr" type="text" inputMode="url" value={form.example_url} maxLength={300}
-              onChange={(e) => setForm({ ...form, example_url: e.target.value })}
-              placeholder="www.example.com" className={inputCls} style={inputStyle} />
-          </label>
+          <fieldset>
+            <legend className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>{t('siteRequest.looksQ', 'A look you like (optional)')}</legend>
+            <p className="text-sm mt-1" style={{ color: 'var(--brand-muted)' }}>
+              {t('siteRequest.looksHint', 'Links to websites or posts you like, or screenshots and pictures of a look you love.')}
+            </p>
+            {form.links.map((l, i) => (
+              <input key={i} dir="ltr" type="text" inputMode="url" value={l} maxLength={300}
+                onChange={(e) => setLink(i, e.target.value)} aria-label={t('siteRequest.linkLabel', 'Link {{n}}', { n: i + 1 })}
+                placeholder="www.example.com" className={inputCls} style={inputStyle} data-testid="site-request-link" />
+            ))}
+            <div className="flex flex-wrap gap-x-4 mt-2">
+              {form.links.length < 3 && (
+                <button type="button" onClick={() => setForm({ ...form, links: [...form.links, ''] })}
+                  className="text-sm font-semibold min-h-[44px]" style={{ color: 'var(--gold)' }}>
+                  {t('siteRequest.addLink', '+ Another link')}
+                </button>
+              )}
+              {form.pictures.length < 6 && (
+                <label className="inline-flex items-center gap-2 text-sm font-semibold min-h-[44px] cursor-pointer" style={{ color: 'var(--gold)' }}>
+                  {uploading ? <Loader2 size={16} className="animate-spin" /> : <ImagePlus size={16} aria-hidden="true" />}
+                  {t('siteRequest.addPictures', 'Add pictures or screenshots')}
+                  <input type="file" accept="image/*" multiple hidden disabled={uploading} data-testid="site-request-pictures"
+                    onChange={(e) => { const f = [...(e.target.files || [])]; e.target.value = ''; addPictures(f); }} />
+                </label>
+              )}
+            </div>
+            {form.pictures.length > 0 && (
+              <ul className="flex flex-wrap gap-2 mt-2">
+                {form.pictures.map((u) => (
+                  <li key={u} className="relative">
+                    <img src={u} alt="" className="w-20 h-20 object-cover rounded-lg border" style={{ borderColor: 'var(--brand-border)' }} />
+                    <button type="button" onClick={() => setForm((f) => ({ ...f, pictures: f.pictures.filter((x) => x !== u) }))}
+                      aria-label={t('siteRequest.removePicture', 'Remove picture')}
+                      className="absolute -top-2 -end-2 w-7 h-7 rounded-full grid place-items-center"
+                      style={{ background: 'var(--ink)', color: '#fff' }}>
+                      <X size={14} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </fieldset>
           <label className="block text-sm font-semibold" style={{ color: 'var(--ink)' }}>
             {t('siteRequest.noteQ', 'Anything else we should know? (optional)')}
             <textarea dir="auto" rows={3} value={form.note} maxLength={600}
               onChange={(e) => setForm({ ...form, note: e.target.value })} className={inputCls} style={inputStyle} />
           </label>
           <div className="flex flex-wrap gap-2">
-            <button type="submit" disabled={busy} className={primary} style={primaryStyle} data-testid="site-request-send">
+            <button type="submit" disabled={busy || uploading} className={primary} style={primaryStyle} data-testid="site-request-send">
               {busy && <Loader2 size={14} className="animate-spin" />}
               {t('siteRequest.send', 'Send')}
             </button>
