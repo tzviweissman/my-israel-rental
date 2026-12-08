@@ -707,6 +707,15 @@ function proxyApi(req, res) {
   // and one emptied the marketplace ("Failed to load marketplace" after clearing a search). Only GET and
   // HEAD are retried, which carry no body and change nothing, and only before any reply has started.
   const retryable = req.method === 'GET' || req.method === 'HEAD';
+  // Orders and bookings failed the same way ("The site is updating", nightly pages check 1 Dec 2026). A write
+  // is sent once more only when the dropped connection was a REUSED one (Node's documented safe case: the far
+  // end closed an idle connection, so the API never saw the request) and its body, at most 1 MB, was kept whole.
+  const BODY_CAP = 1024 * 1024;
+  let body = retryable ? null : [], bodySize = 0, bodyDone = false;
+  if (body) {
+    req.on('data', (c) => { if (!body) return; bodySize += c.length; if (bodySize > BODY_CAP) body = null; else body.push(c); });
+    req.on('end', () => { bodyDone = true; });
+  }
   const send = (attempt) => {
   const upstream = transport.request(
     {
@@ -727,7 +736,8 @@ function proxyApi(req, res) {
 
   upstream.on('error', (err) => {
     const dropped = err.code === 'ECONNRESET' || /socket hang up/i.test(err.message);
-    if (retryable && attempt === 1 && dropped && !res.headersSent && !clientGone) {
+    const canRetry = retryable || (upstream.reusedSocket && body && bodyDone);
+    if (canRetry && attempt === 1 && dropped && !res.headersSent && !clientGone) {
       console.warn(`[server] api proxy ${req.method} ${req.url}: ${err.message}, sent once more`);
       send(2);
       return;
@@ -744,8 +754,8 @@ function proxyApi(req, res) {
   });
 
   current = upstream;
-  // The first try streams the body through; a retried GET or HEAD has none, and the request stream is spent.
-  if (attempt === 1) req.pipe(upstream); else upstream.end();
+  // The first try streams the body through; a retry sends the kept body (a GET or HEAD has none), as the stream is spent.
+  if (attempt === 1) req.pipe(upstream); else upstream.end(body ? Buffer.concat(body) : undefined);
   };
 
   // If the client hangs up mid-request, stop talking to the upstream.
