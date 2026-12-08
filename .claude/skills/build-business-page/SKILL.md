@@ -286,7 +286,7 @@ Prices are read with `get_cost` at the time, never from memory.
    `gen/verify-<stage>.md`, one `<id> PASS|NA-OK|FAIL|CANT <what it saw>` line each; fix each FAIL, then it looks again
    at those only. Start the body on `<body class="kit-base">` (starter site.css, kit README "Kit base"): no sideways
    scroll, 44 px controls, wrapping names and screen-height sizes in svh come built, and blueprint ticks the rules it
-   answers; reach for a proven kit part (scalloped edge, swipe draw-in, and the rest of kit README) before writing a new
+   answers; reach for a proven kit part (scalloped edge, swipe draw-in, and the rest of kit README; a picked piece's Higgsfield shots are in kit README "Pictures each piece needs" and go into the build's one shot list) before writing a new
    one. After every change, not only at the end, run `node scripts/section-shots.mjs <build>` (about a minute, five
    sizes, no server): it fails on a page wider than the screen or a laptop band taller than its screen, and writes one
    sheet per size to look at (Tzvi, 5 Dec 2026: "keep the more custom way but still have a way to build faster").

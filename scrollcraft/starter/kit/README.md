@@ -28,6 +28,29 @@ Quiet pieces (a tab, a price strip) may stay as they are; the rule is for what a
 Every part, in the kit or not, has its record in `docs/parts/README.md` (sites using it, judge scores, what live
 visitors did), written by `node scripts/parts.mjs`; this file says how each kit piece works.
 
+## Pictures each piece needs (8 Dec 2026)
+
+Tzvi (8 Dec 2026, "Yes" to a pictures line per piece): a piece picked for a site comes with its shot list, so the
+Higgsfield pictures it runs on are made right the first time (through `scripts/hf.py`, price read first). Pieces not
+listed need no picture of their own. Every shot follows the build's light and `- shots:` rules (one light direction,
+a real shadow, no two neighbours the same kind of shot); the demo files named are examples, not the look to copy.
+
+| Piece | Pictures it needs | Demo |
+| --- | --- | --- |
+| light-switch | the same room twice from one locked camera, dark and lit, wide 16:9 and tall 9:16 (four files). Make the lit one first, then ask for the same frame with the lights off, so nothing moves. For spot-by-spot lighting, measure each light's x%, y%, radius% on both pictures (`data-ls-spots`, `-tall`) | Hadassah Prys room-wide / room-wide-off |
+| huge-word, name-behind, build-order, cutouts | the product cut out with no ground (transparent webp), whole, nothing cropped, lit from the same side as the page; for cutouts and build-order one per item, all at one angle and scale | Blazin' Boards board-cut, Cakes by Tova cut-* |
+| plan-real | the finished product, cut out or on a plain ground, the same shape and angle as the drawn plan it builds up from | Cakes by Tova e-cake |
+| size-scale | each size shot straight from above at the same height, so the sizes compare truthfully | Blazin' Boards board-top |
+| ground | one product photo per block on a plain ground whose colour the page fades to (pick `data-ground` from it) | Bake Away dn-p* |
+| swap, worlds, occasion | one photo per choice, the same framing and light, so only the product changes when a button is tapped | Gift Boutique gift-1 to 3 |
+| stack-cards, tabs-numbers | one wide scene per card or tab, people or places in use, different kinds of shot | Clean Plus room-day-wide, clean-kitchen |
+| inset, pixels, card-grow | one strong wide photo, its subject away from where the words sit | Gift Boutique gift-4, gift-5 |
+| row-pics | one small square per menu row, same angle and ground | Bake Away babka, challah |
+| reels | 3 to 5 short tall clips (4 to 8 s, 9:16, loop cleanly, no words in the clip), one action each | Aidy Yaniv pour-* |
+| motif-cursor | no photo: a 24 to 48 px SVG of the brand's motif with a dark outline | The Whipped Cup cloud |
+
+A new piece that runs on pictures adds its row here when it joins test.html.
+
 ## Light switch, receipt, price strip, motif cursor, pluck (7 Dec 2026, second batch)
 
 Lifted from the effects guide's checked "on a site" list (O9, C3, H5, T2, T3). Each was tried alone on its
