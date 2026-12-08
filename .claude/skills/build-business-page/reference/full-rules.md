@@ -482,8 +482,8 @@ code. Each rule names what it prevents.
 - Do you have a photo of it being used, served or delivered?
 - The practical facts: how customers pay; each delivery area with its fee, and what is outside it; by when an order
   must come in and on which days it arrives; any minimum order; until when an order can be changed or cancelled.
-  Never write a delivery area the owner has not given (8 Dec 2026: L.A. Cholent said "delivered across Israel"
-  until the owner said anything outside Jerusalem must be asked).
+  Never write a delivery area or fee the owner has not given, and say how the rest is priced (8 Dec 2026: L.A.
+  Cholent delivers across Israel, with set fees only inside Jerusalem; elsewhere the customer asks for a price).
 - Three to five customer messages (screenshots are fine), who each came from (a family for Shabbos, a kiddush, a
   first-time customer) and whether a first name may show; they go on the page with that line (3ab). On 8 Dec 2026
   American Crust and Chicken Munch had none.
