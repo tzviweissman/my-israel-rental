@@ -369,7 +369,7 @@ const SmartListsTab = ({ token }) => {
             ))}
           </select>
           <p className="text-[11px] text-gray-400 mt-1">
-            Only areas with at least one active listing are shown.
+            {t('smartLists.areasShownHint', 'Only areas with at least one active listing are shown.')}
           </p>
         </div>
 

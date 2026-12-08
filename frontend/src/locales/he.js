@@ -4055,6 +4055,7 @@ const he = {
         policiesIntro: ':המדיניות נבחרת על ידי המשכיר. אפשרויות נפוצות כוללות'
       },
       smartLists: {
+        areasShownHint: 'מוצגים רק אזורים שיש בהם לפחות מודעה פעילה אחת.',
         deleteList: 'מחק רשימה שמורה',
         listHeader: 'כותרת רשימה',
         logoAlt: 'לוגו MyIsraelRental',

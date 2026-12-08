@@ -4143,6 +4143,7 @@ const en = {
         policiesIntro: 'Policies are chosen by the lister. Common options include:'
       },
       smartLists: {
+        areasShownHint: 'Only areas with at least one active listing are shown.',
         deleteList: 'Delete saved list',
         listHeader: 'List header',
         logoAlt: 'MyIsraelRental logo',
