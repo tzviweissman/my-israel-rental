@@ -48,14 +48,14 @@ Sections (line each starts on; read with that offset):
 - 1551: 3ao. From two design videos (Tzvi, 28 Nov 2026)
 - 1571: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
 - 1578: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1590: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1607: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1625: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1637: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1645: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1678: 5a. Design and story (from rules 5a, 5b and 8)
-- 1708: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1731: 3a. (cont.) Look through it, fix it, then show it
+- 1592: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1609: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1627: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1639: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1647: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1680: 5a. Design and story (from rules 5a, 5b and 8)
+- 1710: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1733: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1582,7 +1582,9 @@ Full text: reference/full-rules.md section 3aq. Sites first published from 29 No
    site-wide), the same main button on each kind of ground (check-one-look.mjs <build>). **Grounds, the single home**
    (1 Dec 2026): two grounds per site (three at most, alternating), plus each product's own colour only inside its own
    room (`data-worlds`/`data-own-ground`); 3ag.3, 3i.5 and 3t point here.
-2. Phase 2 runs `unused-moves.mjs <category>`; CONCEPT.md `- move: <move> (from: <sheet>.webp)`; judge-pack draws
+2. Phase 2 runs `unused-moves.mjs <category>`; CONCEPT.md `- move: <move> (from: <sheet>.webp)`. From 8 Dec 2026 every
+   scroll-story section row also says `effect: <what moves> (from: <inspo file>)`, the idea kept, look and one behaviour
+   changed (check-concept Inspo effect). judge-pack draws
    opening-vs-reference.jpg; ## Compared holds a picture of BRAND.md's look family (check-compared MOVE, LOOK).
 3. `inspo-local.mjs all <words>` searches every note, tag, ad record and moving reference.
 4. Product worlds (kit 3aq.4): an option for a shop with a few best sellers, never a default.

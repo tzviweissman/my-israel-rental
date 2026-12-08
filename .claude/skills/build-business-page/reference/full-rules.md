@@ -50,20 +50,20 @@ Sections (line each starts on; read with that offset):
 - 3665: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
 - 3718: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
 - 3730: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3761: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3823: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3872: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3920: 4. What is reported to the owner instead (content gaps)
-- 3929: 5. How to write
-- 3974: 5a. Lessons from the practice pages
-- 4005: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4063: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4077: 6. Playbooks for the most common businesses
-- 4081: 7. Choosing the three options (automatic page builder only)
-- 4085: 8. Photos, video and the tools
-- 4273: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4285: 9. The scroll sections: what the practice pages become
-- 4289: 10. Open decisions (need Tzvi)
+- 3768: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3830: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3879: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3927: 4. What is reported to the owner instead (content gaps)
+- 3936: 5. How to write
+- 3981: 5a. Lessons from the practice pages
+- 4012: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4070: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4084: 6. Playbooks for the most common businesses
+- 4088: 7. Choosing the three options (automatic page builder only)
+- 4092: 8. Photos, video and the tools
+- 4280: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4292: 9. The scroll sections: what the practice pages become
+- 4296: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3750,6 +3750,13 @@ static-ad-rules section 29 (a numbered picker, three rows of risk, a storyboard 
    above the reference's, and the judges see whether ours reached it. REFERENCES.md's `## Compared` holds one picture
    of the look family BRAND.md's `- look:` chose. Checked by check-compared (MOVE, LOOK). Why: of our 10 food sites,
    6 open on a scroll film and 4 on giant type (docs/inspo/our-moves.tsv); none pours, rails or flies in.
+   **Every scene after it too** (Tzvi, 8 Dec 2026: "when we use inspo for sites in the future we should use similar
+   effects as in the inspo so we have a 4 site much easier"; sites whose plan is first judged from that day). When the
+   plan has a `- scroll story:`, each of its section rows (`- #id: from ...`) names the effect it reuses from a saved
+   reference: `effect: <what moves> (from: <file under docs/inspo, or a REFERENCES.md source>)`. Keep the idea and
+   change its look and one behaviour (3c.17), never the reference's exact effect. Why: Boxed Israel's story scenes were
+   invented with no reference and judged 3 to 3.5 until rebuilt; its opening, taken from a reference, judged 4.
+   Checked by check-concept (Inspo effect).
 3. **Search all of it** (a tool, not a rule): `node scripts/inspo-local.mjs all <words>` searches every note, picture
    tag, ad record and moving reference; `inspo-local.mjs <category> <words>` now includes the MotionSites designs
    that suit the category.

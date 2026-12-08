@@ -69,6 +69,14 @@ export function carrierProblems(body) {
 // opening, four in all, and check-one-scroll only caught it on the built page). A plan section row ("- #id: from ...")
 // is pinned when it says pinned, pins or held for, or when the "- motion:" line says every scene is pinned and names it; the opening
 // counts as one unless the plan says it is not pinned. More than three fails, as check-one-scroll does on the page.
+// Each scroll-story section row names the inspo effect it reuses (3aq.2, Tzvi, 8 Dec 2026: "use similar effects as in
+// the inspo so we have a 4 site much easier"): "effect: <what moves> (from: <file or source>)".
+export function inspoProblems(body) {
+  const rows = body.split('\n').filter((l) => /^\s*[-*]\s*[^:\n]{1,40}:\s*from\s+[^:\n]{2,60}:/i.test(l));
+  const bare = rows.filter((l) => !/\beffect:\s*[^(\n]{3,}\(from:\s*\S/i.test(l)).map((l) => /^\s*[-*]\s*([^:\n]+):/.exec(l)[1].trim());
+  return bare.length ? [`Inspo effect: ${bare.join(', ')} name${bare.length === 1 ? 's' : ''} no "effect: <what moves> (from: <inspo file>)": reuse an effect from a saved reference, its idea kept and its look and one behaviour changed (3aq.2)`] : [];
+}
+
 export function pinnedProblems(body) {
   const rows = body.split('\n').filter((l) => /^\s*[-*]\s*[^:\n]{1,40}:\s*from\s+[^:\n]{2,60}:/i.test(l));
   const motion = (/^\s*[-*]\s*motion:(.*)$/im.exec(body) || [])[1] || '';
@@ -279,6 +287,8 @@ export function checkConcept(dir) {
     const jd = path.join(dir, 'gen', 'board', 'judged.md');
     const first = fs.existsSync(jd) ? Math.min(...[...fs.readFileSync(jd, 'utf8').matchAll(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* (20\d\d)\b/g)].map((m) => Date.UTC(+m[3], MON.indexOf(m[2]), +m[1]))) : Infinity;
     if (first >= Date.UTC(2026, 11, 8)) problems.push(...carrierProblems(part('Body')));
+    // every scroll-story scene names the inspo effect it reuses (3aq.2, Tzvi, 8 Dec 2026)
+    if (first >= Date.UTC(2026, 11, 8) && /^\s*[-*]\s*scroll story:/im.test(s)) problems.push(...inspoProblems(part('Body')));
   }
   if (!newer.has('R3aj.15')) {
     // the signature returns through the page (rules 3aj.15, 26 Nov 2026)
