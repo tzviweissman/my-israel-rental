@@ -242,3 +242,9 @@ R3s.30 pass: since 12 Nov 2026 the size cards are one calm look: three white car
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
 
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
+
+Re-checked 2026-12-08: kosher.html facts rows: delivery fees, order-by, paying, changes from the owner's answers (8 Dec 2026)
+
+Re-checked 2026-12-08: kosher.html facts rows from the owner's answers, rows fit a laptop screen (8 Dec 2026)
+
+Re-checked 2026-12-08: delivery wording back to across Israel, outside Jerusalem ask for the price (owner, 8 Dec 2026)
