@@ -3337,6 +3337,8 @@ const en = {
         emailHealth: 'Email health',
         attention: {
           title: "Needs attention",
+          orders_one: "1 website order still marked new after 3 days: {{names}}",
+          orders_other: "{{count}} website orders still marked new after 3 days: {{names}}",
           requests_one: "{{count}} request expiring within 3 days with no responses",
           requests_other: "{{count}} requests expiring within 3 days with no responses",
           chats_one: "{{count}} conversation with no reply for 3 days",

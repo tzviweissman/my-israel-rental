@@ -44,6 +44,14 @@ export default function AttentionQueue({ token, onNavigate }) {
 
   const rows = [
     {
+      key: 'orders-unhandled',
+      n: data.orders_unhandled,
+      Icon: Clock,
+      text: (n) => t('admin.attention.orders', { count: n, names: data.orders_unhandled_by }),
+      // No admin order list exists; Site results is where each business's orders are counted.
+      go: 'site-results',
+    },
+    {
       key: 'requests-expiring',
       n: data.requests_expiring_unanswered,
       Icon: Clock,

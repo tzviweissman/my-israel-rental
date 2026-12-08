@@ -265,7 +265,24 @@ async def admin_attention(payload: dict = Depends(verify_token)) -> dict[str, An
         "hidden_by_admin": {"$ne": True},
     })
 
+    # Website orders the business never marked (still "new" after three
+    # days): the owner's dashboard is then wrong, and a customer may be
+    # waiting (8 Dec 2026: Chicken Munch's two real orders sat at "new"
+    # for weeks). The owner's own test orders are left out. Names go with
+    # the count, because the fix is a message to that owner.
+    from routes.admin.site_results import own_orders
+    stale_q = {"source": "website", "status": "new", "created_at": {"$lte": (now - timedelta(days=3)).isoformat()}}
+    own = await own_orders(stale_q)
+    per_biz: dict[str, int] = {}
+    async for o in db.store_orders.find(stale_q, {"business_id": 1}):
+        if o["_id"] not in own:
+            per_biz[o.get("business_id")] = per_biz.get(o.get("business_id"), 0) + 1
+    names = {b["_id"]: b.get("name") or "?" async for b in db.businesses.find({"_id": {"$in": list(per_biz)}}, {"name": 1})}
+    unhandled_by = ", ".join(f"{names.get(b, '?')} {n}" for b, n in sorted(per_biz.items(), key=lambda x: -x[1]))
+
     return {
+        "orders_unhandled": sum(per_biz.values()),
+        "orders_unhandled_by": unhandled_by,
         "requests_expiring_unanswered": expiring,
         "services_without_photo": no_photo,
         "businesses_unverified": unverified,
