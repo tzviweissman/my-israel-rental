@@ -143,7 +143,8 @@ Prices are read with `get_cost` at the time, never from memory.
    prices against their menu (§0b.3), the worry questions (§3c), reviews and the name each may show (3ab.3), servings
    per size (3u.3), every length, size or package a service sells and its price, beyond the one the listing shows (Clean Plus, 26 Nov 2026: the site showed only the listing's 4-hour visit and the owner wrote back that they sell 2-hour visits too), lead time, closed days and the usual choice (3k.8), which size each photo shows (rules 8), the
    originals of any screenshot (§3o.7), a photo of themselves (3e.22) and a 10 to 20 second phone video of their hand giving the product over or using it (§3aj.25); only what the record does not already
-   answer. List every live-site write the build needs (loading products, delivery settings) and ask Tzvi for all of
+   answer: every `OWNER SAID` line fetch_business.py prints (their six page answers, socials, facts, reviews) is
+   answered, so it is used, never asked again. List every live-site write the build needs (loading products, delivery settings) and ask Tzvi for all of
    them in one go before the first one (§0b.3). Then build what never changes
    with the design: load the products, the order form, the basket, and run
    `node scripts/check-order-data.mjs <form page>` the day the form first sends (§0b.2a, §0b.8a). Plan

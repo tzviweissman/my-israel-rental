@@ -7,6 +7,7 @@ fetch_business.py prints this after the record. On a build already fetched:
     python scrollcraft/starter/record_facts.py scrollcraft/builds/<folder>/src/record.json
 
 Prints:
+  OWNER SAID what the owner already answered in the dashboard; the owner message never asks it again
   BOOKING   per listing, the fields the server's /book needs (what gigs.py refuses without them)
   MATCH     every phone and price in the record, to compare against flyers, menus and screenshots on the sheet
   ASK FIRST contradictions inside the record itself; each goes to the top of OWNER-QUESTIONS.md
@@ -29,9 +30,28 @@ def digits(p):
     return '972' + d[1:] if d.startswith('0') else d
 
 
+BRIEF = {'showing': 'the page mostly shows', 'action': 'visitors should', 'audience': 'customers are',
+         'pricing': 'their prices are', 'strengths': 'what sets them apart', 'note': 'in their words'}
+SAID = ('hours', 'address', 'languages', 'shabbat', 'founded_year', 'delivery_note', 'lead_time', 'payment_note',
+        'kosher_certification', 'license_number')
+
+
+def owner_said(biz):
+    """What the owner already answered in the dashboard (the six page questions, socials, the facts fields and
+    their reviews). The owner message never asks these again (Tzvi, 8 Dec 2026: "Start with 1 and 2")."""
+    out = [f"OWNER SAID {BRIEF[k]}: {', '.join(v) if isinstance(v, list) else v}"
+           for k, v in (biz.get('page_brief') or {}).items() if k in BRIEF and v]
+    out += [f"OWNER SAID {k}: {biz[k]}" for k in SAID if biz.get(k)]
+    out += [f"OWNER SAID {k}: {v}" for k, v in (biz.get('socials') or {}).items() if v]
+    rev = [t for t in biz.get('testimonials') or [] if t.get('permission')]
+    if rev:
+        out.append(f"OWNER SAID {len(rev)} review(s) with permission: " + ', '.join(str(t.get('name')) for t in rev))
+    return out
+
+
 def facts(record):
     biz, gigs = record.get('business') or {}, record.get('listings') or []
-    out, ask, phones = [], [], {}
+    out, ask, phones = owner_said(biz), [], {}
     for k, v in biz.items():
         if v and isinstance(v, str) and any(s in k for s in ('phone', 'whatsapp')):
             phones.setdefault(digits(v), []).append('business.' + k)
@@ -74,4 +94,10 @@ if __name__ == '__main__':
         _, ask = facts({'listings': [{'gig_type': 'appointment', 'whatsapp': '0501234567',
               'tiers': [{'name': 'Haircut 45 minutes', 'duration_minutes': 45}]}]})
         assert ask == [], ask
+        said = owner_said({'page_brief': {'audience': 'olim', 'strengths': ['kosher', 'speed'], 'note': ''},
+              'lead_time': '2 days', 'socials': {'instagram': 'https://instagram.com/x'},
+              'testimonials': [{'name': 'Dina', 'permission': True}, {'name': 'Avi', 'permission': False}]})
+        assert said == ['OWNER SAID customers are: olim', 'OWNER SAID what sets them apart: kosher, speed',
+                        'OWNER SAID lead_time: 2 days', 'OWNER SAID instagram: https://instagram.com/x',
+                        'OWNER SAID 1 review(s) with permission: Dina'], said
         print('ok')
