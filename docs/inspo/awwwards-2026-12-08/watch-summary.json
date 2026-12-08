@@ -1,0 +1,976 @@
+{
+ "casa-momo": {
+  "url": "https://www.casamomo.at/",
+  "scrolledPx": 11540,
+  "steps": 31,
+  "fixedBig": [
+   "div.framer-psvbeu-container"
+  ],
+  "follows": [
+   "FULL-SCREEN div.framer-psvbeu-container (fixed, stays 31 of 31 steps, 1280x800)",
+   "div.framer-uo2c0 (relative, stays 31 of 31 steps, 1280x800)"
+  ],
+  "ownSpeed": [
+   "div (moves 2.23x the scroll)",
+   "div.framer-sSJ0K (moves 2.23x the scroll)",
+   "main.framer-jx0221 (moves 2.23x the scroll)"
+  ],
+  "sideways": [
+   "ul (171 px sideways)",
+   "h2 \"Recent Reviews\" (171 px sideways)",
+   "h2 \"Recent Reviews\" (170 px sideways)",
+   "h2 \"Recent Reviews\" (170 px sideways)",
+   "ul (-316 px sideways)",
+   "li.ticker-item (-316 px sideways)",
+   "div.framer-xj8hz2 (-316 px sideways)"
+  ],
+  "fades": [
+   "div.framer-QnCu0",
+   "section.framer-1xtxml1",
+   "span",
+   "div.framer-18dmis9-container",
+   "span",
+   "span",
+   "span",
+   "div.framer-otdg6j-container"
+  ],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 2,
+   "ownSpeed": 3,
+   "sideways": 7,
+   "fades": 33,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [],
+  "pointer": {
+   "follows": [
+    "div",
+    "span",
+    "svg"
+   ],
+   "reacts": [],
+   "magnetic": [
+    "a.framer-1jbrocx framer-p8bmaz \"AboutAAAbbbooouuuttt\"",
+    "a.framer-1yt0oai framer-p8bmaz \"ContactCCCooonnntttaaacc\"",
+    "a.framer-vO7O2 framer-9t14z3 fra \"Book NowBBBooooookkk   N\""
+   ],
+   "counts": {
+    "follows": 3,
+    "reacts": 0,
+    "magnetic": 3
+   }
+  }
+ },
+ "kiss-branding": {
+  "url": "https://kissbranding.co.uk/",
+  "scrolledPx": 0,
+  "steps": 0,
+  "fixedBig": [
+   "div.loader",
+   "header.fixed",
+   "div.menu",
+   "div.menu-footer-2",
+   "div.fade",
+   "div.popup"
+  ],
+  "follows": [],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 0,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "not read: the page scrolled in only 0 of 525 steps (blocked, a gate, or a page that moves by itself)"
+  ],
+  "pointer": {
+   "follows": [],
+   "reacts": [],
+   "magnetic": [],
+   "counts": {
+    "follows": 0,
+    "reacts": 0,
+    "magnetic": 0
+   }
+  }
+ },
+ "monet-100": {
+  "url": "https://100yearsmonet.com",
+  "scrolledPx": 0,
+  "steps": 0,
+  "fixedBig": [
+   "canvas",
+   "div",
+   "div.mui",
+   "div.mui-pre",
+   "div.mui-shade",
+   "div.mui-labels"
+  ],
+  "follows": [],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 0,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "not read: the page scrolled in only 0 of 49 steps (blocked, a gate, or a page that moves by itself)"
+  ],
+  "pointer": {
+   "follows": [
+    "svg",
+    "circle"
+   ],
+   "reacts": [
+    "button.mui-go \"with  ound · with  ound \"",
+    "span.mui-go__t"
+   ],
+   "magnetic": [
+    "button.mui-go \"with  ound · with  ound \"",
+    "button.mui- \"Sound on\""
+   ],
+   "counts": {
+    "follows": 2,
+    "reacts": 2,
+    "magnetic": 2
+   }
+  }
+ },
+ "daddy-yankee": {
+  "url": "https://daddyyankee.com/",
+  "scrolledPx": 0,
+  "steps": 0,
+  "fixedBig": [
+   "div.preload_wrap",
+   "nav.bold-nav-full",
+   "canvas"
+  ],
+  "follows": [],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 0,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "not read: the page scrolled in only 0 of 26 steps (blocked, a gate, or a page that moves by itself)"
+  ],
+  "pointer": {
+   "follows": [],
+   "reacts": [],
+   "magnetic": [],
+   "counts": {
+    "follows": 0,
+    "reacts": 0,
+    "magnetic": 0
+   }
+  }
+ },
+ "continuance": {
+  "url": "https://continuance.ai/",
+  "scrolledPx": 0,
+  "steps": 0,
+  "fixedBig": [
+   "div.LensSemicircles_lens-semi__z2feu",
+   "div.TooltipMesh_tooltip-mesh__WiGoS",
+   "footer.Footer_footer__2_6CR",
+   "div.GlobalFpsOverlay_wrapper__yDvai",
+   "div.GlitchOverlay_glitch__box___FFke",
+   "div.CustomCursor_cursor__tooltip__gIuse"
+  ],
+  "follows": [],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 0,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "320x160 at the middle (x 560, y 400) stays while the page scrolls (4 moves read)",
+   "240x80 at the bottom (x 1040, y 720) stays while the page scrolls (4 moves read)",
+   "200x120 at the bottom (x 40, y 680) stays while the page scrolls (4 moves read)",
+   "80x80 at the top (x 600, y 0) stays while the page scrolls (4 moves read)"
+  ],
+  "pointer": {
+   "follows": [
+    "div.Cu",
+    "svg",
+    "path",
+    "span.btn__inner"
+   ],
+   "reacts": [
+    "div.Len",
+    "svg",
+    "g",
+    "path",
+    "circle",
+    "div",
+    "span.TitleContinuance_title-cont__t"
+   ],
+   "magnetic": [],
+   "counts": {
+    "follows": 4,
+    "reacts": 7,
+    "magnetic": 0
+   }
+  }
+ },
+ "premotio": {
+  "url": "https://premotio.com/",
+  "scrolledPx": 0,
+  "steps": 0,
+  "fixedBig": [
+   "div.app-consent",
+   "canvas.story-scene",
+   "div.handoff-layer"
+  ],
+  "follows": [],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 0,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "320x120 at the bottom (x 80, y 680) stays while the page scrolls (16 moves read)"
+  ],
+  "pointer": {
+   "follows": [],
+   "reacts": [],
+   "magnetic": [
+    "a.app-button app-button--primary \"Open premotio\""
+   ],
+   "counts": {
+    "follows": 0,
+    "reacts": 0,
+    "magnetic": 1
+   }
+  }
+ },
+ "delta-cafes": {
+  "url": "https://deltacafes.com/en",
+  "scrolledPx": 0,
+  "steps": 0,
+  "fixedBig": [
+   "div.CybotEdge",
+   "div.is-ready",
+   "div"
+  ],
+  "follows": [],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 0,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "1280x320 at the bottom (x 0, y 480) stays while the page scrolls (23 moves read)"
+  ],
+  "pointer": {
+   "follows": [],
+   "reacts": [
+    "li.item",
+    "p.-mix-text-2-regular label",
+    "div.media-container",
+    "img.media",
+    "div.content-container",
+    "div.medium arrow-right icon",
+    "svg",
+    "path"
+   ],
+   "magnetic": [
+    "a.cta-container \"Product \""
+   ],
+   "counts": {
+    "follows": 0,
+    "reacts": 9,
+    "magnetic": 1
+   }
+  }
+ },
+ "where-opportunity-takes-root": {
+  "url": "https://opportunity.waltonfamilyfoundation.org/",
+  "scrolledPx": 600,
+  "steps": 2,
+  "fixedBig": [
+   "button.fixed \"Close menu\"",
+   "div.pointer-events-none \"Site navigation\"",
+   "div.pointer-events-none",
+   "div.hidden",
+   "div.fixed",
+   "footer.fixed"
+  ],
+  "follows": [],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 0,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "80x120 at the middle (x 1200, y 320) stays while the page scrolls (187 moves read)"
+  ],
+  "pointer": {
+   "follows": [],
+   "reacts": [],
+   "magnetic": [],
+   "counts": {
+    "follows": 0,
+    "reacts": 0,
+    "magnetic": 0
+   }
+  }
+ },
+ "santioni-spirits": {
+  "url": "https://santionispirits.com/",
+  "scrolledPx": 0,
+  "steps": 0,
+  "fixedBig": [
+   "div.AgeGate",
+   "div.Story"
+  ],
+  "follows": [],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 0,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "not read: the page scrolled in only 0 of 21 steps (blocked, a gate, or a page that moves by itself)"
+  ],
+  "pointer": {
+   "follows": [],
+   "reacts": [
+    "div.Story"
+   ],
+   "magnetic": [],
+   "counts": {
+    "follows": 0,
+    "reacts": 1,
+    "magnetic": 0
+   }
+  }
+ },
+ "agrumea-farm": {
+  "url": "https://www.agrumeafarm.it/en",
+  "scrolledPx": 0,
+  "steps": 0,
+  "fixedBig": [
+   "footer.site-shell__legal",
+   "div.site-nav-overlay",
+   "div.cursor-label",
+   "div.site-app-overlay",
+   "div.page-transition"
+  ],
+  "follows": [],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 0,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "not read: the page scrolled in only 0 of 477 steps (blocked, a gate, or a page that moves by itself)"
+  ],
+  "pointer": {
+   "follows": [],
+   "reacts": [
+    "div.jar-",
+    "img.jar-",
+    "a.jar- \"\"",
+    "canvas.jar-",
+    "div.cur"
+   ],
+   "magnetic": [],
+   "counts": {
+    "follows": 0,
+    "reacts": 5,
+    "magnetic": 0
+   }
+  }
+ },
+ "warm-fuzzy": {
+  "url": "https://www.warmnfuzzy.tv/",
+  "scrolledPx": 4550,
+  "steps": 12,
+  "fixedBig": [],
+  "follows": [
+   "div (static, stays 12 of 12 steps, 1280x800)",
+   "main.page-container-module-scss-module__-Q3gM (relative, stays 12 of 12 steps, 1280x800)",
+   "div.page-container-module-scss-module__-Q3gM (static, stays 12 of 12 steps, 1280x800)",
+   "div.noise-overlay-module-scss-module__GC5D7a (relative, stays 12 of 12 steps, 1280x800)",
+   "FULL-SCREEN span.noise-overlay-module-scss-module__GC5D7a (absolute, stays 3 of 12 steps, 1480x1000)"
+  ],
+  "ownSpeed": [
+   "div.node-module-scss-module__nstEja__contain (moves 1.08x the scroll)"
+  ],
+  "sideways": [
+   "span.noise-overlay-module-scss-module__GC5D7a (-222 px sideways)",
+   "div.node-module-scss-module__nstEja__contain (188 px sideways)",
+   "figure.asset-module-scss-module__OXOYYW__contai (128 px sideways)",
+   "img.asset-module-scss-module__OXOYYW__asset (128 px sideways)",
+   "div.node-module-scss-module__nstEja__contain (-480 px sideways)"
+  ],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 5,
+   "ownSpeed": 1,
+   "sideways": 5,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [],
+  "pointer": {
+   "follows": [
+    "div.cur",
+    "figure.a",
+    "img.a"
+   ],
+   "reacts": [
+    "span.noi"
+   ],
+   "magnetic": [],
+   "counts": {
+    "follows": 3,
+    "reacts": 1,
+    "magnetic": 0
+   }
+  }
+ },
+ "butter": {
+  "url": "https://www.butter.video/",
+  "scrolledPx": 6400,
+  "steps": 16,
+  "fixedBig": [
+   "div.index-style__TransitionMaskWrapper-sc-5e",
+   "div.index-style__HeaderOverlay-sc-d968d94e-1",
+   "div.index-style__R3FWrapper-sc-79d7a145-0",
+   "div.iubenda-cs-default",
+   "div.index-style__StoryThreeInner-sc-cb6ae55d"
+  ],
+  "follows": [
+   "FULL-SCREEN div.index-style__TransitionMaskWrapper-sc-5e (fixed, stays 16 of 16 steps, 1280x800)",
+   "div.index-style__TransitionMaskBlock-sc-5e9a (relative, stays 16 of 16 steps, 1280x800)",
+   "nav.index-style__HeaderDropdownMain-sc-d968d (static, stays 16 of 16 steps, 667x149)",
+   "ul.index-style__HeaderDropdownMenu-sc-d968d (static, stays 16 of 16 steps, 667x149)",
+   "div.index-style__HeaderDropDownBottom-sc-d96 (static, stays 16 of 16 steps, 667x138)",
+   "FULL-SCREEN div.index-style__R3FWrapper-sc-79d7a145-0 (fixed, stays 16 of 16 steps, 1280x800)",
+   "FULL-SCREEN div.iubenda-cs-default (fixed, stays 16 of 16 steps, 1280x800)",
+   "div.iubenda-cs-container \"Notice\" (relative, stays 16 of 16 steps, 1280x358)"
+  ],
+  "ownSpeed": [],
+  "sideways": [
+   "div.index-style__CarouselSlide-sc-b1a79ce0-6 (-274 px sideways)",
+   "a (-274 px sideways)",
+   "div.index-style__GalleryCarouselItemMain-sc- (-274 px sideways)",
+   "div.index-style__GalleryCarouselItemInner-sc (-273 px sideways)",
+   "div.index-style__GalleryCarouselItemImage-sc (-273 px sideways)",
+   "div.index-style__MediaMain-sc-e3c393d5-0 (-273 px sideways)",
+   "span.index-style__AnimateWrapper-sc-8bf3a78c- (-273 px sideways)",
+   "span.index-style__AnimateSlide-sc-8bf3a78c-2 (-273 px sideways)"
+  ],
+  "fades": [
+   "span.index-style__AnimateSlide-sc-8bf3a78c-2",
+   "span.index-style__AnimateSlide-sc-8bf3a78c-2",
+   "span.index-style__AnimateSlide-sc-8bf3a78c-2",
+   "span.index-style__AnimateSlide-sc-8bf3a78c-2",
+   "span.index-style__AnimateSlide-sc-8bf3a78c-2",
+   "span.index-style__AnimateSlide-sc-8bf3a78c-2",
+   "span.index-style__AnimateSlide-sc-8bf3a78c-2",
+   "span.index-style__AnimateSlide-sc-8bf3a78c-2"
+  ],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 15,
+   "ownSpeed": 0,
+   "sideways": 47,
+   "fades": 22,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "1120x360 at the bottom (x 0, y 440) stays while the page scrolls (9 moves read)",
+   "200x80 at the top (x 1000, y 0) stays while the page scrolls (9 moves read)",
+   "240x40 at the top (x 80, y 40) stays while the page scrolls (9 moves read)"
+  ],
+  "pointer": {
+   "follows": [],
+   "reacts": [],
+   "magnetic": [],
+   "counts": {
+    "follows": 0,
+    "reacts": 0,
+    "magnetic": 0
+   }
+  }
+ },
+ "chande-bootcamp-2026": {
+  "url": "http://chandebootcamp.com/",
+  "scrolledPx": 8820,
+  "steps": 24,
+  "fixedBig": [
+   "div",
+   "div.aw-ribbon",
+   "div.cl \"Loading\"",
+   "canvas.cbubble",
+   "canvas.cflyer"
+  ],
+  "follows": [
+   "FULL-SCREEN div (fixed, stays 24 of 24 steps, 1280x800)",
+   "FULL-SCREEN div.cl \"Loading\" (fixed, stays 24 of 24 steps, 1280x800)",
+   "FULL-SCREEN div.cl__backdrop (absolute, stays 24 of 24 steps, 1280x800)",
+   "FULL-SCREEN canvas.cl__dither (absolute, stays 24 of 24 steps, 1280x800)",
+   "canvas.cflyer (fixed, stays 12 of 24 steps, 320x320)",
+   "div.hs-poster__pin (sticky, stays 3 of 6 steps, 1280x740)",
+   "canvas.paper-stack-canvas (static, stays 3 of 6 steps, 1280x740)",
+   "div (sticky, stays 3 of 5 steps, 1248x501)"
+  ],
+  "ownSpeed": [],
+  "sideways": [
+   "canvas.cflyer (731 px sideways)",
+   "div.dotrun__track (34 px sideways)",
+   "div.dotrun__track (-66 px sideways)"
+  ],
+  "fades": [],
+  "grows": [],
+  "unmask": [
+   "img.abs \"Mọi người ngồi quanh bàn gỗ cù\"",
+   "img.abs \"Bạn trẻ áo đen ngồi cười dưới \"",
+   "img.abs \"Bạn trẻ cúi chăm chú tỉa chiếc\"",
+   "img \"Chande Bootcamp agenda moment\"",
+   "img \"Ảnh ngày 2\"",
+   "img \"Huy Phan\""
+  ],
+  "counts": {
+   "follows": 8,
+   "ownSpeed": 0,
+   "sideways": 3,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 6
+  },
+  "pinnedByPixels": [
+   "360x40 at the top (x 0, y 0) stays while the page scrolls (163 moves read)",
+   "40x160 at the middle (x 1240, y 320) stays while the page scrolls (163 moves read)",
+   "120x40 at the top (x 920, y 0) stays while the page scrolls (163 moves read)",
+   "80x80 at the top (x 1200, y 0) stays while the page scrolls (163 moves read)"
+  ],
+  "pointer": {
+   "follows": [],
+   "reacts": [
+    "span"
+   ],
+   "magnetic": [],
+   "counts": {
+    "follows": 0,
+    "reacts": 1,
+    "magnetic": 0
+   }
+  }
+ },
+ "tuscan-journey-weekend-max-mara": {
+  "url": "https://weekend-mm-2026-pasticcino-bag-master.monogrid.io/en/",
+  "scrolledPx": 0,
+  "steps": 0,
+  "fixedBig": [],
+  "follows": [],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 0,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": []
+ },
+ "sobha-privy-collection": {
+  "url": "https://sobha-privy-collection.com/",
+  "scrolledPx": 7860,
+  "steps": 21,
+  "fixedBig": [],
+  "follows": [
+   "div.page-content-wrapper (static, stays 21 of 21 steps, 1280x37671)",
+   "div.page-content (relative, stays 21 of 21 steps, 1280x37671)",
+   "main (static, stays 21 of 21 steps, 1280x37126)"
+  ],
+  "ownSpeed": [
+   "picture.is-hidden--no-js (moves 0.20x the scroll)",
+   "img (moves 0.20x the scroll)"
+  ],
+  "sideways": [
+   "div.l-expansive-card (-585 px sideways)",
+   "div.l-expansive-card__video (-386 px sideways)",
+   "div.background (-357 px sideways)",
+   "picture.is-hidden--no-js (-357 px sideways)",
+   "img (-357 px sideways)",
+   "video.background (-357 px sideways)"
+  ],
+  "fades": [
+   "span.h0",
+   "h3.h0 \"Expansive Spaces\"",
+   "p.l-expansive-card__video-text",
+   "div.l-location-card__center-image",
+   "p.h1",
+   "div.text-center"
+  ],
+  "grows": [
+   "picture.is-hidden--no-js (scale 1.12 to 1.32)",
+   "div.l-expansive-card (scale 0.95 to 1.00)"
+  ],
+  "unmask": [
+   "picture.is-hidden--no-js",
+   "div.background"
+  ],
+  "counts": {
+   "follows": 3,
+   "ownSpeed": 2,
+   "sideways": 6,
+   "fades": 6,
+   "grows": 2,
+   "unmask": 2
+  },
+  "pinnedByPixels": [],
+  "pointer": {
+   "follows": [],
+   "reacts": [],
+   "magnetic": [],
+   "counts": {
+    "follows": 0,
+    "reacts": 0,
+    "magnetic": 0
+   }
+  }
+ },
+ "white-desert": {
+  "url": "https://white-desert.com/",
+  "scrolledPx": 2820,
+  "steps": 8,
+  "fixedBig": [
+   "div.grid-overlay",
+   "div.menu-component",
+   "div.flyout_container",
+   "div.horizontal-scroll_outer-final-image",
+   "div.horizontal-scroll"
+  ],
+  "follows": [
+   "FULL-SCREEN div.grid-overlay (fixed, stays 8 of 8 steps, 1280x800)",
+   "div.grid-overlay_container (absolute, stays 8 of 8 steps, 1173x800)",
+   "div.grid-overlay_small-wrap (relative, stays 8 of 8 steps, 1173x800)",
+   "FULL-SCREEN div.grid-overlay_container (absolute, stays 8 of 8 steps, 1259x800)",
+   "FULL-SCREEN div.grid-overlay_grid (absolute, stays 8 of 8 steps, 1259x800)",
+   "div.grid-line_col (relative, stays 8 of 8 steps, 210x800)",
+   "div.grid-line_col (relative, stays 8 of 8 steps, 210x800)",
+   "div.grid-line_col (relative, stays 8 of 8 steps, 210x800)"
+  ],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [
+   "div.card-flick_overlay",
+   "div.card-flick_content"
+  ],
+  "grows": [
+   "img \"South Pole & Penguins\" (scale 1.00 to 1.01)"
+  ],
+  "unmask": [
+   "div.horizontal-scroll_outer"
+  ],
+  "counts": {
+   "follows": 23,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 2,
+   "grows": 1,
+   "unmask": 1
+  },
+  "pinnedByPixels": [
+   "40x120 at the middle (x 1240, y 360) stays while the page scrolls (77 moves read)"
+  ],
+  "pointer": {
+   "follows": [],
+   "reacts": [],
+   "magnetic": [
+    "button.btn btn-image-hover \"Watch Film\""
+   ],
+   "counts": {
+    "follows": 0,
+    "reacts": 0,
+    "magnetic": 1
+   }
+  }
+ },
+ "tengile-malamala": {
+  "url": "https://tengilemalamala.com/",
+  "scrolledPx": 8310,
+  "steps": 21,
+  "fixedBig": [
+   "div.Menu-module-scss-module__D6skca__menu \"Site menu\"",
+   "div.Drawer-module-scss-module__HGViKG__drawe \"Drawer\"",
+   "div.PageTransitionOverlay-module-scss-module"
+  ],
+  "follows": [
+   "FULL-SCREEN div.Menu-module-scss-module__D6skca__menu \"Site menu\" (fixed, stays 21 of 21 steps, 1280x800)",
+   "div.Menu-module-scss-module__D6skca__contain (relative, stays 21 of 21 steps, 839x780)",
+   "div.Menu-module-scss-module__D6skca__wrapper (static, stays 21 of 21 steps, 839x780)",
+   "div.Menu-module-scss-module__D6skca__accomod (static, stays 21 of 21 steps, 372x780)",
+   "div.parallax-target (absolute, stays 21 of 21 steps, 380x462)",
+   "img (static, stays 21 of 21 steps, 380x462)",
+   "div.parallax-target (absolute, stays 20 of 21 steps, 380x462)",
+   "img (static, stays 20 of 21 steps, 380x462)"
+  ],
+  "ownSpeed": [
+   "div.parallax-target (moves 0.67x the scroll)",
+   "img (moves 0.67x the scroll)"
+  ],
+  "sideways": [
+   "img (-192 px sideways)",
+   "div.SectionImagesMarquee-module-scss-module_ (-491 px sideways)",
+   "div.SectionImagesMarquee-module-scss-module_ (-491 px sideways)",
+   "div.SanityMedia-module-scss-module__LXM6oq__ (-491 px sideways)",
+   "div.SanityMedia-module-scss-module__LXM6oq__ (-491 px sideways)",
+   "div.parallax-target (-491 px sideways)",
+   "img (-491 px sideways)",
+   "div.SectionImagesMarquee-module-scss-module_ (-279 px sideways)"
+  ],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 9,
+   "ownSpeed": 2,
+   "sideways": 20,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "not read: the page scrolled in only 0 of 244 steps (blocked, a gate, or a page that moves by itself)"
+  ],
+  "pointer": {
+   "follows": [
+    "span.Hero-module-"
+   ],
+   "reacts": [],
+   "magnetic": [],
+   "counts": {
+    "follows": 1,
+    "reacts": 0,
+    "magnetic": 0
+   }
+  }
+ },
+ "197-historias-ilustradas": {
+  "url": "https://www.197historiasilustradas.com/",
+  "scrolledPx": 0,
+  "steps": 0,
+  "fixedBig": [
+   "div.fixed"
+  ],
+  "follows": [],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 0,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 0,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "not read: the page scrolled in only 0 of 11 steps (blocked, a gate, or a page that moves by itself)"
+  ],
+  "pointer": {
+   "follows": [],
+   "reacts": [],
+   "magnetic": [],
+   "counts": {
+    "follows": 0,
+    "reacts": 0,
+    "magnetic": 0
+   }
+  }
+ },
+ "noho": {
+  "url": "https://noho.ink",
+  "scrolledPx": 8600,
+  "steps": 24,
+  "fixedBig": [
+   "section.blog-section-parent"
+  ],
+  "follows": [
+   "div.header-energy-menu-parent (absolute, stays 24 of 24 steps, 843x144)"
+  ],
+  "ownSpeed": [
+   "span.letter (moves 0.57x the scroll)"
+  ],
+  "sideways": [],
+  "fades": [],
+  "grows": [
+   "div.gallery-collection-item (scale 1.27 to 1.00)"
+  ],
+  "unmask": [],
+  "counts": {
+   "follows": 1,
+   "ownSpeed": 1,
+   "sideways": 0,
+   "fades": 0,
+   "grows": 1,
+   "unmask": 0
+  },
+  "pinnedByPixels": [],
+  "pointer": {
+   "follows": [
+    "div.cur",
+    "div.magnet_icon-parent",
+    "div.magnet-icon w-embed",
+    "svg"
+   ],
+   "reacts": [],
+   "magnetic": [],
+   "counts": {
+    "follows": 4,
+    "reacts": 0,
+    "magnetic": 0
+   }
+  }
+ },
+ "seasats": {
+  "url": "https://www.seasats.com/",
+  "scrolledPx": 10730,
+  "steps": 28,
+  "fixedBig": [
+   "div.ThemeBackground_background__xCT8k",
+   "div.Nav_overlay__cNEMq",
+   "div.Nav_proximity__I_xAN",
+   "div.Nav_content__HKsDe",
+   "div.ScrollOverlay_overlay__sDJ9p"
+  ],
+  "follows": [
+   "FULL-SCREEN div.ThemeBackground_background__xCT8k (fixed, stays 28 of 28 steps, 1280x800)",
+   "FULL-SCREEN div.ThemeBackground_gradient__ihosD (absolute, stays 28 of 28 steps, 1280x800)",
+   "FULL-SCREEN div.Nav_overlay__cNEMq (fixed, stays 28 of 28 steps, 1280x800)",
+   "div.Nav_frame__q6mzY (absolute, stays 28 of 28 steps, 196x800)",
+   "div.Nav_proximity__I_xAN (fixed, stays 28 of 28 steps, 196x800)",
+   "div.NavThumbnails_inner__uB5xt (absolute, stays 25 of 28 steps, 82x782)",
+   "div.Nav_inner__FElpJ (relative, stays 28 of 28 steps, 178x782)",
+   "nav.Nav_menu__60IGp (static, stays 28 of 28 steps, 178x782)"
+  ],
+  "ownSpeed": [],
+  "sideways": [],
+  "fades": [
+   "div.ThemeBackground_gradient__ihosD",
+   "span.line",
+   "span.line",
+   "span.line",
+   "span.line",
+   "video",
+   "div.richText",
+   "div.richText"
+  ],
+  "grows": [],
+  "unmask": [],
+  "counts": {
+   "follows": 8,
+   "ownSpeed": 0,
+   "sideways": 0,
+   "fades": 15,
+   "grows": 0,
+   "unmask": 0
+  },
+  "pinnedByPixels": [
+   "40x320 at the middle (x 1240, y 440) stays while the page scrolls (106 moves read)",
+   "40x360 at the top (x 1240, y 0) stays while the page scrolls (106 moves read)",
+   "120x40 at the top (x 0, y 0) stays while the page scrolls (106 moves read)"
+  ],
+  "pointer": {
+   "follows": [],
+   "reacts": [],
+   "magnetic": [],
+   "counts": {
+    "follows": 0,
+    "reacts": 0,
+    "magnetic": 0
+   }
+  }
+ }
+}

@@ -51,6 +51,7 @@ a real shadow, no two neighbours the same kind of shot); the demo files named ar
 | gl-pic | one strong photo from the site's own address, its subject in the middle (the ripple and lens play there); for lens a cut-out on a plain ground works best | Bake Away challah, Gift Boutique gift-4, Blazin' Boards board-cut |
 | scroll-list | one photo per line, the same framing and light, sized for a tall frame (about 4:5) | Bake Away challah, babka, buns, trays; Gift Boutique gift-1 to 3 |
 | pull (scene) | the product cut out (transparent webp) over a ground of its own; no photo for buttons | Blazin' Boards board-cut |
+| turn3d | the product's front, straight on, cropped to its edges, no background (a card, a board's top, a box lid, a book cover); a back photo if it has one, or the back is made in HTML; its edge colour | Bake Away card, Blazin' Boards board-flat |
 
 A new piece that runs on pictures adds its row here when it joins test.html.
 
@@ -221,6 +222,32 @@ different on test.html; a site changes the look and one behaviour (3c.17).
   default 90), `data-pull-in` on its words leads it, `data-pull-tilt="14"` tips it in 3D; `data-pull-scene` with
   `data-pull-depth="26"` / `"-14"` layers moves them with the pointer, opposite signs read as near and far. Mouse
   only, never with less motion; everything eases back when the pointer leaves (`--pull-ease`).
+
+## Turning object, pointer check (8 Dec 2026)
+
+**turn3d** (`pieces/turn3d.css/.js`). It is for a flat product: a card, a board, a box lid or a book. The product is built in CSS 3D from its photo: a front, a back and edges as thick as `--t3-d`. It is held on screen while the steps beside it scroll, and it turns with the scroll. Each face darkens as it turns away from the light, and a soft gloss slides across the front.
+- This is the Awwwards pattern of one 3D object as the page's constant. It appears on 6 of the 20 Sites of the Day studied 8 Dec: Agrumea, premotio, Continuance, Seasats, Warm and Fuzzy, Sobha.
+- It needs no generated clip and no library. For a round or sculpted product (a loaf, a bottle) that travels across the whole page, use `travel.js` with a turn360 clip instead.
+```html
+<section class="turn3d" [data-t3-axis="flat"] [data-t3-flip] [data-t3-turns="1"] [data-t3-start="-24"]
+  style="--t3-w:420px;--t3-h:240px;--t3-d:4px;--t3-r:10px;--t3-edge:#1B1714;--t3-card:#fff">
+  <div class="t3-stage"><div class="t3-obj">
+    <div class="t3-face t3-front"><img src="front.webp" alt="..."></div>
+    <div class="t3-face t3-back" aria-hidden="true">optional: a photo or the name in the brand's type</div>
+  </div></div>
+  <div class="t3-steps"><div class="t3-step"><h2>...</h2><p>...</p></div> ...</div>
+</section>
+```
+- **Axis.** `y` (the default) turns it like a card held up. `flat` lays it down at 60 degrees and spins it like a board on a turntable; the edge nearest the viewer is lit.
+- **Turns.** `data-t3-turns` sets how many whole turns it makes over the section (`.5` for a board), and `data-t3-start` its first angle.
+- **Side.** `data-t3-flip` puts the object on the left and the steps on the right.
+- **Settings.** `--t3-gloss: 0` for a matte product. `--t3-scale` is set at .78 on a small laptop and .6 on a phone. Phones get no gloss, because moving it repaints every frame, which made the slowed-phone check stutter.
+- **Phone.** The same story, not a cut-down one: the object holds the top 46% of the screen on the section's own ground, and the step cards (`--t3-card`) slide up under it.
+- **Less motion.** It rests at its first angle.
+- **Ours.** The object must be this business's own product, never a stock shape. Decide the back face per site: the name in the brand's type, the price list, or the other side of the product.
+- **Demos.** `#turn3d-demo` (Bake Away's card on cream, turning on its upright axis) and `#turn3d-demo-2` (Blazin' Boards' board lying flat, half a turn, on dark green).
+
+**POINTER in check-kit.** On a laptop, the mouse crosses every piece that should answer it, and the check fails if under 0.5% of the piece's pixels change. The pieces it tests are fan, glow-cards, name-behind, light-switch, pluck, gl-pic ripple or lens, pull, and anything marked `data-kit-pointer`. Before this, a ripple too faint to see passed every check. A new mouse piece is added to `POINTER_PIECES` in `scripts/check-kit.mjs`, or its demo gets `data-kit-pointer`.
 
 ## 3u.12 how a new piece joins the kit
 

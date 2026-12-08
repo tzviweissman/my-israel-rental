@@ -9,6 +9,11 @@
  *   <name>-mouse.jpg     the mouse circle: does anything follow the pointer?
  *   <name>-scroll.jpg    the scroll, one frame a second
  *   <name>/motion.json   every big element's place, opacity, scale and mask at each scroll step
+ *   pointer (in summary.json, laptop only; added 8 Dec 2026 after the Awwwards study could not say which sites pull
+ *                        toward the mouse): what FOLLOWS the pointer (stays near it as it circles), what REACTS to it
+ *                        (moves while the page is still and the mouse moves; tilt, parallax), and which buttons or links
+ *                        are MAGNETIC (lean toward a pointer hovering inside them). Things that move by themselves with
+ *                        the mouse still are left out.
  *   summary.json         per site, measured against the page's own movement: what FOLLOWS (stays on screen while the
  *                        page moves: pinned, sticky, fixed), what moves at its OWN SPEED (parallax), what slides
  *                        SIDEWAYS, FADES, GROWS or UNMASKS as you scroll
@@ -76,6 +81,67 @@ const SAMPLE = () => {
   }
   return { y: scrollY, els: out };
 };
+
+// in the page: every element on screen bigger than 12 px, its box and a short name, for the pointer probe
+const PSNAP = () => {
+  if (!window.__pk) { window.__pk = new WeakMap(); window.__pn = 0; }
+  const o = {};
+  for (const el of document.querySelectorAll('body *')) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 12 || r.height < 12 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+    if (!window.__pk.has(el)) window.__pk.set(el, ++window.__pn);
+    const btn = /^(A|BUTTON)$/.test(el.tagName) || el.getAttribute('role') === 'button';
+    const cls = typeof el.className === 'string' ? el.className.trim().split(/s+/)[0] : '';
+    o[window.__pk.get(el)] = [r.left + r.width / 2, r.top + r.height / 2, Math.round(r.width), Math.round(r.height),
+      el.tagName.toLowerCase() + (cls ? '.' + cls.slice(0, 30) : '') + (btn ? ` "${el.textContent.trim().replace(/s+/g, ' ').slice(0, 24)}"` : ''), btn];
+  }
+  return { y: scrollY, o };
+};
+const shift = (a, b, id) => (a.o[id] && b.o[id]) ? [b.o[id][0] - a.o[id][0], b.o[id][1] - a.o[id][1]] : [0, 0];
+const movedBy = (a, b, id, min = 3) => { const [dx, dy] = shift(a, b, id); return Math.abs(dx) >= min || Math.abs(dy) >= min; };
+// The mouse circles the page held still, then hovers inside up to 10 buttons and links. ponytail: 250 ms after each
+// stop, so an effect slower than that to start is missed, and only the first screen is probed.
+export async function pointerProbe(p) {
+  const res = { follows: new Set(), reacts: new Set(), magnetic: new Set() };
+  await p.mouse.move(640, 400); await p.waitForTimeout(500);
+  const a = await p.evaluate(PSNAP); await p.waitForTimeout(700); const b = await p.evaluate(PSNAP);
+  const self = new Set(Object.keys(b.o).filter((id) => movedBy(a, b, id, 2)));   // moves with the mouse still: not the pointer's doing
+  const near = {}, moves = {}; let prev = b;
+  for (let k = 1; k <= 40; k++) {
+    const x = 640 + 300 * Math.cos(k / 40 * 2 * Math.PI), y = 400 + 200 * Math.sin(k / 40 * 2 * Math.PI);
+    await p.mouse.move(x, y); await p.waitForTimeout(40);
+    if (k % 10) continue;
+    await p.waitForTimeout(250);
+    const s = await p.evaluate(PSNAP);
+    if (Math.abs(s.y - prev.y) < 2) for (const id in s.o) {
+      if (self.has(id) || !movedBy(prev, s, id)) continue;
+      moves[id] = (moves[id] || 0) + 1;
+      const [cx, cy, w, h] = s.o[id];
+      if (w < 300 && h < 300 && Math.hypot(cx - x, cy - y) < 90) near[id] = (near[id] || 0) + 1;
+    }
+    prev = s;
+  }
+  for (const id in near) if (near[id] >= 3) res.follows.add(prev.o[id][4]);
+  for (const id in moves) if (moves[id] >= 2 && !(near[id] >= 3) && prev.o[id]) res.reacts.add(prev.o[id][4]);
+  // magnetic: from just outside a button to inside its top right, the button (or something in it) moves toward the pointer
+  await p.mouse.move(640, 400); await p.waitForTimeout(400);
+  const now = await p.evaluate(PSNAP);
+  const btns = Object.keys(now.o).filter((id) => now.o[id][5] && !self.has(id) && now.o[id][2] < 400 && now.o[id][3] < 200
+    && now.o[id][0] > 40 && now.o[id][0] < 1240 && now.o[id][1] > 30 && now.o[id][1] < 770).slice(0, 10);
+  for (const id of btns) {
+    const [cx, cy, w, h, name] = now.o[id];
+    await p.mouse.move(cx - w / 2 - 50, cy, { steps: 4 }); await p.waitForTimeout(350);
+    const out = await p.evaluate(PSNAP);
+    await p.mouse.move(cx + w * 0.35, cy - h * 0.3, { steps: 6 }); await p.waitForTimeout(400);
+    const inn = await p.evaluate(PSNAP);
+    if (Math.abs(inn.y - out.y) > 1) break;   // the page scrolled: stop here
+    // the button and what sits inside its box
+    const inside = Object.keys(out.o).filter((j) => { const q = out.o[j]; return Math.abs(q[0] - cx) < w / 2 && Math.abs(q[1] - cy) < h / 2; });
+    if ([id, ...inside].some((j) => { const [dx, dy] = shift(out, inn, j); return dx >= 2 && dy <= 0; })) res.magnetic.add(name);
+  }
+  const lists = Object.fromEntries(Object.entries(res).map(([k, v]) => [k, [...v].slice(0, 8)]));
+  return { ...lists, counts: Object.fromEntries(Object.entries(res).map(([k, v]) => [k, v.size])) };
+}
 
 const label = (e) => `${e.tag.toLowerCase()}${e.cls ? '.' + e.cls.split(' ')[0] : ''}${e.txt ? ' "' + e.txt.slice(0, 30) + '"' : ''}`;
 const scaleOf = (tf) => { const m = tf && tf.match(/matrix\(([^)]+)\)/); if (!m) return 1; const v = m[1].split(',').map(Number); return Math.hypot(v[0], v[1]); };
@@ -232,6 +298,7 @@ async function one(b, [name, url]) {
     samples.push(await p.evaluate(SAMPLE));
     // accept a cookie bar so it does not cover the scroll
     await p.evaluate(() => { for (const el of document.querySelectorAll('button, a')) { if (/^(accept|accept all|agree|ok|got it|allow all|i agree|accept cookies)$/i.test(el.textContent.trim())) { el.click(); break; } } }).catch(() => {});
+    if (!PHONE) try { log.pointer = await pointerProbe(p); } catch (e) { log.pointer = { error: e.message.slice(0, 120) }; }
     if (!PHONE) for (let a = 0; a <= 40; a++) { await p.mouse.move(640 + 300 * Math.cos(a / 40 * 2 * Math.PI), 400 + 200 * Math.sin(a / 40 * 2 * Math.PI)); await p.waitForTimeout(40); }
     mark('mouse circle done');
     if (!PHONE) await p.mouse.move(640, 400);
@@ -261,8 +328,9 @@ async function one(b, [name, url]) {
   const tm = m['mouse circle done'], te = m['scroll done'];
   summary[name].pinnedByPixels = tm && te && fs.existsSync(path.join(dir, 'run.webm')) ? pinnedStrips(framesOf(path.join(dir, 'run.webm'), tm, te - tm)) : [];
   if (log.fast) summary[name].fast = log.fast;
+  if (log.pointer) summary[name].pointer = log.pointer;
   const c = summary[name].counts;
-  console.log(`${name}: ${log.error || 'ok'}, ${Math.max(0, samples.length - 1)} scroll steps; follows ${c.follows}, own speed ${c.ownSpeed}, sideways ${c.sideways}, fades ${c.fades}, grows ${c.grows}, unmasks ${c.unmask}; pinned by pixels: ${summary[name].pinnedByPixels.join('; ') || 'none'}${!log.fast ? '' : log.fast.error ? `; fast: ${log.fast.error}` : `; fast: ${log.fast.frames} frames, ${log.fast.averageFps} a second on average, ${log.fast.peakFps} at the busiest`}`);
+  console.log(`${name}: ${log.error || 'ok'}, ${Math.max(0, samples.length - 1)} scroll steps; follows ${c.follows}, own speed ${c.ownSpeed}, sideways ${c.sideways}, fades ${c.fades}, grows ${c.grows}, unmasks ${c.unmask}; pinned by pixels: ${summary[name].pinnedByPixels.join('; ') || 'none'}${!log.pointer ? '' : log.pointer.error ? `; pointer: ${log.pointer.error}` : `; pointer: follows ${log.pointer.counts.follows}, reacts ${log.pointer.counts.reacts}, magnetic ${log.pointer.counts.magnetic}`}${!log.fast ? '' : log.fast.error ? `; fast: ${log.fast.error}` : `; fast: ${log.fast.frames} frames, ${log.fast.averageFps} a second on average, ${log.fast.peakFps} at the busiest`}`);
 }
 
 if (IS_MAIN) {

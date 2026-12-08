@@ -12,7 +12,7 @@ also shown as Site of the Month on the list page). Scores and tags are in `sites
 **Method.** Same capture as before (`capture.mjs`, 1440x900 opening at 0.8, 2.5, 5 s then up to 22 wheel scrolls; phone at 390x844),
 sheets in `sheets/`, code signals in `signals.tsv`. Nothing was clicked, so four sites stay on their gate (Santioni age gate,
 Monet "Enter", Daddy Yankee "Enter", Tuscan Journey "Start now"): only their opening counts, nothing behind them was seen. Cookie
-banners were declined or left. No site refused the visit. **Not done here:** `watch-site.mjs` (no recorded openings, no measured
+banners were declined or left. No site refused the visit. **Added later on 8 Dec:** `watch-site.mjs` was run on all 20 with its new pointer probe (`watch-summary.json`; Tuscan Journey errored, so 19). The pointer rows below come from it, measured but not each checked by eye; the probe only tests the first screen. **Not done here at first:** `watch-site.mjs` (no recorded openings, no measured
 pointer or pinning), and the phone sheets were captured but not looked at. So "looked at" below means read from the stills; "code"
 means found in the page's own source (a floor: bundled code hides libraries).
 
@@ -37,7 +37,9 @@ count only for their openings.
 | Sticky list or big word whose active item swaps the picture | looked at | 3 of 20: premotio (list re-arranges 3D cards), Sobha (VILLAS / PENTHOUSES / TENETS), Seasats (boat switcher) | about 10 of 57 |
 | Next section slides over the last, or page lifts to a fixed footer | looked at | 6 of 20: Tengile, Delta, Noho, Sobha, Casa Momo, White Desert | about 15 of 57 |
 | Something follows the pointer (chip, circle, dot, label) | looked at | 4 of 20: Agrumea "Discover the product", Noho "Open", Casa Momo dot, Tengile "Next" | about 13 of 57 |
-| Magnetic elements that pull toward the pointer | NOT measured (needs `watch-site.mjs`) | unknown | unknown |
+| Magnetic button or link (leans toward a pointer inside it) | measured, `watch-site.mjs` pointer probe, 8 Dec | 5 of 19: premotio "Open premotio", Delta "Product", White Desert "Watch Film", Monet "Sound on", Casa Momo menu links (may be a letter roll, not a pull) | not counted before |
+| Something follows the pointer (custom cursor, chip) | measured, same probe | 6 of 19: Noho (cursor and magnet icon), Warm and Fuzzy (cursor and picture), Continuance, Casa Momo, Monet, Tengile | not counted before |
+| Things react to the pointer without following it (tilt, parallax, hover lists) | measured, same probe | 7 of 19: Delta, Continuance, Agrumea, Monet, Santioni, Warm and Fuzzy, Chande | not counted before |
 | Giant name or object closing the page | looked at | 3 of 20: Noho, Warm and Fuzzy, Butter | about 17 of 57 |
 | Prices or Buy buttons visible | looked at | 1 of 20: Noho (price, colour dots, Learn more, Buy) | still almost none |
 

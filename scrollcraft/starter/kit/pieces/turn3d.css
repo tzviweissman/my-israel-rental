@@ -1,0 +1,43 @@
+/* kit piece: turn3d (8 Dec 2026). How it works: kit/README.md. A flat product (card, board, box lid, book) built in
+   CSS 3D from its photo, held on screen while the steps beside it scroll, turning with the scroll. */
+.turn3d { position: relative; overflow-x: clip; --t3-w: 300px; --t3-h: 420px; --t3-d: 8px; --t3-r: 12px; --t3-edge: #b8864b;
+  --t3-x: 20vw; --t3-scale: 1; --t3-gloss: .22; }
+.t3-stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; perspective: 1400px; pointer-events: none; }
+.t3-obj { position: relative; width: var(--t3-w); height: var(--t3-h); transform-style: preserve-3d; will-change: transform;
+  transform: translateX(var(--t3-x)) scale(var(--t3-scale)) rotateX(-4deg) rotateY(-24deg); }
+.t3-face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: var(--t3-r); overflow: hidden; background: var(--t3-edge); }
+.t3-face > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* each face darkens as it turns from the light (--sh, set by turn3d.js) */
+.t3-face::after { content: ''; position: absolute; inset: 0; background: #000; opacity: var(--sh, 0); pointer-events: none; }
+.t3-front { transform: translateZ(calc(var(--t3-d) / 2)); }
+/* a soft gloss that slides across the front as it turns (--gx); --t3-gloss: 0 for a matte product */
+.t3-front::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: var(--t3-gloss);
+  background: linear-gradient(105deg, transparent 35%, #fff 50%, transparent 65%) var(--gx, 50%) 0 / 300% 100% no-repeat; }
+.t3-back { transform: rotateY(180deg) translateZ(calc(var(--t3-d) / 2)); }
+.t3-edge { border-radius: 0; }
+.t3-l, .t3-r { width: var(--t3-d); left: calc(50% - var(--t3-d) / 2); top: var(--t3-r); height: calc(100% - 2 * var(--t3-r)); }
+.t3-r { transform: rotateY(90deg) translateZ(calc(var(--t3-w) / 2)); }
+.t3-l { transform: rotateY(-90deg) translateZ(calc(var(--t3-w) / 2)); }
+.t3-t, .t3-b { height: var(--t3-d); top: calc(50% - var(--t3-d) / 2); left: var(--t3-r); width: calc(100% - 2 * var(--t3-r)); }
+.t3-t { transform: rotateX(90deg) translateZ(calc(var(--t3-h) / 2)); }
+.t3-b { transform: rotateX(-90deg) translateZ(calc(var(--t3-h) / 2)); }
+.t3-shadow { position: absolute; left: 50%; top: 50%; width: var(--t3-w); height: 40px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(0,0,0,.32), transparent); filter: blur(2px);
+  transform: translate(calc(-50% + var(--t3-x)), calc(var(--t3-h) * var(--t3-scale) / 2 + 30px)) scaleX(var(--sx, .8)); }
+.turn3d[data-t3-axis="flat"] .t3-shadow { display: none; }
+.t3-steps { position: relative; z-index: 1; margin-top: -100svh; width: min(460px, 40vw); margin-inline-start: 6vw; }
+.turn3d[data-t3-flip] { --t3-x: -20vw; }
+.turn3d[data-t3-flip] .t3-steps { margin-inline: auto 6vw; }
+.t3-step { min-height: 85svh; display: flex; flex-direction: column; justify-content: center; }
+.t3-step:first-child { min-height: 100svh; }
+/* a small laptop: a lying board's corners reach further than its width, so everything is drawn smaller */
+@media (min-width: 900px) and (max-width: 1199px) { .turn3d { --t3-scale: .78; } }
+/* phone: the object holds the top of the screen on the section's own ground, and the steps slide up under it */
+@media (max-width: 899px) {
+  .turn3d, .turn3d[data-t3-flip] { --t3-x: 0px; --t3-scale: .6; --t3-gloss: 0; }  /* the sliding gloss repaints every frame */
+  .t3-stage { z-index: 2; height: 46svh; background: inherit; }
+  .turn3d .t3-steps, .turn3d[data-t3-flip] .t3-steps { width: auto; margin: 0 16px; padding-top: 4svh; }
+  .t3-step, .t3-step:first-child { min-height: 0; margin-bottom: 32svh; padding: 18px 20px; border-radius: 16px;
+    background: var(--t3-card, rgba(255,255,255,.94)); }
+  .t3-step:last-child { margin-bottom: 8svh; }
+}

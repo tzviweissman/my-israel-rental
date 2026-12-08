@@ -63,6 +63,10 @@ of the untouched opening, a slow mouse circle, then a slow scroll, and writes:
   with its size and place (`960x240 at the bottom (x 160, y 560)`). It reads the video, not the page's code, so it
   finds what the code check cannot see: an ad bar from another site, an embedded frame, a canvas (28 Nov 2026: a
   pinned ad on lapa.ninja was missed until this existed).
+- `pointer` in `summary.json` (laptop): what FOLLOWS the pointer, what REACTS to it (tilt, parallax) and which buttons
+  or links are MAGNETIC, measured by a pointer probe on the first screen (8 Dec 2026: an Awwwards study of 20 sites
+  skipped this script and could say nothing about pointer effects). **A study of sites is not done until this script
+  has run on every site in it**; stills alone cannot show motion or the pointer.
 - `--fps 60`: also keeps every repaint Chrome makes as `<name>/fast.mp4`, joined at 60 a second, and reports the
   rate it really reached (43 to 55 a second while things moved on lapa.ninja and Apple's AirPods page, against about 25
   in `run.webm`). Use it for a fast movement, then `video-frames.mjs --burst` on `fast.mp4`. This is what Vercel's

@@ -23,6 +23,9 @@
  *   PHONE    the section's data-kit-expect is not met: {"phone":{"show":"sel","hide":"sel"},"laptop":{...}} names what
  *            each must show and must not (a phone keeps its own version, not the laptop's shrunk)
  *   IPHONE   in WebKit as an iPhone (Safari's engine), a script error or a page that scrolls sideways
+ * Added 8 Dec 2026 (Tzvi: "Add all 3 improvements"; a faint ripple and a striped lens passed every check above):
+ *   POINTER  on a laptop, a piece made to answer the mouse (POINTER_PIECES below, or any element with data-kit-pointer)
+ *            shows almost no change when the mouse crosses it: under 0.5% of its pixels change visibly
  * Saves <out>/<id>-<laptop|phone>-<n>.jpg, three screens through each section, to look at before saying it works.
  * Then runs check-overlap.mjs and check-reviews-open.mjs on the page, as a site would get.
  */
@@ -162,6 +165,38 @@ for (const [name, opts] of [['laptop', { viewport: { width: 1440, height: 900 } 
   }
   await p.context().close();
 }
+
+// POINTER: the mouse crosses each piece that should answer it; its picture before and after are compared pixel by pixel
+const POINTER_PIECES = '[data-kit-pointer], .fan, .glow-cards, .name-behind, .light-switch, .pluck, .gl-pic[data-gl=ripple], .gl-pic[data-gl=lens], [data-pull], [data-pull-scene]';
+{ const p = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+  await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(800);
+  // share of pixels that changed visibly (any channel by more than 16) between two PNG screenshots
+  const changed = (a, b) => p.evaluate(async ([a, b]) => {
+    const px = async (x) => { const i = await createImageBitmap(await (await fetch('data:image/png;base64,' + x)).blob());
+      const c = new OffscreenCanvas(i.width, i.height).getContext('2d'); c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height).data; };
+    const [x, y] = await Promise.all([px(a), px(b)]); let n = 0;
+    for (let i = 0; i < x.length; i += 4) if (Math.abs(x[i] - y[i]) > 16 || Math.abs(x[i + 1] - y[i + 1]) > 16 || Math.abs(x[i + 2] - y[i + 2]) > 16) n++;
+    return n / (x.length / 4); }, [a.toString('base64'), b.toString('base64')]);
+  for (const id of sections) {
+    const n = await p.evaluate(([id, q]) => { const s = document.getElementById(id); if (!s) return 0;
+      const els = [...(s.matches(q) ? [s] : []), ...s.querySelectorAll(q)].filter((e) => e.getBoundingClientRect().width > 0).slice(0, 4);
+      els.forEach((e, i) => e.setAttribute('data-kit-ptr', i)); return els.length; }, [id, POINTER_PIECES]);
+    for (let i = 0; i < n; i++) {
+      const el = p.locator(`#${id} [data-kit-ptr="${i}"], #${id}[data-kit-ptr="${i}"]`).first();
+      await el.evaluate((e) => e.scrollIntoView({ block: 'center' })); await p.mouse.move(2, 2); await p.waitForTimeout(700);
+      const r = await el.evaluate((e) => { const b = e.getBoundingClientRect(); const x = Math.max(0, b.left), y = Math.max(0, b.top);
+        return { x, y, width: Math.min(innerWidth, b.right) - x, height: Math.min(innerHeight, b.bottom) - y }; });
+      if (r.width < 10 || r.height < 10) continue;
+      const rest = await p.screenshot({ clip: r }); let most = 0;
+      for (const [fx, fy] of [[0.3, 0.5], [0.5, 0.45], [0.7, 0.55]]) {
+        await p.mouse.move(r.x + r.width * fx, r.y + r.height * fy, { steps: 12 }); await p.waitForTimeout(350);
+        most = Math.max(most, await changed(rest, await p.screenshot({ clip: r })));
+      }
+      const what = await el.evaluate((e) => e.className ? '.' + String(e.className).split(' ')[0] : e.tagName.toLowerCase());
+      if (most < 0.005) fail('POINTER', `${id} laptop`, `${what}: the mouse crossed it and only ${(most * 100).toFixed(2)}% of its pixels changed`);
+    }
+  }
+  await p.context().close(); }
 
 // PHONE: what each screen must show and hide (data-kit-expect on the section)
 for (const [name, opts] of [['laptop', { viewport: { width: 1440, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {

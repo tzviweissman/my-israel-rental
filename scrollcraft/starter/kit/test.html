@@ -48,6 +48,7 @@
 <link rel="stylesheet" href="pieces/gl-pic.css">
 <link rel="stylesheet" href="pieces/scroll-list.css">
 <link rel="stylesheet" href="pieces/pull.css">
+<link rel="stylesheet" href="pieces/turn3d.css">
 <style>
   :root { --accent: #167AB8; --wash: rgba(22,122,184,.14); --ink: #111827; --card: #fff; }
   body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: #F9FAFB; }
@@ -383,6 +384,27 @@
   <a class="btn" href="#" data-pull="0.18" data-pull-tilt="14" data-pull-r="60" style="border-radius:4px;padding:1rem 2rem;background:#111;color:#fff;margin-left:1rem;text-decoration:none">See sizes</a>
 </section>
 
+<section id="turn3d-demo" class="turn3d" style="max-width:none;margin:0;padding:0;background:#F3E6D3;color:#2A1E14;--t3-w:420px;--t3-h:240px;--t3-d:4px;--t3-r:10px;--t3-edge:#1B1714" data-kit-expect='{"phone":{"show":".t3-obj"},"laptop":{"show":".t3-obj"}}'>
+  <div class="t3-stage"><div class="t3-obj">
+    <div class="t3-face t3-front"><img src="../../../frontend/public/pages/bake-away/assets/card.webp" alt="Bake Away's card: cakes, cookies and more, by Malky Ballon"></div>
+    <div class="t3-face t3-back" aria-hidden="true" style="display:grid;place-items:center;background:#1B1714;color:#D9A066;font:600 34px/1 Georgia,serif;letter-spacing:.12em">BAKE AWAY</div>
+  </div></div>
+  <div class="t3-steps">
+    <div class="t3-step"><h2>Baked to order in Jerusalem</h2><p>Scroll: the card turns as you read.</p></div>
+    <div class="t3-step"><h3>Cakes for every simcha</h3><p>Birthday, bar mitzvah, sheva brachos.</p></div>
+    <div class="t3-step"><h3>Cookies by the tray</h3><p>Chocolate chip, rugelach, sugar cookies.</p></div>
+  </div>
+</section>
+<section id="turn3d-demo-2" class="turn3d" data-t3-axis="flat" data-t3-flip data-t3-turns=".5" style="max-width:none;margin:0;padding:0;background:#1F2A24;color:#F3EDE4;--t3-w:380px;--t3-h:326px;--t3-d:26px;--t3-r:8px;--t3-edge:#C79A5B;--t3-gloss:0;--t3-card:#2C3A32" data-kit-expect='{"phone":{"show":".t3-obj"},"laptop":{"show":".t3-obj"}}'>
+  <div class="t3-stage"><div class="t3-obj">
+    <div class="t3-face t3-front"><img src="../../../frontend/public/pages/blazin-boards/assets/board-flat.jpg" alt="A meat board: rib steak, pastrami and beef bacon"></div>
+  </div></div>
+  <div class="t3-steps">
+    <div class="t3-step"><h2>One board, turned for you</h2><p>It spins on the table as you scroll.</p></div>
+    <div class="t3-step"><h3>Rib steak in the middle</h3><p>Grilled, sliced, laid on the bone.</p></div>
+    <div class="t3-step"><h3>Beef bacon on the corners</h3><p>Crisp, sweet and smoky.</p></div>
+  </div>
+</section>
 <script src="base.js"></script>
 <script src="pieces/arrival.js"></script>
 <script src="pieces/depth.js"></script>
@@ -418,6 +440,7 @@
 <script src="pieces/gl-pic.js"></script>
 <script src="pieces/scroll-list.js"></script>
 <script src="pieces/pull.js"></script>
+<script src="pieces/turn3d.js"></script>
 <script>{ const ph = waPhone(document.querySelector('[data-waphone]')), boxes = [...document.querySelectorAll('[data-wa]')];
   const sync = () => ph.set(['Every Tuesday, 4 hours.', ...boxes.filter((b) => b.checked).map((b) => b.dataset.wa)]);
   boxes.forEach((b) => b.addEventListener('change', sync)); }</script>
