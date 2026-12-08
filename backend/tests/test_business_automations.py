@@ -317,7 +317,8 @@ def test_a_lead_notifies_the_business(w, db):
     try:
         r = _notify_rule(w, {"type": "lead.received"})
         assert r.status_code == 200, r.text
-        tap = requests.get(f"{M}/gigs/{gig_id}/contact", allow_redirects=False, timeout=30)
+        # a browser, not a script: scripts are not counted as leads (view_tracking.skip_whatsapp_click, 7 Dec 2026)
+        tap = requests.get(f"{M}/gigs/{gig_id}/contact", headers={"user-agent": "Mozilla/5.0 (iPhone) Mobile Safari"}, allow_redirects=False, timeout=30)
         assert tap.status_code in (302, 307), tap.text
         assert _runs(db, r.json()["id"], "notified")
     finally:

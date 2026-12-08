@@ -2481,8 +2481,14 @@ async def contact_gig_on_whatsapp(
         return RedirectResponse(f"{frontend}/services/gig/{gig_id}", status_code=302)
 
     lead_id = str(uuid.uuid4())
-    # a bot or a repeat tap within 10 minutes is not a new lead: not counted, and the owner is not told twice
-    if await view_tracking.skip_whatsapp_click(request, {"gig_id": gig_id}):
+    # a bot or a repeat tap within 10 minutes is not a new lead: not counted, and the owner is not told twice.
+    # The check is logging too, so a failed lookup still hands the customer to WhatsApp (counted, as before it existed)
+    try:
+        skip = await view_tracking.skip_whatsapp_click(request, {"gig_id": gig_id})
+    except Exception:  # noqa: BLE001 — the lead matters more than the metric
+        logger.exception("repeat-tap check failed for gig %s", gig_id)
+        skip = False
+    if skip:
         return RedirectResponse(target, status_code=302)
     try:
         await db.lead_events.insert_one({

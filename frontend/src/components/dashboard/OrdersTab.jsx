@@ -129,7 +129,11 @@ export default function OrdersTab({ API, token, newOrders = 0, newByBusiness = n
 
   const [businesses, setBusinesses] = useState(null);
   const [supplyOrder, setSupplyOrder] = useState(null);
+  // `?business=<id>` (the website help card's Pause orders, WebsiteHelp.jsx) opens that business,
+  // not the one last picked here (dead-ends audit 29 Nov 2026: it paused the wrong shop).
+  const askedBiz = useRef(new URLSearchParams(window.location.search).get('business') || '');
   const [bizId, setBizId] = useState(() => {
+    if (askedBiz.current) return askedBiz.current;
     try { return localStorage.getItem('orders.business') || ''; } catch { return ''; }
   });
   const [range, setRange] = useState('today');        // today | week | open | done
@@ -201,7 +205,7 @@ export default function OrdersTab({ API, token, newOrders = 0, newByBusiness = n
     landed.current = true;
     setRange('open');
     const counts = newByBusiness || {};
-    if (!counts[bizId]) {
+    if (!counts[bizId] && !askedBiz.current) {
       const most = [...businesses].sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0))[0];
       if (most && counts[most.id]) setBizId(most.id);
     }

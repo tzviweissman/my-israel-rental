@@ -11,7 +11,7 @@ import { Loader2 } from 'lucide-react';
 import { API } from '../../App';
 
 const BORDER = 'var(--brand-border)';
-const fmt = (n) => (n == null ? '–' : String(n));
+const fmt = (n) => (n == null ? '-' : String(n));
 
 function Card({ title, hint, children, testid }) {
   return (
@@ -51,7 +51,9 @@ const Few = ({ t }) => (
 );
 
 export default function SiteResultsTab({ token }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // before and after read in the page's direction: in Hebrew the arrow points left, toward the newer number
+  const toward = i18n.dir() === 'rtl' ? '←' : '→';
   const [days, setDays] = useState(30);
   const [d, setD] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -88,12 +90,12 @@ export default function SiteResultsTab({ token }) {
     [t('admin.siteResults.fOrders', 'Orders sent'), f.orders],
   ];
   const change = (c) => {
-    if (!c) return '–';
+    if (!c) return '-';
     const b = c.before.per100, a = c.after.per100;
     const up = a != null && b != null && a > b;
     return (
       <span title={t('admin.siteResults.changeTip', '{{days}} days before and after {{date}}', { days: c.days, date: c.changed })}>
-        {c.changed}: {fmt(b)} → <b style={{ color: up ? '#1F8A50' : 'var(--ink)' }}>{fmt(a)}</b>
+        {c.changed}: {fmt(b)} {toward} <b style={{ color: up ? 'var(--success)' : 'var(--ink)' }}>{fmt(a)}</b>
       </span>
     );
   };
@@ -154,19 +156,19 @@ export default function SiteResultsTab({ token }) {
             t('admin.siteResults.tapsPer100', 'Taps per 100 visitors'), t('admin.siteResults.ordersPer100', 'Orders per 100 visitors'), t('admin.siteResults.tapsIn', 'Taps in it'), t('admin.siteResults.reached', 'Reached')]}
           rows={d.parts.map((p) => [
             <span>{p.name}{p.few && <Few t={t} />}</span>, p.sites, p.visitors,
-            <b style={{ color: avg != null && p.acts_per100 > avg ? '#1F8A50' : 'var(--ink)' }}>{fmt(p.acts_per100)}</b>,
-            fmt(p.orders_per100), p.taps_in_it || '–', p.reach == null ? '–' : `${fmt(p.reach)}%`])}
+            <b style={{ color: avg != null && p.acts_per100 > avg ? 'var(--success)' : 'var(--ink)' }}>{fmt(p.acts_per100)}</b>,
+            fmt(p.orders_per100), p.taps_in_it || '-', p.reach == null ? '-' : `${fmt(p.reach)}%`])}
         />
       </Card>
 
       {d.tests?.length > 0 && (
         <Card title={t('admin.siteResults.testsTitle', 'Site tests')} testid="site-results-tests"
-          hint={t('admin.siteResults.testsHint', 'Half the visitors see version A of a part, half see B. A winner is named only when each version has {{n}} visitors and the gap is too big to be chance. A and B show taps per 100 visitors · visitors.', { n: d.ab_min })}>
+          hint={t('admin.siteResults.testsHint', 'Half the visitors see version A of a part, half see B. A winner is named only when each version has {{n}} visitors and the gap is too big to be chance. A and B show tappers per 100 visitors · visitors.', { n: d.ab_min })}>
           <Table
             head={[t('admin.siteResults.site', 'Site'), t('admin.siteResults.result', 'Result'), 'A', 'B']}
             rows={[...(d.pooled_tests || []).map((x) => ({ ...x, name: t('admin.siteResults.pooled', '{{n}} sites together', { n: x.sites.length }) })), ...d.tests].map((x) => [
               <span>{x.name}<span className="block text-xs" style={{ color: 'var(--brand-muted)' }}>{t('admin.siteResults.test', 'Test')}: {x.test}</span></span>,
-              <b style={{ color: x.verdict === 'a' || x.verdict === 'b' ? '#1F8A50' : 'var(--ink)' }}>
+              <b style={{ color: x.verdict === 'a' || x.verdict === 'b' ? 'var(--success)' : 'var(--ink)' }}>
                 {t(`admin.siteResults.verdict_${x.verdict}`, { early: 'Too early', tie: 'No clear winner', a: 'A wins', b: 'B wins' }[x.verdict])}
               </b>,
               ...['a', 'b'].map((k) => <span key={k}><b>{fmt(x[k].per100)}</b> · {x[k].visitors}</span>)])}
@@ -178,7 +180,7 @@ export default function SiteResultsTab({ token }) {
         {[['sources', t('admin.siteResults.sourcesTitle', 'Where visitors came from')], ['devices', t('admin.siteResults.devicesTitle', 'Phone or laptop')]].map(([k, title]) => (
           <Card key={k} title={title} testid={`site-results-${k}`}>
             <Table head={['', t('admin.siteResults.visitors', 'Visitors'), t('admin.siteResults.taps', 'Taps'), t('admin.siteResults.per100', 'Per 100')]}
-              rows={d[k].slice(0, 10).map((r) => [r.key, r.visits, r.acts, fmt(r.per100)])} />
+              rows={d[k].slice(0, 10).map((r) => [t(`visits.${k === 'sources' ? 'source' : 'device'}_${r.key}`, r.key), r.visits, r.acts, fmt(r.per100)])} />
           </Card>
         ))}
       </div>
