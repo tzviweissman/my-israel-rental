@@ -33,37 +33,37 @@ Sections (line each starts on; read with that offset):
 - 2260: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
 - 2285: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
 - 2325: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 2556: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
-- 2587: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
-- 2594: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
-- 2617: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2661: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
-- 2749: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2784: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2827: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2905: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 2971: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3468: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3497: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3563: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3597: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3645: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3698: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3710: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3741: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3803: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3852: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3900: 4. What is reported to the owner instead (content gaps)
-- 3909: 5. How to write
-- 3954: 5a. Lessons from the practice pages
-- 3985: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4043: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4057: 6. Playbooks for the most common businesses
-- 4061: 7. Choosing the three options (automatic page builder only)
-- 4065: 8. Photos, video and the tools
-- 4253: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4265: 9. The scroll sections: what the practice pages become
-- 4269: 10. Open decisions (need Tzvi)
+- 2568: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
+- 2599: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
+- 2606: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
+- 2629: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
+- 2673: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
+- 2761: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2796: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2839: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2917: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 2983: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3480: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3509: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3575: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3609: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3657: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3710: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3722: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3753: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3815: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3864: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3912: 4. What is reported to the owner instead (content gaps)
+- 3921: 5. How to write
+- 3966: 5a. Lessons from the practice pages
+- 3997: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4055: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4069: 6. Playbooks for the most common businesses
+- 4073: 7. Choosing the three options (automatic page builder only)
+- 4077: 8. Photos, video and the tools
+- 4265: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4277: 9. The scroll sections: what the practice pages become
+- 4281: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2552,6 +2552,18 @@ part where one exists, so it is there without being remembered.
     before anything is paid, when the sentence would fit any business of the category ("a box was delivered", "food on
     a table"), or when the product never shows. The film gate refuses a clip without the line. Applies to films
     briefed from 29 Nov 2026.
+38. **The whole page is one scroll story** (Tzvi, 8 Dec 2026: "Our sites should be bold like the awwwards sites. We
+    should make more immersive story like experiences and make them unique"). Every home page made from 8 Dec 2026
+    tells one story the visitor scrolls through, from the opening to the order button, never a stack of separate blocks
+    with one effect added. CONCEPT.md says it on one line, `- scroll story: <the story in one sentence>; carried by
+    <piece>; made ours by <what changed>`, for example "the cholent cooks overnight while you scroll and is ready at
+    the order button; carried by the story act; made ours by the pot lid lifting a little each scene". The piece is one
+    of the starter's immersive pieces, which already exist and until now went unused (0 of 27 sites used the act, the
+    traveller or the slide-over): the story act (`act.js`, a pinned scene whose content changes), the traveller
+    (`travel.js`, one object down the page), the scroll film (`film.js`), the slide-over (3an.3), the card that grows
+    into the next scene, or story to button (3ao.1). Reused as an idea, never as the exact effect (3c.17): the object,
+    timing and look are the business's own, and the "made ours by" part names what changed. The page works at once
+    with no loader screen, and the phone gets the same story in a form that fits it.
 
 ## 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
 

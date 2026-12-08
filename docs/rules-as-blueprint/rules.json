@@ -870,6 +870,17 @@
    "status": "built"
   },
   {
+   "id": "R3aa.41",
+   "rule": "CONCEPT.md has a \"- scroll story:\" line: the page's one story, the immersive starter piece that carries it, and what was changed to make it the business's own",
+   "how": [
+    "ASK",
+    "EYE"
+   ],
+   "built_by": "the build skill asks for the line before motion is planned; scripts/check-concept.mjs refuses a concept without it",
+   "confirmed_by": "RUN: check-concept.mjs; LOOK: scrolled slowly on a laptop and a phone",
+   "status": "built"
+  },
+  {
    "id": "R3bb.1",
    "rule": "A choice (3ai.2): any small touch used is from 3bb or the references, counts toward the three when it is there for looks; no number is asked",
    "how": [

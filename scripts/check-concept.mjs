@@ -113,6 +113,15 @@ export function checkConcept(dir) {
   const wow = part('Wow gate');
   if (!/mobbin\.com\//i.test(wow) || !/(docs\/inspo\/|inspo:|inspo\s)/i.test(wow)) problems.push('Wow gate: name where the wow came from, a Mobbin link and an Inspo or docs/inspo reference (and the 21st search when it answers)');
   if (!fx.some((l) => /^\s*[-*]\s*touch:\s*(?!none)\S/i.test(l))) problems.push('Effects: no "- touch:" line, a small detail only this business would have (The Whipped Cup: a cloud for a mouse pointer; Elisheva: the sweep in the chosen shade)');
+  // one scroll story carried by an immersive starter piece, made the business's own (rules 3aa.38, 8 Dec 2026)
+  let spared = false;
+  try { spared = newerRules(ROOT, dir).has('R3aa.41'); } catch { /* no git: hold the build to it */ }
+  if (!spared) {
+    const story = (/^\s*[-*]\s*scroll story:(.*)$/im.exec(s) || [])[1] || '';
+    const by = (/carried by([^;]*)/i.exec(story) || [])[1] || '';
+    if (!story.trim()) problems.push('Scroll story: no "- scroll story: <story>; carried by <piece>; made ours by <what changed>" line (rules 3aa.38)');
+    else if (!/\b(act|travel|film|slide|card|button)/i.test(by) || !/made ours by\s*\S/i.test(story)) problems.push('Scroll story: say "carried by" one of the starter\'s immersive pieces (act, traveller, film, slide-over, card grow, story to button) and "made ours by <what changed>" (rules 3aa.38)');
+  }
   if (!/different from all \d+ other pages/.test(part('Not alike'))) problems.push('Not alike: paste the passing line from scripts/check-fingerprints.mjs');
   // Tzvi, 22 Nov 2026 ("All 7", from two design videos): rules 3aj.2 and 3aj.3, not asked of a site made before them
   let newer = new Set();

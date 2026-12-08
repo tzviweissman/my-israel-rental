@@ -5,16 +5,16 @@ Sections (line each starts on; read with that offset):
 - 26: How to use it
 - 76: 1. Facts and words
 - 107: 2. Opening
-- 192: 3. Sections and worlds
-- 362: 4. Photos and media
-- 393: 5. Prices and savings
-- 421: 6. Order and booking flow
-- 448: 7. Motion
-- 480: 8. Phone
-- 496: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 503: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 514: 9. Finish
-- 519: Retired
+- 193: 3. Sections and worlds
+- 363: 4. Photos and media
+- 394: 5. Prices and savings
+- 422: 6. Order and booking flow
+- 449: 7. Motion
+- 481: 8. Phone
+- 497: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 504: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 515: 9. Finish
+- 520: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -156,6 +156,7 @@ R3aa.37 | The hero object fills a third of its frame, or a product step gets its
 R3aa.38 | Before any clip, Tzvi saw one sheet of the whole film as stills (each clip's start and end, laptop beside phone) and his yes is quoted in beats_seen | 3aa.35 | RUN: clipchain.py make (refuses without it); LOOK: the brief's beats_seen line; n/a with no film when:film
 R3aa.40 | The film brief's "Why remember it:" line names what a visitor would tell a friend, something only this business has (its product seen, its own moment or place), never a sentence that fits any business of the category | 3aa.37 | RUN: film-gate.mjs refuses a clip without the line; LOOK: the line against the product and the category; n/a with no film when:film
 R3aa.39 | Words over the film are live text in the page, or a step's word inside the middle 80% of the phone film; every word whole at 390x844 | 3aa.36 | LOOK: a 390x844 screenshot of each chapter; n/a with no film when:film
+R3aa.41 | CONCEPT.md has "- scroll story:" naming the page's one story, the immersive starter piece that carries it and what was changed to make it the business's own; the page shows it from opening to order button | 3aa.38 | RUN: check-concept.mjs; LOOK: scrolled slowly on a laptop and a phone
 R3ak.2 | Every scroll film has a scroll timeline: each chain.json step has a scroll line saying where in the scroll it starts and ends, what moves, and when its words come and go; no step's words show outside its scene | 3ak.2, 3aa.20 | LOOK: each step's scroll line against the opening at 20, 50 and 80 percent, laptop and phone; n/a with no film when:film
 R3bb.1 | A choice (3ai.2): any small touch used comes from the lists in docs/inspo/subtle-touches-2026-11-12.md and pinterest-touches-2026-11-12 or the site's own references, is not one the site built before it used, and shows only true facts; a touch that is there for looks is named on the "- treatments:" line and counts as one of the three; no number is asked; n/a when none is used | 3bb, 3ai | LOOK: CONCEPT.md treatments line and each touch on the site
 R3h.1 | The home page opens on a full-screen picture or film (at least 70% picture): the owner's strongest real photo, or the styled shot of it (3ag.1). It is an event from their own thing (a film, or an event built in code), proposed with the first build, never after | 3h.1, 3n | script: site OPENING (home page) plus LOOK to confirm it is an event, not a drift
