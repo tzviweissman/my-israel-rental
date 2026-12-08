@@ -423,7 +423,7 @@ function boundText(inner, bind, live, he) {
   return out;
 }
 function applyEdits(html, edits, editor, live) {
-  let out = html;
+  let out = html, moved = false;
   if (edits) {
     for (const [key, val] of Object.entries(edits.text || {})) {
       if (!KEY_OK.test(key)) continue;
@@ -453,8 +453,13 @@ function applyEdits(html, edits, editor, live) {
       out = out.replace(re, (tag) => tag.replace(/\s(data-(?:en|he))="[^"]*"/i, (m, attr) => ` ${attr}="${escAttr(val)}"`));
     }
     const css = styleRules(edits.style);
-    if (!css.endsWith('{}') || css.length > 26) out = out.replace(/<\/head>/i, `<style id="mir-edits">${css}</style></head>`);
+    if (!css.endsWith('{}') || css.length > 26) {
+      out = out.replace(/<\/head>/i, `<style id="mir-edits">${css}</style></head>`);
+      moved = true;
+    }
   }
+  // What an owner moved or enlarged stays inside a phone screen (public/pages/mir-fit.js).
+  if (editor || moved) out = out.replace(/<\/body>/i, `<script src="/pages/mir-fit.js?v=${EDITOR_STAMP}"></script></body>`);
   // Cards and lines added, removed or reordered (public/pages/mir-items.js), run before the page's own scripts: just
   // before the first script after the last editable element, so a scroll reveal or a button there sees the copies too.
   if (editor || (edits && edits.items && Object.keys(edits.items).length)) {

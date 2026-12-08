@@ -261,11 +261,38 @@
     css();
     place();
   }
-  function changed() { post({ type: 'mir:change', edits: JSON.parse(JSON.stringify(edits)) }); }
+  function changed() {
+    if (fitPhone()) css();
+    post({ type: 'mir:change', edits: JSON.parse(JSON.stringify(edits)) });
+  }
+  // A laptop move made here gets a phone version, scaled to a phone's width and marked f, until the owner moves it
+  // on the phone view themselves (Tzvi, 8 Dec 2026: "make it fit on phone like lovable does"). public/pages/mir-fit.js
+  // then keeps it inside the screen. Moves saved before this keep holding on phones as they were.
+  var fitKeys = {};
+  function fitPhone() {
+    var k = 390 / Math.max(768, window.innerWidth), any = false;
+    Object.keys(fitKeys).forEach(function (key) {
+      var s = edits.style[key];
+      if (!s || (s.m && !s.m.f)) return;
+      var d = s.d;
+      if (!d) { delete s.m; tidy(key); any = true; return; }
+      var m = { f: true };
+      if (d.x) m.x = Math.round(d.x * k);
+      if (d.y) m.y = Math.round(d.y * k);
+      if (d.s && d.s !== 1) m.s = d.s > 1 ? Math.round((1 + (d.s - 1) / 2) * 100) / 100 : d.s;
+      if (d.a) m.a = d.a;
+      if (d.h) m.h = true;
+      s.m = m; any = true;
+      tidy(key);
+    });
+    fitKeys = {};
+    return any;
+  }
   function st(el) {
     var k = keyOf(el), dev = device();
     edits.style[k] = edits.style[k] || {};
     edits.style[k][dev] = edits.style[k][dev] || {};
+    if (dev === 'd') fitKeys[k] = true; else delete edits.style[k].m.f;
     return edits.style[k][dev];
   }
   function tidy(k) {
@@ -275,7 +302,7 @@
       var v = s[dev];
       if (!v) return;
       if (!v.x) delete v.x; if (!v.y) delete v.y; if (v.s === 1) delete v.s; if (!v.a) delete v.a; if (!v.h) delete v.h;
-      if (!Object.keys(v).length) delete s[dev];
+      if (!Object.keys(v).filter(function (n) { return n !== 'f'; }).length) delete s[dev];
     });
     if (!Object.keys(s).length) delete edits.style[k];
   }
@@ -404,7 +431,7 @@
       bar.appendChild(button('Hide', function () { var v = st(el); v.h = !v.h; tidy(k); css(); changed(); }, 'Hide or show'));
       bar.appendChild(button('Reset', function () {
         var s = edits.style[k];
-        if (s) { delete s[device()]; tidy(k); }
+        if (s) { delete s[device()]; if (device() === 'd') fitKeys[k] = true; tidy(k); }
         css(); place(); changed();
       }, 'Back to where it was'));
     }

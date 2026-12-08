@@ -133,6 +133,9 @@ def _style(v: Any) -> dict[str, Any]:
             o["a"] = s["a"]
         if s.get("h") is True:
             o["h"] = True
+        # f: a phone version the editor made from a laptop move (public/pages/mir-editor.js, fitPhone)
+        if o and dev == "m" and s.get("f") is True:
+            o["f"] = True
         if o:
             out[dev] = o
     return out
@@ -315,7 +318,7 @@ def rank_most_ordered(orders: list[list[dict[str, Any]]], names: dict[str, str])
     were each in MOST_ORDERED_MIN orders: a row of one is not a pattern, and the page then shows no row at all."""
     count: Counter = Counter()
     for lines in orders:
-        count.update({ln.get("product_id") for ln in lines or [] if ln.get("product_id") in names})
+        count.update(dict.fromkeys((ln.get("product_id") for ln in lines or [] if ln.get("product_id") in names), 1))  # a dict, not a set: ties keep the order they were first seen
     top = [pid for pid, n in count.most_common() if n >= MOST_ORDERED_MIN][:8]
     return [names[pid] for pid in top] if len(top) >= MOST_ORDERED_SHOW else []
 
