@@ -18,6 +18,7 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ### Medium
 
+- [Medium] Orders and bookings: the website's API relay (`frontend/server.js` proxyApi, from 7d6c0865) now resends a POST when a reused connection drops before a reply, also when the API had already received it (an API copy stopping mid-request); website orders have no duplicate guard, so the order is saved twice. Proven with a fake API. First seen 8 Dec 2026 (2026-12-08-site-audit.md). Open, not fixed (orders).
 - [Medium] Orders, starter shop: a delivery order is sent without the delivery area, so for a business that does not serve the whole country the server refuses it, the shop still says "Thanks", opens WhatsApp and the order never reaches the dashboard; the total also leaves out the delivery fee. Fixed per site on 13 Nov (Brown Box, Gift Boutique, Gifted Israel, LS Fruit Platter) but not in `scrollcraft/starter/shop.js`, and live on Gremier Coffee (`shop.js:109`, no `city`). First seen 13 Nov 2026 (2026-11-13-site-audit.md). Still open 17 Nov.
 - [Medium] Starter shop: a product the owner adds in the dashboard is sold with no sizes or choices, but the server refuses a line for a product with options and no choice, and `page_edits.py` does not send options, so a product with sizes can be put in the basket and never ordered. Only starter shops built from now on (Gremier Coffee keeps its own copy). First seen 17 Nov 2026 (2026-11-17-site-audit.md). Open.
 - [Medium] Order pages with texts on (The Brown Box, The Gift Boutique): on phones the fixed "Send" bar (`#send2`) skips the required email, so the order is saved with no `customer_email`; on a laptop the summary button refuses. Fix: add `#send2` to `SEND` (`mir-order.js:27`). First seen 14 Nov 2026 (2026-11-14-ui-audit.md). Open. Decision for Tzvi (changes what an order needs).
@@ -115,7 +116,6 @@ The full history, with every dated section as it was written, is in `open-issues
 - [Low] Own domains: a rejected change has already deleted the old domain in Railway. First seen 15 Oct 2026. Open.
 - [Low] Page editor link filter accepts "/%2F/evil.com"; it stays a path on this site, so probably harmless. First seen 12 Oct 2026. Open.
 - [Low] Tests: `tests/test_type_coverage.py` (mypy) fails on old untyped code across the backend, including `whatsapp.py`, `whatsapp_webhook.py` and the ad maker. First seen 30 Oct 2026. Open.
-- [Low] Tests: `test_page_edits.py::test_most_ordered_counts_orders_not_quantities` is flaky: Classic and House tie at 3 orders and their order depends on Python's set order (`rank_most_ordered`). First seen 29 Nov 2026. Open.
 - [Low] Tests: `mongomock_motor` and `pytest_asyncio` are installed by `audit-setup.sh` (11 Nov) but not in `requirements`, so four backend test files cannot collect on a fresh install. First seen 20 Oct 2026. Partly fixed.
 - [Low] Docs drift: CLAUDE.md says `remove-worktree --stale --yes` runs only after Tzvi has seen the list, but `disk-check.ps1` now runs it daily with `--idle 3` (e6d0d01a). First seen 2 Dec 2026. Open. Needs Tzvi to say which stands.
 - [Decision] Live price check: the 27 Nov check fetched myisraelrental.com, which the nightly prompt forbids while the site-audit skill asks for it. First seen 27 Nov 2026. Needs Tzvi to pick one rule.
@@ -129,6 +129,7 @@ The full history, with every dated section as it was written, is in `open-issues
 ## Fixed
 
 - Fixed 30 Nov (adc83e214, confirmed 8 Dec): the starter shop's "Choose up to N flavours" sheet leaves out flavours marked out of stock (`shop.js` filters `f.out`, `catalog.js` sets it from the live listing).
+- Fixed 8 Dec (6846c5c6, confirmed 8 Dec site audit, passes under 6 hash seeds): `test_page_edits.py::test_most_ordered_counts_orders_not_quantities` no longer flaky; tied products keep the order they were first seen.
 Items fixed before 24 Nov 2026 are grouped by area; the archive file has each line with its commit.
 
 ### Fixed before 24 Nov 2026 (summary by area)
