@@ -20,7 +20,6 @@ The full history, with every dated section as it was written, is in `open-issues
 
 - [Medium] Orders, starter shop: a delivery order is sent without the delivery area, so for a business that does not serve the whole country the server refuses it, the shop still says "Thanks", opens WhatsApp and the order never reaches the dashboard; the total also leaves out the delivery fee. Fixed per site on 13 Nov (Brown Box, Gift Boutique, Gifted Israel, LS Fruit Platter) but not in `scrollcraft/starter/shop.js`, and live on Gremier Coffee (`shop.js:109`, no `city`). First seen 13 Nov 2026 (2026-11-13-site-audit.md). Still open 17 Nov.
 - [Medium] Starter shop: a product the owner adds in the dashboard is sold with no sizes or choices, but the server refuses a line for a product with options and no choice, and `page_edits.py` does not send options, so a product with sizes can be put in the basket and never ordered. Only starter shops built from now on (Gremier Coffee keeps its own copy). First seen 17 Nov 2026 (2026-11-17-site-audit.md). Open.
-- [Medium] Starter shop, flavour picks: a flavour marked out of stock still shows in the "Choose up to N flavours" sheet; the server refuses the order, so it is never saved and WhatsApp opens anyway with no tracking link (`shop.js:50,193`, `catalog.js:49`, `orders.py:2800`). No live site uses picks yet; the first will be Bawk Bawk. First seen 26 Nov 2026 (2026-11-26-site-audit.md). Open, before Bawk Bawk goes live.
 - [Medium] Order pages with texts on (The Brown Box, The Gift Boutique): on phones the fixed "Send" bar (`#send2`) skips the required email, so the order is saved with no `customer_email`; on a laptop the summary button refuses. Fix: add `#send2` to `SEND` (`mir-order.js:27`). First seen 14 Nov 2026 (2026-11-14-ui-audit.md). Open. Decision for Tzvi (changes what an order needs).
 - [Medium] Sales summary, what sells: for items sold in sizes or choices, margin, margin % and the "you lose money" / "thin margin" hints use the base price, not the price paid (`insights.py:302,335`, `ItemSales.jsx:22-25`), so a profitable item can be flagged as a loss. First seen 14 Nov 2026 (2026-11-14-site-audit.md). Open. Needs Tzvi's decision: cost per size, or average price paid.
 - [Medium] Leads board and business email: an email whose AI reading never runs (the server restarts between receiving and reading it) stays "pending" for good and never reaches the leads board or a nudge; nothing retries it (`email_inbox.py` `receive`, `email_cards`). First seen 11 Nov 2026 (2026-11-11-site-audit.md). Open.
@@ -129,6 +128,7 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ## Fixed
 
+- Fixed 30 Nov (adc83e214, confirmed 8 Dec): the starter shop's "Choose up to N flavours" sheet leaves out flavours marked out of stock (`shop.js` filters `f.out`, `catalog.js` sets it from the live listing).
 Items fixed before 24 Nov 2026 are grouped by area; the archive file has each line with its commit.
 
 ### Fixed before 24 Nov 2026 (summary by area)
