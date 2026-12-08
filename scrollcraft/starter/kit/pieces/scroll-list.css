@@ -1,0 +1,31 @@
+/* kit piece: scroll-list (8 Dec 2026). Swap the colour tokens for the site's own. How it works: kit/README.md.
+   A list whose line in the middle of the screen changes the big picture held beside it (about 7 of 37 Awwwards sites:
+   ESR, Polpharma, LPAS). Different from row-pics, which needs a mouse: this one runs on the scroll.
+   <section class="scroll-list" data-sl-swap="fade|wipe|rise">
+     <div class="sl-frame"><img src alt>…one per line, same order…</div>
+     <ol class="sl-list"><li><h3>…</h3><p>…</p></li>…</ol>
+   </section>
+   Laptop: the picture holds still while the lines pass it. Phone, and less motion asked for: each line shows its own
+   picture above it (the script copies it in), no holding. */
+.scroll-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; --sl-dim: .32; --sl-speed: .7s; }
+.sl-frame { display: none; }
+.sl-list { list-style: none; margin: 0; padding: 0; counter-reset: sl; }
+.sl-list li { padding: 1.4rem 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.sl-list h3 { margin: 0; font-size: clamp(1.6rem, 4vw, 3.2rem); line-height: 1.05; }
+.sl-list p { margin: .5rem 0 0; max-width: 34ch; }
+.sl-own { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--sl-radius, 14px); margin-bottom: .9rem; }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .scroll-list { grid-template-columns: 1fr 1fr; align-items: start; }
+  .sl-frame { display: block; position: sticky; top: 12svh; height: 76svh; overflow: hidden; border-radius: var(--sl-radius, 14px); order: var(--sl-side, 0); }
+  .sl-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+    transition: opacity var(--sl-speed) ease, clip-path var(--sl-speed) cubic-bezier(.7, 0, .2, 1), transform var(--sl-speed) cubic-bezier(.2, .7, .2, 1); }
+  .sl-frame img.on { opacity: 1; z-index: 1; }
+  [data-sl-swap="wipe"] .sl-frame img { opacity: 1; clip-path: inset(100% 0 0 0); }
+  [data-sl-swap="wipe"] .sl-frame img.on, [data-sl-swap="wipe"] .sl-frame img.was { clip-path: inset(0 0 0 0); }
+  [data-sl-swap="wipe"] .sl-frame img.was { z-index: 0; transition: none; }
+  [data-sl-swap="rise"] .sl-frame img { transform: translateY(8%) scale(1.06); }
+  [data-sl-swap="rise"] .sl-frame img.on { transform: none; }
+  .sl-own { display: none; }
+  .sl-list li { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; opacity: var(--sl-dim); transition: opacity .4s ease; }
+  .sl-list li.on { opacity: 1; }
+}

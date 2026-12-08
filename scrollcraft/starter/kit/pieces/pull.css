@@ -1,0 +1,6 @@
+/* kit piece: pull (8 Dec 2026). How it works: kit/README.md. The ease back to rest is CSS; --pull-ease per site. */
+[data-pull] { transition: transform var(--pull-ease, .45s) cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+[data-pull-tilt] { transform-style: preserve-3d; }
+[data-pull-in] { display: inline-block; transition: transform var(--pull-ease, .45s) cubic-bezier(.2, .8, .2, 1); }
+[data-pull-depth] { transition: translate var(--pull-ease, .6s) cubic-bezier(.2, .8, .2, 1); will-change: translate; }
+@media (prefers-reduced-motion: reduce) { [data-pull], [data-pull-in], [data-pull-depth] { transition: none; transform: none !important; translate: none !important; } }

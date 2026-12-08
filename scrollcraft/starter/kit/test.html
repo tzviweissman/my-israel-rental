@@ -45,6 +45,9 @@
 <link rel="stylesheet" href="pieces/price-strip.css">
 <link rel="stylesheet" href="pieces/motif-cursor.css">
 <link rel="stylesheet" href="pieces/pluck.css">
+<link rel="stylesheet" href="pieces/gl-pic.css">
+<link rel="stylesheet" href="pieces/scroll-list.css">
+<link rel="stylesheet" href="pieces/pull.css">
 <style>
   :root { --accent: #167AB8; --wash: rgba(22,122,184,.14); --ink: #111827; --card: #fff; }
   body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: #F9FAFB; }
@@ -329,6 +332,51 @@
   <button id="replay">Replay arrival</button>
   <button id="toggle">Open/close questions</button>
 </div>
+<!-- gl-pic demos (8 Dec 2026). Rules looked up: 3c.17 (reuse the idea, not the effect), 3u.12. Two looks: ripple on a warm
+     bakery photo, rounded; bend with scroll on a full-width gift photo, stronger. -->
+<section id="gl-pic-demo" style="max-width:900px" data-kit-expect='{"phone":{"show":".gl-pic"},"laptop":{"show":".gl-pic canvas"}}'>
+  <h2>Move the pointer over the challah</h2>
+  <figure class="gl-pic" data-gl="ripple" style="--gl-radius:22px;aspect-ratio:4/3"><img src="../../../frontend/public/pages/bake-away/assets/challah.webp" alt="Three challahs tied with ribbon"></figure>
+</section>
+<section id="gl-pic-demo-2" style="max-width:none;padding:0;background:#1F2A24;color:#F3EDE4" data-kit-expect='{"phone":{"show":".gl-pic"},"laptop":{"show":".gl-pic canvas"}}'>
+  <h2 style="max-width:900px;margin:0 auto;padding:2rem 1.25rem 1rem">Scroll fast: the picture bends</h2>
+  <figure class="gl-pic" data-gl="bend" data-gl-strength="1.6" style="height:70svh"><img src="../../../frontend/public/pages/the-gift-boutique/assets/gift-4.webp" alt="A wrapped gift box"></figure>
+  <h2 style="max-width:900px;margin:0 auto;padding:1rem 1.25rem 2rem">And a lens over the board</h2>
+  <figure class="gl-pic" data-gl="lens" style="--gl-radius:50%;width:min(80vw,420px);aspect-ratio:1;margin:0 auto 3rem;background:#F3E6D3"><img src="../../../frontend/public/pages/blazin-boards/assets/board-cut.webp" alt="A meat board"></figure>
+</section>
+
+<!-- scroll-list demos (8 Dec 2026). Rules: 3ab.2 (no swiping rows: a phone gets a plain stack), 3c.17. Two looks: a
+     cream menu with a soft fade and the picture on the left; a dark list with a wipe and the picture on the right. -->
+<section id="scroll-list-demo" class="scroll-list" data-sl-swap="fade" style="max-width:1100px;--sl-side:-1" data-kit-expect='{"phone":{"show":".sl-own","hide":".sl-frame"},"laptop":{"show":".sl-frame","hide":".sl-own"}}'>
+  <div class="sl-frame"><img src="../../../frontend/public/pages/bake-away/assets/challah.webp" alt="Challah"><img src="../../../frontend/public/pages/bake-away/assets/babka.webp" alt="Babka"><img src="../../../frontend/public/pages/bake-away/assets/buns.webp" alt="Buns"><img src="../../../frontend/public/pages/bake-away/assets/trays.webp" alt="Trays"></div>
+  <ol class="sl-list">
+    <li><h3>Challah</h3><p>Braided Friday morning, still warm at pickup.</p></li>
+    <li><h3>Babka</h3><p>Chocolate rolled through every layer.</p></li>
+    <li><h3>Buns</h3><p>Soft, glazed, a dozen to a box.</p></li>
+    <li><h3>Trays</h3><p>A mix for the Shabbat table.</p></li>
+  </ol>
+</section>
+<section id="scroll-list-demo-2" class="scroll-list" data-sl-swap="wipe" style="max-width:none;padding:3rem 1.25rem;background:#14181F;color:#EDEFF2;--sl-radius:0;--sl-dim:.2" data-kit-expect='{"phone":{"show":".sl-own","hide":".sl-frame"},"laptop":{"show":".sl-frame","hide":".sl-own"}}'>
+  <div class="sl-frame"><img src="../../../frontend/public/pages/the-gift-boutique/assets/gift-1.webp" alt="Gift one"><img src="../../../frontend/public/pages/the-gift-boutique/assets/gift-2.webp" alt="Gift two"><img src="../../../frontend/public/pages/the-gift-boutique/assets/gift-3.webp" alt="Gift three"></div>
+  <ol class="sl-list">
+    <li><h3>01 / For a new baby</h3><p>Soft things, wrapped by hand.</p></li>
+    <li><h3>02 / For a host</h3><p>Wine, sweets and a card in your words.</p></li>
+    <li><h3>03 / For a thank-you</h3><p>Small, kind, delivered before Shabbat.</p></li>
+  </ol>
+</section>
+
+<!-- pull demos (8 Dec 2026). Rules: 3u.12 (taps 44 px), 3c.17. Two looks: a soft round button whose words lead it, with
+     a two-layer product scene; a square button that tips in 3D. -->
+<section id="pull-demo" style="max-width:900px;text-align:center">
+  <h2>Bring the mouse near the buttons</h2>
+  <div data-pull-scene style="position:relative;height:320px;margin:1rem 0 2rem;background:#F3E6D3;border-radius:24px;overflow:hidden">
+    <p data-pull-depth="-14" aria-hidden="true" style="position:absolute;inset:0;display:grid;place-items:center;margin:0;font:900 clamp(4rem,14vw,9rem)/1 Georgia,serif;color:#E4CDAE">BOARD</p>
+    <img data-pull-depth="26" src="../../../frontend/public/pages/blazin-boards/assets/board-cut.webp" alt="A meat board" style="position:absolute;left:50%;top:50%;width:min(70%,360px);transform:translate(-50%,-50%)">
+  </div>
+  <a class="btn" href="#" data-pull="0.3" style="border-radius:999px;padding:1rem 2rem"><span data-pull-in>Order a board</span></a>
+  <a class="btn" href="#" data-pull="0.18" data-pull-tilt="14" data-pull-r="60" style="border-radius:4px;padding:1rem 2rem;background:#111;color:#fff;margin-left:1rem;text-decoration:none">See sizes</a>
+</section>
+
 <script src="base.js"></script>
 <script src="pieces/arrival.js"></script>
 <script src="pieces/depth.js"></script>
@@ -359,6 +407,9 @@
 <script src="pieces/light-switch.js"></script>
 <script src="pieces/receipt.js"></script>
 <script src="pieces/pluck.js"></script>
+<script src="pieces/gl-pic.js"></script>
+<script src="pieces/scroll-list.js"></script>
+<script src="pieces/pull.js"></script>
 <script>{ const ph = waPhone(document.querySelector('[data-waphone]')), boxes = [...document.querySelectorAll('[data-wa]')];
   const sync = () => ph.set(['Every Tuesday, 4 hours.', ...boxes.filter((b) => b.checked).map((b) => b.dataset.wa)]);
   boxes.forEach((b) => b.addEventListener('change', sync)); }</script>
