@@ -62,7 +62,16 @@ const isContents = (line) => /^- \d+: /.test(line);
   const clash = [];
   for (const f of ['docs/rules-checklist.md', 'docs/ad-rules-checklist.md']) {
     if (!fs.existsSync(path.join(ROOT, f))) continue;
-    const here = ids(fs.readFileSync(path.join(ROOT, f), 'utf8')), head = ids(show('HEAD', f)), main = ids(show('origin/main', f));
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const here = ids(text), head = ids(show('HEAD', f)), main = ids(show('origin/main', f));
+    // the same number twice in this copy (8 Dec 2026: new rules written as R3j.7-11 while R3j.7-11 already existed)
+    const seen = new Set();
+    for (const m of text.matchAll(/^(R?[A-Za-z0-9]+(?:\.[0-9]+)+) \|/gm)) {
+      if (!seen.has(m[1])) { seen.add(m[1]); continue; }
+      const pre = m[1].replace(/\d+$/, '');
+      const n = Math.max(...[...seen, ...main.keys()].filter((k) => k.startsWith(pre) && /^\d+$/.test(k.slice(pre.length))).map((k) => Number(k.slice(pre.length))));
+      clash.push(`  ${m[1]} (${f}) is used twice in this file; the next free number is ${pre}${n + 1}`);
+    }
     for (const [id, line] of here) {
       if (head.has(id) || !main.has(id) || lf(main.get(id)) === lf(line)) continue;
       const pre = id.replace(/\d+$/, '');
@@ -70,7 +79,7 @@ const isContents = (line) => /^- \d+: /.test(line);
       clash.push(`  ${id} (${f}): main already has "${main.get(id).slice(0, 90)}"; the next free number is ${pre}${n + 1}`);
     }
   }
-  if (clash.length) { console.error('Rule numbers taken on main since this copy was made; renumber these everywhere, then again:\n' + clash.join('\n')); process.exit(1); }
+  if (clash.length) { console.error('Rule numbers already taken; renumber these everywhere, then again:\n' + clash.join('\n')); process.exit(1); }
 }
 
 if (!onto) {

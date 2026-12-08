@@ -20,7 +20,7 @@ export const FILES = [
   '.claude/skills/build-business-page/reference/rules-digest.md',
   '.claude/skills/build-business-page/reference/design-rules.md',
 ];
-const START = '<!-- contents: made by scripts/contents.mjs, do not edit by hand -->', END = '<!-- /contents -->';
+export const START = '<!-- contents: made by scripts/contents.mjs, do not edit by hand -->', END = '<!-- /contents -->';
 
 export function withContents(text) {
   const nl = text.includes('\r\n') ? '\r\n' : '\n';

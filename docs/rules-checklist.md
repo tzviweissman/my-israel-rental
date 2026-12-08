@@ -6,15 +6,15 @@ Sections (line each starts on; read with that offset):
 - 76: 1. Facts and words
 - 107: 2. Opening
 - 192: 3. Sections and worlds
-- 362: 4. Photos and media
-- 393: 5. Prices and savings
-- 421: 6. Order and booking flow
-- 448: 7. Motion
-- 480: 8. Phone
-- 496: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
-- 503: 8c. From the ten design videos and five real sites (1 Nov 2026)
-- 514: 9. Finish
-- 519: Retired
+- 366: 4. Photos and media
+- 397: 5. Prices and savings
+- 425: 6. Order and booking flow
+- 452: 7. Motion
+- 484: 8. Phone
+- 500: 8b. Build habits and report (from the seven videos, part two, 29 Oct 2026)
+- 507: 8c. From the ten design videos and five real sites (1 Nov 2026)
+- 518: 9. Finish
+- 523: Retired
 <!-- /contents -->
 
 Written 22 Oct 2026, brought in line with the cleaned rules the same day (Tzvi's decisions: percentage savings, generated food only in the opening film, headline says the result, accent for the main button only). Cause: rules in `docs/page-generation-rules.md` (the rules doc) kept being
@@ -244,6 +244,10 @@ R3ab.3 | Each review shows the first name the owner may show and where it was le
 R3ab.5 | One real review or photo for each kind of customer the owner serves; a kind with none is left out | 3ab.5 | LOOK; n/a with no reviews
 R3ab.6 | The real mix of reviews is shown with the owner's replies; no bad review removed | 3ab.6 | LOOK; ask the owner; n/a with no reviews
 R3ab.7 | Three reasons "why us" in the owner's own words near the top; none given means none shown | 3ab.7 | LOOK; `message-to-owner.md` asked it
+
+R3ab.5 | One real review or photo for each kind of customer the owner serves; a kind with none is left out | 3ab.5 | LOOK; n/a with no reviews
+R3ab.6 | The real mix of reviews is shown with the owner's replies; no bad review removed | 3ab.6 | LOOK; ask the owner; n/a with no reviews
+R3ab.7 | Three reasons "why us" in the owner's own words near the top, one claim per card or line in heading-size type; none given means none shown | 3ab.7 | LOOK; `message-to-owner.md` asked it
 R3ad.4 | Planned before any layout: each home section named for the business's own things, from its category in docs/inspo/awwwards-anatomy-2026-10-22 with the real site it follows, on a "- sections:" line in CONCEPT.md "## Body"; no slot names ("How it works", "Gallery", "About") | 3ad.4, 3t | LOOK: CONCEPT.md ## Body against the home page
 R3ad.1 | At least two sections after the opening take a form only this business could have, shaped by its own data or main task (not a card grid in new colours), each on a "- signature:" line (its #id, what the visitor does or sees, and from: what data or task) in CONCEPT.md "## Body"; the showpiece (R3ah.5) may be one of the two | 3ad.1, 3ah.5 | script: `node scripts/check-signature-body.mjs <build>` plus LOOK that each is this business's own
 R3ad.2 | The menu bar, steps and closing band are written for this site, not the starter's markup in new colours (60% or more of a part's classed elements shared with a live page fails) | 3ad.2, 3p.1 | script: `node scripts/check-body-alike.mjs <build>`
