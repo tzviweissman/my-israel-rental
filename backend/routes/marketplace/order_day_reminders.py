@@ -85,7 +85,7 @@ async def _send_email(biz: dict[str, Any], orders: list[dict[str, Any]], he: boo
              if make else "") + (f"<p>{'אלה ההזמנות שלך להיום:' if he else 'These are your orders for today:'}</p>")
     log = {"business_id": biz.get("_id"), "who": "business", "kind": "order_day", "label": subject}
     return await _email(to, subject, intro + "".join(rows), tag="order-day", lang="he" if he else "en", log=log,
-                        button=("כל ההזמנות" if he else "See all orders", "/dashboard?tab=orders"))
+                        button=("כל ההזמנות" if he else "See all orders", f"/dashboard?tab=orders&business={biz.get('_id')}"))
 
 
 async def _send_text(biz: dict[str, Any], orders: list[dict[str, Any]], he: bool) -> bool:
@@ -97,7 +97,8 @@ async def _send_text(biz: dict[str, Any], orders: list[dict[str, Any]], he: bool
         return False
     times = ", ".join(f"{_time(o) or ''} {o.get('customer_name') or ''}".strip() for o in orders[:6])
     more = (f" ועוד {len(orders) - 6}" if he else f" and {len(orders) - 6} more") if len(orders) > 6 else ""
-    link = f"{_frontend()}/dashboard?tab=orders"
+    # With the business, so an owner of two opens this one's orders, not the one picked last (dead-ends 6 Dec 2026).
+    link = f"{_frontend()}/dashboard?tab=orders&business={biz.get('_id')}"
     body = (f"ההזמנות של היום ({len(orders)}): {times}{more}. הפרטים: {link}" if he
             else f"Today's orders ({len(orders)}): {times}{more}. Details: {link}")
     return await _text(number, body, biz_id=biz.get("_id"), who="business", kind="order_day", label=f"{len(orders)} orders")

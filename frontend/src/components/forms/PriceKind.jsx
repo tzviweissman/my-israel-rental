@@ -20,7 +20,9 @@ export function priceText(t, p, currency) {
   // Sizes at different prices: the price shown is where it starts, never a
   // bare figure that reads as the price of every size (Burnt's Oyster steak
   // showed "$40", its 0.5 lb price, 16 Nov 2026).
-  const sized = (p?.options || []).filter((o) => o.in_stock !== false && o.price != null).map((o) => Number(o.price));
+  // Not on a "choose up to N" product: there a choice's price is an extra on top of the product price
+  // (orders.choice_line), so an 80 platter read "from 5" (audit 1 Dec 2026).
+  const sized = p?.picks > 1 ? [] : (p?.options || []).filter((o) => o.in_stock !== false && o.price != null).map((o) => Number(o.price));
   if (sized.length && new Set(sized).size > 1) {
     return t('priceKind.fromPrice', 'from {{price}}', { price: money(Math.min(...sized), cur) });
   }

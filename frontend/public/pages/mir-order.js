@@ -94,6 +94,9 @@
       try { sessionStorage.setItem(KEY, input.value.trim()); } catch (e) { /* the box still holds it */ }
     });
   }
+  // The page's own error colour (its .err line under each field), so a dark order card keeps the warning readable:
+  // the fixed #b42318 read 2.31:1 on Bake Away's dark card (UI audit, 3 Dec 2026). The red is for a page with none.
+  function errColor() { var e = document.querySelector('.err'); return e ? getComputedStyle(e).color : '#b42318'; }
   function clearBad() { var b = document.querySelector('.mir-err'); if (b) b.remove(); }
 
   /* THE PHONE NEEDS ITS COUNTRY (American Crust, 2 Dec 2026). A US number typed without +1 (9295676525) cannot be
@@ -114,10 +117,11 @@
     var k = phoneKind(fullPhone());
     if (k === 'ok' || k === 'empty') { if (phoneNote) phoneNote.hidden = true; return true; }
     if (!phoneNote) {
-      phoneNote = line('mir-phone', 'color:#b42318;font-weight:600;grid-column:1/-1;flex-basis:100%;width:100%', '');
+      phoneNote = line('mir-phone', 'color:' + errColor() + ';font-weight:600;grid-column:1/-1;flex-basis:100%;width:100%', '');
       phoneNote.setAttribute('role', 'alert');
       phoneNote.setAttribute('data-testid', 'mir-phone-country');
-      var w = shell(phoneEl);
+      // under the whole country-and-phone row: inside it the note became a third column and squeezed the phone to a sliver
+      var w = shell(countrySel ? phoneEl.parentNode : phoneEl);
       w.parentNode.insertBefore(phoneNote, w.nextSibling);
       phoneNote.addEventListener('click', function (ev) {
         if (!ev.target.closest || !ev.target.closest('[data-a=plus1]')) return;
@@ -196,7 +200,7 @@
     if (!input || !input.offsetParent || EMAIL.test(input.value.trim())) return;
     e.preventDefault(); e.stopImmediatePropagation();
     clearBad();
-    input.parentNode.insertBefore(line('mir-err', 'color:#b42318;font-weight:600', T().bad), input.nextSibling);
+    input.parentNode.insertBefore(line('mir-err', 'color:' + errColor() + ';font-weight:600', T().bad), input.nextSibling);
     input.focus();
   }
   // Last in line on the way out: the page's own handler reads the full number, then the field shows the local one again.
@@ -284,7 +288,8 @@
     var a = document.createElement('a');
     a.href = 'https://wa.me/' + m[1]; a.target = '_blank'; a.rel = 'noopener';
     a.textContent = he() ? 'כתבו לנו בוואטסאפ' : 'Message us on WhatsApp';
-    a.style.cssText = 'color:inherit;text-decoration:underline;font:inherit;font-size:inherit !important;letter-spacing:inherit';
+    // a 44px tap target on a phone (padding) without moving the line (the same negative margin)
+    a.style.cssText = 'color:inherit;text-decoration:underline;font:inherit;font-size:inherit !important;letter-spacing:inherit;display:inline-block;padding:14px 0;margin:-14px 0';
     p.appendChild(a);
     send.parentNode.insertBefore(p, send.nextSibling);
   }
