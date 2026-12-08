@@ -142,7 +142,20 @@ function mergeOne(f, rev) {
     const both = (a + b).split('\n').filter(Boolean);
     if (both.length && both.every(isContents)) return b;                   // a contents list: main's, rebuilt next
     // both sides only added, at the same spot (two new sections, 29 Nov 2026): keep both, main's first
-    if (!o.trim()) return b + (b.endsWith('\n\n') || a.startsWith('\n') ? '' : '\n') + a;
+    // a line both added is kept once, and a line this copy edited replaces main's (8 Dec 2026: merged against an old
+    // base, R3ab.5-7 were "added" by both sides and every one came out twice)
+    if (!o.trim()) {
+      const start = (l) => l.slice(0, 60);
+      let bl = b.split('\n');
+      const rest = a.split('\n').filter((l) => {
+        if (!l.trim() || bl.includes(l)) return false;
+        const i = bl.findIndex((x) => x.trim() && start(x) === start(l));
+        if (i === -1) return true;
+        bl[i] = l; return false;
+      });
+      b = bl.join('\n'); a = rest.length ? rest.join('\n') + '\n' : '';
+      return a ? b + (a.startsWith('#') && !b.endsWith('\n\n') ? '\n' : '') + a : b;   // a blank only before a heading
+    }
     bad.push(a.split('\n')[0]); return m;
   });
   return { add, bad, out: out.replace(/\n/g, eol) };
@@ -210,6 +223,14 @@ for (const f of files) {
     const head = l.slice(0, Math.min(60, l.length));
     if (!nowText.split('\n').some((x) => x.startsWith(head))) dropped.push(`${f}: ${l.slice(0, 110)}`);
   }
+}
+// and no rule number twice after the merge (8 Dec 2026: a merge doubled R3ab.5-7 after the check at the top passed)
+for (const f of files.filter((x) => /rules-checklist\.md$/.test(x))) {
+  const seen = new Set(), twice = [];
+  for (const m of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/^(R?[A-Za-z0-9]+(?:\.[0-9]+)+) \|/gm)) {
+    if (seen.has(m[1])) twice.push(m[1]); else seen.add(m[1]);
+  }
+  if (twice.length) { console.error(`${f}: after the merge these numbers appear twice, nothing committed: ${twice.join(', ')}`); process.exit(1); }
 }
 if (dropped.length) { console.error(`lines main added since this checkout's last commit would be lost, nothing committed:\n  ${dropped.slice(0, 20).join('\n  ')}`); process.exit(1); }
 // these files, and the copies the sync rewrote from them (full-rules.md); only what differs from HEAD, so a file this
