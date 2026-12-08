@@ -248,3 +248,7 @@ Re-checked 2026-12-08: kosher.html facts rows: delivery fees, order-by, paying, 
 Re-checked 2026-12-08: kosher.html facts rows from the owner's answers, rows fit a laptop screen (8 Dec 2026)
 
 Re-checked 2026-12-08: delivery wording back to across Israel, outside Jerusalem ask for the price (owner, 8 Dec 2026)
+
+Re-checked 2026-12-08: reviews named as the owner gave them (R.L. for a kiddush, Miriam, Miri, Cohava, Shmuel, E.F., M.P., Yisrael), 'You beat me to it' removed at her request, her one complaint and its fix (water measure) shown on reviews.html, how.html step 2 names the 1-cup measure; review rules (3ab name and source) re-read
+
+Re-checked 2026-12-08: order form: delivery note under Pick-up or delivery (3j.7), why-we-ask under phone (3j.9); Order now again after the reviews (Tzvi 8 Dec)

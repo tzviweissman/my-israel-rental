@@ -687,3 +687,7 @@ p.price .was { white-space: nowrap; }
   .rows:has(li:nth-child(6)) li { padding-block: clamp(0.55rem, 1.5svh, 1.1rem); grid-template-columns: 3rem 7rem 1fr; }
   .rows:has(li:nth-child(6)) p { line-height: 1.45; }
 }
+
+/* 8 Dec 2026 (rules 3j.7, 3j.9, 3ab): why we ask, under a field; Order now again after the reviews */
+.of .why { margin: .35rem 0 0; font-size: var(--sc-t-xs); line-height: 1.4; color: var(--sc-ink-soft); }
+.said-more { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }

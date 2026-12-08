@@ -260,3 +260,5 @@ Re-checked 2026-11-26: phone loop rebuilt at the film's own pace (28 s, 24 fps);
 Re-checked 2026-11-26: rebase onto main rewrote site.css after RULES.md; no site change since the 26 Nov publish
 
 Re-checked 2026-12-02: free-delivery code now takes the delivery fee off the page's total and WhatsApp message (one line in fee()); nothing else changed
+
+Re-checked 2026-12-08: phone field: 'Only to confirm your order' under it (3j.9, Tzvi 8 Dec)

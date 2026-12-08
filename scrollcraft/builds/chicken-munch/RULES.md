@@ -229,3 +229,5 @@ R3v.14 pass: Munch boxes from $69, Delivery in central Jerusalem, Hechsher of Ra
 Re-checked 2026-11-22: RULES.md and site.js last changed together in commit d6c322ad (15 Nov); the 7-second gap was only the order this copy checked them out. Only BRAND.md is new (22 Nov, for the Chanukah ad).
 
 Re-checked 2026-12-08: order.html total: two-currency totals now on separate lines (UI audit 15 Nov); no rule affected
+
+Re-checked 2026-12-08: phone field: 'Only to confirm your order' under it (3j.9, Tzvi 8 Dec)
