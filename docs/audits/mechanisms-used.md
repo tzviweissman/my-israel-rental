@@ -170,3 +170,4 @@ which is a different report type). Flagged as documentation drift, same as the
 2026-12-02 - self-relevance (proposal) - Cakes by Tova Shop switch, abroad visitors on the shekel half
 2026-12-03 - default effect (proposal) - designed order pages, phone country box
 2026-12-04 - position bias (primacy): what needs you first - morning "Today's orders" email to the business (`order_day_reminders.py:66-84`), proposed
+2026-12-08 - closure (an explicit all-clear instead of silence) - Super Admin overview, Needs attention box (AttentionQueue.jsx:96)

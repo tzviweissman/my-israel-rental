@@ -770,3 +770,26 @@ Main moved on after PR #24 was opened (the sign-up work stream was rewritten), s
 - The 7 Dec UI audit's note that its lines "could not be copied" into the gathered list is answered: they are above.
 - Dropped: nothing.
 - Still for Tzvi: Site results part names shown as slugs (7 Dec); the other bare `/dashboard?tab=orders` links (6 Dec dead-ends, Low); 30 Nov High (`choice_line` prices); 3 Dec reminder index; 2 Dec discount and +972 landline lines; worktree-docs drift.
+
+## Code review of 7 Dec 2026 (claude/exciting-bell-9k3ryw)
+- [Low] Services WhatsApp tap: the new repeat-tap check sat outside the "logging never blocks the lead" try, so a failed lookup gave the customer a 500 instead of WhatsApp (`gigs.py` contact_gig_on_whatsapp). First seen 7 Dec 2026 (2026-12-07-site-audit.md). FIXED 24f0b88b (audit branch), carried as 7259b51b on claude/audit-merge-1sxtsb.
+- [Low] Tests: `test_short_links_mine` rollup and `test_business_automations` lead test tapped with a script's user agent, which 7 Dec's is_bot change rightly ignores, so both failed. First seen 7 Dec 2026 (2026-12-07-site-audit.md). FIXED 620cf2e8 (audit branch), carried as be9c796a on claude/audit-merge-1sxtsb.
+- [Low] WhatsApp leads: a second customer on the same listing within 10 minutes is not counted, and on services the owner's "lead.received" alert does not fire for them (`view_tracking.skip_whatsapp_click`, listing + time only). Named in the code as a trade-off; decision for Tzvi. First seen 7 Dec 2026 (2026-12-07-site-audit.md).
+- [Low] `lead_events` has no index on `property_id` or `request_id`, so each rental or request WhatsApp tap now runs a collection scan (explain: COLLSCAN). First seen 7 Dec 2026 (2026-12-07-site-audit.md).
+- [Could not confirm] Starter shop `delivery_fee` (022e92c0): the page adds a flat fee copied at build time; the server uses per-city `area_fees` first and the owner's current settings. No site uses it yet. First seen 7 Dec 2026 (2026-12-07-site-audit.md).
+- Still open, 7 Dec: 30 Nov High (`choice_line`); 3 Dec reminder index; 2 Dec discount and +972 landline lines; 1 Dec "~gone~" logo; test-i18n-parity's same 3 checks; 6 Dec shallow-clone dates fix awaiting merge.
+
+## UI audit of 8 Dec 2026 (claude/sweet-knuth-gt6u1y)
+- [Low] Super Admin on a phone: links styled as buttons (Services "Open" 16px, Invite "Send on WhatsApp"/"Email it" 38px) were left out of the new 40px tap rule. First seen 8 Dec 2026 (2026-12-08-ui-audit.md). FIXED 13ce156e (audit branch), carried as 928ff91e on claude/audit-merge-1sxtsb.
+- [Low] Site results, Site tests hint said "taps per 100 visitors" (he: לחיצות) while the numbers count people once. First seen 8 Dec 2026 (2026-12-08-ui-audit.md). FIXED cb7afa11 (audit branch), carried as f6df8354 on claude/audit-merge-1sxtsb.
+- [Low] Super Admin phone rule sets 40px, under the site's 44px touch rule; decision for Tzvi (admin only). First seen 8 Dec 2026 (2026-12-08-ui-audit.md).
+- [Low] Site results: the new "Reached" column and Site tests verdict repeat the en dash for empty and the typed '#1F8A50' that 7 Dec's fixes (6ba8b6a2, 60d8bd12, not on main yet) removed elsewhere; fold in when that branch merges (`SiteResultsTab.jsx:158,169`). First seen 8 Dec 2026 (2026-12-08-ui-audit.md). FIXED e60f84b1 (the 8 Dec follow-up merge kept main's "Reached" column with a hyphen for empty and `var(--success)`, so both 7 Dec fixes now cover the new cells too).
+- [Low] Super Admin, Hebrew: English left in Smart lists ("Only areas with at least one active listing are shown.", `SmartListsTab.jsx:372`), Quick add ("An account will be created automatically...", `QuickAddPropertyForm.jsx:224`) and the whole Restaurants tab incl. today's "Show 30 more" button (`RestaurantsTab.jsx:382`). Older except the button. First seen 8 Dec 2026 (2026-12-08-ui-audit.md).
+- [Low] Super Admin Ads tab on a phone: 31 labels at 11px (not covered by the new rule, which lifts only 9 and 10px). First seen 8 Dec 2026 (2026-12-08-ui-audit.md).
+- [Low] Super Admin Site tests: the test is shown by its code name ("costs-in-basket") in both languages, same decision as the part names (7 Dec). First seen 8 Dec 2026 (2026-12-08-ui-audit.md).
+
+## Audit follow-up of 8 Dec 2026 (claude/audit-merge-1sxtsb)
+- Carried: everything in #43 (claude/audit-merge-4xxe1o, merged onto 8 Dec main a7e12afd with one clash in `SiteResultsTab.jsx`, solved by keeping main's new "Reached" column with the audit's hyphen and `var(--success)`), plus 4 new fixes: 7259b51b (services WhatsApp tap never errors), be9c796a (two tests tap as a phone), 928ff91e (admin links 40px on phones), f6df8354 ("tappers" in the Site tests hint).
+- Dropped: none. Each was read and holds up; none is on main.
+- Checks: `test-i18n-parity` all pass; `check-pages-scripts` 101 checked, 0 broken; `en.js` and `he.js` import with node (217 keys each); `gigs.py` parses; `SiteResultsTab.jsx` parses. The two touched pytest files need a running API and database, not available in this run; the code review ran them (27 of 27 pass).
+- New for Tzvi: the 10-minute WhatsApp repeat rule counts two customers on one listing as one; admin tap size 40px or 44px; `lead_events` indexes for rentals and requests; test code names shown as slugs.
