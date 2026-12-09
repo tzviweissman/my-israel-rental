@@ -916,7 +916,7 @@ const GigDetail = () => {
                 loop
                 playsInline
                 aria-hidden="true"
-                className="w-full max-w-[260px] aspect-[9/16] rounded-2xl bg-gray-100 object-cover"
+                className="w-full max-w-[360px] max-h-[60vh] rounded-2xl bg-gray-100 object-contain"
                 data-testid="gig-moving-ad"
               />
             )}

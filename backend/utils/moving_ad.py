@@ -49,7 +49,7 @@ def make_clip(photo_url: str, what: str, key: str) -> bytes:
     photo = photo_url.replace("/upload/f_auto,q_auto/", "/upload/f_jpg,q_85,w_1400/")
     q = _call(f"https://queue.fal.run/{ENDPOINT}", key, {
         "prompt": PROMPT.format(what=what), "start_image_url": photo, "duration": 5, "resolution": "1080p",
-        "aspect_ratio": "9:16", "audio": False})
+        "aspect_ratio": "adaptive", "audio": False})  # the photo's own shape: 9:16 cut the sides off wide photos (Mini Munch Box, 9 Dec 2026)
     t0 = time.time()
     while (s := _call(q["status_url"], key))["status"] != "COMPLETED":
         if time.time() - t0 > 900:

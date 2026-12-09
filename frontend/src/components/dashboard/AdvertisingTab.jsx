@@ -13,6 +13,23 @@ import ShareListingsPanel from './ShareListingsPanel';
 import AdMaker from './AdMaker';
 import QrShareCard from '../common/QrShareCard';
 import ShareLinkButtons from '../common/ShareLinkButtons';
+import { Download, Share2 } from 'lucide-react';
+
+// The free moving ad made at sign-up (backend/utils/moving_ad.py): sent to the phone's share sheet as a video file,
+// the way the ad maker sends its own videos; downloaded where a browser cannot share files.
+async function shareClip(src, text) {
+  const blob = await (await fetch(src)).blob();
+  const file = new File([blob], 'moving-ad.mp4', { type: 'video/mp4' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    await navigator.share({ files: [file], text }).catch(() => {});
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = file.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
 
 // A person's own businesses and rentals, as targets.
 export function AdvertisingSection({ API, token, properties, ownerId }) {
@@ -78,6 +95,25 @@ export default function AdvertisingTab({ API, token, targets }) {
             {targets.map((x, i) => <option key={`${x.type}-${x.id}`} value={i}>{x.name}</option>)}
           </select>
         </label>
+      )}
+
+      {target.moving_ad?.url && (
+        <section className={card} style={border} data-testid="advertising-moving-ad">
+          <h2 className="text-lg font-semibold mb-1" style={heading}>{t('advertising.movingTitle', 'Your moving ad')}</h2>
+          <p className="text-sm mb-3" style={{ color: 'var(--brand-muted)' }}>
+            {t('advertising.movingBody', 'We made this short clip from your product photo. Share it on WhatsApp Status, Instagram or anywhere you post.')}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 items-start">
+            <video src={target.moving_ad.url} muted loop playsInline autoPlay
+              className="w-full max-w-[240px] max-h-[50vh] rounded-xl bg-gray-100 object-contain" />
+            <button type="button" onClick={() => shareClip(target.moving_ad.url, url)}
+              className="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold"
+              data-testid="advertising-moving-share">
+              {navigator.canShare ? <Share2 size={15} /> : <Download size={15} />}
+              {navigator.canShare ? t('advertising.movingShare', 'Share the clip') : t('advertising.movingSave', 'Download the clip')}
+            </button>
+          </div>
+        </section>
       )}
 
       <section className={card} style={border} data-testid="advertising-ads">

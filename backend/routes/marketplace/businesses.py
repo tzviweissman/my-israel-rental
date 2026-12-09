@@ -578,15 +578,14 @@ async def my_businesses(user=Depends(verify_token)):
             {"_id": 1},
         ))
     docs.sort(key=lambda b: (not b.get("active", True), b.get("created_at") or ""))
-    return [
-        _public(
-            b,
-            counts.get(b["_id"], 0),
-            photos.get(b["_id"], False),
-            sorted(cats.get(b["_id"], set())),
-        )
-        for b in docs
-    ]
+    out = []
+    for b in docs:
+        row = _public(b, counts.get(b["_id"], 0), photos.get(b["_id"], False), sorted(cats.get(b["_id"], set())))
+        # The free moving ad made at sign-up (utils/moving_ad.py), so the owner can share it from Advertising.
+        if (b.get("moving_ad") or {}).get("status") == "ready":
+            row["moving_ad"] = {"url": b["moving_ad"]["url"]}
+        out.append(row)
+    return out
 
 
 @router.post("/businesses")
