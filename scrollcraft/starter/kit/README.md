@@ -7,6 +7,10 @@ and every piece's script needs `base.js` first (it gives `kit.still`, reduced mo
 mouse; `kit.seen(els, fn)`, once in view). A site copies `base.js` once and only the pieces it uses; `test.html`
 loads them all, in the order of its list. A new piece is a new pair plus one line in that list, so two chats adding
 pieces no longer edit the same file. Older notes that say "kit.css" or "kit.js" mean the matching file in `pieces/`.
+**The kit list (9 Dec 2026).** `pieces.json` gives each piece its part in `docs/parts/parts.tsv` (role and categories
+live there), its demo on test.html and what the business must have for it (`_needs` says what each word means). A new
+piece adds its entry, and its part row as `kit`; `check-kit` fails until it does. `node scripts/kit-list.mjs --fits
+food --has products,prices,cutout` lists the pieces that suit a business, by role, and what each still needs.
 To try a piece alone before it joins test.html: `node scripts/check-kit.mjs <section id> --page _try-<name>.html`.
 **Lifting a piece from a site** (7 Dec 2026, after two wrong labels and a wrong currency in one batch): first find
 the code in that site's files (`git grep` the effect's class or function in `frontend/public/pages/<slug>/` or

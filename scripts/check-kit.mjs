@@ -37,6 +37,7 @@ import os from 'node:os';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { checkKitList } from './kit-list.mjs';
 const { chromium } = createRequire(process.cwd() + '/')('playwright');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -241,5 +242,6 @@ for (const s of ['check-overlap.mjs', 'check-reviews-open.mjs']) {
   if (r.status) fails.push(s);
 }
 server.close();
+for (const e of checkKitList()) fail('LIST', 'pieces.json', e); // every piece listed with its part, demo, needs
 console.log(fails.length ? `\n${fails.length} problem(s). Pictures: ${out}` : `\nkit ok. Look at the pictures before saying it works: ${out}`);
 process.exit(fails.length ? 1 : 0);

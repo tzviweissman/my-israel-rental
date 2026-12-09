@@ -53,9 +53,11 @@ Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is Whats
 | **cutout-tiles** Cut-out tiles | section | kit | noa-levi |  |  | 4 |  |  |  |  |
 | **pointer-reveal** Pointer plucks or reveals | effect | kit | aaron-kaluszyner |  |  |  |  |  |  |  |
 
-## In the kit, not on a site yet (34)
+## In the kit, not on a site yet (47)
 
 - **photo-in-name** (opening, any): A full-screen photo shrinks into a slot between the words of the name and keeps swapping photos there.
+- **layered-parallax** (opening, any): The cut-out subject stands in front of the huge name with layers shifting slightly with the mouse (laptop only).
+- **depth-pieces** (effect, food, shop): Cut-out pieces on the first screen move at their own speed as the page scrolls, near ones faster.
 - **plan-to-real** (opening, cake, event, cleaning, building): The owner's sketch or plan turns into the finished thing as you scroll.
 - **ticker-strip** (edge, food, shop): One moving strip of real facts sits where the page turns from dark film to light section.
 - **scallop-edge** (edge, food): A coloured band meets a cream one with a tray-liner scalloped edge instead of a hard line.
@@ -81,28 +83,36 @@ Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is Whats
 - **story-act** (section, food, shop): One stage pinned for several screens, the object big in the middle, each scene doing one thing to it (act.js).
 - **thread-object** (effect, food, shop): One of the business's own objects glides down the page and lands in each section's picture (travel.js).
 - **custom-cursor** (effect, any): The pointer is drawn from the business's world and becomes the normal text cursor in fields.
+- **card-grows-film** (edge, any (2+ films)): A small clip grows to fill the screen and becomes the next scene.
 - **tweaks-panel** (builder, any): A page of switches and sliders for layout, type, accent and interactions instead of "make it pop" (tweaks.js).
 - **reviews-with-item** (proof, food, shop): A review shows the item it was for and an Order this button (reviews.js).
 - **qr-order** (order, food, shop): On a laptop the order summary shows a QR that opens the written WhatsApp message on the phone (qr.js).
 - **waphone-order** (order, food, service): A phone drawing shows the order text typing into a WhatsApp chat.
 - **order-slip** (order, food): A receipt slip writes each choice line by line as the visitor picks.
 - **gift-card** (order, any): Gift cards are bought on the order page, hidden until the owner turns it on.
+- **ground-colour-shift** (effect, food, shop): The whole background slides through the colours of each product as you scroll.
 - **draw-line** (effect, service, rental): A route traces as you scroll with figures under it (route.js).
 - **stack-cards** (steps, service, any): Step or promise cards stick one a little lower and turned, landing on the one before; 3 or 4 cards.
+- **first-screen-arrival** (opening, any): The first screen comes in once in a set order (name, words, picture, button) when there is no opening film.
+- **button-facts** (opening, any): Three short true facts sit small and plain right under the main button.
+- **picture-3d** (effect, any): One photo drawn in WebGL: rings spread from the pointer, it swells under it, or it bends with scroll speed.
+- **order-sheet** (order, food, shop): The shop page opens in a sheet over the page the visitor is on instead of loading a new page.
+- **piece-word** (opening, food, shop, gift): A word, usually the name, is spelled in the business's own product cut-outs, packed close.
+- **pointer-pull** (effect, any): A button or the product cut-out leans toward the pointer and eases back when it leaves.
+- **menu-row-pictures** (section, food): Phone: each menu row has a small picture. Laptop: one large picture beside the list changes as the pointer moves over the rows.
+- **scroll-list** (section, food, shop, service): The line crossing the middle of the screen picks the big picture held beside the list; a phone shows each line's own picture.
+- **turn3d** (section, food, shop, gift): A flat product (card, board, box lid) built in CSS 3D turns with the scroll while the steps beside it pass.
 
-## Ideas, not built yet (64), most sources first
+## Ideas, not built yet (60), most sources first
 
 - **exploded-view** (section, food, repair, jewellery; 6 sources): The product comes apart as you scroll and each part is named with a real fact.
-- **layered-parallax** (opening, any; 5 sources): The cut-out subject stands in front of the huge name with layers shifting slightly with the mouse (laptop only).
 - **count-up** (proof, any; 4 sources): Real proof figures count up once to the exact number (never prices).
 - **progress-line** (menu, any; 4 sources): A thin accent line down the edge fills as the long page scrolls.
 - **chapter-labels** (menu, any; 3 sources): Tiny numbered chapter name bottom right ("02 Let the good stuff fall") and a "skip to" link bottom left on a long film.
 - **light-up-sentence** (effect, any; 3 sources): One sentence goes word by word from grey to ink as it scrolls past, at most one per site.
-- **card-grows-film** (edge, any (2+ films); 3 sources): A small clip grows to fill the screen and becomes the next scene.
 - **instant-quote** (order, service, rental; 3 sources): Two or three questions give a real price from the owner's own record and carry the answer into the order.
 - **one-light-section** (edge, any; 3 sources): A single pale section (often the FAQ) joined by a hard clean edge.
 - **hover-preview-list** (menu, any; 3 sources): Pointing at a list row turns the cursor into a View bubble and swaps a preview photo.
-- **ground-colour-shift** (effect, food, shop; 3 sources): The whole background slides through the colours of each product as you scroll.
 - **alternating-worlds** (section, any; 3 sources): Dark film, white list, full-bleed photo and giant type alternate so no two neighbours match.
 - **branching-hero** (opening, any; 2 sources): Two clips from one start picture, one per half of the screen, for a business with two offers.
 - **video-to-layers** (effect, any; 2 sources): The clip's last frame is swapped for the same picture as layers so the page reacts to the pointer.
@@ -135,7 +145,6 @@ Live numbers: last 30 days, read 2026-12-05T18:11+00:00. "Acts per 100" is Whats
 - **photo-travel-flip** (effect, any; 2 sources): One framed photo slides across and swaps picture as it lands, plain stack on phones.
 - **free-sample** (order, service, food; 2 sources): A short quiz or estimator ends on a real answer carried into the order.
 - **story-ends-frame** (opening, any; 2 sources): An upright film with the same story rather than the laptop one cropped.
-- **depth-pieces** (effect, food, shop; 1 source): Cut-out pieces on the first screen move at their own speed as the page scrolls, near ones faster.
 - **find-with-map** (section, food, shop; 1 source): A huge picked box on a map lets the visitor find where to collect or choose.
 - **compare-cards** (section, service, rental; 1 source): Two models as cards with the same bars in the same order and one form listing both prices.
 - **promo-tiles** (section, shop; 1 source): Two collection tiles side by side, each with photo, line and button.
