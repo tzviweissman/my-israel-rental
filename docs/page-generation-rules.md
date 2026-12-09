@@ -43,27 +43,27 @@ Sections (line each starts on; read with that offset):
 - 2852: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
 - 2936: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
 - 3002: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3504: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3533: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3599: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3633: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3681: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3734: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3746: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3793: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3855: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3904: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3969: 4. What is reported to the owner instead (content gaps)
-- 3978: 5. How to write
-- 4023: 5a. Lessons from the practice pages
-- 4054: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4112: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4126: 6. Playbooks for the most common businesses
-- 4130: 7. Choosing the three options (automatic page builder only)
-- 4134: 8. Photos, video and the tools
-- 4328: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4340: 9. The scroll sections: what the practice pages become
-- 4344: 10. Open decisions (need Tzvi)
+- 3511: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3540: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3606: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3640: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3688: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3741: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3753: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3800: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3862: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3911: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3976: 4. What is reported to the owner instead (content gaps)
+- 3985: 5. How to write
+- 4030: 5a. Lessons from the practice pages
+- 4061: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4119: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4133: 6. Playbooks for the most common businesses
+- 4137: 7. Choosing the three options (automatic page builder only)
+- 4141: 8. Photos, video and the tools
+- 4335: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4347: 9. The scroll sections: what the practice pages become
+- 4351: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3191,6 +3191,13 @@ is asked of a site published before 22 Nov 2026.
      hard cut between sections, a showpiece too small) is fixed in the grey-box page and judged again; only notes on
      finish (colour, light, type size) may wait for the real pictures. gen/board/judged.md lists each structure note
      with how it was fixed (`- fixed: <note>: <change>`); checked by eye at the page-plan judging.
+    - **A judge's film ask goes to Tzvi as ideas, never swapped for a code effect** (Tzvi, 9 Dec 2026: the meat site's
+      judges asked for a scroll film and the builder built a code card-grow instead; "why didnt you do that the first time?").
+      When: any judging (mock-ups or the built page) asks for a film, video or clip and the home page has none. One Fable
+      subagent writes three or more film ideas, Tzvi gets them as numbered steps, and `gen/board/judged.md` gets
+      `- film ask: shown <date>, Tzvi: "<his answer>"`. The standing OK to generate what looks better (§0) covers the
+      stills after his pick; the clips still wait for his yes to the film as stills (3aa.35).
+      Checked by `scripts/check-compared.mjs` (FILMASK); a published site is spared.
    - Why: Clean Plus was built from a preview nobody judged, scored 3.43, and the judges named the dim opening the
      preview already showed; its Jerusalem map, the idea every judge remembered, began as a small line and reached full
      size only after two judgings, and its two boxes in the opening, small option cards and hard navy-to-white cut came

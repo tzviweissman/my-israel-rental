@@ -11,11 +11,14 @@
  * Since 9 Dec 2026 (rules 3ah.7) also a "## Built from" part: two model sites, and every home section's model and
  * reference screen.
  *
+ * Since 9 Dec 2026 (rules 3aj.10) also: a judge's film ask on a page with no film needs "- film ask: shown <date>, Tzvi: "..."" in judged.md.
+ *
  * Since 22 Nov 2026 (rules 3al.4) the "- motion:" line has at least three numbers with a unit (s, ms, px or %).
  *
  *   node scripts/check-compared.mjs <build folder>      exit 1 on a fault
  */
 import { existsSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { newerRules, siteMade, judgedFrom } from './rule-dates.mjs';
 
@@ -79,6 +82,22 @@ if (five !== undefined) {
       if (noModel.length) why.push(`BUILTFROM: ${noModel.length} line(s) name neither model site: ${noModel[0].slice(0, 70)}`);
     }
   }
+}
+// a judge's film ask goes to Tzvi as ideas, never swapped for a code effect (Tzvi, 9 Dec 2026: the meat site's judges asked
+// for a scroll film and the builder quietly built a code card-grow instead; "why didnt you do that the first time?"). When
+// a judging (gen/board/judged.md, judge/judge-*.md) asks for a film, video or clip and the home page has none, judged.md
+// needs a line `- film ask: shown <date>, Tzvi: "<his answer>"`. A published site is spared.
+{
+  let made = null;
+  try { made = siteMade(ROOT, dir); } catch { /* no git: hold the build to it */ }
+  const read = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : '');
+  const judged = read(join(dir, 'gen/board/judged.md'));
+  let notes = judged;
+  try { for (const f of readdirSync(join(dir, 'judge'))) if (/^judge-\d+\.md$/.test(f)) notes += '\n' + read(join(dir, 'judge', f)); } catch { /* no judge folder */ }
+  const home = read(join(dir, 'index.html'));
+  const asks = notes.split(/\r?\n/).filter((l) => !/^- film ask:/i.test(l) && /(to a 5|gap|change|add|would|needs?)\b/i.test(l) && /\b(scroll[- ]?film|film|video|clip)s?\b/i.test(l));
+  if (!made && asks.length && !/<video\b|film\.js/i.test(home) && !/^- film ask:\s*shown\b.*Tzvi:\s*["“][^"”]{2,}["”]/im.test(judged))
+    why.push(`FILMASK: a judge asked for a film ("${asks[0].trim().slice(0, 80)}") and the page has none; never swap it for a code effect: have Fable write 3 or more film ideas, show Tzvi the steps, and write in gen/board/judged.md: - film ask: shown <date>, Tzvi: "<his answer>" (3aj.10)`);
 }
 const concept = existsSync(join(dir, 'CONCEPT.md')) ? readFileSync(join(dir, 'CONCEPT.md'), 'utf8') : '';
 const sp = /^- showpiece:\s*(.+)$/m.exec(concept);

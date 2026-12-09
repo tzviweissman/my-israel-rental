@@ -44,6 +44,13 @@ one edge-to-edge section.
 
    Serve the three with `<picture>` as RS Modest's doors do.
 
+   **A new still with several products in set places (a counter from above, a row of boxes), wide and tall:** draw the
+   layout in code first, `python ../../starter/layout_still.py gen/layout.json gen/film` (coloured sheets with each
+   product's cut-out, 3 across wide, 2 across tall), then give `_layout-wide.png` and `_layout-tall.png` to an image-edit
+   model through `scripts/hf.py` as Image 1, with a real photo of the set as Image 2 ("Image 1 is a rough layout seen from
+   straight above ... each item in the layout's place, its exact colour"). The meat site's counter came out right first
+   time both ways (9 Dec 2026, builds/mir-meat/gen/film_stills.py).
+
    **Layers of one picture** (rules 3at.1, 9 Dec 2026): `layer_split.py`, called from a build's `gen/` script (the
    hook allows paid calls only there). `split(photo, "remove", "Remove the ...", out_dir, name, why=...)` gives
    `<name>-back.jpg` and `<name>-front.png` cut to the pixel; `luma(black_picture, out)` turns mist or steam made on
