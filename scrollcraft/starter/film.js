@@ -33,9 +33,16 @@
 // (mask: radial-gradient(closest-side, #000 72%, transparent 100%)), because a generated clip's ground is never exactly the
 // page's and showed as a pale rectangle on a laptop. A full-bleed film (its stage as wide as the screen) keeps hard edges.
 // data-edge="fade" or data-edge="bleed" on the section decides it instead.
+// One film for laptops and one for phones (mir-meat, 9 Dec 2026): data-only="d" or "m" on each; each runs only at its
+// size (phone up to 860 px) and CSS hides the other. A phone film placed below the first screen adds data-when-seen: it
+// starts when half of it is in view, not at load. data-seconds sets how long a phone film plays (default 4 to 8 s from
+// the frame count); a 14.7 s film with 60 frames was squeezed into 4 s, a blink nobody saw.
 (function () {
   [].forEach.call(document.querySelectorAll('.film[data-frames]'), function (film) {
     var cv = film.querySelector('canvas'); if (!cv) return;
+    // a site with one film for laptops and one for phones (data-only="d" or "m", mir-meat 9 Dec 2026): each runs only at its size
+    var phone = innerWidth <= 860;
+    if (film.dataset.only && (film.dataset.only === 'm') !== phone) return;
     // a next section marked data-over slides up over the last screen of the film (rules 3an.6): the film ends a screen early
     var over = film.nextElementSibling && film.nextElementSibling.hasAttribute('data-over') && innerWidth > 760 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 2 : 1;
     var bleed = film.dataset.edge ? film.dataset.edge === 'bleed' : cv.parentNode.getBoundingClientRect().width >= innerWidth - 2;
@@ -44,12 +51,15 @@
     var cx = cv.getContext('2d'), N = +film.dataset.frames, src = film.dataset.src || 'assets/film';
     var marks = (film.dataset.marks || '').split(',').filter(Boolean).map(Number);
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var kind = innerWidth <= 760 ? 'm' : 'd', blobs = new Array(N), p = 0, raf = 0;
-    var auto = !still && kind === 'm', t0 = performance.now(), T = Math.min(8000, Math.max(4000, N / 24 * 1000));   // 4 to 8 s (3ac.1)
+    var kind = film.dataset.only || (innerWidth <= 760 ? 'm' : 'd'), blobs = new Array(N), p = 0, raf = 0;
+    var auto = !still && kind === 'm', t0 = performance.now(), T = +film.dataset.seconds * 1000 || Math.min(8000, Math.max(4000, N / 24 * 1000));   // 4 to 8 s (3ac.1); data-seconds sets it (a long film with few frames was squeezed into 4 s, mir-meat 9 Dec 2026)
     if (auto) film.style.height = '100svh';
     var loop = auto && film.dataset.phoneLoop;
     // the clock starts once the page has loaded, so a slow phone sees the story from its start
-    if (auto && document.readyState !== 'complete') { t0 = Infinity; addEventListener('load', function () { t0 = performance.now(); paint(); }); }
+    // a phone film below the first screen (data-when-seen) starts when half of it is in view, not at load
+    var gate = auto && film.hasAttribute('data-when-seen'), seenYet = !gate, startV = null;
+    if (gate) { t0 = Infinity; new IntersectionObserver(function (es, o) { if (!es[0].isIntersecting) return; o.disconnect(); seenYet = true; t0 = performance.now(); paint(); if (startV) startV(); }, { threshold: 0.5 }).observe(film); }
+    else if (auto && document.readyState !== 'complete') { t0 = Infinity; addEventListener('load', function () { t0 = performance.now(); paint(); }); }
     function url(i) { return src + '/' + kind + '/' + String(i + 1).padStart(4, '0') + '.webp'; }
     cv.style.background = 'url(' + url(still ? N - 1 : 0) + ') center / cover no-repeat';
     var order = [], seen = {}, vid = false;
@@ -140,7 +150,8 @@
           if (loop) { chapters(1); return; }
           (function lit() { chapters(v.ended ? 1 : v.currentTime / (v.duration || 1)); if (!v.ended) requestAnimationFrame(lit); })();
         });
-        var go = v.play(); if (go && go.catch) go.catch(function () {});
+        startV = function () { var go = v.play(); if (go && go.catch) go.catch(function () {}); };
+        if (seenYet) startV();
       }
       v.addEventListener('canplaythrough', function () {
         if (ready || auto) return; ready = true; v.pause(); v.style.opacity = 1; vid = true; cv.style.visibility = 'hidden';
