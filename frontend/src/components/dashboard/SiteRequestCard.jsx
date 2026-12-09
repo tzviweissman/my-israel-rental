@@ -13,6 +13,7 @@ import { API, AuthContext } from '../../App';
 import { useOnboarding } from '../onboarding/OnboardingProvider';
 import { apiErrorMessage } from '../../utils/apiError';
 import { uploadFilesFast } from '../../utils/fastUpload';
+import SitePay, { money } from './SitePay';
 
 const ID = 'box.siteRequest';
 const WANTS = ['orders', 'bookings', 'show', 'stand_out'];
@@ -24,7 +25,7 @@ const inputCls = 'mt-1 w-full px-3 py-2 rounded-lg border text-base sm:text-sm';
 const inputStyle = { borderColor: 'var(--brand-border)', background: 'var(--surface)' };
 
 export default function SiteRequestCard() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { token } = useContext(AuthContext);
   const ctx = useOnboarding();
   const [biz, setBiz] = useState(undefined); // undefined loading, null none
@@ -98,14 +99,20 @@ export default function SiteRequestCard() {
             {t('siteRequest.title', 'Get your own website')}
           </h2>
           <p className="text-sm mt-1" style={{ color: 'var(--brand-muted)' }}>
-            {sent && !open
+            {sent?.payment
+              ? t('siteRequest.paidLead', 'Paid {{price}}, thank you. We are starting on your website and will message you soon.', { price: money(sent.payment, i18n.language) })
+              : sent?.quote && !open
+              ? t('siteRequest.quotedLead', 'Your price is ready. Pay below and we start building your website.')
+              : sent && !open
               ? t('siteRequest.sentLead', 'We have your request and will message you to plan your website.')
               : t('siteRequest.lead', 'A website designed for your business alone, with your photos, your products and its own look. We already have what you added here, so there are only three questions.')}
           </p>
         </div>
       </div>
 
-      {!open && (
+      {sent?.quote && !sent.payment && !open && <SitePay businessId={biz.id} quote={sent.quote} onPaid={setSent} />}
+
+      {!open && !sent?.payment && (
         <button type="button" onClick={edit} className={`${primary} mt-4`} style={sent ? { color: 'var(--gold)' } : primaryStyle} data-testid="site-request-open">
           {sent ? t('siteRequest.change', 'Change my answers') : t('siteRequest.start', 'Tell us what you want')}
         </button>

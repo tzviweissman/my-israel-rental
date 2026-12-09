@@ -5,6 +5,56 @@ import { useTranslation } from 'react-i18next';
 import { Globe } from 'lucide-react';
 import { API } from '../../App';
 import { formatDate } from '../../utils/formatDate';
+import { apiErrorMessage } from '../../utils/apiError';
+import { money } from '../dashboard/SitePay';
+
+/** The price an owner pays for their website (Tzvi, 8 Dec 2026). Set here; the owner pays it on their dashboard card. */
+function Price({ r, token, onSaved }) {
+  const { t, i18n } = useTranslation();
+  const [amount, setAmount] = useState(r.quote?.amount ?? '');
+  const [currency, setCurrency] = useState(r.quote?.currency || 'ILS');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  if (r.payment) {
+    return (
+      <p className="mt-2 font-semibold" style={{ color: '#1F8A50' }} data-testid="admin-site-paid">
+        {t('siteRequest.admin.paid', 'Paid {{price}} on {{date}}', { price: money(r.payment, i18n.language), date: formatDate(r.payment.paid_at) })}
+        <span className="font-normal text-gray-500" dir="ltr"> · #{r.payment.transaction_id}</span>
+      </p>
+    );
+  }
+  const save = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      const { data } = await axios.post(`${API}/marketplace/site-requests/${r.business_id}/quote`, { amount: Number(amount), currency },
+        { headers: { Authorization: `Bearer ${token}` } });
+      onSaved({ ...r, ...data });
+    } catch (err) {
+      setError(apiErrorMessage(err, t('siteRequest.admin.priceFailed', 'Could not save the price.')));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <form onSubmit={save} className="mt-2 flex flex-wrap items-center gap-2" data-testid="admin-site-price">
+      <span className="text-gray-600">{r.quote ? t('siteRequest.admin.priced', 'Price sent, not paid yet:') : t('siteRequest.admin.setPrice', 'Price:')}</span>
+      <input type="number" min="1" step="1" required value={amount} onChange={(e) => setAmount(e.target.value)} dir="ltr"
+        aria-label={t('siteRequest.admin.amount', 'Amount')} className="w-28 px-2 py-1 rounded-lg border text-base sm:text-sm" style={{ borderColor: 'var(--brand-border)' }} />
+      <select value={currency} onChange={(e) => setCurrency(e.target.value)} aria-label={t('siteRequest.admin.currency', 'Currency')}
+        className="px-2 py-1 rounded-lg border text-base sm:text-sm" style={{ borderColor: 'var(--brand-border)' }}>
+        <option value="ILS">₪ ILS</option>
+        <option value="USD">$ USD</option>
+      </select>
+      <button type="submit" disabled={busy} className="px-3 py-1 rounded-lg text-sm font-semibold min-h-[36px] disabled:opacity-60"
+        style={{ background: 'var(--action)', color: 'var(--action-ink)' }}>
+        {r.quote ? t('siteRequest.admin.updatePrice', 'Update price') : t('siteRequest.admin.sendPrice', 'Send price')}
+      </button>
+      {error && <span role="alert" style={{ color: '#B42318' }}>{error}</span>}
+    </form>
+  );
+}
 
 export default function SiteRequestsList({ token }) {
   const { t } = useTranslation();
@@ -52,6 +102,7 @@ export default function SiteRequestsList({ token }) {
                 {[r.owner?.name, r.owner?.email].filter(Boolean).join(' · ')}
                 {phone && <> · <a href={`https://wa.me/${String(phone).replace(/\D/g, '').replace(/^0/, '972')}`} target="_blank" rel="noopener noreferrer" className="underline" dir="ltr">{phone}</a></>}
               </p>
+              <Price r={r} token={token} onSaved={(n) => setRows((rs) => rs.map((x) => (x.business_id === n.business_id ? n : x)))} />
             </li>
           );
         })}
