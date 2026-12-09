@@ -28,6 +28,8 @@ MODELS = [
      {"prompt": "x", "duration": 5, "resolution": "1080p"}, "seedance 2.5 text-to-video"),
     ("MiniMax H3, 5 s", "minimax/h3/image-to-video",
      {"prompt": "x", "image_url": IMG, "duration": 5}, "minimax image-to-video"),
+    ("HappyWan, 5 s 1080p", "alibaba/happy-wan/image-to-video",
+     {"prompt": "x", "image_url": IMG, "duration": 5, "resolution": "1080p"}, "happywan"),
     ("Qwen Image 3 edit, 1 picture", "alibaba/qwen-image-3/edit",
      {"prompt": "x", "image_urls": [IMG]}, "qwen image edit"),
 ]
