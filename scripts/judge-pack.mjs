@@ -24,7 +24,8 @@ const dir = process.argv[2];
 if (!dir || !fs.existsSync(dir)) { console.error('usage: node scripts/judge-pack.mjs <build folder>'); process.exit(2); }
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..');
 // no CHECK_BASE: the default server if it answers, else the folder itself as file:// (a worktree, or previews full; 9 Dec 2026)
-const served = process.env.CHECK_BASE || await fetch('http://127.0.0.1:8993/', { signal: AbortSignal.timeout(1500) }).then(() => 'http://127.0.0.1:8993', () => null);
+const served = process.env.CHECK_BASE || await fetch(`http://127.0.0.1:8993/${path.basename(path.resolve(dir))}/index.html`, { signal: AbortSignal.timeout(1500) })
+  .then((r) => (r.ok ? 'http://127.0.0.1:8993' : null), () => null);   // a server that answers but not with this site (another build's) is no server
 const base = served ? `${served}/${path.basename(path.resolve(dir))}/` : pathToFileURL(path.resolve(dir)).href + '/';
 // the home page itself: a server answers the folder with index.html, a file:// base (CHECK_BASE=file:///<repo>/scrollcraft/builds,
 // when the preview servers are taken) shows a blank folder listing, which judges then score as a blank opening (Bawk Bawk, 1 Dec 2026)
