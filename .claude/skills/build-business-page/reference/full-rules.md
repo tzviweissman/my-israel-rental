@@ -53,17 +53,17 @@ Sections (line each starts on; read with that offset):
 - 3787: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
 - 3849: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
 - 3898: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3952: 4. What is reported to the owner instead (content gaps)
-- 3961: 5. How to write
-- 4006: 5a. Lessons from the practice pages
-- 4037: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4095: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4109: 6. Playbooks for the most common businesses
-- 4113: 7. Choosing the three options (automatic page builder only)
-- 4117: 8. Photos, video and the tools
-- 4305: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4317: 9. The scroll sections: what the practice pages become
-- 4321: 10. Open decisions (need Tzvi)
+- 3963: 4. What is reported to the owner instead (content gaps)
+- 3972: 5. How to write
+- 4017: 5a. Lessons from the practice pages
+- 4048: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4106: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4120: 6. Playbooks for the most common businesses
+- 4124: 7. Choosing the three options (automatic page builder only)
+- 4128: 8. Photos, video and the tools
+- 4316: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4328: 9. The scroll sections: what the practice pages become
+- 4332: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3918,6 +3918,17 @@ as 3ar); 3 is how rules are changed.
    scene, so scrolling feels like moving through a place. All scenes are made as one set (one Blender scene, or one
    generated set from the same reference picture and light). CONCEPT.md: `- world: <the place>; camera: <how it
    moves>`. Checked by check-concept (World).
+   **In layers** (Tzvi, 9 Dec 2026, "Yes" after Nate Herk's Nano Banana 3 sites, where every site our judges put at
+   4.5 or more stacked layers of ONE photo; plans first judged from 10 Dec 2026). When: making a scene's picture. Each
+   scene has at least two planes of the same picture that move at their own speeds as you scroll (laptops; phones
+   follow BRAND.md's motion limits): what is behind, the place, the product, and what is nearest the camera (mist,
+   a branch, a lid, the nearest roofs), with the big word between two of them where it fits. Make them with
+   `scrollcraft/starter/layer_split.py`: `split(..., "remove", ...)` has the API take the front things out and cuts
+   them from the original by the difference, so they line up to the pixel; soft things (mist, steam, light) are made
+   on pure black and `luma()` turns their brightness into see-through (an edit of the photo moves it a few pixels,
+   so a difference finds edges, not mist). Look at each `<name>-check.jpg` before use. Nano Banana 3 itself is not in
+   the Higgsfield API we pay through (checked 9 Dec 2026). Why: Boxed Israel's judges said "the box sits flat on the
+   rooftops" for three rounds.
 2. **A section that scored 4 is kept and reused** (universal; which section is site-specific). When: at the end of
    every build, beside `judge-lessons.mjs --add`, and when writing the page plan. Any section every judge of the
    newest judging scored 4 or more goes into the library: `node scripts/section-library.mjs --add <build> <section>

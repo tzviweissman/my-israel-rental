@@ -54,7 +54,9 @@ for (const url of urls) {
       const soft = [], cuts = [];
       for (const img of document.images) {
         if (!img.currentSrc) continue;
-        const n = name(img.currentSrc); add(n);
+        const n = name(img.currentSrc);
+        // the travelling object and its copies in each scene (data-copy) are one object (3ae.2), and a thumbnail under 120 px is not a shot
+        if (!img.closest('[data-travel],[data-copy]') && img.clientWidth >= 120) add(n);
         const cs = getComputedStyle(img), w = img.clientWidth, h = img.clientHeight;
         // materials (3aj.36, 9 Dec 2026, Boxed Israel: 1280 px photos stretched over 2560 px screens, square crops sold
         // as cut-outs, pieces with no shadow): never shown over 115% of its real size
@@ -80,7 +82,8 @@ for (const url of urls) {
       }
       for (const el of document.querySelectorAll('*')) {
         const bg = getComputedStyle(el).backgroundImage;
-        for (const m of bg.matchAll(/url\("?([^")]+)"?\)/g)) add(name(m[1]));
+        // a full-width ground is the place the scenes share (one world, 3at.1), not a repeated shot
+        if (el.getBoundingClientRect().width < innerWidth * 0.9) for (const m of bg.matchAll(/url\("?([^")]+)"?\)/g)) add(name(m[1]));
       }
       const featured = {};
       for (const s of document.querySelectorAll('section, header')) {
