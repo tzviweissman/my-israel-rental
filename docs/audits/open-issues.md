@@ -41,6 +41,8 @@ The full history, with every dated section as it was written, is in `open-issues
 - [Medium] L.A. Cholent order form: with WhatsApp off, a second tap on "Order now" after the thank-you posts the same order again (button stays live, form kept; `la-cholent/order.html:288`). First seen 13 Nov 2026 (2026-11-13-ui-audit.md). Open.
 - [Medium] Audit tooling: sandboxes often cannot get MongoDB (download 403) or Playwright's browser (the repo wants chromium 1234, a link to 1243 works), so signed-in pages, Hebrew renders, order flows and the full backend suite were not checked on many runs; `audit-setup.sh` hung over 40 minutes at the dev-server step on 5 Nov; 4 Dec had no backend packages. Worked around on 15 Nov with `scripts/audit-memdb-api.py` (in-memory API); MongoDB and Playwright were OK on 29 Nov. First seen 15 Oct 2026 (several audits). Open: wiring the in-memory API into `audit-setup.sh`, saving the throwaway `JWT_SECRET` (27 Nov), and using the preinstalled /opt/pw-browsers/chromium.
 
+- [Medium] Get your own website card (hidden from owners until payment opens): once a price is set, the card says "pay below" but nothing shows below while card payments are off, and the price is shown nowhere (`SiteRequestCard.jsx:105`, `SitePay.jsx:86`). Also, payment errors from the server and the card form come back in English on a Hebrew page (`site_requests.py:147-167`, Collect.js `validationCallback`). First seen 9 Dec 2026 (2026-12-09-ui-audit.md). Open (payment screen, reported not fixed).
+
 ### Low
 
 - [Low] Dashboard, renter: the Leads and Visitors tiles say "Add a listing to start counting" with no control to add one (`OverviewTab.jsx:221,229`). First seen 2 Oct 2026 (2026-10-02-dead-ends.md). Open.
@@ -120,6 +122,7 @@ The full history, with every dated section as it was written, is in `open-issues
 - [Low] Docs drift: CLAUDE.md says `remove-worktree --stale --yes` runs only after Tzvi has seen the list, but `disk-check.ps1` now runs it daily with `--idle 3` (e6d0d01a). First seen 2 Dec 2026. Open. Needs Tzvi to say which stands.
 - [Decision] Live price check: the 27 Nov check fetched myisraelrental.com, which the nightly prompt forbids while the site-audit skill asks for it. First seen 27 Nov 2026. Needs Tzvi to pick one rule.
 - [Data] Live price check: 8 rentals with no price and 7 nightly prices that read like a monthly rent (15 live rentals with missing or monthly-looking prices); links in 2026-11-27-price-check.md. First seen 27 Nov 2026. Worth a call to the owners.
+- [Low] L.A. Cholent order form: the new delivery note says only "Free local delivery on your first order. Outside Jerusalem, ask us for the price"; a returning Jerusalem customer is not told the 15 or 45 shekel fee that kosher.html lists (`la-cholent/order.html:83`, rule 3j.7). The note and "Only to confirm your order" are 13px on phones. First seen 9 Dec 2026 (2026-12-09-ui-audit.md). Open, needs a site change and republish.
 
 ### To check
 
@@ -159,3 +162,5 @@ Items fixed before 24 Nov 2026 are grouped by area; the archive file has each li
 - 5 to 6 Dec: taps per website section are now counted (`TapIn` takes `section`, `part`, `where`, ca6d4d74); `parts.mjs` keeps publish dates in a shallow clone (50a5e9ed); morning "Today's orders" email and text open that business's orders (36b18881, with 1c60d160 for the Orders tab).
 - 7 Dec: Site results tab en dashes, Hebrew arrow, sources and devices in words, `var(--success)` (bfa942b0, 35561503, 09e2be98, 1e095f77); Hebrew "שלכם" in the visit breakdown (90b4cfd2); services WhatsApp tap never errors (7259b51b); two tests tap as a phone (be9c796a).
 - 8 Dec: Super Admin links styled as buttons 40px on phones (928ff91e); Site tests hint says "tappers" (f6df8354); the new "Reached" column and Site tests verdict use a hyphen for empty and `var(--success)` (e60f84b1).
+- Fixed 9 Dec (ce724000, branch claude/sweet-knuth-cx2csm, UI audit): Get your own website card's Not now (34px) and Remove picture (28px) crosses now take a 44px tap on phones.
+- Fixed 9 Dec (ae84de4f, same branch): website request paid and error colours use --success and --error-text instead of typed hex.
