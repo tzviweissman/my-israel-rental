@@ -7,8 +7,9 @@ line. Everything else (page answers, socials, photos, products) is read from the
 sending again replaces it. Admins see the list on the admin overview.
 
 Payment (Tzvi, 8 Dec 2026: "if people use our builder they need to pay"): an admin sets the price on a request
-(`quote`), the owner pays it by card on the same card through NMI (utils/nmi.py, the gateway Rendrly boards
-merchants onto). The amount is always read from the saved quote, never from the page. While NMI's keys are unset,
+(`quote`) together with the link to the owner's draft site, so the owner sees the site before paying (Tzvi, 9 Dec
+2026: pay after the draft, as Wix and Squarespace charge to publish). The owner pays it by card on the same card
+through NMI (utils/nmi.py, the gateway Rendrly boards merchants onto). The amount is always read from the saved quote, never from the page. While NMI's keys are unset,
 payments are off and the pay endpoints answer 503. The card itself is shown to admins only until launch
 (pages/Dashboard.js).
 """
@@ -70,6 +71,15 @@ class QuoteIn(BaseModel):
     amount: float = Field(gt=0, le=100000)
     currency: Literal["ILS", "USD"] = "ILS"
     note: str = Field("", max_length=200)
+    draft_url: str = Field(min_length=12, max_length=500)
+
+    @field_validator("draft_url")
+    @classmethod
+    def _draft(cls, v: str) -> str:
+        v = v.strip()
+        if not v.lower().startswith("https://") or any(c in v for c in ' <>"\''):
+            raise ValueError("the draft link must be a full https:// address")
+        return v
 
 
 class PayIn(BaseModel):
@@ -120,7 +130,7 @@ async def set_quote(business_id: str, payload: QuoteIn, user=Depends(verify_toke
     if doc.get("payment"):
         raise HTTPException(status_code=409, detail="Already paid")
     quote = {"amount": round(payload.amount, 2), "currency": payload.currency, "note": payload.note.strip(),
-             "set_at": datetime.now(UTC).isoformat()}
+             "draft_url": payload.draft_url, "set_at": datetime.now(UTC).isoformat()}
     await db.site_requests.update_one({"_id": business_id}, {"$set": {"quote": quote}})
     return _out(await db.site_requests.find_one({"_id": business_id}))
 

@@ -30,10 +30,14 @@ def test_inspo_links_and_pictures():
 
 def test_price_is_bounded_and_status_follows_payment():
     from routes.marketplace.site_requests import QuoteIn, PayIn, _out
-    assert QuoteIn(amount=1500).currency == 'ILS'
-    for bad in ({'amount': 0}, {'amount': -5}, {'amount': 200000}, {'amount': 10, 'currency': 'EUR'}):
+    draft = 'https://myisraelrental.com/pages/x/'
+    assert QuoteIn(amount=1500, draft_url=draft).currency == 'ILS'
+    for bad in ({'amount': 0}, {'amount': -5}, {'amount': 200000}, {'currency': 'EUR'},
+                {'draft_url': 'http://example.com/draft'}, {'draft_url': 'javascript:alert(1)//aaaa'}):
         with pytest.raises(ValidationError):
-            QuoteIn(**bad)
+            QuoteIn(**{'amount': 10, 'draft_url': draft, **bad})
+    with pytest.raises(ValidationError):
+        QuoteIn(amount=10)  # a price needs the draft link
     with pytest.raises(ValidationError):
         PayIn(payment_token='x')
     assert _out({'status': 'new'})['status'] == 'new'

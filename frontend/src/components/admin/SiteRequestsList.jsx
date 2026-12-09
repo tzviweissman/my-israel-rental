@@ -13,6 +13,7 @@ function Price({ r, token, onSaved }) {
   const { t, i18n } = useTranslation();
   const [amount, setAmount] = useState(r.quote?.amount ?? '');
   const [currency, setCurrency] = useState(r.quote?.currency || 'ILS');
+  const [draft, setDraft] = useState(r.quote?.draft_url || '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   if (r.payment) {
@@ -28,7 +29,7 @@ function Price({ r, token, onSaved }) {
     setBusy(true);
     setError('');
     try {
-      const { data } = await axios.post(`${API}/marketplace/site-requests/${r.business_id}/quote`, { amount: Number(amount), currency },
+      const { data } = await axios.post(`${API}/marketplace/site-requests/${r.business_id}/quote`, { amount: Number(amount), currency, draft_url: draft.trim() },
         { headers: { Authorization: `Bearer ${token}` } });
       onSaved({ ...r, ...data });
     } catch (err) {
@@ -42,6 +43,9 @@ function Price({ r, token, onSaved }) {
       <span className="text-gray-600">{r.quote ? t('siteRequest.admin.priced', 'Price sent, not paid yet:') : t('siteRequest.admin.setPrice', 'Price:')}</span>
       <input type="number" min="1" step="1" required value={amount} onChange={(e) => setAmount(e.target.value)} dir="ltr"
         aria-label={t('siteRequest.admin.amount', 'Amount')} className="w-28 px-2 py-1 rounded-lg border text-base sm:text-sm" style={{ borderColor: 'var(--brand-border)' }} />
+      <input type="url" required value={draft} onChange={(e) => setDraft(e.target.value)} dir="ltr" placeholder="https://…"
+        aria-label={t('siteRequest.admin.draft', 'Link to their draft website')} title={t('siteRequest.admin.draft', 'Link to their draft website')}
+        className="flex-1 min-w-[12rem] px-2 py-1 rounded-lg border text-base sm:text-sm" style={{ borderColor: 'var(--brand-border)' }} />
       <select value={currency} onChange={(e) => setCurrency(e.target.value)} aria-label={t('siteRequest.admin.currency', 'Currency')}
         className="px-2 py-1 rounded-lg border text-base sm:text-sm" style={{ borderColor: 'var(--brand-border)' }}>
         <option value="ILS">₪ ILS</option>

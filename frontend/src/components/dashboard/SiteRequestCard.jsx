@@ -8,7 +8,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import { Globe, ImagePlus, Loader2, X } from 'lucide-react';
+import { ExternalLink, Globe, ImagePlus, Loader2, X } from 'lucide-react';
 import { API, AuthContext } from '../../App';
 import { useOnboarding } from '../onboarding/OnboardingProvider';
 import { apiErrorMessage } from '../../utils/apiError';
@@ -100,15 +100,22 @@ export default function SiteRequestCard() {
           </h2>
           <p className="text-sm mt-1" style={{ color: 'var(--brand-muted)' }}>
             {sent?.payment
-              ? t('siteRequest.paidLead', 'Paid {{price}}, thank you. We are starting on your website and will message you soon.', { price: money(sent.payment, i18n.language) })
+              ? t('siteRequest.paidLead', 'Paid {{price}}, thank you. We are putting your website live and will message you when it is up.', { price: money(sent.payment, i18n.language) })
               : sent?.quote && !open
-              ? t('siteRequest.quotedLead', 'Your price is ready. Pay below and we start building your website.')
+              ? t('siteRequest.quotedLead', 'Your draft website is ready. Look it over, then pay below and we put it live.')
               : sent && !open
               ? t('siteRequest.sentLead', 'We have your request and will message you to plan your website.')
               : t('siteRequest.lead', 'A website designed for your business alone, with your photos, your products and its own look. We already have what you added here, so there are only three questions.')}
           </p>
         </div>
       </div>
+
+      {sent?.quote?.draft_url && !open && (
+        <a href={sent.quote.draft_url} target="_blank" rel="noopener noreferrer" className={`${primary} mt-4 border`} style={{ borderColor: 'var(--ink)', color: 'var(--ink)' }} data-testid="site-request-draft">
+          {t('siteRequest.seeDraft', 'See your draft website')}
+          <ExternalLink size={16} aria-hidden="true" />
+        </a>
+      )}
 
       {sent?.quote && !sent.payment && !open && <SitePay businessId={biz.id} quote={sent.quote} onPaid={setSent} />}
 

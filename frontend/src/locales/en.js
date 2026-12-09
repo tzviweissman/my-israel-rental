@@ -12,10 +12,11 @@
 const en = {
       // "Get your own website" on the dashboard overview (components/dashboard/SiteRequestCard.jsx).
       siteRequest: {
-        admin: { title: 'Website requests', noWants: 'Nothing chosen', paid: 'Paid {{price}} on {{date}}', priceFailed: 'Could not save the price.', priced: 'Price sent, not paid yet:', setPrice: 'Price:', amount: 'Amount', currency: 'Currency', updatePrice: 'Update price', sendPrice: 'Send price' },
-        quotedLead: 'Your price is ready. Pay below and we start building your website.',
-        paidLead: 'Paid {{price}}, thank you. We are starting on your website and will message you soon.',
-        pay: { unavailable: 'Card payment is not available right now. Please try again later.', failed: 'The payment did not go through. You were not charged.', timeout: 'The card check took too long. Please try again.', title: 'Your website: {{price}}', number: 'Card number', exp: 'Expiry', cvv: 'CVV', button: 'Pay {{price}} and start', safe: 'Your card goes straight to our secure payment provider. We never see the number.' },
+        admin: { title: 'Website requests', noWants: 'Nothing chosen', paid: 'Paid {{price}} on {{date}}', priceFailed: 'Could not save the price.', priced: 'Price sent, not paid yet:', setPrice: 'Price:', amount: 'Amount', currency: 'Currency', updatePrice: 'Update price', sendPrice: 'Send price', draft: 'Link to their draft website' },
+        quotedLead: 'Your draft website is ready. Look it over, then pay below and we put it live.',
+        seeDraft: 'See your draft website',
+        paidLead: 'Paid {{price}}, thank you. We are putting your website live and will message you when it is up.',
+        pay: { unavailable: 'Card payment is not available right now. Please try again later.', failed: 'The payment did not go through. You were not charged.', timeout: 'The card check took too long. Please try again.', title: 'Your website: {{price}}', number: 'Card number', exp: 'Expiry', cvv: 'CVV', button: 'Pay {{price}} and go live', safe: 'Your card goes straight to our secure payment provider. We never see the number.' },
         title: 'Get your own website',
         lead: 'A website designed for your business alone, with your photos, your products and its own look. We already have what you added here, so there are only three questions.',
         sentLead: 'We have your request and will message you to plan your website.',
