@@ -62,12 +62,27 @@ const find = (name, d = path.join(ROOT, 'docs', 'inspo')) => {
     if (e.isDirectory()) { const r = find(name, p); if (r) return r; } else if (e.name === name) return p;
   }
 };
-const pics = [...new Set(names)].map((n) => find(n)).filter(Boolean);
+// a picture named by its path in the build (gen/board/ref/...) or saved in gen/board is found there first (mir-meat, 9 Dec
+// 2026: its reference pictures lived in the build and no compare sheet was made)
+const named = [...((/^## Compared\b[\s\S]*?(?=^## |(?![\s\S]))/m.exec(ref) || [''])[0]).matchAll(/[\w./-]+\.(?:jpe?g|png|webp)/g)].map((m) => m[0]);
+const board = path.join(dir, 'gen', 'board');
+const inBuild = (n) => { const full = named.find((x) => x.split('/').pop() === n); return full && fs.existsSync(path.join(dir, full)) ? path.join(dir, full) : fs.existsSync(board) ? find(n, board) : null; };
+const pics = [...new Set(names)].map((n) => inBuild(n) || find(n)).filter(Boolean);
+// no two Compared pictures: one screen of each model site in "## Built from" (its first row naming that model)
+if (pics.length < 2) {
+  const bf = (/^## Built from\b[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(ref) || [])[1] || '';
+  const rows = bf.split(/\r?\n/).filter((l) => /^- /.test(l));
+  for (const m of rows.filter((l) => /^- model:/i.test(l)).map((l) => l.replace(/^- model:\s*/i, '').split(/[,(]/)[0].trim().toLowerCase())) {
+    const row = rows.find((l) => !/^- model:/i.test(l) && l.toLowerCase().includes(m) && /[\w./-]+\.(?:jpe?g|png|webp)/i.test(l));
+    const pic = row && path.join(dir, /([\w./-]+\.(?:jpe?g|png|webp))/i.exec(row)[1]);
+    if (pic && fs.existsSync(pic) && !pics.includes(pic)) pics.push(pic);
+  }
+}
 if (pics.length >= 2) {
   run('compare-sheet.mjs', dir, pics[0], pics[1]);
   fs.copyFileSync(path.join(dir, 'compare.jpg'), path.join(out, 'compare.jpg'));
   made.push(path.join(out, 'compare.jpg'));
-} else console.error('no compare sheet: REFERENCES.md "## Compared" names fewer than two pictures found under docs/inspo');
+} else console.error('no compare sheet: REFERENCES.md "## Compared" names fewer than two pictures found under docs/inspo or gen/board, and "## Built from" gives no two model screens');
 
 // the opening as it plays, laptop and phone, at its true moments (Cakes by Tova, 28 Nov 2026: a screenshot takes
 // 100 to 300 ms, so a frame labelled 1.4 s was really nearer 2 s and the judges saw moments out of order). The page

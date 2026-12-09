@@ -14,6 +14,20 @@ The worked page is `examples/la-cholent/` (its BRIEF.md says what every asset is
   rerolling never converges. Say so before spending credits and build the
   motion in code (CSS, canvas, WebGL) instead. Three rounds and ~1,600
   credits were spent learning this.
+- **A product that looks pasted on a background becomes a real counter photo** (Tzvi, 9 Dec 2026, mir-meat: "it's just
+  meat with a background, it doesn't look premium"). This is the styled shot of §3ag.1, made so:
+  1. The source is the product's own cutout alone on a plain grey card (1024 px square, grey about 200,200,198), never
+     our composite of cutout on surface: an edit of the composite kept it looking pasted (marked redo).
+  2. `alibaba/qwen-image-3/edit` through `scripts/hf.py` (1.2 credits a picture on 9 Dec 2026; read the price first),
+     `prompt_extend` and `enable_thinking` off, 2k, the card's shape.
+  3. The prompt asks for "a brand-new real commercial food photograph of this exact piece": the same cut, shape, colour,
+     texture and number of pieces; lying flat on the surface (white Carrara marble for cards, black stone for an
+     opening) seen from about 35 degrees above, the counter going soft toward the back; one soft light from the upper
+     left on the food and the stone together; a real contact shadow, darkest where it touches; the piece in the
+     middle half of the frame; nothing else on the counter, no card. Then BRAND.md's image style.
+  4. An opening with several pieces: Image 1 the pieces on grey, Image 2 the empty set, "put them on this counter".
+  All 8 meat cards and the opening came out right the first time this way. Worked example:
+  `mir-wholesale/scrollcraft/builds/mir-meat/gen/counter.py`.
 - Check credits before a batch (Higgsfield `balance`; kie.ai `kie.mjs probe`).
   Submit generations one at a time if a batch reports a false "out of credits".
 

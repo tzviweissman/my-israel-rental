@@ -306,6 +306,32 @@ for (const url of urls) {
     if (cue) fail(url, 'OPENING', 'a "Scroll" cue on the page: scroll cues are banned (page rules, no scroll cues)');
     if (differ(a, b) < .05 && differ(b, c) < .05) fail(url, 'OPENING', 'nothing happens on the first screen, on its own or when you start to scroll: the opening must be an event (3h)');
     await ctx.close();
+    // a dead band on a phone between the opening picture and the words under it (mir-meat, 9 Dec 2026: both judges saw a
+    // dark band about 70 px tall where the photo's empty counter met the ground, and no check did): the plain rows right
+    // above the first words under the picture, measured in the screenshot; 64 px or more of nothing fails
+    const pctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const pp = await pctx.newPage(); await pp.goto(url, { waitUntil: 'load' }); await pp.waitForTimeout(1500);
+    const shot = (await pp.screenshot()).toString('base64');
+    const band = await pp.evaluate(async (png) => {
+      const pics = [...document.querySelectorAll('img, video, canvas, picture')].map((e) => [e, e.getBoundingClientRect()])
+        .filter(([e, r]) => r.top < innerHeight * .5 && r.width > innerWidth * .6 && r.height > 150 && !(e.tagName === 'IMG' && !e.naturalWidth)).sort((x, y) => y[1].width * y[1].height - x[1].width * x[1].height);
+      if (!pics.length) return 0;
+      const pr = pics[0][1];
+      const words = [...document.querySelectorAll('p, h2, h3, li, a, button')].map((e) => e.getBoundingClientRect())
+        .filter((r) => r.height > 8 && r.width > 40 && r.top > pr.top + pr.height * .5 && r.top < innerHeight).sort((x, y) => x.top - y.top);
+      if (!words.length) return 0;
+      const t = Math.floor(words[0].top);
+      // only words that sit right under the picture (within 120 px of its foot), on the first screen
+      if (t - pr.bottom > 120 || t > innerHeight) return 0;
+      const img = new Image(); img.src = 'data:image/png;base64,' + png; await img.decode();
+      const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const g = cv.getContext('2d'); g.drawImage(img, 0, 0);
+      const k = img.width / innerWidth, d = g.getImageData(0, 0, img.width, img.height).data, W = img.width;
+      const plain = (y) => { const row = Math.round(y * k); let s = 0, s2 = 0, n = 0; for (let x = 0; x < W; x += 3) { const i = (row * W + x) * 4, v = (d[i] + d[i + 1] + d[i + 2]) / 3; s += v; s2 += v * v; n++; } const m = s / n; return Math.sqrt(Math.max(0, s2 / n - m * m)) < 7; };
+      let y = t - 1; while (y > pr.top && plain(y)) y--;
+      return t - 1 - y;
+    }, shot);
+    if (band >= 64 && band < 400) fail(url, 'OPENING', `on a phone, ${band} px of plain ground sit between the opening picture and the words under it: let the photo reach the words or fade into them`);
+    await pctx.close();
   }
   // ── sections change worlds (page rules 3t; Tzvi, 21 Oct 2026, after moto-card.com: "it changes to pictures,
   // not everything is just one colour"): on the home page, no three sections in a row on the same plain ground,
