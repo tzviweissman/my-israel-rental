@@ -75,8 +75,10 @@
     function frames() { if (framing) return; framing = true; (function next(k) {
       var batch = order.slice(k, k + 6), left = batch.length; if (!left || vid) return;
       batch.forEach(function (i) {
-        fetch(url(i)).then(function (r) { return r.ok ? r.blob() : null; }).catch(function () { return null; })
-          .then(function (b) { if (b) blobs[i] = b; if (--left === 0) { draw(); next(k + 6); } });
+        // loaded as a picture, not fetch(): a sandboxed preview (the claude.ai artifact on a phone) can refuse fetch of its own files
+        var im = new Image(); im.decoding = 'async';
+        im.onload = im.onerror = function () { if (im.naturalWidth) blobs[i] = im; if (--left === 0) { draw(); next(k + 6); } };
+        im.src = url(i);
       });
     })(0); }
     if (auto && (film.dataset.video || loop)) later(function () { setTimeout(function () { if (!vid) frames(); }, 4000); }); else later(frames);
@@ -150,7 +152,7 @@
           if (loop) { chapters(1); return; }
           (function lit() { chapters(v.ended ? 1 : v.currentTime / (v.duration || 1)); if (!v.ended) requestAnimationFrame(lit); })();
         });
-        startV = function () { var go = v.play(); if (go && go.catch) go.catch(function () {}); };
+        startV = function () { var go = v.play(); if (go && go.catch) go.catch(function () { frames(); }); };   // autoplay refused (iPhone low power): the frames at once
         if (seenYet) startV();
       }
       v.addEventListener('canplaythrough', function () {
