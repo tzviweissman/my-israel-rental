@@ -170,8 +170,14 @@ for (const url of urls) {
         await page.mouse.down(); await page.waitForTimeout(160); const press = await look();
         await page.mouse.move(1, 1); await page.mouse.up(); await page.waitForTimeout(100);
         const name = await page.evaluate((s) => { const e = document.querySelector(s); return (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30); }, sel);
-        if (hover === rest) fail(url, 'STATE', `"${name}" does not change when the pointer is on it`);
-        if (press === hover && press === rest) fail(url, 'STATE', `"${name}" does not react when pressed`);
+        // what the pointer really lands on: a giant word or picture lying over the button reads as "no hover" (mir-meat,
+        // 9 Dec 2026: the footer's WHOLESALE covered "Build my order", so it could not be tapped at all)
+        const over = await page.evaluate(([s, x, y]) => { const e = document.querySelector(s), t = document.elementFromPoint(x, y);
+          if (!t || e.contains(t)) return ''; return `${t.tagName.toLowerCase()}${t.className && typeof t.className === 'string' ? '.' + t.className.trim().split(/\s+/).join('.') : ''}`; },
+          [sel, box.x + box.width / 2, box.y + box.height / 2]);
+        if (over) fail(url, 'COVERED', `"${name}" is covered by ${over}: a tap lands on that, not the button (give it pointer-events: none or put the button above it)`);
+        else if (hover === rest) fail(url, 'STATE', `"${name}" does not change when the pointer is on it`);
+        if (!over && press === hover && press === rest) fail(url, 'STATE', `"${name}" does not react when pressed`);
       } catch { /* moved or detached by its own handler */ }
     }
     // alignment, same-kind buttons, card hierarchy

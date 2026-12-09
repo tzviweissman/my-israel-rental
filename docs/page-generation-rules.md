@@ -41,29 +41,29 @@ Sections (line each starts on; read with that offset):
 - 2769: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
 - 2809: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
 - 2852: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2930: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 2996: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3498: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3527: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3593: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3627: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3675: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3728: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3740: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3787: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3849: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3898: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3963: 4. What is reported to the owner instead (content gaps)
-- 3972: 5. How to write
-- 4017: 5a. Lessons from the practice pages
-- 4048: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4106: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4120: 6. Playbooks for the most common businesses
-- 4124: 7. Choosing the three options (automatic page builder only)
-- 4128: 8. Photos, video and the tools
-- 4322: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4334: 9. The scroll sections: what the practice pages become
-- 4338: 10. Open decisions (need Tzvi)
+- 2936: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 3002: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3504: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3533: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3599: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3633: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3681: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3734: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3746: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3793: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3855: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3904: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3969: 4. What is reported to the owner instead (content gaps)
+- 3978: 5. How to write
+- 4023: 5a. Lessons from the practice pages
+- 4054: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4112: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4126: 6. Playbooks for the most common businesses
+- 4130: 7. Choosing the three options (automatic page builder only)
+- 4134: 8. Photos, video and the tools
+- 4328: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4340: 9. The scroll sections: what the practice pages become
+- 4344: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2903,6 +2903,12 @@ one of the judge's reasons. Not asked of a site published before 20 Nov 2026.
    Awwwards or Inspo, the pictures saved in the build or `docs/inspo/`) are studied and REFERENCES.md gets a
    `## Why they are a 5` part: at least five lines, each a thing they do that makes them a 5, and how this site will do
    it ("one headline and one button over one photo -> ..."). Fable's ideas step reads that part with this section.
+   Then the page is **built from two model sites, section by section** (Tzvi, 9 Dec 2026: "why are our sites not
+   comparable with our inspo"; the meat site went from a scale effect to judges' 4s once each section was built beside
+   a model's screen). REFERENCES.md's `## Built from` names the two (`- model: <name>, <address>`, live sites from the
+   five-part above) and gives every home section one line: which model it follows, the reference screen saved in the
+   build (`- opening: Bucks Sauce, gen/board/ref/bucks-1.jpg. <what is taken>`). Each section is built and screenshotted
+   beside that screen. Applies to builds first judged from 9 Dec 2026; checked by `scripts/check-compared.mjs` (BUILTFROM).
    The rating is 3aj.4's two judges: **the bar is 4** (Tzvi, 20 Nov 2026: "Change bar to 4"; the best real bakery sites
    on Awwwards scored 4 and 4.5 and nothing scored 5). Checked by `scripts/check-compared.mjs` (the part) and
    `scripts/check-build.mjs` and publish-page (the rating, when compare.jpg exists).

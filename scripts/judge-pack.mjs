@@ -165,6 +165,34 @@ for (const s of cfg.sections || []) {
   run('section-shot.mjs', home, s, o, '--size', '1366x800', '--size', '390x844');
   made.push(o.replace('.jpg', '-1366x800.jpg'), o.replace('.jpg', '-390x844.jpg'));
 }
+// each home section beside the model screen it was built from (rules 3ah.7, 9 Dec 2026: the meat site's judges asked for
+// section-*.jpg beside the references and only had one compare.jpg): REFERENCES.md "## Built from" rows, in page order,
+// each naming its reference screen; the Nth row goes with the Nth <section>, as model-<n>.jpg (ours left, model right)
+{
+  const bf = (/^## Built from\b[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(ref) || [])[1] || '';
+  const rows = bf.split(/\r?\n/).filter((l) => /^- /.test(l) && !/^- model:/i.test(l))
+    .map((l) => [l, (/([\w./-]+\.(?:jpe?g|png|webp))/i.exec(l) || [])[1]]).filter(([, p]) => p && fs.existsSync(path.join(dir, p)));
+  const html = fs.existsSync(path.join(dir, 'index.html')) ? fs.readFileSync(path.join(dir, 'index.html'), 'utf8') : '';
+  const secs = [...html.matchAll(/<section\b[^>]*class="([\w-]+)/g)].map((m) => `section.${m[1]}`);
+  if (rows.length) {
+    const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1800, height: 900 } });
+    for (const [i, [line, pic]] of rows.entries()) {
+      if (!secs[i]) break;
+      const o = path.join(out, `model-${i + 1}.jpg`);
+      run('section-shot.mjs', home, secs[i], o, '--size', '1366x800');
+      const ours = o.replace('.jpg', '-1366x800.jpg');
+      const src = (f) => `data:image/${/png$/i.test(f) ? 'png' : /webp$/i.test(f) ? 'webp' : 'jpeg'};base64,${fs.readFileSync(f).toString('base64')}`;
+      await p.setContent(`<body style="margin:0;background:#fff;font:16px sans-serif"><p style="margin:8px 12px">${line.slice(2).replace(/</g, '&lt;')}</p>
+        <div style="display:flex;gap:12px;padding:0 12px 12px;align-items:flex-start"><figure style="margin:0;flex:1"><figcaption>ours</figcaption><img src="${src(ours)}" style="width:100%"></figure>
+        <figure style="margin:0;flex:1"><figcaption>model</figcaption><img src="${src(path.join(dir, pic))}" style="width:100%"></figure></div></body>`);
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: o, type: 'jpeg', quality: 80, fullPage: true });
+      fs.rmSync(ours, { force: true });
+      made.push(o);
+    }
+    await b.close();
+  }
+}
 // motion a still cannot show, as six frames 150 ms apart (3 Dec 2026: four of ten asks in Bawk Bawk's round 4 were
 // for motion the site already had: the builder's wedges dropping in, the sauces drawing out). judge.json "bursts":
 // [{"name": "wedge-drop", "at": "#platter", "click": "#chips button:nth-child(4)"}]: the section scrolled in from below

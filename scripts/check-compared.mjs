@@ -8,13 +8,16 @@
  * lines (what the references do and how this site does it, "... -> ..."), and a "- showpiece:" line in CONCEPT.md
  * naming its reference ("from:").
  *
+ * Since 9 Dec 2026 (rules 3ah.7) also a "## Built from" part: two model sites, and every home section's model and
+ * reference screen.
+ *
  * Since 22 Nov 2026 (rules 3al.4) the "- motion:" line has at least three numbers with a unit (s, ms, px or %).
  *
  *   node scripts/check-compared.mjs <build folder>      exit 1 on a fault
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
-import { newerRules, siteMade } from './rule-dates.mjs';
+import { newerRules, siteMade, judgedFrom } from './rule-dates.mjs';
 
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 
@@ -47,6 +50,35 @@ if (five !== undefined) {
   const named = (five.match(/https?:\/\/[^\s)|]+/g) || []).map(host);
   if (!made && named.filter((h) => ok.has(h)).length < 2)
     why.push(`TOPSITE: "## Why they are a 5" names ${named.filter((h) => ok.has(h)).length} site(s) from docs/inspo/top-sites.md; name two (sites scored 4+ from their moving sheets, any field)`);
+}
+// built from two model sites, section by section (rules 3ah.7, Tzvi 9 Dec 2026: "why are our sites not comparable with
+// our inspo"; the meat site's rebuild with a reference screen beside every section lifted it): "## Built from" names the
+// two model sites by address ("- model: <name>, https://...") and gives every home <section> a line saying which model it
+// follows and the reference screen it was built beside (a picture in the build). A published site, or one first judged
+// before that day, is spared.
+{
+  let made = null;
+  try { made = siteMade(ROOT, dir); } catch { /* no git: hold the build to it */ }
+  const since = Date.UTC(2026, 11, 9), refAt = existsSync(join(dir, 'REFERENCES.md')) ? statSync(join(dir, 'REFERENCES.md')).mtimeMs : 0;
+  // not judged yet: held when its REFERENCES.md was written from that day (a new build in its study)
+  if (!made && (existsSync(join(dir, 'gen/board/judged.md')) ? judgedFrom(dir, since) : refAt >= since)) {
+    const bf = (/^## Built from\b[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(ref) || [])[1];
+    const home = existsSync(join(dir, 'index.html')) ? readFileSync(join(dir, 'index.html'), 'utf8') : '';
+    const sections = (home.match(/<section\b/g) || []).length;
+    if (bf === undefined) why.push('BUILTFROM: REFERENCES.md has no "## Built from" part: the two model sites ("- model: <name>, https://...") and one line per home section naming its model and its reference screen (3ah.7)');
+    else {
+      const lines = bf.split(/\r?\n/).filter((l) => /^- /.test(l));
+      const models = lines.filter((l) => /^- model:/i.test(l));
+      const names = models.map((l) => l.replace(/^- model:\s*/i, '').split(/[,(]/)[0].trim().toLowerCase()).filter(Boolean);
+      if (models.length !== 2 || models.some((l) => !/https?:\/\//.test(l))) why.push(`BUILTFROM: name exactly two model sites with their addresses ("- model: <name>, https://..."); found ${models.length}`);
+      const rows = lines.filter((l) => !/^- model:/i.test(l));
+      const noPic = rows.filter((l) => { const m = /([\w./-]+\.(?:jpe?g|png|webp))/i.exec(l); return !m || !existsSync(join(dir, m[1])); });
+      const noModel = rows.filter((l) => !names.some((n) => l.toLowerCase().includes(n)));
+      if (rows.length < sections) why.push(`BUILTFROM: ${rows.length} section line(s) for ${sections} home sections; give each one its model and reference screen`);
+      if (noPic.length) why.push(`BUILTFROM: ${noPic.length} line(s) without a reference screen that exists in the build (a picture path): ${noPic[0].slice(0, 70)}`);
+      if (noModel.length) why.push(`BUILTFROM: ${noModel.length} line(s) name neither model site: ${noModel[0].slice(0, 70)}`);
+    }
+  }
 }
 const concept = existsSync(join(dir, 'CONCEPT.md')) ? readFileSync(join(dir, 'CONCEPT.md'), 'utf8') : '';
 const sp = /^- showpiece:\s*(.+)$/m.exec(concept);

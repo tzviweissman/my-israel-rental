@@ -172,9 +172,11 @@ Prices are read with `get_cost` at the time, never from memory.
    Mobbin, 21st and Pinterest, then Lapa Ninja, Refero Styles and Fontshare (§3ao.3), and MotionSites' free previews of the category for how
    an opening moves: one study a build (§3g.17,
    §3aa.7). Write REFERENCES.md: the `- own site:` line and `## Features` (what the owner's own site does, and five tools of the category marked have, kit or gap, §3t), a line for every source, `Take:` and `Skip:` on each kept picture (§3aj.1), and `## Why they are a 5` from the two best
-   sites of the kind, one of them a live site named by its address (§3ah.7, §3ag). Start the board with part A.
+   sites of the kind, one of them a live site named by its address (§3ah.7, §3ag), and `## Built from`: those two as the
+   model sites, with every home section's model and its reference screen saved in the build, so each section is built
+   beside it (§3ah.7). Start the board with part A.
    **Gate:** `node scripts/check-references.mjs <build>` passes, and `node scripts/check-compared.mjs <build>` prints no
-   NOFIVE line (its other lines wait for the judging).
+   NOFIVE or BUILTFROM line (its other lines wait for the judging).
 3. **Ideas in words, and the brand sheet (free).** One Fable subagent (see Models) writes the opening ideas,
    the "Own:" idea, the film stories, the headlines and the return hook (§3ap: what brings this business's
    customers back, in its own products, e.g. a Rosh Hashana row of their real boxes from three weeks before; it
