@@ -154,6 +154,9 @@ def models() -> None:
                 kind += _shapes(h, m, args)
             break
         print(f"{m:46} {kind or 'exists, but none of the test arguments fitted: read its page on docs.higgsfield.ai'}")
+        own = m.startswith(("higgsfield-ai/", "marketing-studio/"))  # Higgsfield's own models: no other seller
+        if kind and not own and not kind.startswith("GONE") and f'"{m}"' not in (ROOT / "scripts" / "provider-cost.py").read_text(encoding="utf-8"):
+            print(f"{'':46}   not in scripts/provider-cost.py: add a row there to compare its price at fal")
 
 
 def _shapes(h, m: str, args: dict) -> str:
