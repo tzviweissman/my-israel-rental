@@ -136,6 +136,10 @@ Prices are read with `get_cost` at the time, never from memory.
    (kit README, Site test). Every new site also runs the first queued test in `docs/parts/tests.tsv` that fits its
    category, named by its id so it pools with the other sites running it (`site-results.py --tests` lists them;
    7 Dec 2026). An approved live site gets a test only with Tzvi's yes.
+   When a build carries on in a new chat or a new day, and before each of Tzvi's four yeses, run
+   `node scripts/rules-since.mjs <build>`: it lists the rule and check changes made on main since the build started,
+   and each one that applies is answered before going on (Wholesale Meat, 9 Dec 2026: three CONCEPT.md lines and two
+   photo checks landed mid-build in another chat and were seen only because Tzvi said so).
    **Gate:** the record, the photo sheet, FEEDBACK.md and BLUEPRINT.md exist.
 1. **Look, ask once, start the working parts (free).** Look at every photo: duplicates, screenshots, small
    sizes, kinds (§3o.6, §3o.7). Mark each one shop-ready, re-light or styled shot (§3ag.1), and note any big

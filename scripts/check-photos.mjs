@@ -13,7 +13,7 @@
 //   4. no class in the page's own <style> is named nowhere else in the page: the leftover styles of a section
 //      that was taken out                                                                             (rules 3aj.37)
 //
-//   node scripts/check-photos.mjs <page url>... [--record <build>/src/record.json]
+//   node scripts/check-photos.mjs <page url or file:///...>... [--record <build>/src/record.json]
 import fs from 'node:fs';
 import { chromium } from 'playwright';
 
@@ -35,7 +35,8 @@ const b = await chromium.launch();
 const bad = new Set();
 for (const url of urls) {
   const at = urls.length > 1 ? `${url.split('/').pop()}: ` : '';
-  const html = await (await fetch(url)).text();
+  // a built folder opened as a file works too, no server needed (Wholesale Meat, 9 Dec 2026)
+  const html = url.startsWith('file:') ? fs.readFileSync(new URL(url), 'utf8') : await (await fetch(url)).text();
   const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n').replace(/url\([^)]*\)/g, '');
   const rest = html.replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '');
   const dead = [...new Set([...styles.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)].map((m) => m[1]))]
