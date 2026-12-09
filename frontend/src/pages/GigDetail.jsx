@@ -905,6 +905,21 @@ const GigDetail = () => {
                 </span>
               )}
             </button>
+            {/* The free moving ad made from the first product photo at sign-up
+                (backend/utils/moving_ad.py, 9 Dec 2026). Decorative: the same
+                product is in the photos, so it carries no words of its own. */}
+            {gig.moving_ad?.url && (
+              <video
+                src={gig.moving_ad.url}
+                autoPlay={!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches}
+                muted
+                loop
+                playsInline
+                aria-hidden="true"
+                className="w-full max-w-[260px] aspect-[9/16] rounded-2xl bg-gray-100 object-cover"
+                data-testid="gig-moving-ad"
+              />
+            )}
             {activeGallery.length > 1 && (
               <div className="flex gap-2 overflow-x-auto">
                 {activeGallery.map((src, i) => (

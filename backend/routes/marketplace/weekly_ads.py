@@ -62,6 +62,9 @@ async def first_ad_shot(request: Request, payload: dict = Body(...), user=Depend
     item = next((i for i in extra.get("items") or [] if i.get("name") and i.get("photo")), None)
     if not item:
         return {"status": "none"}
+    # The same first product also gets its free moving ad (utils/moving_ad.py), once per business.
+    from utils.moving_ad import start as start_moving_ad
+    await start_moving_ad(bid, item["photo"], f"{item['name']}, by {facts.get('business_name') or 'a local business'}")
     # A shop's product goes on a product set; a service's photo (people at work, a van, a room) would come out
     # wrong there, so it is photographed again as its own scene.
     if await db.marketplace_gigs.find_one({"business_id": bid, "gig_type": "store"}, {"_id": 1}):
