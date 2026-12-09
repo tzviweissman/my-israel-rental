@@ -15,6 +15,9 @@ From a gen script (run with backend/.venv/Scripts/python; HF_KEY from backend/.e
             OUT / "pop-3.jpg", why="chicken-munch status ad, pop take 3", product="chicken-munch/hot-poppers")
   With a product, do not pass its photo yourself: it is put first in image_urls, so the prompt's "Image 1" is it.
   A finished file is never paid for again; a request already sent (<out>.req) is picked up, not sent twice.
+  Before paying (9 Dec 2026): a model fal also sells (FAL_SAME) stops when fal is cheaper, unless stay="<why>"; a
+  video stops until its draft (hf.draft(args, out, why=...), MiniMax H3 Lite 480P) has verdict kept, unless
+  no_draft="<why>".
 
 From the command line:
     python scripts/hf.py price <model> '<json arguments>'      the API's price, nothing spent
@@ -256,8 +259,69 @@ def _download(result: dict, out: Path) -> bool:
     return True
 
 
+# the same model sold by fal (scripts/fal.py), endpoint for endpoint; a model only here is checked against fal
+# before it is paid for (Tzvi, 9 Dec 2026: "we will know when to generate from either higgsfield or fal")
+FAL_SAME = {"kling-video/v3.0/pro/image-to-video": "fal-ai/kling-video/v3/pro/image-to-video",
+            "kling-video/v3.0/std/image-to-video": "fal-ai/kling-video/v3/standard/image-to-video",
+            "alibaba/happy-wan/image-to-video": "alibaba/happy-wan/image-to-video"}  # pictures (a few cents) are not checked
+# a full-price clip waits for a cheap draft of the same move, kept after looking at it (Tzvi, 9 Dec 2026: "how can we
+# make sure that we dont make a bad motion cinematic"); MiniMax H3 Lite at 480P was 2.4 credits for 6 s, 9 Dec 2026
+DRAFT_MODEL, DRAFT_ARGS = "minimax/h3-lite/image-to-video", {"duration": 6, "resolution": "480P"}
+
+
+def fal_usd(model: str, args: dict) -> tuple[str, float] | None:
+    """fal's price for the same request: None when fal has no same model, (endpoint, None) when it does but the
+    price could not be read or worked out (make() then stops unless stay=, so a failed check never lets a request
+    through)."""
+    ep = FAL_SAME.get(model)
+    if not ep:
+        return None
+    import os
+    import ssl
+    import urllib.parse
+    try:
+        key = os.environ["FAL_KEY"]
+        try:
+            import certifi  # fal's hosts failed the system certificates on 9 Dec 2026 (scripts/fal.py)
+            ctx = ssl.create_default_context(cafile=certifi.where())
+        except ImportError:
+            ctx = None
+        req = urllib.request.Request("https://api.fal.ai/v1/models/pricing?endpoint_id=" + urllib.parse.quote(ep),
+                                     headers={"Authorization": f"Key {key}"})
+        with urllib.request.urlopen(req, timeout=20, context=ctx) as r:
+            p = json.load(r)["prices"][0]
+        unit, each = str(p["unit"]).lower(), float(p["unit_price"])
+    except Exception as e:  # noqa: BLE001
+        print(f"fal price not read ({type(e).__name__})", flush=True)
+        return ep, None
+    if unit.startswith("second"):  # ponytail: base rate x duration; sound or resolution surcharges not counted
+        return ep, each * float(args.get("duration", 5))
+    if unit.startswith("image") or unit in ("request", "unit"):
+        return ep, each
+    return ep, None
+
+
+def draft_of(out: Path) -> Path:
+    return out.with_name(out.stem + "-draft" + out.suffix)
+
+
+def _draft_kept(out: Path) -> bool:
+    d = _rel(draft_of(out))
+    kept = False
+    if LOG.exists():
+        for line in LOG.read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if r.get("out") == d and r.get("verdict"):
+                kept = r["verdict"] == "kept"
+    return kept
+
+
 def make(model: str, args: dict, out, *, why: str, product: str | None = None, max_credits: float | None = None,
-         credits: float | None = None, poll_seconds: int = 10, timeout_minutes: int = 40) -> Path:
+         credits: float | None = None, poll_seconds: int = 10, timeout_minutes: int = 40,
+         stay: str | None = None, no_draft: str | None = None) -> Path:
     """One paid request, priced first, logged, resumable. Returns the saved file; exits on failure.
 
     Video models priced per second are worked out from duration and resolution. A per-token rate (Marketing
@@ -288,6 +352,20 @@ def make(model: str, args: dict, out, *, why: str, product: str | None = None, m
         print(f"price: {cost['credits']:g} credits for {model}", flush=True)
         if max_credits is not None and cost["credits"] > max_credits:
             sys.exit(f"over the limit of {max_credits:g} credits; nothing spent")
+        fal = fal_usd(model, args)
+        if fal and fal[1] is None and not stay:
+            sys.exit(f"fal also sells this ({fal[0]}) but its price could not be read: compare with python "
+                     "scripts/provider-cost.py, then pass stay=\"<why Higgsfield>\"; nothing spent")
+        if fal and fal[1] is not None and cost.get("usd"):
+            print(f"fal sells it as {fal[0]} for ${fal[1]:.3f} (Higgsfield ${cost['usd']:.3f})", flush=True)
+            if fal[1] < cost["usd"] and not stay:
+                sys.exit(f"fal is cheaper: make it with scripts/fal.py run {fal[0]} ..., or pass stay=\"<why Higgsfield>\"; "
+                         "nothing spent")
+        if ("video" in model and model != DRAFT_MODEL and not out.stem.endswith("-draft") and not no_draft
+                and not _draft_kept(out)):
+            sys.exit(f"draft the move first: hf.draft(args, {out.name!r}, why=...) makes {draft_of(out).name} with "
+                     f"{DRAFT_MODEL} (a few credits); look at it, then python scripts/hf.py verdict "
+                     f"{_rel(draft_of(out))} kept \"<why>\". Or pass no_draft=\"<why>\". Nothing spent")
         ctl = h.submit(model, arguments=args)
         request_id = ctl.request_id
         req_file.parent.mkdir(parents=True, exist_ok=True)
@@ -320,6 +398,12 @@ def make(model: str, args: dict, out, *, why: str, product: str | None = None, m
             sys.exit(f"FAILED: {type(st).__name__} (failed, nsfw and cancelled requests are not charged)")
         time.sleep(poll_seconds)
     sys.exit(f"still running after {timeout_minutes} min; run again to pick up {request_id}")
+
+
+def draft(args: dict, out, *, why: str, **kw) -> Path:
+    """The cheap 480P draft of the clip `out` will be: same prompt and frames, DRAFT_MODEL."""
+    keep = {k: v for k, v in args.items() if k in ("prompt", "image_url", "end_image_url")}
+    return make(DRAFT_MODEL, {**keep, **DRAFT_ARGS}, draft_of(Path(out).resolve()), why="draft: " + why, **kw)
 
 
 def _match_sheet(out: Path, ref: str) -> None:
