@@ -1,5 +1,6 @@
 """Paid fal.ai requests (Tzvi, 9 Dec 2026: second seller beside Higgsfield, see scripts/provider-cost.py).
 
+    backend/.venv/Scripts/python scripts/fal.py usage [days]   what fal really charged per model (needs FAL_ADMIN_KEY)
     backend/.venv/Scripts/python scripts/fal.py run <endpoint> '<json input>' <out file> --usd <price you agreed> --why "<why>"
 
 Input "image_url"/"start_image_url" may name a local file: it is sent inline as a data URI. Every request goes to
@@ -79,8 +80,30 @@ def run(endpoint: str, args: dict, out: Path, usd: float, why: str) -> None:
     print(f"{out} ({round(time.time() - t0)} s)")
 
 
+def usage(days: int = 1) -> None:
+    """What fal really charged, per model, over the last <days> (fal's own figures, discounts taken off).
+    Needs a key allowed to read usage: FAL_ADMIN_KEY in backend/.env.local (the run key cannot, 9 Dec 2026)."""
+    key = next((ln.split("=", 1)[1].strip() for ln in (ROOT / "backend" / ".env.local").read_text(encoding="utf-8")
+                .splitlines() if ln.startswith("FAL_ADMIN_KEY=")), None) or sys.exit(
+        "Add FAL_ADMIN_KEY (a fal key with usage/admin rights) to backend/.env.local to read real charges")
+    start = (datetime.now(timezone.utc).replace(hour=0, minute=0, second=0) -
+             __import__("datetime").timedelta(days=days - 1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    req = urllib.request.Request(f"https://api.fal.ai/v1/models/usage?start={start}&expand=time_series",
+                                 headers={"Authorization": f"Key {key}"})
+    with urllib.request.urlopen(req, timeout=60, context=CTX) as r:
+        data = json.load(r)
+    total = 0.0
+    for b in data.get("time_series", []):
+        for x in b.get("results", []):
+            total += x.get("cost_total", x.get("cost", 0))
+            print(f"{b['bucket'][:10]}  {x['endpoint_id']:48} {x['quantity']} {x['unit']}  ${x.get('cost_total', x.get('cost'))}")
+    print(f"total since {start[:10]}: ${round(total, 3)}")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[:1] == ["usage"]:
+        sys.exit(usage(int(a[1]) if len(a) > 1 else 1))
     if len(a) < 4 or a[0] != "run" or "--usd" not in a or "--why" not in a:
         sys.exit(__doc__)
     run(a[1], json.loads(a[2]), ROOT / a[3], float(a[a.index("--usd") + 1]), a[a.index("--why") + 1])
