@@ -53,7 +53,13 @@ try {
       await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); await p.waitForTimeout(500);
       const y = await el.evaluate((s) => s.getBoundingClientRect().top);
       await p.screenshot({ path: file, type: 'jpeg', quality: 80, clip: { x: box.x, y, width: box.width, height: box.height } });
-    } else await p.screenshot({ path: file, type: 'jpeg', quality: 80, fullPage: true, clip: box });
+    } else {
+      // a section taller than the screen is shot whole, so the part below the screen would keep its scroll-led animations
+      // at their start (mir-meat, 9 Dec 2026: the lower cut cards came out faded): end them as a visitor would see them
+      await p.addStyleTag({ content: '*, *::before, *::after { animation-timeline: auto !important; animation-range: normal !important; animation-duration: 0s !important; }' });
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: file, type: 'jpeg', quality: 80, fullPage: true, clip: box });
+    }
     console.log('wrote', file);
     await p.close();
   }
