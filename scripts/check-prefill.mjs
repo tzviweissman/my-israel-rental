@@ -16,7 +16,7 @@ const browser = await chromium.launch();
 let bad = 0;
 for (const url of urls) {
   const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(1500);
+  await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(3500); // past a form's own 3 s wait for its listing: on Windows a refused localhost:8001 takes ~2.2 s (9 Dec 2026)
   const r = await p.evaluate(() => {
     const out = [];
     const notes = [];

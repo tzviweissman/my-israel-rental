@@ -238,3 +238,5 @@ R3r.4 n/a: Tzvi has not had to point anything out twice on this site
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
 
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
+
+Re-checked 2026-12-09: phone field now says why we ask (only to reach you about this order or booking); layout of the form unchanged

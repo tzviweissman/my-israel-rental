@@ -1747,3 +1747,6 @@ section.chanukah .box .box-ph { display: block; width: 100%; height: min(34svh, 
   .feat-ph img { width: 100%; height: auto; } }
 @media (min-width: 861px) { .ph-grid .shop-sw { grid-column: 1; grid-row: 1; align-self: end; margin: 0; }
   .ph-grid .ph-side { grid-column: 2; grid-row: 1 / span 2; } .ph-grid .ph-words { grid-column: 1; grid-row: 2; align-self: start; } }
+
+/* Why we ask for the phone (9 Dec 2026) */
+.ph-why { margin: .35rem 0 0; font-size: .85rem; line-height: 1.4; opacity: .75; }

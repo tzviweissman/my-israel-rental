@@ -372,3 +372,6 @@ form input:not([type="radio"]):not([type="checkbox"]), form select, form textare
 .form > *, .lay > *, .opts > *, .times > *, .pair > *, .st-grid > *, .req > *, .row2 > *, .cols4 > *, .col4 > *, .stepbar > *, .sum > *, .cgrid > * { min-width: 0; }
 .save-fail { margin: 0 0 .85rem; padding: .8rem 1rem; border-radius: 12px; background: #fdecea; color: #8a1c14; font-weight: 600; line-height: 1.4; }
 .save-fail[hidden] { display: none; }
+
+/* Why we ask for the phone (9 Dec 2026) */
+.ph-why { margin: .35rem 0 0; font-size: .85rem; line-height: 1.4; opacity: .75; }

@@ -215,3 +215,5 @@ Note, 6 Nov 2026: the empty code box takes no room on the form, so the Book sect
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
 
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
+
+Re-checked 2026-12-09: phone field now says why we ask (only to reach you about this order or booking); layout of the form unchanged

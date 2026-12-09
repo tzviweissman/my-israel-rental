@@ -427,3 +427,5 @@ Re-checked 2026-12-01: 1 Dec: one Shop with an Israel / gift-from-abroad switch;
 Re-checked 2026-12-01: 1 Dec: the switch sits above the heading in the words' column on a laptop
 
 Re-checked 2026-12-08: site.css: shop featured photo capped at 45% between 761 and 1099px so the words and the Israel/abroad switch fit (UI audit 2 Dec); no rule affected
+
+Re-checked 2026-12-09: phone field now says why we ask (only to reach you about this order or booking); layout of the form unchanged

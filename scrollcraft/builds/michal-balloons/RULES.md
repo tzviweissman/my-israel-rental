@@ -208,3 +208,5 @@ Note: the two page headings moved from h2 to h1 keep the owner-edit keys they ha
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
 
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
+
+Re-checked 2026-12-09: phone field now says why we ask (only to reach you about this order or booking); layout of the form unchanged

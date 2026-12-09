@@ -346,3 +346,6 @@ section.book-sec { padding-top: var(--s6); }
 .fld, .gift-field input, .gift-field textarea { font-size: 16px; }
 form [class*="grid"] > *, form .opts > *, form .times > *, .form > *, .cols > * { min-width: 0; }
 .status.is-fail { color: #B3261E; }
+
+/* Why we ask for the phone (9 Dec 2026) */
+.ph-why { margin: .35rem 0 0; font-size: .85rem; line-height: 1.4; opacity: .75; }

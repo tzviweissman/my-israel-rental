@@ -492,3 +492,6 @@ html:has(.rooms) { scroll-behavior: auto; }
 .o-empty { display: none; }
 body:not(.no-js) #order.is-empty .o-empty { display: block; font-size: var(--t1); color: var(--soft); margin: 0; }
 body:not(.no-js) #order.is-empty .osteps, body:not(.no-js) #order.is-empty .form { display: none; }
+
+/* Why we ask for the phone (9 Dec 2026) */
+.ph-why { margin: .35rem 0 0; font-size: .85rem; line-height: 1.4; opacity: .75; }

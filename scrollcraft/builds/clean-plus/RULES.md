@@ -286,3 +286,5 @@ Re-checked 2026-11-29: re-read every rule the 29 Nov 2026 changes could touch (2
 Re-checked 2026-12-08: site.css: phone facts line under the main button light on navy, was grey 2.25:1 (UI audit 30 Nov); no rule affected
 
 Re-checked 2026-12-08: site.css: phone facts line under the main button light on navy, was grey 2.25:1 (UI audit 30 Nov); no rule affected
+
+Re-checked 2026-12-09: phone field now says why we ask (only to reach you about this order or booking); layout of the form unchanged

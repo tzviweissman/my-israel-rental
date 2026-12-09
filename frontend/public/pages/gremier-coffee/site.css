@@ -740,3 +740,6 @@ a, button, .chip { touch-action: manipulation; }
 
 /* Phone: the opening plays by itself in one screen (rules 3ac.1, Tzvi 16 Nov 2026) */
 @media (max-width: 860px) { .film.slides { height: 100svh !important; } }
+
+/* Why we ask for the phone (9 Dec 2026) */
+.ph-why { margin: .35rem 0 0; font-size: .85rem; line-height: 1.4; opacity: .75; }

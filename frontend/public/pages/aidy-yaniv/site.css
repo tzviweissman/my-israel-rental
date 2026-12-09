@@ -378,6 +378,7 @@
     .step-label { margin: 8px 0 6px; }
     .choice { min-height: 44px; padding: 8px 14px; }
     .when { margin-top: 8px; } .who { margin-top: 6px; } .total { margin-top: 10px; } .note { margin-top: 4px; }
+    .ph-why { display: none; } /* the builder must stay on one screen (check-fits); the line shows on phones and taller laptops */
   }
   /* narrow phones: a flavour's price sits under its name, never against it */
   @media (max-width: 440px) {
@@ -390,3 +391,6 @@
     *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }
     html { scroll-behavior: auto; }
   }
+
+/* Why we ask for the phone (9 Dec 2026) */
+.ph-why { margin: .35rem 0 0; font-size: .85rem; line-height: 1.4; opacity: .75; }

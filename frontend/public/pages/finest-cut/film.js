@@ -3,7 +3,7 @@
 // Crust, which each wrote it by hand. Copy into the build and include it after site.js.
 //
 // Markup (the section is tall, its stage sticks while the film plays):
-//   <section class="film" id="film" data-frames="150" data-src="/pages/finest-cut/assets/film" data-video="/pages/finest-cut/assets/film/opening-{k}.mp4?v=mxc0x7c1" data-marks="0.4,0.59">
+//   <section class="film" id="film" data-frames="150" data-src="/pages/finest-cut/assets/film" data-video="/pages/finest-cut/assets/film/opening-{k}.mp4?v=mxfw98qm" data-marks="0.4,0.59">
 //     <div class="stage"><canvas aria-hidden="true"></canvas> ...words, button... </div>
 //   </section>
 // CSS: .film { height: 380vh; position: relative }  .film .stage { position: sticky; top: 0; height: 100svh;

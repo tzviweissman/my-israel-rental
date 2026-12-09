@@ -135,7 +135,7 @@
   });
 
   // The summary thumbnails are drawn when a choice is made; load them first so none pops in late.
-  ['kitchen', 'pots'].forEach(function (n) { var i = new Image(); i.src = 'assets/' + n + '.webp'; });
+  ['kitchen', 'pots'].forEach(function (n) { var i = new Image(); i.src = '/pages/kashermybnb-kashering-services/assets/' + n + '.webp'; });
 
   // Remove one line from the booking: the kitchen takes its oven add-on with it.
   document.addEventListener('click', function (e) {

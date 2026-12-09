@@ -229,3 +229,5 @@ R3v.14 pass: From ₪300 a platter, Serving Jerusalem, Cash, Zelle or bank trans
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
 
 Re-checked 2026-12-02: free-delivery code now takes the delivery fee off the page's total and WhatsApp message (one line in fee()); nothing else changed
+
+Re-checked 2026-12-09: phone field now says why we ask (only to reach you about this order or booking); layout of the form unchanged

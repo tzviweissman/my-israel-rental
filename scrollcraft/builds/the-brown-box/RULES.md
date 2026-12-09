@@ -233,3 +233,7 @@ Note, 7 Nov 2026: the order form follows each product's price type from the dash
 
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
 <!-- Reviewed 2026-11-16: under 340px the business name in the header wraps onto two lines instead of running under the header button (rule 3s.31, check-text-fits); nothing else changed, every rule above still holds. -->
+
+Re-checked 2026-12-09: phone field now says why we ask (only to reach you about this order or booking); layout of the form unchanged
+
+Re-checked 2026-12-09: re-checked after the phone line; prefill check now waits past the form's 3 s listing wait

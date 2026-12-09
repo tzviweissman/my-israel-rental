@@ -238,3 +238,5 @@ R3ac.1 pass: 16 Nov 2026 (Tzvi: "All sites, as a rule"): on a phone the opening 
 <!-- Reviewed 2026-11-13: order form checked against the live listing (check-order-data, check-form-fields). -->
 
 Re-checked 2026-12-06: film.js phone frames and opening-m.mp4 re-encoded: R3h film rules, R3ac.1 phone opening (check-film-video passes)
+
+Re-checked 2026-12-09: phone field now says why we ask (only to reach you about this order or booking); layout of the form unchanged

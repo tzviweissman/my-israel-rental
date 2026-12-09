@@ -335,3 +335,6 @@ a.extra:hover { border-color: var(--sc-accent); }
 .field input, .field textarea { font-size: 16px; }
 .cols > *, .pick > *, .split > * { min-width: 0; }
 .save-fail { margin: 0 0 0.85rem; padding: 0.8rem 1rem; border-radius: 12px; background: #fdecea; color: #8a1c14; font-weight: 600; }
+
+/* Why we ask for the phone (9 Dec 2026) */
+.ph-why { margin: .35rem 0 0; font-size: .85rem; line-height: 1.4; opacity: .75; }

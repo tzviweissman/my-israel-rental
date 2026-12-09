@@ -495,3 +495,6 @@ section.contact { padding-block: var(--s6) var(--s8); }
 /* 3s.29: a button's words never break; the words beside it give way */
 .btn, .btn-line { white-space: nowrap; }
 .bar .p { min-width: 0; }
+
+/* Why we ask for the phone (9 Dec 2026) */
+.ph-why { margin: .35rem 0 0; font-size: .85rem; line-height: 1.4; opacity: .75; }
