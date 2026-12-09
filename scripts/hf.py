@@ -19,6 +19,7 @@ From a gen script (run with backend/.venv/Scripts/python; HF_KEY from backend/.e
 From the command line:
     python scripts/hf.py price <model> '<json arguments>'      the API's price, nothing spent
     python scripts/hf.py models                                every model our scripts name: priced, rate or gone
+    python scripts/hf.py catalog [word]                        every model the API sells (GET /models, free)
     python scripts/hf.py spent [days]                         spend by month, model and business; every redo and why
     python scripts/hf.py verdict <out file> kept|redo "<why>"  record what happened to a result (redo needs a why)
     python scripts/hf.py product <business>/<item>             show a saved product
@@ -132,6 +133,7 @@ def models() -> None:
                 "backend") or (ROOT / "scrollcraft" / "builds" / first).exists())
 
     h = _client()
+    listed = {m["slug"] for m in catalog(quiet=True)}
     img, vid = "https://example.com/a.jpg", "https://example.com/a.mp4"
     tries = ({"prompt": "x", "duration": 5, "image_url": img}, {"prompt": "x", "duration": 5, "image_urls": [img]},
              {"prompt": "x", "duration": 5, "video_urls": [vid], "image_urls": [img]},
@@ -157,6 +159,22 @@ def models() -> None:
         own = m.startswith(("higgsfield-ai/", "marketing-studio/"))  # Higgsfield's own models: no other seller
         if kind and not own and not kind.startswith("GONE") and f'"{m}"' not in (ROOT / "scripts" / "provider-cost.py").read_text(encoding="utf-8"):
             print(f"{'':46}   not in scripts/provider-cost.py: add a row there to compare its price at fal")
+        if m not in listed and kind and not kind.startswith("GONE"):
+            # 9 Dec 2026: minimax/h3 still priced while missing from GET /models, so the list is not proof of gone
+            print(f"{'':46}   not in GET /models (still priced): it may be leaving; `hf.py catalog` shows what is listed")
+
+
+def catalog(word: str = "", quiet: bool = False) -> list:
+    """Every model the API sells, from its own GET /models (free). A model name is looked up here, never guessed:
+    on 9 Dec 2026 five guessed Nano Banana 3 ids were refused before this list showed it is not sold by the API.
+    The list is not complete (minimax/h3 was missing but still priced): a model not found here is checked with `price`."""
+    items = _client().sync_client._transport.request("GET", "/models", params={"limit": 200}).json()["items"]
+    hits = [m for m in items if word.lower() in f"{m['slug']} {m.get('title', '')}".lower()]
+    if not quiet:
+        for m in sorted(hits, key=lambda m: (m.get("output_type", ""), m["slug"])):
+            print(f"{m.get('output_type', ''):6} {m['slug']:52} {m.get('title', '')}")
+        print(f"{len(hits)} of {len(items)} models")
+    return hits
 
 
 def _shapes(h, m: str, args: dict) -> str:
@@ -373,6 +391,8 @@ if __name__ == "__main__":
         print(price(a[1], json.loads(a[2])) or "the API gives only a rate for this model")
     elif a[0] == "models":
         models()
+    elif a[0] == "catalog":
+        catalog(" ".join(a[1:]))
     elif a[0] == "spent":
         spent(int(a[1]) if len(a) > 1 else None)
     elif a[0] == "verdict" and len(a) >= 3:

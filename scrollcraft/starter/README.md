@@ -38,16 +38,20 @@ one edge-to-edge section.
    python ../../starter/extend_photo.py pad assets/<photo>.webp gen/ext
    # one nano_banana_2 fill (2k, canvas as image_references) per canvas -> gen/ext/fill-wide.png, fill-tall.png
    python ../../starter/extend_photo.py paste gen/ext/canvas-wide.json gen/ext/fill-wide.png assets/<photo>-wide.webp --width 3600
-- **Layers of one picture** (rules 3at.1, 9 Dec 2026): `layer_split.py`, called from a build's `gen/` script (the
-  hook allows paid calls only there). `split(photo, "remove", "Remove the ...", out_dir, name, why=...)` gives
-  `<name>-back.jpg` and `<name>-front.png` cut to the pixel; `luma(black_picture, out)` turns mist or steam made on
-  black into a see-through layer. Look at `<name>-check.jpg` each time. Worked example: Boxed Israel's mist over
-  her rooftops (`builds/boxed-israel/gen/layers.py`). Self-check: run the file with no arguments.
    python ../../starter/extend_photo.py paste gen/ext/canvas-tall.json gen/ext/fill-tall.png assets/<photo>-tall.webp --width 1200
    python ../../starter/extend_photo.py ultra gen/ext/canvas-wide.json assets/<photo>-wide.webp assets/<photo>-ultra.webp --width 4200
    ```
 
    Serve the three with `<picture>` as RS Modest's doors do.
+
+   **Layers of one picture** (rules 3at.1, 9 Dec 2026): `layer_split.py`, called from a build's `gen/` script (the
+   hook allows paid calls only there). `split(photo, "remove", "Remove the ...", out_dir, name, why=...)` gives
+   `<name>-back.jpg` and `<name>-front.png` cut to the pixel; `luma(black_picture, out)` turns mist or steam made on
+   black into a see-through layer. Look at `<name>-check.jpg` each time. Worked example: Boxed Israel's mist over
+   her rooftops (`builds/boxed-israel/gen/layers.py`). Self-check: run the file with no arguments.
+   An opening to offer among the three first screens: a soft layer that rises over the product as you scroll
+   (steam over a bakery's bread, mist over a city, cloud over a drink), from KUMO's cloud bank
+   (`docs/inspo/videos-2026-12-09/kumo-yuzu-hero.jpg`). None of our sites has it yet.
 
    **Cut one part out of a busy photo, free** (a letter cake off its board, a bottle off a shelf; 28 Nov 2026):
    `cut_part.py photo.png --grid` writes a gridded copy to read a rough outline off, in percent; then
