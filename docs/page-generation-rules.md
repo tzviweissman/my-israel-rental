@@ -61,9 +61,9 @@ Sections (line each starts on; read with that offset):
 - 4120: 6. Playbooks for the most common businesses
 - 4124: 7. Choosing the three options (automatic page builder only)
 - 4128: 8. Photos, video and the tools
-- 4316: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4328: 9. The scroll sections: what the practice pages become
-- 4332: 10. Open decisions (need Tzvi)
+- 4322: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4334: 9. The scroll sections: what the practice pages become
+- 4338: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -4159,7 +4159,13 @@ of plate left behind. Next to a real set they look cheap. So, in this order:
 Look at the whole set as one contact sheet before it goes on a page, and
 redo any image that breaks the set. Food for a kosher audience is
 kosher-appropriate in every image: no meat with cheese or cream, no
-shellfish, no pork.
+shellfish, no pork. **When** a kosher picture shows a cut the model readily
+draws as pork (fat, kishke, offal, tongue, soup bones, a rack, a cured or
+pickled slice), the prompt names the animal and the piece's own colour and
+shape ("beef tongue, long, dark pink, rounded tip", "chicken frames, thin pale
+bones with little meat"), not just its name, and every product prompt ends
+"kosher, no pork or ham"; a general name came back ham-like on 10 of 60 items
+(wholesale meat site, 9 Dec 2026).
 
 
 **The product hero shot, and the brief that gets it right the first time** (Tzvi, 22 Oct 2026, after 16 advertising product photos: "do you see a pattern or a rule you can make for showing products ... we should make this a rule"; pictures in docs/inspo/product-shots-2026-10-22/. 24 Oct 2026, after the Bun Intended bun took two tries: "make a rule that will help us get it right the first time so we dont waste credits and waste time"). **When:** every main product picture (a hero, a size or flavour photo, a product card, when it is a styled shot (3ag.1); a shop-ready or re-lit card photo stays on its plain ground) and every paid generation of one. Before the first credit is spent, write `gen/<name>-brief.md` in the build and check it against these, then generate once:

@@ -54,8 +54,8 @@ Sections (line each starts on; read with that offset):
 - 1646: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
 - 1654: 3d. The page builder's design rules (v3, the other half of this skill)
 - 1687: 5a. Design and story (from rules 5a, 5b and 8)
-- 1717: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1740: 3a. (cont.) Look through it, fix it, then show it
+- 1718: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1741: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1692,7 +1692,8 @@ the same rules: section 3c is its Part 10, and its Part 1 is section 2 here.
   from one style preamble (category and atmosphere tiles only, never a
   product being chosen); stock only from one photographer's series, never
   cut-outs mixed from many. Check the contact sheet; food stays
-  kosher-appropriate. Full text: `reference/full-rules.md` §8.
+  kosher-appropriate; a cut that reads as pork (fat, kishke, offal, tongue,
+  soup bones) is named with its animal, colour and shape. Full text: `reference/full-rules.md` §8.
 - **The product hero shot** (Tzvi, 22 Oct 2026): every main product picture is one product, large and sharp, at eye level, turned slightly, standing on a plinth from its own world (stone, wood, marble, moss), with its own real ingredients round it, one colour story with a soft gradient background, one warm side or back light, either still or caught mid-air. The product is theirs, edited from their photo, never redrawn; a set shares one scene. Before any paid generation a brief holds the cut crop, its traits (kept word for word) and only the camera, light or setting changed, and the result is compared beside their photo. Full rule and prompt shape: rules doc section 8.
 - Find what the business actually has before choosing a look; the page is
   built around the one thing that is really theirs.

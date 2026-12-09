@@ -23,6 +23,9 @@
  *              scripts/check-opening-scroll.mjs since 29 Oct 2026: newer rules get their own script)
  *   PHONE      the page scrolls sideways; at the end of the page the bottom
  *              bar covers something to tap
+ *   CLASS      one class name used for two different things: a part with rules for its pieces (".who button",
+ *              ".who span") also put on an element with none of them, so it takes the part's look (the
+ *              wholesale meat site's .who switch styling its order captions, 9 Dec 2026)
  *   MEDIA      a photo over 600 KB, an <img> without width and height, a
  *              video without a poster; with motion switched off, words still
  *              hidden after scrolling
@@ -34,6 +37,32 @@
  */
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(process.cwd() + '/')('playwright');
+
+// CLASS: rules for a class's pieces (".who button", ".who span"), read from the site's own CSS on disk or fetched,
+// since a page opened as a file cannot read its stylesheets
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+async function classParts(page) {
+  const { hrefs, inline } = await page.evaluate(() => ({ hrefs: [...document.querySelectorAll('link[rel=stylesheet]')].map((l) => l.href).filter((h) => h.startsWith('file:') || h.startsWith(location.origin)), inline: [...document.querySelectorAll('style')].map((s) => s.textContent).join('\n') }));
+  let css = inline;
+  for (const h of hrefs) { try { css += '\n' + (h.startsWith('file:') ? fs.readFileSync(fileURLToPath(h), 'utf8') : await (await fetch(h)).text()); } catch (e) { /* a missing sheet is BROKEN's job */ } }
+  const m = {};
+  for (const r of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:^|[{},;])\s*([^{}@;]+)\{/g)) for (const sel of r[1].split(',')) {
+    const x = sel.trim().match(/^\.([\w-]+)\s*>?\s*([a-z][\w-]*|\.[\w-]+)(?:[:[][^\s]*)?$/); if (x) (m[x[1]] ||= new Set()).add(x[2]);
+  }
+  return Object.fromEntries(Object.entries(m).filter(([, v]) => v.size >= 2).map(([k, v]) => [k, [...v]]));
+}
+const classClash = (P) => {
+  const out = [], btn = /^(A|BUTTON)$/;
+  for (const [c, sels] of Object.entries(P)) {
+    const els = [...document.getElementsByClassName(c)];
+    const hits = els.map((e) => sels.filter((s) => { try { return e.querySelector(':scope ' + s); } catch (x) { return false; } }).length);
+    const full = els.find((e, i) => hits[i] >= 2);
+    const bare = full && els.filter((e, i) => hits[i] === 0 && (e.childElementCount || e.textContent.trim()) && e.tagName !== full.tagName && !(btn.test(e.tagName) && btn.test(full.tagName)));
+    if (bare && bare.length) out.push(`.${c} is a ${full.tagName.toLowerCase()} with ${sels.join(', ')} inside, and also ${bare.length} ${bare[0].tagName.toLowerCase()} with none of them ("${(bare[0].textContent || '').trim().slice(0, 40)}"): give one of them another name`);
+  }
+  return out;
+};
 
 const urls = process.argv.slice(2);
 if (!urls.length) { console.error('usage: node scripts/check-site.mjs <url> [more urls]'); process.exit(2); }
@@ -92,6 +121,7 @@ for (const url of urls) {
       noSize: [...document.querySelectorAll('img')].filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).map((i) => i.getAttribute('src')).slice(0, 5),
       noPoster: [...document.querySelectorAll('video')].filter((v) => !v.getAttribute('poster') && !v.poster).length,
     }));
+    for (const c of await page.evaluate(classClash, await classParts(page))) fail(url, 'CLASS', c);
     for (const s of media.noSize) fail(url, 'MEDIA', `<img> without width and height (the page jumps when it loads): ${s}`);
     if (media.noPoster) fail(url, 'MEDIA', `${media.noPoster} video(s) without a poster still`);
     // links to the site's own pages open

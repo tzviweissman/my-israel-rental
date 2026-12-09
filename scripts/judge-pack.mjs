@@ -7,7 +7,7 @@
  *   node scripts/judge-pack.mjs <build folder>
  *
  * Reads <build>/judge.json: {"sections": ["menu-more", "footer"], "motion": [["film", "occasion"], ["menu", "chanukah"]],
- * "bursts": [{"name", "at", "click"}], "built": ["what moves already"], "declined": ["what the owner said no to"]} (all optional). With the site served (CHECK_BASE, default http://127.0.0.1:8993) it empties <build>/judge/ and writes:
+ * "bursts": [{"name", "at", "click"}], "built": ["what moves already"], "declined": ["what the owner said no to"]} (all optional). With the site served (CHECK_BASE, default http://127.0.0.1:8993, else the folder itself as file://) it empties <build>/judge/ and writes:
  * a screen strip of every page (index also to <build>/screens.jpg), compare.jpg beside the two pictures named in
  * REFERENCES.md "## Compared", the opening at eight moments, each section at 1366x800 and 390x844, and a scroll-frames
  * sheet per motion pair, a film-check sheet per scroll film (judge.json "films", or found), and close-ups of reading text at real size (judge.json "closeups"). Then checks itself (every file made, no photo on any page failing to load) and exits 1, "NOT
@@ -18,11 +18,14 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { pathToFileURL } from 'node:url';
 
 const dir = process.argv[2];
 if (!dir || !fs.existsSync(dir)) { console.error('usage: node scripts/judge-pack.mjs <build folder>'); process.exit(2); }
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..');
-const base = `${process.env.CHECK_BASE || 'http://127.0.0.1:8993'}/${path.basename(path.resolve(dir))}/`;
+// no CHECK_BASE: the default server if it answers, else the folder itself as file:// (a worktree, or previews full; 9 Dec 2026)
+const served = process.env.CHECK_BASE || await fetch('http://127.0.0.1:8993/', { signal: AbortSignal.timeout(1500) }).then(() => 'http://127.0.0.1:8993', () => null);
+const base = served ? `${served}/${path.basename(path.resolve(dir))}/` : pathToFileURL(path.resolve(dir)).href + '/';
 // the home page itself: a server answers the folder with index.html, a file:// base (CHECK_BASE=file:///<repo>/scrollcraft/builds,
 // when the preview servers are taken) shows a blank folder listing, which judges then score as a blank opening (Bawk Bawk, 1 Dec 2026)
 const home = base.startsWith('file:') ? base + 'index.html' : base;
