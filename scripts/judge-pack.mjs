@@ -192,6 +192,18 @@ if (cfg.bursts?.length) {
   }
   await b.close();
 }
+// every scroll-story scene through its motion (Tzvi, 9 Dec 2026: judges scored motion from stills and our notes):
+// each "- #id: from ..." row of CONCEPT.md's ## Body as five points through the scene, laptop, motion-<id>.jpg
+{
+  const concept = fs.existsSync(path.join(dir, 'CONCEPT.md')) ? fs.readFileSync(path.join(dir, 'CONCEPT.md'), 'utf8') : '';
+  const ids = [...new Set([...concept.matchAll(/^\s*[-*]\s*(#[\w-]+)\s*:\s*from\b/gim)].map((m) => m[1]))];
+  for (const id of ids) {
+    const o = path.join(out, `motion-${id.slice(1)}`);
+    try { run('moment-frames.mjs', home, o, '--through', id, '--at', '0,0.25,0.5,0.75,1', '--size', '1366x800'); } catch { console.error(`no motion sheet for ${id}`); continue; }
+    if (fs.existsSync(o + '.jpg')) made.push(o + '.jpg');
+    for (let i = 1; i <= 5; i++) fs.rmSync(`${o}-${i}.png`, { force: true });
+  }
+}
 for (const [a, b] of cfg.motion || []) {
   const o = path.join(out, `scroll-${a}-to-${b}.jpg`.replace(/[^\w.-]/g, '_'));
   run('scroll-frames.mjs', home, a, b, o);

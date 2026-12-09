@@ -39,31 +39,31 @@ Sections (line each starts on; read with that offset):
 - 2629: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
 - 2673: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
 - 2769: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2804: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2847: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2925: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 2991: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3488: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3517: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3583: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3617: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3665: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3718: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3730: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3768: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3830: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3879: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3927: 4. What is reported to the owner instead (content gaps)
-- 3936: 5. How to write
-- 3981: 5a. Lessons from the practice pages
-- 4012: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4070: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4084: 6. Playbooks for the most common businesses
-- 4088: 7. Choosing the three options (automatic page builder only)
-- 4092: 8. Photos, video and the tools
-- 4280: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4292: 9. The scroll sections: what the practice pages become
-- 4296: 10. Open decisions (need Tzvi)
+- 2809: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2852: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2930: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 2996: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3498: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3527: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3593: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3627: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3675: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3728: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3740: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3787: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3849: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3898: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 3952: 4. What is reported to the owner instead (content gaps)
+- 3961: 5. How to write
+- 4006: 5a. Lessons from the practice pages
+- 4037: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4095: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4109: 6. Playbooks for the most common businesses
+- 4113: 7. Choosing the three options (automatic page builder only)
+- 4117: 8. Photos, video and the tools
+- 4305: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4317: 9. The scroll sections: what the practice pages become
+- 4321: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -2800,6 +2800,11 @@ The owner's note (2) is optional and not asked for: used only when the owner off
    business with fewer than three.
 5. **Three things to remember** (Tzvi, 8 Dec 2026). CONCEPT.md's `- remember:` line names the three things a visitor
    should leave knowing; the first screen and the closing band both carry them.
+   **One of them is the visitor's own** (Tzvi, 9 Dec 2026: "I want our sites to be immersive. To be an experience. To
+   be unique"; plans first judged from that day). The page asks one personal thing early (a name, an occasion, a
+   craving) and at least two later scenes use it (Boxed Israel's typed name spelled in treats and carried down the
+   page, the one thing both judges remembered). CONCEPT.md: `- visitor gives: <what>; used in: #a, #b`, or
+   `n/a: <why>` when nothing fits the business. Checked by check-concept (Visitor).
 
 ## 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
 
@@ -3463,6 +3468,11 @@ is asked of a site published before 22 Nov 2026.
    - A product is featured in a section when its heading names it or a photo at least 30% of the screen wide shows it
      (by its alt text). A third section that would feature it is cut, not given another angle of the same box; no photo
      is used more than twice and no product photo is cropped by more than 15% (29 Nov 2026).
+   - Materials (9 Dec 2026, Boxed Israel: 1280 px photos stretched over large screens, square crops sold as cut-outs,
+     a flat lid): no picture 300 px or wider is shown over 115% of its real size (make a bigger file or upscale it,
+     `bytedance/image-upscale` through hf.py), and a cut-out has see-through corners and its own shadow
+     (`filter: drop-shadow(...)`, or a shadow element marked `data-shadow`). Checked before judging, so judges never
+     see them.
    - Why: Boxed Israel showed the Classic Box in the map's card, "What's inside", the texture break, its own feature,
      the Chanukah step and the close: six photos passed the photo check because each was a different shot.
    - Checked by `scripts/check-photos.mjs <page url> --record <build>/src/record.json`, which publish-page runs.
@@ -3757,6 +3767,15 @@ static-ad-rules section 29 (a numbered picker, three rows of risk, a storyboard 
    change its look and one behaviour (3c.17), never the reference's exact effect. Why: Boxed Israel's story scenes were
    invented with no reference and judged 3 to 3.5 until rebuilt; its opening, taken from a reference, judged 4.
    Checked by check-concept (Inspo effect).
+   **And the page's order of scenes** (Tzvi, 9 Dec 2026: "Anything above 4 will do"; plans first judged from that
+   day). Before the page plan, pick one immersive site from our inspo that our judges scored above 4, preferring one
+   whose order no build of ours has copied, and copy its order of scenes, never its look (arrive, hold one object,
+   open it, show it in use, a finale). CONCEPT.md: `- skeleton: <scene order> (from: <site>, judged N)`. When every
+   site above 4 is taken, add "no other" to the line. Why: Boxed Israel's invented order stopped at 3.71 while its one
+   scene copied from a reference judged 4. Checked by check-concept (Skeleton).
+   **Motion judged as it moves** (same day). judge-pack gives the judges `motion-<id>.jpg` for every scroll-story
+   scene: five pictures from its start to its end, taken as a visitor scrolls. They score motion from those, never
+   from our notes about it.
 3. **Search all of it** (a tool, not a rule): `node scripts/inspo-local.mjs all <words>` searches every note, picture
    tag, ad record and moving reference; `inspo-local.mjs <category> <words>` now includes the MotionSites designs
    that suit the category.
@@ -3893,6 +3912,12 @@ as 3ar); 3 is how rules are changed.
    batch before the grey-box page is judged, so no section is judged as a product card on flat cream and lit one round
    at a time. Why: on Boxed Israel the cream screens (#boxes, the map's card) were "the plainest" in every round, and
    the one section given a lit place scored 4 in both judges. Checked by `scripts/check-concept.mjs` (Scenes).
+   **One world, one camera** (Tzvi, 9 Dec 2026, after both Boxed Israel judges said a 5 is "one lit, real place with
+   one continuous camera move"; plans first judged from that day). Every scene's place is a spot in the same one
+   place (her kitchen, a bakery counter, a street), with one light, and the camera moves through it from scene to
+   scene, so scrolling feels like moving through a place. All scenes are made as one set (one Blender scene, or one
+   generated set from the same reference picture and light). CONCEPT.md: `- world: <the place>; camera: <how it
+   moves>`. Checked by check-concept (World).
 2. **A section that scored 4 is kept and reused** (universal; which section is site-specific). When: at the end of
    every build, beside `judge-lessons.mjs --add`, and when writing the page plan. Any section every judge of the
    newest judging scored 4 or more goes into the library: `node scripts/section-library.mjs --add <build> <section>

@@ -77,6 +77,8 @@ opening and scroll sheets: an effect that only shows while moving counts in ever
 between two effects is never read as an empty page.
 When you are given burst sheets (preview-burst-*.jpg: six frames of one moment, a fraction of a second apart, in
 reading order), compare their frames to see what moves and how; motion that shows there counts.
+The motion-*.jpg sheets show one scroll scene at five points from its start to its end, as a visitor scrolls
+through it: score its motion from them, not from any note about it.
 The scale is set by pictures, not words: the anchor-*.jpg files are sites already scored, each named with its score
 (anchor-5: one of the most striking sites of its kind; anchor-4: clearly professional and memorable; anchor-3: decent
 but forgettable, a verdict our owner gave himself). Score by comparing, not by feel. First put our site beside each

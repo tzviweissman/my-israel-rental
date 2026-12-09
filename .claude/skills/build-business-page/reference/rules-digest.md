@@ -37,25 +37,25 @@ Sections (line each starts on; read with that offset):
 - 1270: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
 - 1283: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026; one journey for every new site, 2 Dec 2026)
 - 1307: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
-- 1318: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
-- 1330: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
-- 1346: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1363: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1468: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1481: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1506: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1528: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1551: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1571: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1578: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1592: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1609: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1627: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1639: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1647: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1680: 5a. Design and story (from rules 5a, 5b and 8)
-- 1710: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1733: 3a. (cont.) Look through it, fix it, then show it
+- 1320: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
+- 1332: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
+- 1348: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
+- 1365: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1470: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1483: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1508: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1530: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1553: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1573: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1580: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1598: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1615: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1633: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1646: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1654: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1687: 5a. Design and story (from rules 5a, 5b and 8)
+- 1717: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1740: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1313,7 +1313,9 @@ Madre, Buck's Sauce. (2) `- owner:` a short signed note in the owner's own words
 Amici's letter; optional: owners are not asked, it is used only when they offer it, never invented. (3) `- loose:` with 4+ work photos, one set laid loose
 (tilted, overlapping, labelled by hand), tap to flip to what it is and its price; Sunbeam Bagels. (4) `- cards:` 3+
 kinds each on its own colour card with its cut-out and one line of character, never a grey list; Buck's "Choose your
-weapon". New sites only.
+weapon". New sites only. (5) `- remember:` three things to leave knowing, on the first screen and closing band; from
+9 Dec 2026 one is the visitor's own: `- visitor gives: <what>; used in: #a, #b` (a name, occasion or craving asked
+early, used by two later scenes), or `n/a: <why>` (check-concept Visitor).
 
 ## 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
 
@@ -1586,6 +1588,10 @@ Full text: reference/full-rules.md section 3aq. Sites first published from 29 No
    scroll-story section row also says `effect: <what moves> (from: <inspo file>)`, the idea kept, look and one behaviour
    changed (check-concept Inspo effect). judge-pack draws
    opening-vs-reference.jpg; ## Compared holds a picture of BRAND.md's look family (check-compared MOVE, LOOK).
+   From 9 Dec 2026: `- skeleton: <scene order> (from: <site>, judged N)`, the order of scenes (not the look) of an
+   inspo site our judges scored above 4 that no build of ours copied ("no other" when none is left; check-concept
+   Skeleton); judge-pack gives `motion-<id>.jpg`, five points through each scroll-story scene, and motion is scored
+   from those.
 3. `inspo-local.mjs all <words>` searches every note, tag, ad record and moving reference.
 4. Product worlds (kit 3aq.4): an option for a shop with a few best sellers, never a default.
 
@@ -1629,7 +1635,8 @@ Full text: reference/full-rules.md section 3as. Rules 1 and 2 hold builds first 
 Full text: reference/full-rules.md section 3at. Rules 1 and 2 hold builds first judged from 30 Nov 2026.
 1. With the page plan: one `- scene: #<id>: <place>; <light>; <the one big object>` line per section (or `n/a: <why>`),
    every scene's picture in the one shot list and made before the grey-box page is judged; no section judged as a card
-   on flat cream (check-concept Scenes).
+   on flat cream (check-concept Scenes). From 9 Dec 2026 every scene is a spot in one place with one light, made as
+   one set, the camera moving through it: `- world: <the place>; camera: <how it moves>` (check-concept World).
 2. Sections every judge scored 4 or more go into `docs/section-library` (`node scripts/section-library.mjs --add`, at
    the end of a build); the page-plan writer gets `node scripts/section-library.mjs` and starts each section from the
    nearest entry, adapted (`- ready: #<id> library:<entry>`, check-concept Ready).

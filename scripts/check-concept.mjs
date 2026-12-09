@@ -77,6 +77,23 @@ export function inspoProblems(body) {
   return bare.length ? [`Inspo effect: ${bare.join(', ')} name${bare.length === 1 ? 's' : ''} no "effect: <what moves> (from: <inspo file>)": reuse an effect from a saved reference, its idea kept and its look and one behaviour changed (3aq.2)`] : [];
 }
 
+// Above 4 the first time (Tzvi, 9 Dec 2026: "I want our sites to be immersive. To be an experience. To be unique"):
+// one world with one camera (3at.1), the visitor's own choice used in later scenes (3af.5), and the order of scenes
+// copied from an inspo site judged above 4 that no other build of ours copied (3aq.2). others = the other builds'
+// CONCEPT.md texts.
+export function firstTryProblems(s, others = []) {
+  const line = (k) => (new RegExp(`^\\s*[-*]\\s*${k}\\s*:(.*)$`, 'im').exec(s) || [])[1] || '';
+  const out = [];
+  if (!/\S.*;\s*camera\s*:\s*\S/i.test(line('world'))) out.push('World: no "- world: <one real place>; camera: <how the camera moves through it>" line: every scene is a camera position in that one place, made as one set with one light (3at.1)');
+  const v = line('visitor gives');
+  if (!/^\s*(n\/a\s*:\s*\S.*|[^;]{3,};\s*used in\s*:\s*(#[\w-]+[\s,]*){2,})$/i.test(v)) out.push('Visitor: no "- visitor gives: <one thing they type or pick>; used in: #a, #b" line naming two later scenes that use it, or "n/a: <why>" (3af.5)');
+  const k = /\(from:\s*([^,)]+),\s*judged\s*(\d(?:\.\d+)?)\)/i.exec(line('skeleton'));
+  if (!k) out.push('Skeleton: no "- skeleton: <scene order> (from: <inspo site>, judged N)" line: copy the order of scenes of an inspo site our judges scored above 4 (3aq.2)');
+  else if (+k[2] <= 4) out.push(`Skeleton: ${k[1].trim()} was judged ${k[2]}; take one judged above 4 (3aq.2)`);
+  else if (others.some((o) => new RegExp(`^\\s*[-*]\\s*skeleton\\s*:.*\\(from:\\s*${k[1].trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*,`, 'im').test(o)) && !/\bno other\b/i.test(line('skeleton'))) out.push(`Skeleton: another of our builds already copied ${k[1].trim()}'s order; take one not used yet, or write "no other" in the line when none above 4 is left (3aq.2)`);
+  return out;
+}
+
 export function pinnedProblems(body) {
   const rows = body.split('\n').filter((l) => /^\s*[-*]\s*[^:\n]{1,40}:\s*from\s+[^:\n]{2,60}:/i.test(l));
   const motion = (/^\s*[-*]\s*motion:(.*)$/im.exec(body) || [])[1] || '';
@@ -289,6 +306,11 @@ export function checkConcept(dir) {
     if (first >= Date.UTC(2026, 11, 8)) problems.push(...carrierProblems(part('Body')));
     // every scroll-story scene names the inspo effect it reuses (3aq.2, Tzvi, 8 Dec 2026)
     if (first >= Date.UTC(2026, 11, 8) && /^\s*[-*]\s*scroll story:/im.test(s)) problems.push(...inspoProblems(part('Body')));
+    if (first >= Date.UTC(2026, 11, 9) && !newer.has('R3at.1')) {
+      const builds = path.dirname(dir);
+      const others = fs.readdirSync(builds).filter((d) => d !== path.basename(dir)).map((d) => path.join(builds, d, 'CONCEPT.md')).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, 'utf8'));
+      problems.push(...firstTryProblems(s, others));
+    }
   }
   if (!newer.has('R3aj.15')) {
     // the signature returns through the page (rules 3aj.15, 26 Nov 2026)

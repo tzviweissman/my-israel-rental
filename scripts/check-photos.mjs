@@ -8,6 +8,8 @@
 //      another shape), at 390 and 1440 px wide                                                       (rules 3aj.36)
 //   3. with --record: no product is featured (named in a section's heading, or in the alt of a photo at least 30%
 //      of the screen wide) in more than two sections                                                  (rules 3aj.36)
+//   5. materials: no picture 300 px or wider shown over 115% of its real size, and a cut-out (see-through corners,
+//      or named cut) has see-through corners and its own shadow (drop-shadow or data-shadow)        (rules 3aj.36)
 //   4. no class in the page's own <style> is named nowhere else in the page: the leftover styles of a section
 //      that was taken out                                                                             (rules 3aj.37)
 //
@@ -48,10 +50,28 @@ for (const url of urls) {
       const uses = {};
       const add = (n) => { if (!skip(n)) uses[n] = (uses[n] || 0) + 1; };
       const crops = [];
+      const soft = [], cuts = [];
       for (const img of document.images) {
         if (!img.currentSrc) continue;
         const n = name(img.currentSrc); add(n);
         const cs = getComputedStyle(img), w = img.clientWidth, h = img.clientHeight;
+        // materials (3aj.36, 9 Dec 2026, Boxed Israel: 1280 px photos stretched over 2560 px screens, square crops sold
+        // as cut-outs, pieces with no shadow): never shown over 115% of its real size
+        if (!skip(n) && w >= 300 && img.naturalWidth) {
+          const sc = cs.objectFit === 'cover' ? Math.max(w / img.naturalWidth, h / img.naturalHeight) : w / img.naturalWidth;
+          if (sc > 1.15) soft.push(`${n} is shown at ${Math.round(sc * 100)}% of its real size (${img.naturalWidth} px wide): use a bigger or upscaled file`);
+        }
+        // a cut-out (a picture with see-through corners, or named cut) has see-through corners and its own shadow
+        if (!skip(n) && w >= 80 && img.naturalWidth && cs.objectFit !== 'cover' && /\.(png|webp|avif)$/i.test(n)) {
+          try {
+            const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+            const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+            const a = [[1, 1], [c.width - 2, 1], [1, c.height - 2], [c.width - 2, c.height - 2]].map(([i, j]) => x.getImageData(i, j, 1, 1).data[3]);
+            const clear = a.every((v) => v < 20);
+            if (!clear && /cut/i.test(n)) cuts.push(`${n} is named a cut-out but its corners are solid: cut it out for real`);
+            if (clear && !/drop-shadow/.test(cs.filter) && !img.closest('[data-shadow]')) cuts.push(`${n} is a cut-out with no shadow of its own: add filter: drop-shadow(...) or a shadow element marked data-shadow`);
+          } catch { /* another origin: not readable */ }
+        }
         if (skip(n) || cs.objectFit !== 'cover' || !w || !h || !img.naturalWidth) continue;
         const box = w / h, nat = img.naturalWidth / img.naturalHeight;
         const lost = 1 - Math.min(box, nat) / Math.max(box, nat);
@@ -68,10 +88,11 @@ for (const url of urls) {
         t = t.toLowerCase();
         for (const pr of products) if (t.includes(pr.key)) (featured[pr.name] ||= []).push(s.id || s.className.split(' ')[0] || s.tagName.toLowerCase());
       }
-      return { uses, crops, featured };
+      return { uses, crops, featured, soft, cuts };
     }, products);
     for (const [n, c] of Object.entries(r.uses)) if (c > 2) bad.add(`${at}${n} is used ${c} times (at most 2; each section gets its own shot)`);
     for (const c of r.crops) bad.add(`${at}at ${width} px: ${c}`);
+    for (const c of [...r.soft, ...r.cuts]) bad.add(`${at}at ${width} px: ${c}`);
     for (const [n, s] of Object.entries(r.featured)) if (s.length > 2) bad.add(`${at}${n} is featured in ${s.length} sections (${s.join(', ')}); at most 2, show it once and make the page shorter`);
     await p.close();
   }
