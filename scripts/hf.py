@@ -17,7 +17,8 @@ From a gen script (run with backend/.venv/Scripts/python; HF_KEY from backend/.e
   A finished file is never paid for again; a request already sent (<out>.req) is picked up, not sent twice.
   Before paying (9 Dec 2026): a model fal also sells (FAL_SAME) stops when fal is cheaper, unless stay="<why>"; a
   video stops until its draft (hf.draft(args, out, why=...), MiniMax H3 Lite 480P) has verdict kept, unless
-  no_draft="<why>".
+  no_draft="<why>". A video under 1080P (screen sharpness, 9 Dec 2026: Boxed's 768P film was soft on a laptop)
+  stops unless small_ok="<why>".
 
 From the command line:
     python scripts/hf.py price <model> '<json arguments>'      the API's price, nothing spent
@@ -319,9 +320,19 @@ def _draft_kept(out: Path) -> bool:
     return kept
 
 
+def _lines(res) -> int | None:
+    """'768P' -> 768, '1080p' -> 1080, '2K' -> 1440, '4k' -> 2160; None when not given or not readable."""
+    if isinstance(res, int):
+        return res
+    r = str(res or "").strip().lower()
+    if r.endswith("p") and r[:-1].isdigit():
+        return int(r[:-1])
+    return {"2k": 1440, "4k": 2160}.get(r)
+
+
 def make(model: str, args: dict, out, *, why: str, product: str | None = None, max_credits: float | None = None,
          credits: float | None = None, poll_seconds: int = 10, timeout_minutes: int = 40,
-         stay: str | None = None, no_draft: str | None = None) -> Path:
+         stay: str | None = None, no_draft: str | None = None, small_ok: str | None = None) -> Path:
     """One paid request, priced first, logged, resumable. Returns the saved file; exits on failure.
 
     Video models priced per second are worked out from duration and resolution. A per-token rate (Marketing
@@ -361,6 +372,11 @@ def make(model: str, args: dict, out, *, why: str, product: str | None = None, m
             if fal[1] < cost["usd"] and not stay:
                 sys.exit(f"fal is cheaper: make it with scripts/fal.py run {fal[0]} ..., or pass stay=\"<why Higgsfield>\"; "
                          "nothing spent")
+        lines = _lines(args.get("resolution"))
+        if ("video" in model and model != DRAFT_MODEL and not out.stem.endswith("-draft") and lines and lines < 1080
+                and not small_ok):
+            sys.exit(f"{args['resolution']} is softer than a laptop or phone screen (1080 lines): ask for 1080P or more, "
+                     "or pass small_ok=\"<why, e.g. upscaled before use>\"; nothing spent")
         if ("video" in model and model != DRAFT_MODEL and not out.stem.endswith("-draft") and not no_draft
                 and not _draft_kept(out)):
             sys.exit(f"draft the move first: hf.draft(args, {out.name!r}, why=...) makes {draft_of(out).name} with "

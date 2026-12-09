@@ -295,7 +295,12 @@ Prices are read with `get_cost` at the time, never from memory.
    (rules 3w.10). Then one sheet of the whole film as stills:
    each clip's start and end, laptop beside phone, what moves (3aa.35), the words on screen and `sound: silent`,
    and the key moment as three stills A, B and C, his pick tagged `IN FILM` and the others kept (§3ao.2). It is
-   part D of the board.
+   part D of the board. Before that sheet goes to him, the flow sheet (Tzvi, 9 Dec 2026, after Boxed's cloud film
+   "feels a bit random... doesnt flow like these other sites"): the whole story from the settled first screen to
+   the film's last frame as one strip, one still per scene, beside the scroll sheet of a 4+ reference of the
+   category (`scripts/watch-site.mjs`), given to one fresh Sonnet judge with `node scripts/judges.mjs --brief-flow`.
+   Every cut needs an answer to "what carries from this scene into the next?" A cut with none is replanned before
+   any clip is paid for; the lines go in `gen/board/judged.md` under `## Flow`.
    **Gate, yes 3:** `beats_seen` quotes his yes to every setup; `clipchain.py make` refuses a clip without it.
    A site with no film has no part D and no yes here: its gate is the product-match sheets.
 7. **Build the real site, with the stills where the film goes (free).** Plan the last stages first

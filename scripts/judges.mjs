@@ -22,6 +22,7 @@
  * A build with an open item, or a done item whose proof file is missing, is not shown or published.
  *
  *   node scripts/judges.mjs --brief             prints the brief every judge is given, word for word
+ *   node scripts/judges.mjs --brief-flow        the brief for judging a film's flow sheet before any clip is paid for
  *   node scripts/judges.mjs --brief-plan        the brief for judging CONCEPT.md's ## Body before the grey boxes are built
  *   node scripts/judges.mjs --brief-variants    the brief for ranking versions of one screen (scripts/variants-sheet.mjs, 3aj.18)
  *   node scripts/judges.mjs --variants <file.md>  the best of a mockups round (3aj.30), its reach and gaps; exit 1 when it reaches under 4.5
@@ -50,6 +51,18 @@ const OLD = AREAS.slice(0, 6);
 // every other area still needs 3.5.
 const WEIGHT = { layout: 1.5, light: 0.5, colour: 1, type: 1, detail: 0.5, motion: 1.5, wow: 1.5 };
 const FLOOR = { light: 3, detail: 3 };
+
+// The flow sheet's brief (Tzvi, 9 Dec 2026: Boxed's descent opened in clouds that "feel a bit random"; every still
+// scored well alone, and what was missing was the link between scenes, which no other brief asks about).
+const FLOW_BRIEF = `You are judging how a website's scroll story flows, before its film is made. Beside it is the scroll
+sheet of a site of the same kind that scores 4 or more. Our strip is one still per scene, in scroll order, from the
+first screen to the film's last frame.
+
+For every cut between two scenes, one line:
+Cut N (scene A -> scene B): carries: <the object, shape, colour or camera path that is on screen on both sides, or NONE> | feels: natural | a jump | random
+Then: Weakest cut: N, and in one sentence what would carry across it, using something already on screen.
+Then: Versus: how the reference carries its cuts that ours does not, in one sentence.
+A cut is NONE when the customer would not know why the next scene follows. Judge as a customer, not a designer.`;
 
 // The brief every judge is given, word for word (Tzvi, 23 Nov 2026: "I want the judgement to be mainly based off of how
 // the actual site actually looks more than if there's reviews. I'll want my sites to look unique, memorable and
@@ -592,6 +605,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     process.exit(v.why ? 1 : 0);
   }
   if (process.argv[2] === '--brief') { console.log(JUDGE_BRIEF + anchorList()); process.exit(0); }
+  if (process.argv[2] === '--brief-flow') { console.log(FLOW_BRIEF); process.exit(0); }
   if (process.argv[2] === '--brief-plan') { console.log(PLAN_BRIEF); process.exit(0); }
   if (process.argv[2] === '--brief-variants') { console.log(VARIANTS_BRIEF); process.exit(0); }
   if (process.argv[2] === '--ad-brief') { console.log(AD_JUDGE_BRIEF); process.exit(0); }
