@@ -42,6 +42,12 @@ PRODUCTS = ROOT / "docs" / "products"
 def _client():
     from dotenv import load_dotenv
     load_dotenv(ROOT / "backend" / ".env.local")
+    # a worktree has no .env.local: use the main checkout's (setup-worktree copies only the two .env files)
+    import subprocess
+    common = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT,
+                            capture_output=True, text=True).stdout.strip()
+    if common:
+        load_dotenv(Path(common).parent / "backend" / ".env.local")
     import higgsfield_client as h
     return h
 
@@ -144,8 +150,23 @@ def models() -> None:
             kind = ("price from the API" if r.get("type") == "estimate" else
                     "rate per second: hf works it out from duration and resolution" if "second" in d else
                     "rate only (per token or similar): pass credits= from get_cost")
+            if r.get("type") == "estimate" or "second" in d:
+                kind += _shapes(h, m, args)
             break
         print(f"{m:46} {kind or 'exists, but none of the test arguments fitted: read its page on docs.higgsfield.ai'}")
+
+
+def _shapes(h, m: str, args: dict) -> str:
+    """The aspect ratios the model takes, read from the price check's own refusal of a shape no model has (free).
+    soul/standard refused 4:5 mid-build on 9 Dec 2026; listing them here saves the rerun."""
+    import re
+    try:
+        h.sync_client._transport.request("POST", f"/estimate/{m}", json={**args, "aspect_ratio": "7:1"})
+    except Exception as e:  # noqa: BLE001
+        got = re.search(r"aspect_ratio: '7:1' is not one of \[([^\]]*)\]", str(e))
+        if got:
+            return "; shapes " + " ".join(x.strip(" '") for x in got.group(1).split(","))
+    return ""
 
 
 def product(ref: str) -> dict:

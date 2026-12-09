@@ -55,7 +55,9 @@ Browser pane for previews, always with `?as=owner`, never a sign-in.
 
 - **Ideas on Fable.** Phase 3's ideas (opening ideas, the "Own:" idea,
   film stories, headlines) are written by one subagent with `model: "fable"`,
-  given the record, the photo sheet, CONCEPT.md's `- weakest:` line (§3aj.23), `REFERENCES.md` and the digest's §3g, §3h,
+  given the record, the photo sheet, CONCEPT.md's `- weakest:` line (§3aj.23), `REFERENCES.md`, the output of
+  `node scripts/brand-pairs.mjs` (the fonts and colours other sites already use, so no idea starts from a taken pair;
+  Wholesale Meat, 9 Dec 2026, was offered KasherMyBnB's fonts) and the digest's §3g, §3h,
   §3n, §3t, §3ag and §3ah, with REFERENCES.md's `## Why they are a 5`, `docs/what-makes-a-5.md` (what every site our judges scored 4 or more does; each idea says what the product does on each screen, at what size, and which giant words it meets, 3ae.3) and `node scripts/unused-carriers.mjs` (the carrier actions our sites used least, to plan from the top), the pro-sites guide's row for the site's category and its two effects tables (`docs/inspo/videos-2026-12-06-pro-sites/README.md` sections 2, 3, 6.3 and 6.4; 6 Dec 2026), so every idea names the category points it serves and each effect's phone cost and phone version, plus the section rules a plan most often breaks (3b.3 one
   solid button a screen, 3z.1 a card over an edge, 3u.3 the price a piece,
   check-fits' one screen a section). It writes them; you check them with the step's scripts as usual.
@@ -191,6 +193,10 @@ Prices are read with `get_cost` at the time, never from memory.
    `## For ads` part, which every ad for the business will read (§3ak), and its `## Image style` paragraph
    (light, colour, mood, three colours given to three named objects), pasted at the end of every image prompt
    of the build (§3al.6).
+   When a build generates product pictures: each prompt shows one or two kinds of product, never a spread of five,
+   which came back with malformed pieces twice (Wholesale Meat, 9 Dec 2026: five chicken cuts on one tray). When the
+   business is kosher, every food prompt also says "no ham, bacon or pork-like pink slices" and each picture is checked
+   for it before use (the same day's first chicken tray read as ham).
    Write the fonts and colours into `scrollcraft/fingerprints.json` (§3p). Its hero, layout and effects entries are
    finished with the page plan. Start CONCEPT.md: the category and the `- avoids:` line. The three
    strongest ideas go forward as the three first screens; none is chosen yet.
