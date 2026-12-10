@@ -13,7 +13,7 @@ import ShareListingsPanel from './ShareListingsPanel';
 import AdMaker from './AdMaker';
 import QrShareCard from '../common/QrShareCard';
 import ShareLinkButtons from '../common/ShareLinkButtons';
-import { Download, Share2 } from 'lucide-react';
+import { BadgeCheck, Download, Share2 } from 'lucide-react';
 
 // The free moving ad made at sign-up (backend/utils/moving_ad.py): sent to the phone's share sheet as a video file,
 // the way the ad maker sends its own videos; downloaded where a browser cannot share files.
@@ -130,6 +130,12 @@ export default function AdvertisingTab({ API, token, targets }) {
         {url ? (
           <div className="grid sm:grid-cols-2 gap-5 items-start">
             <div className="min-w-0 space-y-3">
+              {link.host && (
+                <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                  style={{ background: 'var(--success-bg)', color: 'var(--success)' }} data-testid="advertising-own-address">
+                  <BadgeCheck size={14} aria-hidden="true" />{t('advertising.ownAddress', 'Your own address')}
+                </span>
+              )}
               <p className="text-sm font-semibold break-all" dir="ltr" style={{ color: 'var(--ink)' }} data-testid="advertising-url">{url}</p>
               <ShareLinkButtons url={url} testidPrefix="advertising-share" />
               <p className="text-sm" style={{ color: 'var(--ink)' }} data-testid="advertising-visits">

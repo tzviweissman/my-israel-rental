@@ -5035,6 +5035,7 @@ const en = {
         linkTitle: "Your link and QR code",
         linkBody: "Both go to the same place and stay the same forever, so they are safe to print.",
         visits: "Visits so far: {{n}}",
+        ownAddress: "Your own address",
         moreDesigns: "More designs for the site",
       },
       ads: {

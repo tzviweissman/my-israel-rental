@@ -26,7 +26,14 @@ const panel = process.argv.includes('--panel');
 // A line as it goes, with the seconds since the start (23 Nov 2026): a run that sticks used to print nothing until
 // it failed, and finding where took three runs. --quiet leaves only the section lines.
 const t0 = Date.now();
+const said = (msg) => console.log(`${msg}  (${((Date.now() - t0) / 60000).toFixed(1)} min in)`);
 const progress = (msg) => { if (!process.argv.includes('--quiet')) console.log(`  [${Math.round((Date.now() - t0) / 1000)}s] ${msg}`); };
+// Stop at once, saying why, when the API is not up (10 Dec 2026: a run waited two minutes on an empty dashboard and
+// ended in a bare TimeoutError).
+try { if (!(await fetch('http://localhost:8001/api/health')).ok) throw 0; } catch {
+  console.error('The local API on :8001 is not answering. Start it (scripts/dev-backend.ps1, DEV_AUTOLOGIN=1), then run this again.');
+  process.exit(1);
+}
 const SITE = `http://localhost:${arg('--port') || await ownServer()}`;
 // A private dev server (19 Nov 2026: edits by other sessions reloaded the shared :3210 mid-run and failed it twice).
 async function ownServer() {
@@ -220,7 +227,12 @@ async function tap(sel) {
 
 // --- the owners' ad maker
 await p.goto(`${SITE}/dashboard?tab=advertising&as=owner`, { timeout: 180000 });
-await p.locator('[data-testid="ad-gallery"]').waitFor();
+await p.locator('[data-testid="ad-gallery"]').waitFor().catch(async () => {
+  const seen = (await p.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300);
+  console.error(`The ad maker did not open at ${p.url()}. The page shows: "${seen}"
+Usually the local sign-in (DEV_AUTOLOGIN=1, a localhost MONGO_URL) or a business for the owner is missing.`);
+  process.exit(1);
+});
 let count = 0;
 for (const l of ['en', 'he']) {
   lang = l;
@@ -274,7 +286,7 @@ for (const l of ['en', 'he']) {
       }
     }
   }
-  console.log(`holiday: ${decorated} of ${tried} ads decorated`);
+  said(`holiday: ${decorated} of ${tried} ads decorated`);
   if (decorated < tried * 0.6) fails.push(`holiday: only ${decorated} of ${tried} ads got any props`);
   await tap('[data-testid="ad-noholiday"]');
   await p.waitForTimeout(1500);
@@ -303,7 +315,7 @@ for (const l of ['en', 'he']) {
     await tap('[data-testid="ad-cta-on"]');
   }
   await box.fill(ours);
-  console.log('button: own words drawn, gone when switched off');
+  said('button: own words drawn, gone when switched off');
 }
 
 // A logo whose letters cannot read (A4.6, 18 Nov 2026): the test logo is M and N's oval medal, letters 3% of its
@@ -403,7 +415,7 @@ const grounds = await p.locator('[data-testid="ad-gallery"] img').evaluateAll((i
   return [d[0], d[1], d[2]].map((v) => Math.round(v / 32)).join();
 }));
 const commonest = Math.max(...Object.values(grounds.reduce((m, g) => ({ ...m, [g]: (m[g] || 0) + 1 }), {})));
-console.log(`gallery: ${new Set(grounds).size} ground colours across ${grounds.length} designs, at most ${commonest} the same`);
+said(`gallery: ${new Set(grounds).size} ground colours across ${grounds.length} designs, at most ${commonest} the same`);
 if (new Set(grounds).size < 6 || commonest > grounds.length * 0.4) fails.push(`variety: ${new Set(grounds).size} ground colours, ${commonest} of ${grounds.length} the same`);
 
 // Every design can be rearranged, and no drag breaks the rules: the code and link pulled hard into a corner and shrunk.
@@ -561,7 +573,7 @@ if (!panel) {
     }
     await p.locator('[data-testid="ad-video-close"]').click();
   }
-  console.log(`moving ads: ${clips.length} videos made and looked at`);
+  said(`moving ads: ${clips.length} videos made and looked at`);
   await chrome.close();
   p = main;
 }
@@ -601,7 +613,7 @@ await p.goto(`${SITE}/admin?as=admin`, { timeout: 180000 });
 await p.getByRole('button', { name: /^(Ads|מודעות)$/ }).first().click();
 await p.locator('[data-testid="ad-studio-gallery"]').waitFor();
 const studio = await p.locator('[data-testid="ad-studio-gallery"] button').evaluateAll((x) => x.map((e) => e.dataset.testid.replace('ad-studio-new-', '')));
-console.log(`super admin: ${studio.length} designs`);
+said(`super admin: ${studio.length} designs`);
 await p.locator('[data-testid="ad-gallery"]').waitFor();
 if (await p.locator('[role="dialog"]').count()) fails.push('site maker: should be on the page, not in a pop-up');
 for (const l of ['en', 'he']) {
@@ -644,7 +656,7 @@ for (const k of studio) {
 await p.unrouteAll({ behavior: 'ignoreErrors' });
 await b.close();
 if (errors.length) fails.push(`page errors: ${[...new Set(errors)].join(' | ')}`);
-console.log(`drew ${count} ads`);
+said(`drew ${count} ads`);
 // reported, never failed (A8.10 spares designs made before 25 Nov 2026); also saved for reading after a long run
 const chatList = [...new Set(chatCut)];
 fs.writeFileSync(path.join(os.tmpdir(), 'ad-designs-chat-cut.txt'), chatList.join('\n'));
