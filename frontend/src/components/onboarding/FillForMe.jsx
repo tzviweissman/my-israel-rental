@@ -30,6 +30,18 @@ export function kindOf(raw) {
   return 'name';
 }
 
+// The finders, shared by this box and the sign-up's first screen (CreateGig), so a fix reaches both.
+export const pageLang = () => ((document.documentElement.lang || '').startsWith('he') ? 'he' : 'en');
+/** Google matches for a typed name: [{id, name, address}]. No account needed. */
+export const findOnGoogle = (q) => axios.get(`${API}/marketplace/find-business`, { params: { q, lang: pageLang() } })
+  .then(({ data }) => data.results || []);
+/** One match's details: name, category, area, whatsapp, weekly_availability and, when Google knows it, website. */
+export const googleDetails = (id) => axios.get(`${API}/marketplace/find-business/${id}`, { params: { lang: pageLang() } })
+  .then(({ data }) => data);
+/** The site reader: {website|instagram|facebook|tiktok: link} -> {fields, links, pictures}. Needs an account. */
+export const readLinks = (links, token) => axios.post(`${API}/marketplace/socials/read`, { links }, { headers: { Authorization: `Bearer ${token}` } })
+  .then(({ data }) => data);
+
 // Google's opening hours ({mon: [{start, end}]}) as the one line the business page shows.
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 export function hoursLine(weekly, dayName) {
@@ -55,7 +67,6 @@ export default function FillForMe() {
   const [found, setFound] = useState(null); // the check screen
   const fileRef = useRef(null);
   const auth = { headers: { Authorization: `Bearer ${token}` } };
-  const lang = (document.documentElement.lang || '').startsWith('he') ? 'he' : 'en';
 
   useEffect(() => {
     if (!token) return;
@@ -102,22 +113,17 @@ export default function FillForMe() {
     setMatches(null);
   };
 
-  const readLink = async (kind, value) => {
-    const { data } = await axios.post(`${API}/marketplace/socials/read`, { links: { [kind]: value } }, auth);
-    return data;
-  };
-
   const go = async () => {
     const kind = kindOf(text);
     if (!kind) { toast.error(t('fillForMe.empty', 'Type your website, Instagram or business name first')); return; }
     setBusy(true);
     try {
       if (kind === 'name') {
-        const { data } = await axios.get(`${API}/marketplace/find-business`, { params: { q: text.trim(), lang } });
-        if (!(data.results || []).length) toast(t('fillForMe.noMatch', 'Google does not know that name. Try your website or Instagram instead.'), { duration: 8000 });
-        else setMatches(data.results);
+        const results = await findOnGoogle(text.trim());
+        if (!results.length) toast(t('fillForMe.noMatch', 'Google does not know that name. Try your website or Instagram instead.'), { duration: 8000 });
+        else setMatches(results);
       } else {
-        const data = await readLink(kind, text.trim());
+        const data = await readLinks({ [kind]: text.trim() }, token);
         show(data.fields, { links: data.links, pictures: data.pictures });
       }
     } catch (err) {
@@ -129,13 +135,13 @@ export default function FillForMe() {
   const pick = async (place) => {
     setBusy(true);
     try {
-      const { data: g } = await axios.get(`${API}/marketplace/find-business/${place.id}`, { params: { lang } });
+      const g = await googleDetails(place.id);
       const fromGoogle = {
         business_name: g.name, title: g.name, category: g.category, subcategory: g.subcategory,
         area: g.area, whatsapp: g.whatsapp, description: g.description, items: [],
       };
       let site = null;
-      if (g.website) site = await readLink('website', g.website).catch(() => null);
+      if (g.website) site = await readLinks({ website: g.website }, token).catch(() => null);
       const f = site?.fields || {};
       show({ ...fromGoogle, ...Object.fromEntries(Object.entries(f).filter(([, v]) => v && (!Array.isArray(v) || v.length))) },
         { links: site?.links || (g.website ? { website: g.website } : {}), pictures: site?.pictures, hours: hoursLine(g.weekly_availability, dayName) });

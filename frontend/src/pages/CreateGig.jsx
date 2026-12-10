@@ -63,7 +63,7 @@ import SizeFields, { sizeValue } from '../components/marketplace/SizeFields';
 import ProductExtras, { cleanExtras } from '../components/dashboard/ProductExtras';
 import PhoneInput from '../components/common/PhoneInput';
 import { apiErrorMessage } from '../utils/apiError';
-import { FILL_HANDOFF, kindOf } from '../components/onboarding/FillForMe';
+import { FILL_HANDOFF, kindOf, findOnGoogle, googleDetails, readLinks } from '../components/onboarding/FillForMe';
 import { useTranslation } from 'react-i18next';
 import { PriceKindPicker } from '../components/forms/PriceKind';
 import { countStep } from '../utils/tapKind';
@@ -812,7 +812,7 @@ const CreateGig = () => {
     if (needAccount('readSocials')) return;
     setSocialsReading(true);
     try {
-      const { data } = await axios.post(`${API}/marketplace/socials/read`, { links }, { headers: { Authorization: `Bearer ${token}` } });
+      const data = await readLinks(links, token);
       set({ socials: { ...links, ...data.links }, site_pictures: data.pictures || null,
         // Their logo and main picture are picked to start with, the photos are theirs to tap.
         picked: [...(data.pictures?.logo && !bizLogo ? [data.pictures.logo] : []), ...(data.pictures?.cover ? [data.pictures.cover] : [])] });
@@ -876,22 +876,19 @@ const CreateGig = () => {
   const [findText, setFindText] = useState('');
   const [found, setFound] = useState([]);
   const [finding, setFinding] = useState(false);
-  const lang = (document.documentElement.lang || '').startsWith('he') ? 'he' : 'en';
   useEffect(() => {
     const q = findText.trim();
     // A link in the first screen's field is read, not looked up on Google.
     if (q.length < 3 || kindOf(q) !== 'name') { setFound([]); return undefined; }
     const id = setTimeout(() => {
-      axios.get(`${API}/marketplace/find-business`, { params: { q, lang } })
-        .then(({ data }) => setFound(data.results || []))
-        .catch(() => setFound([]));
+      findOnGoogle(q).then(setFound).catch(() => setFound([]));
     }, 450);
     return () => clearTimeout(id);
-  }, [findText, lang]);
+  }, [findText, i18n.language]);
   const pickFound = async (place) => {
     setFinding(true);
     try {
-      const { data: g } = await axios.get(`${API}/marketplace/find-business/${place.id}`, { params: { lang } });
+      const g = await googleDetails(place.id);
       const known = categories.some((c) => c.slug === g.category);
       if (known && g.category === 'shops-products') setGigType('store');
       else if (g.weekly_availability && ['personal-care', 'health-fitness'].includes(g.category)) setGigType('appointment');
@@ -909,7 +906,9 @@ const CreateGig = () => {
       if (firstBusiness) setBizName((n) => (n.trim() ? n : g.name));
       setFindText('');
       setFound([]);
-      toast.success(t('wizard.findDone', 'Filled in from Google. Check it and add a few photos.'));
+      // Google knows their website: read it too, as the dashboard's Fill box does. It has the products and photos.
+      if (g.website && token) { set({ socials: { ...socials, website: socials.website || g.website } }); readSocials({ ...socials, website: g.website }); }
+      else toast.success(t('wizard.findDone', 'Filled in from Google. Check it and add a few photos.'));
     } catch (err) {
       toast.error(apiErrorMessage(err, t('wizard.findFailed', 'Could not load that business. Fill in the form yourself.'), t));
     } finally { setFinding(false); }
@@ -1538,25 +1537,33 @@ const CreateGig = () => {
         </p>
 
         {/* Their listing as customers will see it, filling in as they type
-            (Tzvi, 10 Nov 2026: show the result straight away, not only at the end). */}
-        {form.title.trim() && (
-          <div className="mb-5" data-testid="wizard-live-preview">
-            <div className="text-xs font-semibold mb-1.5" style={{ color: 'var(--brand-muted)' }}>
+            (Tzvi, 10 Nov 2026: show the result straight away, not only at the end). It appears as soon as a
+            read starts, so the owner watches their page fill in instead of waiting on a spinner. */}
+        {(form.title.trim() || socialsReading || finding) && (
+          <div className="mb-5" data-testid="wizard-live-preview" aria-busy={socialsReading || finding}>
+            <div className="text-xs font-semibold mb-1.5 flex items-center gap-1.5" style={{ color: 'var(--brand-muted)' }}>
               {t('wizard.previewLabel', 'How customers will see you')}
+              {(socialsReading || finding) && (
+                <span className="inline-flex items-center gap-1 font-normal" data-testid="wizard-preview-reading">
+                  <Loader2 size={12} className="animate-spin" />{t('wizard.previewReading', 'filling in…')}
+                </span>
+              )}
             </div>
+            <div className={(socialsReading || finding) && !form.description.trim() ? 'motion-safe:animate-pulse' : ''}>
             <ServiceCard
               variant="list"
               i18n={i18n}
               t={t}
               onClick={() => {}}
               gig={{
-                id: 'preview', gig_type: form.gig_type, title: form.title, category: form.category,
+                id: 'preview', gig_type: form.gig_type, title: form.title.trim() || bizName || t('wizard.previewName', 'Your business'), category: form.category,
                 description: form.description, area: form.area, gallery: form.gallery,
                 provider: { name: bizName || form.title },
                 tiers: form.gig_type === 'store' ? [] : form.tiers.filter((x) => x.price !== '').map((x) => ({ ...x, price: parseFloat(x.price) })),
                 products: form.gig_type === 'store' ? form.products.filter((x) => x.price !== '' || x.price_kind === 'quote').map((x) => ({ ...x, price: parseFloat(x.price) || 0 })) : [],
               }}
             />
+            </div>
           </div>
         )}
 

@@ -16,6 +16,9 @@
  * not in `mocks`. Played calls answer GETs with the value given (a function gets the request and returns the value);
  * every POST, PUT, PATCH or DELETE is recorded in `sent` and answered from `mocks` or with the business, never sent,
  * so nothing is saved. `?as=owner` and `lng=` are added to the address for you.
+ *
+ * `newUser: true` plays the signed-in owner as just signed up, with no business yet, and opens the sign-up
+ * (`/businesses/add`) unless `path` says otherwise: its first screen is the Fill box.
  */
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -26,7 +29,8 @@ const { chromium } = createRequire(path.join(ROOT, 'frontend', 'package.json'))(
 const SIZES = { phone: [390, 844], laptop: [1280, 800] };
 const API = /^http:\/\/localhost:8001\//;
 
-export async function dash({ base = 'http://localhost:3210', path: at = '/dashboard', size = 'phone', lang = 'en', as = 'owner', business, mocks = {} } = {}) {
+export async function dash({ base = 'http://localhost:3210', path: at, size = 'phone', lang = 'en', as = 'owner', business, newUser = false, mocks = {} } = {}) {
+  at = at || (newUser ? '/businesses/add' : '/dashboard');
   const [width, height] = SIZES[size] || size;
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width, height }, isMobile: width < 700, hasTouch: width < 700 });
@@ -36,7 +40,7 @@ export async function dash({ base = 'http://localhost:3210', path: at = '/dashbo
   const cors = { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true' };
   const biz = business ? { id: 'b1', slug: 'b1', active: true, areas: [], socials: {}, ...business } : null;
   const play = [...Object.entries(mocks).map(([re, v]) => [new RegExp(re), v]),
-    ...(biz ? [[/\/marketplace\/businesses(\?|$)/, [biz]]] : [])];
+    ...(biz || newUser ? [[/\/marketplace\/businesses(\?|$)/, biz ? [biz] : []]] : [])];
   const sent = [];
   const answer = (route, body) => route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(body) });
 

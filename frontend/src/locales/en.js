@@ -1567,6 +1567,8 @@ const en = {
         draftBack: 'Welcome back. Everything you filled in is here.',
         draftGone: 'That link has expired. Start again, it only takes a minute.',
         previewLabel: 'How customers will see you',
+        previewReading: 'filling in…',
+        previewName: 'Your business',
         startOver: 'Start over',
         startOverAsk: 'Start over? Everything you filled in here is cleared.',
         progressPct: 'Your page is {{pct}}% ready',

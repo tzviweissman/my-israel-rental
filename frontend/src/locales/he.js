@@ -1563,6 +1563,8 @@ const he = {
         draftBack: 'ברוכים השבים. כל מה שמילאתם כאן.',
         draftGone: 'הקישור כבר לא בתוקף. התחילו מחדש, זה לוקח רק דקה.',
         previewLabel: 'ככה הלקוחות יראו אתכם',
+        previewReading: 'ממלאים…',
+        previewName: 'העסק שלכם',
         startOver: 'להתחיל מחדש',
         startOverAsk: 'להתחיל מחדש? כל מה שמילאתם כאן יימחק.',
         progressPct: 'הדף שלכם מוכן ב-{{pct}}%',
