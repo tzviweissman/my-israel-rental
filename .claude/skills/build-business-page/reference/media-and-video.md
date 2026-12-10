@@ -26,6 +26,9 @@ The worked page is `examples/la-cholent/` (its BRIEF.md says what every asset is
      left on the food and the stone together; a real contact shadow, darkest where it touches; the piece in the
      middle half of the frame; nothing else on the counter, no card. Then BRAND.md's image style.
   4. An opening with several pieces: Image 1 the pieces on grey, Image 2 the empty set, "put them on this counter".
+     Several pieces of one product made in one picture (slices, steaks, cookies): the prompt asks for each piece a
+     little different in size, shape and marbling or crumb, or they come out as near copies (mir-meat slices, 10 Dec
+     2026). Asked to stand apart on a plain ground, they cut free one each with `scrollcraft/starter/split_row.py`.
   All 8 meat cards and the opening came out right the first time this way. Worked example:
   `mir-wholesale/scrollcraft/builds/mir-meat/gen/counter.py`.
 - Check credits before a batch (Higgsfield `balance`; kie.ai `kie.mjs probe`).

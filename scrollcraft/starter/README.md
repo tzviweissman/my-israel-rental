@@ -65,7 +65,10 @@ one edge-to-edge section.
    `cut_part.py photo.png --outline "x,y x,y ..." --not "<ground between bars>" --out assets/part.webp --find
    assets/<photo>-wide.webp --find assets/<photo>-tall.webp` cuts it (GrabCut), writes `<out>-check.jpg` to look at
    for leftover ground, and prints where the part sits in each picture as fractions, ready for `data-*` attributes.
-   One product on a plain ground needs no outline: `backend/utils/cutout.py` (ISNet).
+   One product on a plain ground needs no outline: `backend/utils/cutout.py` (ISNet). Several separate things in one
+   photo (a row of slices, scattered herbs), one cut-out each: `split_row.py photo.png out_dir [--name s]` (ISNet on
+   the whole photo to find them, then on each one's crop for a clean edge; `--boxes` when two touch), and look at
+   `<name>-check.jpg` (10 Dec 2026, the mir-meat slices).
 
 1a. **Write the blueprint before anything else** (page rules 0b.0): `node scripts/blueprint.mjs <folder>` (from the
    repo root) writes `BLUEPRINT.md`, every rule as a step with what the record decides filled in. Plan each
