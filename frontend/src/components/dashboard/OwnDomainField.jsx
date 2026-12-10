@@ -11,7 +11,6 @@ import { toast } from 'sonner';
 import { Loader2, ChevronDown, ChevronUp, Globe, Copy, CheckCircle2, Lock } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { apiErrorMessage } from '../../utils/apiError';
-import { AuthContext } from '../../App';
 import { canSeeHidden } from '../../utils/hidden';
 import { FILL_HANDOFF } from '../onboarding/FillForMe';
 
