@@ -4347,7 +4347,8 @@ export default function AdMaker({ API, token, targetType, target, onClose, start
   const adName = themed && layout !== 'custom' ? `${layout}-${lookNow}` : layout;
   const adUrl = ad ? `${base}${ad.link.path}/${adName}` : shortUrl;
   // The QR uses the short random slug: fewer squares scan better. People read the name.
-  const qrUrl = ad ? `${base}/p/${ad.link.slug}/${adName}` : shortUrl;
+  // Always our address: a printed code outlives a lapsed own address, and it still lands there while it works.
+  const qrUrl = ad ? `${SITE}/p/${ad.link.slug}/${adName}` : shortUrl;
   const postText = words ? `${words.caption}\n\n${adUrl}` : '';
   const copyText = async () => {
     try { await navigator.clipboard.writeText(postText); toast.success(t('ads.copied', 'Post text copied')); } catch { /* shown in the box */ }

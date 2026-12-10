@@ -136,7 +136,8 @@ export default function AdvertisingTab({ API, token, targets }) {
                 {t('advertising.visits', 'Visits so far: {{n}}', { n: link.scan_count || 0 })}
               </p>
             </div>
-            <QrShareCard url={url} filename={`myisraelrental-${link.slug}-qr`} testidPrefix="advertising-qr" />
+            {/* The code keeps our address: printed signs outlive a lapsed own address, and it lands there while it works. */}
+            <QrShareCard url={`${window.location.origin}${link.path}`} filename={`myisraelrental-${link.slug}-qr`} testidPrefix="advertising-qr" />
           </div>
         ) : (
           link === 'error' ? <LoadFailed className="py-4" onRetry={() => { setLink(null); load(); }} /> : <PageLoading className="py-4" />
