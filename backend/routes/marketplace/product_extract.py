@@ -1144,6 +1144,40 @@ async def read_socials(request: Request, payload: dict = Body(...), user=Depends
     links = clean(payload.get("links") or {})
     if not links:
         raise HTTPException(status_code=400, detail="Add your Instagram, Facebook, TikTok or website first.")
+    if not request.query_params.get("stream"):
+        return await _read_links(links, user)
+    # ?stream=1 (10 Dec 2026): the sign-up's preview fills in as the read goes, one JSON line per part:
+    # {pictures, links} once the pages are fetched, {fields} once they are read (before the product photos are
+    # copied, the slow end), then {done: <the whole answer>} or {error, status}.
+    from fastapi.responses import StreamingResponse
+    queue: asyncio.Queue = asyncio.Queue()
+
+    async def run() -> None:
+        try:
+            await queue.put({"done": await _read_links(links, user, part=queue.put)})
+        except HTTPException as exc:
+            await queue.put({"error": exc.detail, "status": exc.status_code})
+        except Exception:  # noqa: BLE001 - the stream ends with an error line, never silently
+            logger.exception("[socials-read] stream failed")
+            await queue.put({"error": "Could not read those.", "status": 500})
+
+    async def lines():
+        task = asyncio.create_task(run())
+        try:
+            while True:
+                msg = await queue.get()
+                yield json.dumps(msg, ensure_ascii=False) + "\n"
+                if "done" in msg or "error" in msg:
+                    break
+        finally:
+            task.cancel()
+
+    # `identity` keeps GZipMiddleware off it: gzip holds small lines back until the end, which undoes the stream.
+    return StreamingResponse(lines(), media_type="application/x-ndjson", headers={"Content-Encoding": "identity"})
+
+
+async def _read_links(links: dict, user: dict, part=None) -> dict:
+    """The reader behind /socials/read. `part`, when given, is awaited with each piece as soon as it is known."""
     texts: list[str] = []
     read: list[str] = []
     pics: dict[str, Any] = {"logo": "", "cover": "", "photos": [], "profile": ""}
@@ -1226,6 +1260,8 @@ async def read_socials(request: Request, payload: dict = Body(...), user=Depends
             except Exception as exc:  # noqa: BLE001
                 logger.info("[socials-read] bio site not read: %s", type(exc).__name__)
     pictures = {"logo": pics["logo"] or pics["profile"] or None, "cover": pics["cover"] or None, "photos": pics["photos"][:12]}
+    if part:
+        await part({"pictures": pictures, "links": links})
     if not texts:
         return {"links": links, "read": [], "fields": None, "pictures": pictures}
     if not ANTHROPIC_API_KEY:
@@ -1249,6 +1285,8 @@ async def read_socials(request: Request, payload: dict = Body(...), user=Depends
         fields = fields or {}
         _shop_facts(fields, shop)
     if fields is not None:
+        if part:
+            await part({"fields": fields})
         await _product_photos(fields, catalog, declared)
     return {"links": links, "read": read, "fields": fields, "pictures": pictures}
 

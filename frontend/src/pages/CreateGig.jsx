@@ -805,6 +805,7 @@ const CreateGig = () => {
   // Their Instagram, Facebook, TikTok and website (Tzvi, 11 Nov 2026): kept with the business for its
   // custom site later, and read now to fill in what they say publicly.
   const [socialsReading, setSocialsReading] = useState(false);
+  const [peekPic, setPeekPic] = useState(''); // their own picture, shown in the preview while the read goes on
   const socials = form.socials || {};
   const setSocial = (k, v) => set({ socials: { ...socials, [k]: v } });
   // `links`: the first screen's one field passes the link just typed, before the form state has it.
@@ -812,7 +813,11 @@ const CreateGig = () => {
     if (needAccount('readSocials')) return;
     setSocialsReading(true);
     try {
-      const data = await readLinks(links, token);
+      // Parts as they arrive: their picture into the preview, then the details (before the products' photos are copied).
+      const data = await readLinks(links, token, (part) => {
+        if (part.pictures) setPeekPic(part.pictures.cover || part.pictures.logo || '');
+        if (part.fields) applyRead(part.fields);
+      });
       set({ socials: { ...links, ...data.links }, site_pictures: data.pictures || null,
         // Their logo and main picture are picked to start with, the photos are theirs to tap.
         picked: [...(data.pictures?.logo && !bizLogo ? [data.pictures.logo] : []), ...(data.pictures?.cover ? [data.pictures.cover] : [])] });
@@ -827,7 +832,7 @@ const CreateGig = () => {
       }
     } catch (err) {
       toast.error(apiErrorMessage(err, t('wizard.socialsFailed', 'Could not read those. They are saved, so fill in the rest below.'), t), { duration: 8000 });
-    } finally { setSocialsReading(false); setFindFirst(false); }
+    } finally { setSocialsReading(false); setFindFirst(false); setPeekPic(''); }
   };
 
   // From the dashboard's "Fill it in for me" box (?fill=1): what it read, already checked there, fills the form.
@@ -1557,7 +1562,10 @@ const CreateGig = () => {
               onClick={() => {}}
               gig={{
                 id: 'preview', gig_type: form.gig_type, title: form.title.trim() || bizName || t('wizard.previewName', 'Your business'), category: form.category,
-                description: form.description, area: form.area, gallery: form.gallery,
+                description: form.description, area: form.area,
+                // After the read, their site's main picture while it is still picked to keep.
+                gallery: form.gallery.length ? form.gallery
+                  : [peekPic || (form.picked || []).find((u) => u && u === form.site_pictures?.cover)].filter(Boolean),
                 provider: { name: bizName || form.title },
                 tiers: form.gig_type === 'store' ? [] : form.tiers.filter((x) => x.price !== '').map((x) => ({ ...x, price: parseFloat(x.price) })),
                 products: form.gig_type === 'store' ? form.products.filter((x) => x.price !== '' || x.price_kind === 'quote').map((x) => ({ ...x, price: parseFloat(x.price) || 0 })) : [],

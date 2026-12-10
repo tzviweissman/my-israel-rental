@@ -38,9 +38,39 @@ export const findOnGoogle = (q) => axios.get(`${API}/marketplace/find-business`,
 /** One match's details: name, category, area, whatsapp, weekly_availability and, when Google knows it, website. */
 export const googleDetails = (id) => axios.get(`${API}/marketplace/find-business/${id}`, { params: { lang: pageLang() } })
   .then(({ data }) => data);
-/** The site reader: {website|instagram|facebook|tiktok: link} -> {fields, links, pictures}. Needs an account. */
-export const readLinks = (links, token) => axios.post(`${API}/marketplace/socials/read`, { links }, { headers: { Authorization: `Bearer ${token}` } })
-  .then(({ data }) => data);
+/** The site reader: {website|instagram|facebook|tiktok: link} -> {fields, links, pictures}. Needs an account.
+ *  With `onPart`, the server streams: onPart gets {pictures, links} once the pages are fetched and {fields} once
+ *  they are read, before the slow product-photo copying, so a preview can fill in as it goes. */
+export async function readLinks(links, token, onPart) {
+  const headers = { Authorization: `Bearer ${token}` };
+  if (!onPart || !window.ReadableStream) {
+    return axios.post(`${API}/marketplace/socials/read`, { links }, { headers }).then(({ data }) => data);
+  }
+  // Errors shaped like axios's, so apiErrorMessage reads them the same.
+  const fail = (status, detail) => Object.assign(new Error(detail || 'read failed'), { response: { status, data: { detail } } });
+  const res = await fetch(`${API}/marketplace/socials/read?stream=1`, {
+    method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ links }),
+  });
+  if (!res.ok) throw fail(res.status, (await res.json().catch(() => ({}))).detail);
+  if (!(res.headers.get('content-type') || '').includes('ndjson')) return res.json(); // a server from before the stream
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = '';
+  for (;;) {
+    const { value, done } = await reader.read();
+    buf += dec.decode(value || new Uint8Array(), { stream: !done });
+    const lines = buf.split('\n');
+    buf = done ? '' : lines.pop();
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const msg = JSON.parse(line);
+      if (msg.done) return msg.done;
+      if (msg.error) throw fail(msg.status, msg.error);
+      onPart(msg);
+    }
+    if (done) throw fail(502, '');
+  }
+}
 
 // Google's opening hours ({mon: [{start, end}]}) as the one line the business page shows.
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];

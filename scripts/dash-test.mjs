@@ -19,6 +19,11 @@
  *
  * `newUser: true` plays the signed-in owner as just signed up, with no business yet, and opens the sign-up
  * (`/businesses/add`) unless `path` says otherwise: its first screen is the Fill box.
+ *
+ * `fakeReads: true` plays the finders (FAKE_READS below): a Google search finding "Cohen Bakery", its details with a
+ * website, and the site reader answering after `readMs` (default 2500) in parts, as the live one streams them.
+ * `emptySetup: true` plays the setup list with every row the Fill box fills still open, so the box shows whatever
+ * the test account has filled in.
  */
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -28,8 +33,29 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { chromium } = createRequire(path.join(ROOT, 'frontend', 'package.json'))('playwright');
 const SIZES = { phone: [390, 844], laptop: [1280, 800] };
 const API = /^http:\/\/localhost:8001\//;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function dash({ base = 'http://localhost:3210', path: at, size = 'phone', lang = 'en', as = 'owner', business, newUser = false, mocks = {} } = {}) {
+/** What the finders answer with `fakeReads`. The reader's answer is its stream: parts, then `done` with everything. */
+export const FAKE_READ = {
+  links: {},
+  pictures: { logo: null, cover: 'https://picsum.photos/seed/cohen/600/400', photos: [] },
+  fields: { title: 'Cohen Bakery', business_name: 'Cohen Bakery', area: 'Jerusalem',
+    description: 'Fresh challah and cakes baked every morning in Jerusalem.' },
+};
+export const FAKE_READS = (readMs = 2500) => ({
+  '/marketplace/find-business$': { results: [{ id: 'p1', name: 'Cohen Bakery', address: 'Jaffa St 1, Jerusalem' }] },
+  '/marketplace/find-business/p1': { name: 'Cohen Bakery', category: 'food-catering', area: 'Jerusalem', website: 'cohenbakery.co.il' },
+  '/marketplace/socials/read': async () => {
+    await wait(readMs);
+    return { ndjson: [{ pictures: FAKE_READ.pictures, links: FAKE_READ.links }, { fields: FAKE_READ.fields }, { done: { ...FAKE_READ, read: ['website'] } }] };
+  },
+});
+// The rows the Fill box fills (`fill: True` in backend/routes/onboarding.py), all open.
+const EMPTY_SETUP = { dismissed: [], checklists: [{ role: 'business',
+  items: ['logo', 'about', 'service', 'areas', 'hours'].map((k) => ({ id: `biz.${k}`, fill: true, done: false, endowed: false, href: '/dashboard' })) }] };
+
+export async function dash({ base = 'http://localhost:3210', path: at, size = 'phone', lang = 'en', as = 'owner', business, newUser = false, fakeReads = false, readMs, emptySetup = false, mocks = {} } = {}) {
+  mocks = { ...(fakeReads ? FAKE_READS(readMs) : {}), ...(emptySetup ? { '/onboarding/state$': EMPTY_SETUP } : {}), ...mocks };
   at = at || (newUser ? '/businesses/add' : '/dashboard');
   const [width, height] = SIZES[size] || size;
   const browser = await chromium.launch();
@@ -42,7 +68,10 @@ export async function dash({ base = 'http://localhost:3210', path: at, size = 'p
   const play = [...Object.entries(mocks).map(([re, v]) => [new RegExp(re), v]),
     ...(biz || newUser ? [[/\/marketplace\/businesses(\?|$)/, biz ? [biz] : []]] : [])];
   const sent = [];
-  const answer = (route, body) => route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(body) });
+  // `{ndjson: [...]}` answers as a stream of JSON lines (the site reader's), anything else as JSON.
+  const answer = (route, body) => (body && body.ndjson
+    ? route.fulfill({ status: 200, contentType: 'application/x-ndjson', headers: cors, body: body.ndjson.map((x) => JSON.stringify(x)).join('\n') + '\n' })
+    : route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(body) }));
 
   await page.route(API, async (route) => {
     const r = route.request(); const u = r.url(); const m = r.method();
