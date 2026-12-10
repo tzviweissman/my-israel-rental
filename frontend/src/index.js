@@ -52,6 +52,12 @@ window.addEventListener('unhandledrejection', (e) => {
 // business page or listing knows before it would render (handBuiltPages.js).
 loadHandBuilt();
 
+// The page's description, canonical and Open Graph tags as the server
+// wrote them into the HTML for readers that do not run the app
+// (seoPrerender.js). PageMeta writes its own once the page renders, so
+// these go first: one description and one canonical, never two.
+document.querySelectorAll("[data-prerender]").forEach((el) => el.remove());
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 const renderApp = () =>
