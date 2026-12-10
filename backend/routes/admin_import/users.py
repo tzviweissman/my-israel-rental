@@ -16,7 +16,7 @@ import bcrypt
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
-from routes.deps import db, verify_token
+from routes.deps import db, logger, verify_token
 from utils.errors import row_error
 from utils.email import send_email
 

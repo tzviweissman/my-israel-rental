@@ -223,7 +223,7 @@ def test_applied_override_feeds_booking_total():
 
         total = asyncio.run(_calc())
         bare_total = 500 * 3
-        assert total is not None, f"no total in booking response: {b}"
+        assert total is not None, "no booking total computed"
         assert int(round(total)) == expected_total, (
             f"booking total {total} != applied-smart total {expected_total} "
             f"(bare={bare_total}, suggested per-night={[s['price'] for s in window]})"

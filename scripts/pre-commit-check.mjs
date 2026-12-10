@@ -68,6 +68,17 @@ if (merging && git('rev-parse', '-q', '--verify', `${merging}^{commit}`).status 
   }
   if (odd.length) { console.error(`Commit refused: a control character (a "\\b" or "\\n" a scripted edit turned into the real thing) in ${odd.join(', ')}. Fix the line with the Edit tool, then git add it again.`); process.exit(1); }
 }
+// staged Python names nothing that does not exist (10 Dec 2026: payments.py lost a "def" line and every one-time
+// PayPal payment would have crashed after the customer paid; two more such names sat in the repo unnoticed)
+{
+  const py = staged.filter((f) => f.endsWith('.py') && fs.existsSync(path.join(ROOT, f)));
+  const bin = ['backend/.venv/Scripts/python.exe', 'backend/.venv/bin/python'].map((p) => path.join(ROOT, p)).find((p) => fs.existsSync(p));
+  if (py.length && bin) {
+    const c = spawnSync(bin, ['-m', 'pyflakes', ...py], { cwd: ROOT, encoding: 'utf8' });
+    const bad = `${c.stdout}${c.stderr}`.split('\n').filter((l) => /undefined name|invalid syntax|SyntaxError|unexpected indent/i.test(l));
+    if (bad.length) { console.error(`Commit refused: Python that would crash when it runs:\n${bad.join('\n')}`); process.exit(1); }
+  }
+}
 const builds = new Set(), live = new Set();
 for (const f of staged) {
   let m = f.match(/^scrollcraft\/builds\/([^/]+)\/(.+)$/);
