@@ -107,7 +107,7 @@ export default function AdvertisingTab({ API, token, targets }) {
             <video src={target.moving_ad.url} muted loop playsInline autoPlay
               className="w-full max-w-[240px] max-h-[50vh] rounded-xl bg-gray-100 object-contain" />
             <button type="button" onClick={() => shareClip(target.moving_ad.url, url)}
-              className="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold"
+              className="btn-primary inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold"
               data-testid="advertising-moving-share">
               {navigator.canShare ? <Share2 size={15} /> : <Download size={15} />}
               {navigator.canShare ? t('advertising.movingShare', 'Share the clip') : t('advertising.movingSave', 'Download the clip')}
