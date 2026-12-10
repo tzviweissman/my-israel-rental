@@ -432,9 +432,17 @@ award winning". Two steps, every time:
 1. **Plan the whole page again before editing.** Write the five answers of `docs/what-makes-a-5.md` for the whole page
    (the object and what it does on each screen, type as picture, the size on each screen, grounds and edges, voice
    and end) in `gen/board/<preview>/PLAN.md`, with his request folded in and one line saying which earlier answers it
-   changes. A change to one section that breaks an answer elsewhere changes that section too.
-2. **Judge it beside its inspo before sending.** A fresh Sonnet judge gets `node scripts/judges.mjs --brief`, our
-   page's laptop and phone sheets beside the inspo it borrows from, and nothing of our reasoning; write its lines to
+   changes. A change to one section that breaks an answer elsewhere changes that section too. The planner's brief
+   carries the limits a plan most often breaks, so the plan is right before the build (10 Dec 2026: a plan gave the
+   film 1.8 screens and check-one-scroll caught it only after building): after the opening each scroll scene at most
+   1.6 screens and at most three in all; a shop's price list starting by screen 4 (3h.20); the first screen showing
+   every kind the business offers, in big words and, for a shop of several groups, in the picture round the hero
+   (3g.18).
+2. **Judge it beside its inspo before sending.** First run `check-says-offer.mjs` (with `<meta name="offers">` on the
+   page) and `check-one-scroll.mjs` on it; both pass before any judge. Two fresh Sonnet judges, each alone and told its
+   number (Judge 1, Judge 2; each writes its own file, judged-1.md and judged-2.md, then join them, as two writing one
+   file at once lost a judge on 10 Dec 2026), get `node scripts/judges.mjs --brief`, our
+   page's laptop and phone sheets beside the inspo it borrows from, and nothing of our reasoning; write their lines to
    `gen/board/<preview>/judged.md` and run `node scripts/judges.mjs gen/board/<preview>/judged.md`. Under 4, fix
    what it names and judge again; it goes to Tzvi at 4 or more, with the rating in the message.
 

@@ -13,57 +13,57 @@ Sections (line each starts on; read with that offset):
 - 628: 0b. The build order, learned from the last builds (Tzvi, 15 Oct 2026)
 - 769: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
 - 826: 3g. From the six design videos (Tzvi, 14 Oct 2026)
-- 1010: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after a video of a fruit-juice site, PULP)
-- 1329: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
-- 1365: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
-- 1501: 3k. A website, not a page (Tzvi, 19 Oct 2026)
-- 1580: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
-- 1612: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
-- 1639: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
-- 1688: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
-- 1725: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
-- 1799: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
-- 1828: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
-- 1865: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
-- 1982: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
-- 2018: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
-- 2069: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
-- 2123: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 2196: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 2278: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 2303: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 2343: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 2586: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
-- 2617: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
-- 2624: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
-- 2647: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
-- 2691: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
-- 2787: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
-- 2827: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
-- 2870: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
-- 2954: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
-- 3020: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
-- 3529: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
-- 3558: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 3624: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
-- 3658: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
-- 3706: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
-- 3759: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
-- 3771: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
-- 3818: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 3880: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
-- 3929: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 3994: 4. What is reported to the owner instead (content gaps)
-- 4003: 5. How to write
-- 4048: 5a. Lessons from the practice pages
-- 4079: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4137: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4151: 6. Playbooks for the most common businesses
-- 4155: 7. Choosing the three options (automatic page builder only)
-- 4159: 8. Photos, video and the tools
-- 4353: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4365: 9. The scroll sections: what the practice pages become
-- 4369: 10. Open decisions (need Tzvi)
+- 1030: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after a video of a fruit-juice site, PULP)
+- 1349: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
+- 1385: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
+- 1521: 3k. A website, not a page (Tzvi, 19 Oct 2026)
+- 1600: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
+- 1632: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
+- 1659: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
+- 1708: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
+- 1745: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
+- 1819: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
+- 1848: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
+- 1885: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
+- 2002: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
+- 2038: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
+- 2089: 3v. From the ten design videos and five real sites (Tzvi, 1 Nov 2026)
+- 2143: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
+- 2216: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 2298: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 2323: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 2363: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 2606: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026: "All four")
+- 2637: 3bb. Small touches (Tzvi, 12 Nov 2026: "all")
+- 2644: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026: "All sites, as a rule")
+- 2667: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026: "All four")
+- 2711: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026: "1 and 3"; 2 Dec 2026: "Yes, update 3ae")
+- 2807: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026: "All ten")
+- 2847: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026: "see why ours doesnt look as good")
+- 2890: 3ah. A 5 the first time (Tzvi, 20 Nov 2026: "the rules should create a site well enough that it creates a 5/5 the first time")
+- 2974: 3ai. Three decorations at most (Tzvi, 20 Nov 2026: "Do 2 and 3", after "calm the site")
+- 3040: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026: "All 7")
+- 3549: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026: approved all four)
+- 3578: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 3644: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026: "add all ideas that would help our build be better, quicker or more consistent with less mistakes")
+- 3678: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026: "Add all 4", then "All 3" for 5 to 7, "all 4" for 8 to 11, "All 3" for their starter code)
+- 3726: 3ao. From two design videos (Tzvi, 28 Nov 2026: "All four")
+- 3779: 3ap. A reason to come back (Tzvi, 29 Nov 2026: "All 3", after the return-visit feature)
+- 3791: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026: "do all 4 improvemments. also our sites should have one look throughout keeping a consistant brand look not all ours do that i feel like")
+- 3838: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 3900: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
+- 3949: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
+- 4014: 4. What is reported to the owner instead (content gaps)
+- 4023: 5. How to write
+- 4068: 5a. Lessons from the practice pages
+- 4099: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4157: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4171: 6. Playbooks for the most common businesses
+- 4175: 7. Choosing the three options (automatic page builder only)
+- 4179: 8. Photos, video and the tools
+- 4373: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4385: 9. The scroll sections: what the practice pages become
+- 4389: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -875,7 +875,18 @@ make their sites so beautiful: the imagery first, and almost nothing else.
    name huge behind or across it, at most eight items around it and the rest
    in a full index list a tap opens. The product's size or angle differs from
    the group before (what-makes-a-5, point 3). On a phone the product sits on
-   top and the two sides become one list.
+   top and the two sides become one list. **When there are three or more
+   groups:** at least two band layouts take turns (the steak site changes
+   angle every section; two judges on 10 Dec 2026 marked the centred bands
+   "alike"), e.g. one band with the product big and tilted on one side and
+   one column of prices on the other. **Every section after the opening that
+   holds a product picture or a giant word moves as it passes** (Tzvi, 10 Dec
+   2026: "add more motion to other parts of the site like award winning
+   sites"; when: price bands, the showpiece, the close, any product row): the
+   product turns in and settles as the section arrives, a giant word drifts
+   sideways against the scroll, rules draw in; tied to the scroll, never on a
+   timer, and small (a settled section may hold still once it has arrived).
+   Worked example: mir-meat `gen/board/steak/index.html`, `BANDS` in paint().
 7. **One closing signature**: the business name set huge and cropped by the
    bottom edge, or one playful moment kept to the footer or the not-found
    page. Never more than one, never in the way of the order path.
@@ -968,6 +979,15 @@ make their sites so beautiful: the imagery first, and almost nothing else.
       (kumzitzes and guitar lessons, not five flavours of one bun): the headline
       or other big words, or the line directly under it (3ah.1), name each. It may take 3g.13's 2 to 5 words for each
       offer; there is still one button, and it opens a page where they choose.
+    - **A shop selling several groups of product** (meat: beef, chicken,
+      burgers, sausages, deli; a bakery: cakes, breads, cookies) **shows each
+      main group in the first screen's picture too, not only in words**, even
+      when one product carries the page (Tzvi, 10 Dec 2026, on a meat page
+      built round one steak: "someone going on the page will think we only do
+      meat the opening of any page needs to show what is offered"). The one
+      object stays the hero; the others sit round it, small, in the same light,
+      each labelled (worked example: mir-meat `gen/board/steak/index.html`, the
+      range bursting out from behind the steak, after CRAV's ingredients).
     - The home page lists the kinds in `<meta name="offers" content="kumzits|guitar lesson">`.
       `scripts/check-says-offer.mjs` (R3g.18) fails when it is missing, and when a
       site with two or more kinds does not have each in the big words on the first

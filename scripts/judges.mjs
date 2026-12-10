@@ -108,8 +108,9 @@ above 3.75 for a page measured ROUGH, never above 3.5 for one measured SLOW, how
 line into your answer, word for word.
 Before you score, and before you open the anchors, answer with one line first, exactly:
 Idea: <the one idea of this site as you read it from its own pictures, in under fifteen words>, or "Idea: unclear"
-then one line exactly:
-Judge: layout N, light N, colour N, type N, detail N, motion N, wow N
+then one line exactly, where the first N is the judge number you were given (two judges score each page alone, as
+Judge 1 and Judge 2; write Judge 1 when you were given none):
+Judge N: layout N, light N, colour N, type N, detail N, motion N, wow N
 then one line exactly: Versus: anchor-5 better|level|worse, anchor-4 better|level|worse, anchor-3 better|level|worse
 then, when you are given section-*.jpg pictures, one line scoring each section on the same ladder (its look overall),
 named as in its file name, e.g. "Sections: menu 3.5, special 3.25, chanukah 4"

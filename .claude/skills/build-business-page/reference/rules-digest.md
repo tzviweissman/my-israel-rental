@@ -12,50 +12,50 @@ Sections (line each starts on; read with that offset):
 - 459: 3e. From the twelve UI videos (Tzvi, 8 Oct 2026)
 - 498: 3f. Effects are seen whole, and there are enough of them (Tzvi, 13 Oct 2026)
 - 528: 3g. From the six design videos (Tzvi, 14 Oct 2026)
-- 592: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after the PULP video)
-- 661: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
-- 683: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
-- 778: 3k. A website, not a page (Tzvi, 19 Oct 2026)
-- 841: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
-- 873: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
-- 900: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
-- 943: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
-- 976: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
-- 1034: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
-- 1058: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
-- 1086: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
-- 1165: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
-- 1169: 3v. Real-website structure, and effects to choose from (Tzvi, 1 Nov 2026)
-- 1181: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
-- 1192: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
-- 1209: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
-- 1225: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
-- 1232: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
-- 1244: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
-- 1255: 3bb. Small touches (Tzvi, 12 Nov 2026)
-- 1267: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
-- 1275: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
-- 1288: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026; one journey for every new site, 2 Dec 2026)
-- 1312: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
-- 1325: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
-- 1337: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
-- 1353: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
-- 1370: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
-- 1475: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
-- 1488: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
-- 1513: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
-- 1535: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
-- 1558: 3ao. From two design videos (Tzvi, 28 Nov 2026)
-- 1578: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
-- 1585: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
-- 1603: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
-- 1620: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
-- 1638: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1651: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1659: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1692: 5a. Design and story (from rules 5a, 5b and 8)
-- 1723: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1746: 3a. (cont.) Look through it, fix it, then show it
+- 595: 3h. The cinematic film opening (Tzvi, 16 Oct 2026, after the PULP video)
+- 664: 3i. From the professional sites in five videos (Tzvi, 16 Oct 2026)
+- 686: 3j. Buying psychology, only the honest kind (Tzvi, 19 Oct 2026)
+- 781: 3k. A website, not a page (Tzvi, 19 Oct 2026)
+- 844: 3l. Similar products: every difference is said on the item (Tzvi, 19 Oct 2026)
+- 876: 3m. Places the owner fills, so the page grows without breaking (Tzvi, 19 Oct 2026)
+- 903: 3n. The wow gate, scored before anyone sees the page (Tzvi, 19 Oct 2026)
+- 946: 3o. Lessons from the Chicken Munch, Whipped Cup and Elisheva builds (Tzvi, 19 Oct 2026)
+- 979: 3p. No two businesses look alike, and builds start from the starter (Tzvi, 19 Oct 2026)
+- 1037: 3q. The concept sheet, checked at publish (Tzvi, 19 Oct 2026)
+- 1061: 3r. Checked by the scripts, then by someone else, before anyone sees it (Tzvi, 20 Oct 2026)
+- 1089: 3s. Feels like a real, high-end website, and checked for glitches (Tzvi, 20 Oct 2026)
+- 1168: 3t. Each site looks like real sites of its own category (Tzvi, 22 Oct 2026)
+- 1172: 3v. Real-website structure, and effects to choose from (Tzvi, 1 Nov 2026)
+- 1184: 3u. From the seven videos, part two (Tzvi, 29 Oct 2026: "do them all")
+- 1195: 3w. From the seventeen film videos (Tzvi, 1 Nov 2026)
+- 1212: 3x. From the four videos of 4 Nov 2026 (Tzvi: "yes")
+- 1228: 3y. From the five videos of 6 Nov 2026 (Tzvi: "yes do all three")
+- 1235: 3z. From the three site videos of 10 Nov 2026 (Tzvi: "all but 3")
+- 1247: 3aa. One story (Tzvi, 11 and 12 Nov 2026)
+- 1258: 3bb. Small touches (Tzvi, 12 Nov 2026)
+- 1270: 3ac. On a phone the opening plays by itself (Tzvi, 16 Nov 2026)
+- 1278: 3ad. The body is the business's own, not only the opening (Tzvi, 17 Nov 2026)
+- 1291: 3ae. One journey, top to bottom (Tzvi, 18 Nov 2026; one journey for every new site, 2 Dec 2026)
+- 1315: 3af. Remembered, not only well made (Tzvi, 18 Nov 2026)
+- 1328: 3ag. Beside the best of its kind (Tzvi, 19 Nov 2026)
+- 1340: 3ah. A 5 the first time (Tzvi, 20 Nov 2026)
+- 1356: 3ai. Three decorations at most (Tzvi, 20 Nov 2026)
+- 1373: 3aj. From three videos on AI-built sites (Tzvi, 22 Nov 2026)
+- 1478: 3ak. From the Create With AI videos (Tzvi, 22 Nov 2026)
+- 1491: 3al. From Ruben Stom's channel (27 videos, 22 Nov 2026)
+- 1516: 3am. From eight videos on AI-built sites (Tzvi, 25 Nov 2026)
+- 1538: 3an. From 37 Awwwards Sites of the Day (Tzvi, 27 Nov 2026)
+- 1561: 3ao. From two design videos (Tzvi, 28 Nov 2026)
+- 1581: 3ap. A reason to come back (Tzvi, 29 Nov 2026)
+- 1588: 3aq. One look on every page, and the inspiration used better (Tzvi, 29 Nov 2026)
+- 1606: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
+- 1623: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
+- 1641: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
+- 1654: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1662: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1695: 5a. Design and story (from rules 5a, 5b and 8)
+- 1726: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1749: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -369,7 +369,7 @@ Every page passes all six before anyone sees it:
 
 1. **The first screen answers four questions:** what it is, where, why trust
    it, what to do next (answered since 22 Nov 2026 by the one statement of 3ah.1 and
-   the three facts of 3v.14). What it may hold is 3g.13, the single home; it shows what the business offers, each different kind named (3g.18, check-says-offer).
+   the three facts of 3v.14). What it may hold is 3g.13, the single home; it shows what the business offers, each different kind named (3g.18, check-says-offer); a shop with several product groups also shows each main group in the picture, round its hero product.
 2. **Proof touches the main button:** price, credential or rating right beside it.
 3. **One solid ACTION per screen.** The header button and the phone bar repeat
    the same action; over a hero that already shows a solid button the header
@@ -546,7 +546,10 @@ Full text, timestamps and frames: `reference/full-rules.md` §3g, `docs/ui-video
    price on the line, hovered row fills. A long list (dozens a group) is an
    anatomy: the group's product big in the middle, eight names and prices
    on both sides, the group name huge behind, the rest a tap away (Banh Mi;
-   mir-meat, 10 Dec 2026).
+   mir-meat, 10 Dec 2026). With three or more groups, two band layouts take
+   turns. Every section after the opening that holds a product picture or a
+   giant word moves with the scroll as it passes (product turns in, the word
+   drifts sideways, rules draw in).
 7. **One closing signature** (the single home of the closing wordmark): the
    name huge and cropped at the bottom, or one playful moment in the footer or
    404. Never more than one.

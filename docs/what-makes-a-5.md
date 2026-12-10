@@ -35,6 +35,10 @@ Every score below comes from our own two-judge method (`docs/judge-notes.jsonl`,
    - Bucks' bottle glows.
    - Agrumea's jars tilt.
 
+   **When the business sells several kinds** (rules 3g.18), the one object never stands alone on the first screen: the
+   other kinds sit round it there, smaller, in the same light, so nobody thinks the shop sells only that (mir-meat, 10
+   Dec 2026). It goes on alone from the second screen.
+
    Both of our latest judgings asked for exactly this in their "To a 5" lines:
    - Homespread: "the loaf as one continuous object".
    - Boxed Israel: "the box as a 3D object that turns as it travels".

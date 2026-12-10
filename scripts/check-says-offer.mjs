@@ -15,10 +15,16 @@
  */
 import { chromium } from 'playwright';
 
+// kumzitzes and kumzits, lessons and lesson, sausages and sausage: the same offer (the trailing e goes too, or "sausages"
+// stems to sausag and "sausage" stays sausage; mir-meat, 10 Dec 2026)
+const stem = (s) => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim().split(' ').map((w) => w.replace(/(zes|es|s)$/, '').replace(/e$/, '')).join(' ');
+if (process.argv[2] === '--test') {
+  const same = (a, b) => stem(a) === stem(b);
+  for (const [a, b] of [['kumzitzes', 'kumzits'], ['lessons', 'lesson'], ['sausages', 'sausage'], ['burgers', 'burger'], ['cakes', 'cake']]) if (!same(a, b)) { console.error('stem differs:', a, b); process.exit(1); }
+  console.log('stem test passes'); process.exit(0);
+}
 const urls = process.argv.slice(2), url = urls.find((u) => /\/index\.html$|\/$/.test(new URL(u).pathname)) || urls[0];
 if (!url) { console.error('usage: node scripts/check-says-offer.mjs <home url>'); process.exit(2); }
-// kumzitzes and kumzits, lessons and lesson: the same offer
-const stem = (s) => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim().split(' ').map((w) => w.replace(/(zes|es|s)$/, '')).join(' ');
 const browser = await chromium.launch({ channel: 'chrome' });
 let bad = 0;
 for (const [w, h, mobile] of [[1366, 800, false], [390, 844, true]]) {
