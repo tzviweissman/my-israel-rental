@@ -13,6 +13,84 @@ import { apiErrorMessage } from '../../utils/apiError';
 const box = 'px-3 py-2 rounded-lg border text-sm bg-white min-h-[44px]';
 const boxStyle = { borderColor: 'var(--brand-border)', color: 'var(--ink)' };
 
+/** Search a free address and ask us to register it (custom_domains.py domain-search / domain-request). */
+function NewDomain({ business, API, auth }) {
+  const { t } = useTranslation();
+  const base = `${API}/marketplace/businesses/${business.id}`;
+  const [q, setQ] = useState((business.slug || business.name || '').toLowerCase().replace(/[^a-z0-9-]/g, ''));
+  const [res, setRes] = useState(null);
+  const [req, setReq] = useState(null);
+  const [busy, setBusy] = useState('');
+
+  useEffect(() => {
+    axios.get(`${base}/domain-request`, auth).then(({ data }) => setReq(data.domain_request)).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [base]);
+
+  const search = async (e) => {
+    e.preventDefault();
+    setBusy('search');
+    try { setRes((await axios.get(`${base}/domain-search`, { ...auth, params: { q } })).data.results); }
+    catch (err) { toast.error(apiErrorMessage(err, t('auto.failed', 'Could not save. Try again.'))); }
+    finally { setBusy(''); }
+  };
+  const choose = async (domain) => {
+    setBusy(domain);
+    try { setReq((await axios.post(`${base}/domain-request`, { domain }, auth)).data.domain_request); }
+    catch (err) { toast.error(apiErrorMessage(err, t('auto.failed', 'Could not save. Try again.'))); }
+    finally { setBusy(''); }
+  };
+  const money = (n) => (Number.isInteger(n) ? n : n.toFixed(2));
+
+  if (req) {
+    return (
+      <p className="flex items-start gap-2 font-semibold" style={{ color: '#2E7D4F' }} data-testid="new-domain-requested">
+        <CheckCircle2 size={16} className="shrink-0 mt-0.5" /> {t('domain.requested', "We're registering {{d}} for you and will connect it to your page, usually within a day.", { d: req.domain })}
+      </p>
+    );
+  }
+  return (
+    <div className="space-y-2" data-testid="new-domain">
+      <p className="font-semibold">{t('domain.getTitle', 'Get a new address')}</p>
+      <p className="text-xs" style={{ color: 'var(--brand-muted)' }}>
+        {t('domain.getBody', "Search for a free address. We register it in your business's name and connect it to your page. Nothing for you to set up.")}
+      </p>
+      <form onSubmit={search} className="flex flex-wrap gap-2">
+        <input value={q} onChange={(e) => setQ(e.target.value)} dir="ltr" placeholder="mybakery" autoCapitalize="none" autoComplete="off"
+               className={`${box} flex-1 min-w-[10rem]`} style={boxStyle} aria-label={t('domain.getTitle', 'Get a new address')} data-testid="new-domain-input" />
+        <button type="submit" disabled={!!busy || q.trim().length < 2}
+                className="px-4 min-h-[44px] rounded-full text-sm font-semibold disabled:opacity-50" style={{ background: 'var(--action)', color: 'var(--action-ink)' }} data-testid="new-domain-search">
+          {busy === 'search' ? <Loader2 size={14} className="animate-spin" /> : t('domain.search', 'Search')}
+        </button>
+      </form>
+      {res && (
+        <ul className="divide-y rounded-lg border" style={{ borderColor: 'var(--brand-border)' }} data-testid="new-domain-results">
+          {res.map((r) => (
+            <li key={r.domain} className="flex items-center justify-between gap-2 px-3 py-2 min-h-[52px]">
+              <span className="min-w-0">
+                <span className="block font-semibold truncate" dir="ltr" style={{ color: r.available ? 'var(--ink)' : 'var(--brand-muted)' }}>{r.domain}</span>
+                {r.available && r.first_year != null && (
+                  <span className="block text-xs" style={{ color: 'var(--brand-muted)' }}>
+                    {r.yearly == null || r.yearly === r.first_year
+                      ? t('domain.priceSame', '${{p}} a year', { p: money(r.first_year) })
+                      : t('domain.price', '${{f}} the first year, then ${{p}} a year', { f: money(r.first_year), p: money(r.yearly) })}
+                  </span>
+                )}
+              </span>
+              {r.available ? (
+                <button type="button" onClick={() => choose(r.domain)} disabled={!!busy}
+                        className="px-4 min-h-[44px] rounded-full border text-sm font-semibold shrink-0 disabled:opacity-50" style={boxStyle} data-testid="new-domain-choose">
+                  {busy === r.domain ? <Loader2 size={14} className="animate-spin" /> : t('domain.choose', 'Choose')}
+                </button>
+              ) : <span className="text-xs shrink-0" style={{ color: 'var(--brand-muted)' }}>{t('domain.taken', 'Taken')}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default function OwnDomainField({ business, API, token }) {
   const { t } = useTranslation();
   const auth = { headers: { Authorization: `Bearer ${token}` } };
@@ -51,6 +129,8 @@ export default function OwnDomainField({ business, API, token }) {
         <div className="px-3 pb-3 space-y-3 text-sm" style={{ color: 'var(--ink)' }}>
           {d === null ? <Loader2 size={15} className="animate-spin" /> : (
             <>
+              {!d.domain && <NewDomain business={business} API={API} auth={auth} />}
+              {!d.domain && <p className="font-semibold pt-1">{t('domain.ownOne', 'Already own an address?')}</p>}
               <p className="text-xs" style={{ color: 'var(--brand-muted)' }}>
                 {t('domain.body', 'If you own a web address, your page can open on it. Use the www form, like www.mybakery.co.il. You add two records where you bought the address; we do the rest.')}
               </p>

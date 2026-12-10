@@ -241,6 +241,78 @@ async def remove_domain(business_id: str, user=Depends(verify_token)):
 
 
 # ---------------------------------------------------------------------------
+# a new address, bought through us (utils/openprovider.py)
+# ---------------------------------------------------------------------------
+
+def _split(q: str) -> tuple[str, list[str]]:
+    """'My Bakery' -> ('mybakery', all endings); 'mybakery.co.il' -> co.il first."""
+    from utils import openprovider
+    q = norm_domain(q).removeprefix("www.")
+    endings = list(openprovider.ENDINGS)
+    for e in sorted(endings, key=len, reverse=True):
+        if q.endswith("." + e):
+            q = q[: -len(e) - 1]
+            endings.remove(e)
+            endings.insert(0, e)
+            break
+    name = re.sub(r"[^a-z0-9-]", "", q.split(".")[0]).strip("-")[:63]
+    return name, endings
+
+
+@router.get("/businesses/{business_id}/domain-search")
+async def search_domains(business_id: str, q: str, request: Request, user=Depends(verify_token)):
+    from utils import openprovider
+    check_rate(request, bucket="domain_search", limit=40, window_seconds=600)
+    await _owner_business(business_id, user)
+    name, endings = _split(q)
+    if len(name) < 2:
+        raise HTTPException(status_code=422, detail="Type a name of at least 2 letters")
+    if not openprovider.configured():
+        raise HTTPException(status_code=503, detail="Address search is not switched on yet")
+    try:
+        return {"name": name, "results": await openprovider.check(name, endings)}
+    except Exception as e:
+        logger.warning("[domains] search %s failed: %s", name, e)
+        raise HTTPException(status_code=502, detail="Could not check addresses right now. Try again in a minute.") from e
+
+
+class RequestIn(BaseModel):
+    domain: str = Field(..., min_length=4, max_length=80)
+
+
+@router.post("/businesses/{business_id}/domain-request")
+async def request_domain(business_id: str, body: RequestIn, request: Request, user=Depends(verify_token)):
+    """The owner picks a free address. Until card payment is built (plan phase 2),
+    the request is saved and the admins are emailed to register and connect it."""
+    from utils import openprovider
+    from .orders import _email, _esc
+    check_rate(request, bucket="domain_request", limit=10, window_seconds=3600)
+    biz = await _owner_business(business_id, user)
+    name, endings = _split(body.domain)
+    if len(name) < 2 or not openprovider.configured():
+        raise HTTPException(status_code=422, detail="Choose an address from the search")
+    hit = (await openprovider.check(name, endings[:1]))[0]
+    if not hit["available"]:
+        raise HTTPException(status_code=409, detail=f"{hit['domain']} was just taken. Pick another.")
+    doc = {**hit, "requested_at": _now(), "by": user.get("email") or user.get("id")}
+    await db.businesses.update_one({"_id": business_id}, {"$set": {"domain_request": doc}})
+    async for a in db.users.find({"role": "admin"}, {"email": 1}).limit(5):
+        await _email(a.get("email"), f"Register a domain: {hit['domain']}",
+                     f"<p>{_esc(biz.get('name'))} wants <b>{_esc(hit['domain'])}</b> "
+                     f"(${hit['first_year']} first year, ${hit['yearly']} a year after).</p>"
+                     "<p>Register it in Openprovider in the business's name, then connect it from the owner's dashboard.</p>",
+                     tag="domain-request")
+    logger.info("[domains] business=%s requested %s", business_id, hit["domain"])
+    return {"domain_request": doc}
+
+
+@router.get("/businesses/{business_id}/domain-request")
+async def get_domain_request(business_id: str, user=Depends(verify_token)):
+    biz = await _owner_business(business_id, user)
+    return {"domain_request": biz.get("domain_request")}
+
+
+# ---------------------------------------------------------------------------
 # which business a host belongs to (frontend/server.js)
 # ---------------------------------------------------------------------------
 

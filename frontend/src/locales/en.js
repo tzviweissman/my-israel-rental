@@ -6805,6 +6805,15 @@ const en = {
         check: "Check now",
         remove: "Stop using this address",
         notYet: "Not reaching your page yet. Check again after the records are in.",
+        getTitle: "Get a new address",
+        getBody: "Search for a free address. We register it in your business's name and connect it to your page. Nothing for you to set up.",
+        search: "Search",
+        taken: "Taken",
+        price: "${{f}} the first year, then ${{p}} a year",
+        priceSame: "${{p}} a year",
+        choose: "Choose",
+        requested: "We're registering {{d}} for you and will connect it to your page, usually within a day.",
+        ownOne: "Already own an address?",
       },
       // Design your page → Sections (components/dashboard/SectionsEditor.jsx).
       sections: {
