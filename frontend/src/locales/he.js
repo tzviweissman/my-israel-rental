@@ -6653,6 +6653,7 @@ const he = {
         offerBody: "הדף שלכם בכתובת משלו. אנחנו רושמים ומחברים אותה עבורכם.",
         getIt: "לקבל אותה",
         connectOwn: "כבר יש לכם כתובת? חברו אותה",
+        local: "הבחירה המקומית",
       },
       // Design your page → Sections (components/dashboard/SectionsEditor.jsx).
       sections: {

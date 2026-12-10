@@ -15,7 +15,15 @@ const boxStyle = { borderColor: 'var(--brand-border)', color: 'var(--ink)' };
 
 /** Honest price (docs/selling-domains-plan.md): an ending that more than doubles after year one is never the top pick. */
 export const honest = (r) => r.available && !(r.yearly > 2 * r.first_year);
-export const topPick = (results) => (results || []).find(honest) || (results || []).find((r) => r.available);
+// ponytail: every business is in Israel today; read the business's country here once it has one.
+export const LOCAL = '.co.il';
+/** A typed ending (`q` has a dot) stays on top; otherwise the cheapest honest yearly price. */
+export const topPick = (results, q = '') => {
+  const free = (results || []).filter((r) => r.available);
+  if (q.includes('.')) return free[0];
+  const ok = free.filter(honest).sort((a, b) => (a.yearly ?? a.first_year) - (b.yearly ?? b.first_year) || a.first_year - b.first_year);
+  return ok[0] || free[0];
+};
 
 /** Their own page in a browser frame with `domain` in the address bar. */
 export function AddressPreview({ business, domain }) {
@@ -59,7 +67,7 @@ function NewDomain({ business, API, auth, auto }) {
     try {
       const results = (await axios.get(`${base}/domain-search`, { ...auth, params: { q } })).data.results;
       setRes(results);
-      setPick(topPick(results)?.domain || null);
+      setPick(topPick(results, q)?.domain || null);
     }
     catch (err) { toast.error(apiErrorMessage(err, t('auto.failed', 'Could not save. Try again.'))); }
     finally { setBusy(''); }
@@ -101,7 +109,14 @@ function NewDomain({ business, API, auth, auto }) {
                 style={r.domain === pick ? { background: '#F9FAFB' } : undefined}>
               <button type="button" className="min-w-0 text-start flex-1" disabled={!r.available} onClick={() => setPick(r.domain)}
                       aria-pressed={r.domain === pick} data-testid="new-domain-preview-pick">
-                <span className="block font-semibold truncate" dir="ltr" style={{ color: r.available ? 'var(--ink)' : 'var(--brand-muted)' }}>{r.domain}</span>
+                <span className="flex items-center gap-2 min-w-0">
+                  <span className="font-semibold truncate" dir="ltr" style={{ color: r.available ? 'var(--ink)' : 'var(--brand-muted)' }}>{r.domain}</span>
+                  {r.available && r.domain.endsWith(LOCAL) && (
+                    <span className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold" style={{ background: 'rgba(36,175,235,.33)', color: 'var(--ink)' }} data-testid="new-domain-local">
+                      {t('domain.local', 'Local favourite')}
+                    </span>
+                  )}
+                </span>
                 {r.available && r.first_year != null && (
                   <span className="block text-xs" style={{ color: 'var(--brand-muted)' }}>
                     {r.yearly == null || r.yearly === r.first_year

@@ -6825,6 +6825,7 @@ const en = {
         offerBody: "Your page at its own address. We register it and connect it for you.",
         getIt: "Get it",
         connectOwn: "Already have an address? Connect it",
+        local: "Local favourite",
       },
       // Design your page → Sections (components/dashboard/SectionsEditor.jsx).
       sections: {

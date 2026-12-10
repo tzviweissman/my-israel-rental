@@ -57,6 +57,7 @@ const PaymentSuccess = () => {
   const paypalToken = searchParams.get('token'); // PayPal order id when they redirect us
   const flow = searchParams.get('flow'); // e.g. 'marketplace-subscription'
   const [subState, setSubState] = useState(null); // {status, subscribed_until}
+  const fakePaid = process.env.NODE_ENV === 'development' && searchParams.get('paid') === '1';
 
   useEffect(() => {
     let cancelled = false;
@@ -67,6 +68,12 @@ const PaymentSuccess = () => {
     // We hit /marketplace/subscription/activate which re-fetches the
     // subscription from PayPal and flips the provider row to 'active'.
     if (flow === 'marketplace-subscription') {
+      // Local only: `&paid=1` shows the after-upgrade screen without a PayPal round trip (CLAUDE.md, Local dev).
+      if (fakePaid) {
+        setSubState({ ok: true });
+        setLoading(false);
+        return undefined;
+      }
       (async () => {
         try {
           const res = await axios.post(`${API}/marketplace/subscription/activate`, {}, auth);
@@ -105,7 +112,7 @@ const PaymentSuccess = () => {
     };
     load();
     return () => { cancelled = true; };
-  }, [internalId, paypalToken, token, flow]);
+  }, [internalId, paypalToken, token, flow, fakePaid]);
 
   if (loading) {
     return (
