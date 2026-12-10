@@ -353,8 +353,11 @@ Prices are read with `get_cost` at the time, never from memory.
    did not write the prompts (3aa.32), and encode: a poster for every clip, no sound, a smaller phone version,
    WebM beside the MP4 where the starter plays a file, the headline real HTML (§3al.3). Put the film in. At its
    end the film eases its playback rate down onto a sharp resting frame, never a hard stop or a freeze (§3al.2).
+   Two pictures from different camera angles are joined by a generated camera move from the page's own two
+   screenshots, never a code fade (rules 3at.1).
    **Gate:** `check-film-video.mjs`, `check-film-clear.mjs`, `check-opening-scroll.mjs`,
-   `check-phone-opening.mjs` and `check-iphone.mjs` pass.
+   `check-phone-opening.mjs` and `check-iphone.mjs` pass, and `check-transition.mjs <url> <dir> --to <where>` passes
+   on every hand-over (a picture becoming another, a box opening, items appearing), run twice.
 9. **Judged by people who did not build it (free).** Run the build's own build script first, since a hand edit
    to the built page is lost at the next build (Burnt's sizes change was, 25 Nov 2026), serve it with
    `node scripts/serve-builds.mjs` (a server that cannot jump inside a video leaves the film on its first frame), then

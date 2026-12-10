@@ -51,11 +51,11 @@ Sections (line each starts on; read with that offset):
 - 1606: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
 - 1623: 3as. Planned in, not checked after (Tzvi, 30 Nov 2026: "rather build like this in the first place")
 - 1641: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "All four")
-- 1654: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
-- 1662: 3d. The page builder's design rules (v3, the other half of this skill)
-- 1695: 5a. Design and story (from rules 5a, 5b and 8)
-- 1726: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
-- 1749: 3a. (cont.) Look through it, fix it, then show it
+- 1657: 3ab. Proof that is seen and checkable (Tzvi, 12 Nov 2026)
+- 1665: 3d. The page builder's design rules (v3, the other half of this skill)
+- 1698: 5a. Design and story (from rules 5a, 5b and 8)
+- 1729: 3a. Build rules (each one shipped as a defect once; the table in rules 3a)
+- 1752: 3a. (cont.) Look through it, fix it, then show it
 <!-- /contents -->
 
 Moved here from SKILL.md on 9 Nov 2026 so the skill file holds only the steps. Section and item numbers match the full rulebook (since 22 Nov 2026), so "3g.13", "3h.11", "3b.2" and the like
@@ -1645,6 +1645,9 @@ Full text: reference/full-rules.md section 3at. Rules 1 and 2 hold builds first 
    every scene's picture in the one shot list and made before the grey-box page is judged; no section judged as a card
    on flat cream (check-concept Scenes). From 9 Dec 2026 every scene is a spot in one place with one light, made as
    one set, the camera moving through it: `- world: <the place>; camera: <how it moves>` (check-concept World).
+   From 10 Dec 2026, universal: two pictures from different camera angles are joined by a generated camera move
+   whose first and last frames are the page's own screenshots, never a code fade (a fade shows a double image); every
+   hand-over passes `scripts/check-transition.mjs` on both sizes, run twice, before Tzvi sees it.
 2. Sections every judge scored 4 or more go into `docs/section-library` (`node scripts/section-library.mjs --add`, at
    the end of a build); the page-plan writer gets `node scripts/section-library.mjs` and starts each section from the
    nearest entry, adapted (`- ready: #<id> library:<entry>`, check-concept Ready).

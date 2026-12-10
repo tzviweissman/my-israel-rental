@@ -53,17 +53,17 @@ Sections (line each starts on; read with that offset):
 - 3838: 3ar. From the Homespread build (Tzvi, 30 Nov 2026: "Do all 4")
 - 3900: 3as. Planned in, not checked after: every scroll changes something, one detail everywhere (Tzvi, 30 Nov 2026: "I would rather build like this in the first place rather than spend time and money making a site then checking it and it failing and needing to redo it", "Do 2 and 3")
 - 3949: 3at. Learn from what scored, not from more checks (Tzvi, 30 Nov 2026: "are we learning from our builds so that next time we wont need to do 16 builds and will get it the first time", then "All four")
-- 4014: 4. What is reported to the owner instead (content gaps)
-- 4023: 5. How to write
-- 4068: 5a. Lessons from the practice pages
-- 4099: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
-- 4157: 5c. Persuasion, and only the honest kind (page-conversion-review)
-- 4171: 6. Playbooks for the most common businesses
-- 4175: 7. Choosing the three options (automatic page builder only)
-- 4179: 8. Photos, video and the tools
-- 4373: 8a. Ready-made components (21st.dev), added 7 Oct 2026
-- 4385: 9. The scroll sections: what the practice pages become
-- 4389: 10. Open decisions (need Tzvi)
+- 4024: 4. What is reported to the owner instead (content gaps)
+- 4033: 5. How to write
+- 4078: 5a. Lessons from the practice pages
+- 4109: 5b. Design craft (taste-skill, scroll-craft, the frontend skill)
+- 4167: 5c. Persuasion, and only the honest kind (page-conversion-review)
+- 4181: 6. Playbooks for the most common businesses
+- 4185: 7. Choosing the three options (automatic page builder only)
+- 4189: 8. Photos, video and the tools
+- 4383: 8a. Ready-made components (21st.dev), added 7 Oct 2026
+- 4395: 9. The scroll sections: what the practice pages become
+- 4399: 10. Open decisions (need Tzvi)
 <!-- /contents -->
 
 Written 23 Sep 2026 (Tzvi: "create rules so we can get the best output for users").
@@ -3969,6 +3969,16 @@ as 3ar); 3 is how rules are changed.
    scene, so scrolling feels like moving through a place. All scenes are made as one set (one Blender scene, or one
    generated set from the same reference picture and light). CONCEPT.md: `- world: <the place>; camera: <how it
    moves>`. Checked by check-concept (World).
+   **A change of camera angle is a generated move, never a fade** (universal; Tzvi, 10 Dec 2026: "it doesnt look
+   smooth", then "i shouldnt need to tell you you should catch it and do this automatically"). When: one picture hands
+   over to another seen from a different angle (Boxed Israel's box seen from above becoming her studio photo of it seen
+   from the front). The two are joined by a short generated camera move whose first and last frames are screenshots of
+   the page at those two moments (an image-to-video model given both, through `scripts/hf.py`; Boxed Israel's
+   `gen/handover.py`, MiniMax h3-lite with `image_url` and `end_image_url`), so the clip starts and ends on exactly what
+   is on screen. Code can only fade between two angles, and that always shows a double image. Before Tzvi sees any
+   hand-over (a photo becoming another, a box opening, items appearing), `node scripts/check-transition.mjs <url> <out
+   dir> --to <where it happens>` passes on both sizes, run twice, and its sheets are looked at; it fails a double image
+   or a swap and lists stalls, pale moments and long waits.
    **In layers** (Tzvi, 9 Dec 2026, "Yes" after Nate Herk's Nano Banana 3 sites, where every site our judges put at
    4.5 or more stacked layers of ONE photo; plans first judged from 10 Dec 2026). When: making a scene's picture. Each
    scene has at least two planes of the same picture that move at their own speeds as you scroll (laptops; phones
