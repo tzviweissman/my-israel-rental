@@ -3,7 +3,8 @@
  * routes/marketplace/custom_domains.py). Folded to one line until opened;
  * opens by itself once a domain is set, so its records and status show.
  */
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { AuthContext } from '../../App';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { toast } from 'sonner';
@@ -126,6 +127,12 @@ function NewDomain({ business, API, auth, auto }) {
   const [pick, setPick] = useState(null);
   const [req, setReq] = useState(null);
   const [busy, setBusy] = useState('');
+  // Whom the address is registered to (the registry's records), asked once Buy is tapped.
+  const { user } = useContext(AuthContext) || {};
+  const [buying, setBuying] = useState(null);
+  const [ct, setCt] = useState({ name: user?.name || '', company: '', street: '', city: '', zipcode: '', country: 'IL', phone: user?.phone || '', email: user?.email || '' });
+  const formRef = useRef(null);
+  useEffect(() => { if (buying) formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, [buying]);
 
   useEffect(() => {
     axios.get(`${base}/domain-request`, auth).then(({ data }) => setReq(data.domain_request)).catch(() => {});
@@ -151,7 +158,7 @@ function NewDomain({ business, API, auth, auto }) {
     setBusy(domain);
     // Pay the first year on PayPal; once it is taken the request is saved (payments.py, product "domain").
     try {
-      const { data } = await axios.post(`${API}/payments/orders`, { product_type: 'domain', metadata: { business_id: business.id, domain } }, auth);
+      const { data } = await axios.post(`${API}/payments/orders`, { product_type: 'domain', metadata: { business_id: business.id, domain, contact: ct } }, auth);
       window.location.assign(data.approve_url);
     } catch (err) { toast.error(apiErrorMessage(err, t('auto.failed', 'Could not save. Try again.'))); setBusy(''); }
   };
@@ -203,14 +210,66 @@ function NewDomain({ business, API, auth, auto }) {
                 )}
               </button>
               {r.available ? (
-                <button type="button" onClick={() => choose(r.domain)} disabled={!!busy}
+                <button type="button" onClick={() => { setBuying(r.domain); setPick(r.domain); }} disabled={!!busy}
                         className="px-4 min-h-[44px] rounded-full border text-sm font-semibold shrink-0 disabled:opacity-50" style={boxStyle} data-testid="new-domain-choose">
-                  {busy === r.domain ? <Loader2 size={14} className="animate-spin" /> : t('domain.buy', 'Buy')}
+                  {t('domain.buy', 'Buy')}
                 </button>
               ) : <span className="text-xs shrink-0" style={{ color: 'var(--brand-muted)' }}>{t('domain.taken', 'Taken')}</span>}
             </li>
           ))}
         </ul>
+      )}
+      {buying && (
+        <form ref={formRef} onSubmit={(e) => { e.preventDefault(); choose(buying); }} className="rounded-xl border p-3 space-y-3" style={{ borderColor: 'var(--brand-border)' }} data-testid="new-domain-contact">
+          <p className="font-semibold"><span dir="ltr">{buying}</span>: {t('domain.whoTitle', 'whose name is it registered in?')}</p>
+          <p className="text-xs" style={{ color: 'var(--brand-muted)' }}>{t('domain.whoBody', 'The registry keeps these details for the owner of the address. Write them in English letters.')}</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="text-xs font-semibold" style={{ color: 'var(--brand-muted)' }}>{t('domain.f.name', 'Full name')}
+              <input value={ct.name} onChange={(e) => setCt({ ...ct, name: e.target.value })} dir="ltr" required
+                     className="mt-1 block w-full px-3 min-h-[44px] rounded-lg border bg-white text-sm font-normal" style={boxStyle} data-testid="new-domain-f-name" />
+            </label>
+            <label className="text-xs font-semibold" style={{ color: 'var(--brand-muted)' }}>{t('domain.f.company', 'Business name (optional)')}
+              <input value={ct.company} onChange={(e) => setCt({ ...ct, company: e.target.value })} dir="ltr"
+                     className="mt-1 block w-full px-3 min-h-[44px] rounded-lg border bg-white text-sm font-normal" style={boxStyle} data-testid="new-domain-f-company" />
+            </label>
+            <label className="text-xs font-semibold" style={{ color: 'var(--brand-muted)' }}>{t('domain.f.street', 'Street and house number')}
+              <input value={ct.street} onChange={(e) => setCt({ ...ct, street: e.target.value })} dir="ltr" required
+                     className="mt-1 block w-full px-3 min-h-[44px] rounded-lg border bg-white text-sm font-normal" style={boxStyle} data-testid="new-domain-f-street" />
+            </label>
+            <label className="text-xs font-semibold" style={{ color: 'var(--brand-muted)' }}>{t('domain.f.city', 'City')}
+              <input value={ct.city} onChange={(e) => setCt({ ...ct, city: e.target.value })} dir="ltr" required
+                     className="mt-1 block w-full px-3 min-h-[44px] rounded-lg border bg-white text-sm font-normal" style={boxStyle} data-testid="new-domain-f-city" />
+            </label>
+            <label className="text-xs font-semibold" style={{ color: 'var(--brand-muted)' }}>{t('domain.f.zipcode', 'Postcode')}
+              <input value={ct.zipcode} onChange={(e) => setCt({ ...ct, zipcode: e.target.value })} dir="ltr" required
+                     className="mt-1 block w-full px-3 min-h-[44px] rounded-lg border bg-white text-sm font-normal" style={boxStyle} data-testid="new-domain-f-zipcode" />
+            </label>
+            <label className="text-xs font-semibold" style={{ color: 'var(--brand-muted)' }}>{t('domain.f.country', 'Country')}
+              <select value={ct.country} onChange={(e) => setCt({ ...ct, country: e.target.value })}
+                      className="mt-1 block w-full px-3 min-h-[44px] rounded-lg border bg-white text-sm font-normal" style={boxStyle} data-testid="new-domain-f-country">
+                <option value="IL">{t('domain.f.israel', 'Israel')}</option>
+                <option value="US">{t('domain.f.us', 'United States')}</option>
+              </select>
+            </label>
+            <label className="text-xs font-semibold" style={{ color: 'var(--brand-muted)' }}>{t('domain.f.phone', 'Phone')}
+              <input value={ct.phone} onChange={(e) => setCt({ ...ct, phone: e.target.value })} dir="ltr" required type="tel"
+                     className="mt-1 block w-full px-3 min-h-[44px] rounded-lg border bg-white text-sm font-normal" style={boxStyle} data-testid="new-domain-f-phone" />
+            </label>
+            <label className="text-xs font-semibold" style={{ color: 'var(--brand-muted)' }}>{t('domain.f.email', 'Email')}
+              <input value={ct.email} onChange={(e) => setCt({ ...ct, email: e.target.value })} dir="ltr" required type="email"
+                     className="mt-1 block w-full px-3 min-h-[44px] rounded-lg border bg-white text-sm font-normal" style={boxStyle} data-testid="new-domain-f-email" />
+            </label>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button type="submit" disabled={!!busy} className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full text-sm font-semibold disabled:opacity-50"
+                    style={{ background: '#000', color: '#fff' }} data-testid="new-domain-pay">
+              {busy === buying && <Loader2 size={14} className="animate-spin" />} {t('domain.toPayPal', 'Continue to payment')}
+            </button>
+            <button type="button" onClick={() => setBuying(null)} className="px-4 min-h-[44px] rounded-full text-sm font-semibold" style={{ color: 'var(--brand-muted)' }}>
+              {t('domain.cancel', 'Cancel')}
+            </button>
+          </div>
+        </form>
       )}
       {res && <p className="text-xs" style={{ color: 'var(--brand-muted)' }} data-testid="new-domain-pay-note">{t('domain.payNote', 'You pay the first year now with PayPal or a card. No refunds once an address is registered.')}</p>}
     </div>

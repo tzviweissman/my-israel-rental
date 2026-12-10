@@ -171,9 +171,15 @@ async def set_domain(business_id: str, body: DomainIn, user=Depends(verify_token
     biz = await _owner_business(business_id, user)
     d = norm_domain(body.domain)
     _check_domain(d)
+    return _out(await attach_domain(biz, d))
+
+
+async def attach_domain(biz: dict[str, Any], d: str) -> dict[str, Any]:
+    """Point domain d at this business: Railway when its token is set, else the admins are told."""
+    business_id = biz["_id"]
     cur = biz.get("custom_domain") or {}
     if cur.get("domain") == d:
-        return _out(biz)
+        return biz
     if cur.get("railway_id"):
         try:
             await _disconnect(cur["railway_id"])
@@ -195,7 +201,7 @@ async def set_domain(business_id: str, body: DomainIn, user=Depends(verify_token
         await _tell_admins(biz, d)
     await db.businesses.update_one({"_id": business_id}, {"$set": {"custom_domain": doc}})
     logger.info("[domains] business=%s domain=%s status=%s", business_id, d, doc["status"])
-    return _out({**biz, "custom_domain": doc})
+    return {**biz, "custom_domain": doc}
 
 
 @router.post("/businesses/{business_id}/custom-domain/check")
@@ -276,10 +282,19 @@ async def search_domains(business_id: str, q: str, request: Request, user=Depend
         raise HTTPException(status_code=502, detail="Could not check addresses right now. Try again in a minute.") from e
 
 
-async def domain_quote(business_id: str, domain: str, user: dict[str, Any]) -> dict[str, Any]:
-    """The price of one free address, checked live, for the owner about to pay (payments.py)."""
+async def domain_quote(business_id: str, domain: str, user: dict[str, Any], contact: dict[str, Any] | None = None) -> dict[str, Any]:
+    """The price of one free address, checked live, for the owner about to pay (payments.py).
+    `contact` is whom it is registered to; checked here so a payment never meets a bad address."""
     from utils import openprovider
     biz = await _owner_business(business_id, user)
+    try:
+        openprovider.contact_body({k: str((contact or {}).get(k) or "") for k in ("name", "street", "city", "zipcode", "country", "phone", "email", "company")})
+        if not all(str((contact or {}).get(k) or "").strip() for k in ("city", "zipcode", "phone", "email")):
+            raise ValueError
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Fill in the full name, street and house number, city, postcode, phone and email the address is registered to") from exc
+    if not all(str(v).isascii() for v in (contact or {}).values()):
+        raise HTTPException(status_code=422, detail="Write the details in English letters")
     name, endings = _split(domain)
     if len(name) < 2 or not openprovider.configured():
         raise HTTPException(status_code=422, detail="Choose an address from the search")
@@ -292,22 +307,41 @@ async def domain_quote(business_id: str, domain: str, user: dict[str, Any]) -> d
 
 
 async def domain_paid(order: dict[str, Any]) -> None:
-    """After PayPal takes the first year: save the request and email the admins to
-    register it. ponytail: registering by hand; automatic once Openprovider's
-    contact handles are set up (docs/selling-domains-plan.md)."""
+    """After PayPal takes the first year: save the request, then register the address in
+    the owner's name and point www.<address> at their page. Registering spends the
+    Openprovider balance, so it runs only with DOMAIN_AUTO_REGISTER=1; otherwise, or if
+    any step fails, the admins are emailed to finish it by hand."""
+    from utils import openprovider
     from .orders import _email, _esc
     m = order.get("metadata") or {}
-    biz = await db.businesses.find_one({"_id": m.get("business_id")}, {"name": 1})
-    doc = {**(m.get("quote") or {}), "domain": m.get("domain"), "requested_at": _now(), "paid": True,
+    bid, domain = m.get("business_id"), m.get("domain")
+    doc = {**(m.get("quote") or {}), "domain": domain, "requested_at": _now(), "paid": True,
            "order_id": order["id"], "amount": order["amount"], "by": order.get("user_id")}
-    await db.businesses.update_one({"_id": m.get("business_id")}, {"$set": {"domain_request": doc}})
+    await db.businesses.update_one({"_id": bid}, {"$set": {"domain_request": doc}})
+    biz = await db.businesses.find_one({"_id": bid}) or {"_id": bid}
+    problem = "automatic registration is switched off (DOMAIN_AUTO_REGISTER)"
+    if os.environ.get("DOMAIN_AUTO_REGISTER") == "1":
+        try:
+            # Railway first: its answer holds the records the new zone needs.
+            biz = await attach_domain(biz, f"www.{domain}")
+            recs = (biz.get("custom_domain") or {}).get("records") or []
+            if not recs:
+                raise RuntimeError("Railway gave no DNS records (is RAILWAY_TOKEN set?)")
+            doc.update(await openprovider.register(domain, m.get("contact") or {}, recs), registered_at=_now())
+            await db.businesses.update_one({"_id": bid}, {"$set": {"domain_request": doc}})
+            logger.info("[domains] business=%s registered %s", bid, domain)
+            return
+        except Exception as e:  # the money is taken: a person finishes it
+            logger.exception("[domains] auto-register %s failed", domain)
+            problem = f"automatic registration failed: {_esc(str(e))[:300]}"
     async for a in db.users.find({"role": "admin"}, {"email": 1}).limit(5):
-        await _email(a.get("email"), f"Paid: register {m.get('domain')}",
-                     f"<p>{_esc((biz or {}).get('name'))} paid <b>${order['amount']}</b> for <b>{_esc(m.get('domain'))}</b> "
-                     f"(order {order['id']}).</p>"
-                     "<p>Register it in Openprovider in the business's name, then connect it from the owner's dashboard.</p>",
+        await _email(a.get("email"), f"Paid: register {domain}",
+                     f"<p>{_esc(biz.get('name'))} paid <b>${order['amount']}</b> for <b>{_esc(domain)}</b> "
+                     f"(order {order['id']}). Not done yet: {problem}.</p>"
+                     "<p>Register it in Openprovider in the business's name (details in the order's metadata.contact), "
+                     "then connect www." + _esc(domain) + " from the owner's dashboard.</p>",
                      tag="domain-request")
-    logger.info("[domains] business=%s paid for %s", m.get("business_id"), m.get("domain"))
+    logger.info("[domains] business=%s paid for %s, left for an admin", bid, domain)
 
 
 @router.get("/businesses/{business_id}/domain-request")

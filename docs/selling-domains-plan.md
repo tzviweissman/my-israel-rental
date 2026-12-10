@@ -39,5 +39,12 @@ mailbox a month on its site, made from the control panel or the API; its API cal
 Our cost, first year / renewal, read from its control panel: .com $8.71 / $11.17; .co.il $56.00 / $56.00; .co $15.00 / $30.00;
 .app $9.00 / $14.20; .shop $0.98 / $30.20 (first-year prices marked "Hot Price" are promotions and can end).
 
+**Built (10 Dec 2026).** Buy asks whose name the address is registered in (English letters), then PayPal
+takes the first year. After payment, with `DOMAIN_AUTO_REGISTER=1` on the backend, the server connects
+www.<address> on Railway, registers the address for one year in the owner's name (our handle
+`OPENPROVIDER_HANDLE` as admin, tech and billing contact; Openprovider name servers; auto-renew off) and puts
+Railway's records in its zone. Switched off, or if any step fails, the admins are emailed to finish by hand.
+Not built yet: renewal billing and reminders, the bare address without www.
+
 **Waiting on Tzvi.** Turn on 2FA, add money to the balance, ask whether it has a test system; choose the
 markup in dollars; choose the payment company. Open: email at launch or later; who is the technical contact on each domain.

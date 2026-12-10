@@ -1,14 +1,15 @@
 """Openprovider, the domain reseller (docs/selling-domains-plan.md).
 
 Login is OPENPROVIDER_USERNAME / OPENPROVIDER_PASSWORD in backend/.env (on
-Railway too). Checking names and reading prices is free; nothing here
-registers a domain or spends the account balance.
+Railway too). Checking names and reading prices is free; only register()
+spends the account balance, and only after the owner has paid (payments.py).
 """
 from __future__ import annotations
 
 import asyncio
 import math
 import os
+import re
 import time
 from typing import Any
 
@@ -83,9 +84,57 @@ async def check(name: str, endings: list[str]) -> list[dict[str, Any]]:
         return out
 
 
+CALLING = {"IL": "+972", "US": "+1"}
+
+
+def contact_body(ct: dict[str, Any]) -> dict[str, Any]:
+    """The owner's details as Openprovider wants a contact (POST /customers)."""
+    first, _, last = ct["name"].strip().rpartition(" ")
+    m = re.match(r"^(.*?)[\s,]*(\d+\S*)$", ct["street"].strip())
+    if not first or not m or not m.group(1):
+        raise ValueError("name or street")
+    digits = re.sub(r"\D", "", ct["phone"])
+    cc = CALLING[ct["country"]]
+    digits = digits.removeprefix(cc[1:]).lstrip("0")
+    return {"name": {"first_name": first, "last_name": last},
+            "address": {"street": m.group(1), "number": m.group(2), "zipcode": ct["zipcode"].strip(),
+                        "city": ct["city"].strip(), "country": ct["country"]},
+            "phone": {"country_code": cc, "area_code": digits[:2], "subscriber_number": digits[2:]},
+            "email": ct["email"].strip(), **({"company_name": ct["company"]} if ct.get("company") else {})}
+
+
+async def register(domain: str, contact: dict[str, Any], records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Spends the balance: a contact in the owner's name, the domain for one year on
+    Openprovider's name servers, and a zone holding `records` (relative names like "www").
+    Our own handle (OPENPROVIDER_HANDLE) is the admin, tech and billing contact."""
+    name, _, ext = domain.partition(".")
+    ours = os.environ["OPENPROVIDER_HANDLE"]
+    async with httpx.AsyncClient(timeout=60) as c:
+        owner = (await _call(c, "POST", "/customers", json=contact_body(contact)))["handle"]
+        d = await _call(c, "POST", "/domains", json={
+            "domain": {"name": name, "extension": ext}, "period": 1, "owner_handle": owner, "admin_handle": ours,
+            "tech_handle": ours, "billing_handle": ours, "ns_group": "dns-openprovider", "autorenew": "off"})
+        await _call(c, "POST", "/dns/zones", json={"domain": {"name": name, "extension": ext}, "type": "master",
+                                                   "records": [{"name": r["name"], "type": r["type"], "value": r["value"], "ttl": 900} for r in records]})
+    return {"owner_handle": owner, "op_id": d.get("id"), "op_status": d.get("status"), "expires": d.get("expiration_date")}
+
+
 if __name__ == "__main__":  # self-check of the price rule, no network
     os.environ["DOMAIN_MARGIN_USD"] = "0"
     assert our_price(8.71) == 8.99 and our_price(56) == 56.99 and our_price(0.98) == 0.99
     os.environ["DOMAIN_MARGIN_USD"] = "4"
     assert our_price(11.17) == 15.99
+    b = contact_body({"name": "Dana Levi Cohen", "street": "Herzl 12a", "city": "Haifa", "zipcode": "3100000",
+                      "country": "IL", "phone": "054-123 4567", "email": "d@x.co"})
+    assert b["name"] == {"first_name": "Dana Levi", "last_name": "Cohen"} and b["address"]["number"] == "12a"
+    assert b["phone"] == {"country_code": "+972", "area_code": "54", "subscriber_number": "1234567"}
+    assert contact_body({**{"name": "A B", "street": "Main St 5", "city": "X", "zipcode": "1", "email": "e"},
+                         "country": "US", "phone": "+1 (212) 555-0100"})["phone"]["area_code"] == "21"
+    for bad in ({"name": "Dana"}, {"street": "Herzl"}):
+        try:
+            contact_body({"name": "Dana Levi", "street": "Herzl 1", "city": "H", "zipcode": "1", "country": "IL",
+                          "phone": "0541234567", "email": "e", **bad})
+            raise AssertionError(bad)
+        except ValueError:
+            pass
     print("ok")

@@ -169,8 +169,10 @@ async def create_payment_order(
     if product_type == "domain":
         # A web address for one of their businesses: first year, priced live (custom_domains.py).
         from routes.marketplace.custom_domains import domain_quote
-        hit = await domain_quote(str(metadata.get("business_id") or ""), str(metadata.get("domain") or ""), auth)
-        metadata = {"business_id": metadata["business_id"], "domain": hit["domain"], "quote": hit}
+        contact = {k: str((metadata.get("contact") or {}).get(k) or "").strip()[:120]
+                   for k in ("name", "company", "street", "city", "zipcode", "country", "phone", "email")}
+        hit = await domain_quote(str(metadata.get("business_id") or ""), str(metadata.get("domain") or ""), auth, contact)
+        metadata = {"business_id": metadata["business_id"], "domain": hit["domain"], "quote": hit, "contact": contact}
         amount, currency, description = float(hit["first_year"]), "USD", f"Web address {hit['domain']}, first year"
     else:
         amount, currency, description = _compute_amount(product_type, metadata)

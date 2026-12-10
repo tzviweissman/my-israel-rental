@@ -65,7 +65,14 @@ def test_domain_payment():
     stamp = datetime.now(UTC).strftime("%H%M%S%f")
     owner = _owner("domain-pay")
     biz = requests.post(f"{BASE}/marketplace/businesses", json={"name": f"TEST_domain pay {stamp}"}, headers=_auth(owner), timeout=30).json()
-    order = {"product_type": "domain", "metadata": {"business_id": biz["id"], "domain": f"test-{stamp}.com"}}
+    contact = {"name": "Dana Levi", "street": "Herzl 12", "city": "Haifa", "zipcode": "3100000", "country": "IL",
+               "phone": "054-1234567", "email": "dana@example.com"}
+    order = {"product_type": "domain", "metadata": {"business_id": biz["id"], "domain": f"test-{stamp}.com", "contact": contact}}
+    # Details the registry can't use are refused before any payment.
+    for bad in ({"street": "Herzl"}, {"city": "חיפה"}, {"phone": ""}):
+        r = requests.post(f"{BASE}/payments/orders", json={**order, "metadata": {**order["metadata"], "contact": {**contact, **bad}}},
+                          headers=_auth(owner), timeout=30)
+        assert r.status_code == 422, (bad, r.text)
     stranger = _owner("domain-pay-stranger")
     assert requests.post(f"{BASE}/payments/orders", json=order, headers=_auth(stranger), timeout=30).status_code == 403
 
@@ -86,3 +93,46 @@ def test_domain_payment():
     assert req["paid"] and req["domain"] == f"test-{stamp}.com" and req["amount"] == 9.99
     # A second address can't be bought while one is on the way.
     assert requests.post(f"{BASE}/payments/orders", json=order, headers=_auth(owner), timeout=30).status_code == 409
+
+
+def test_domain_auto_register(monkeypatch):
+    """With DOMAIN_AUTO_REGISTER=1 a paid address is connected on Railway, then registered with
+    Railway's records in its zone; if registering fails the money stays recorded for an admin.
+    Openprovider and Railway are stood in for: a real run spends the balance."""
+    import asyncio
+    from routes.deps import db
+    from routes.marketplace import custom_domains as cd
+    from utils import openprovider
+    stamp = datetime.now(UTC).strftime("%H%M%S%f")
+    owner = _owner("domain-auto")
+    biz = requests.post(f"{BASE}/marketplace/businesses", json={"name": f"TEST_domain auto {stamp}"}, headers=_auth(owner), timeout=30).json()
+    seen = {}
+
+    async def attach(b, d):
+        seen["attached"] = d
+        return {**b, "custom_domain": {"domain": d, "records": [{"type": "CNAME", "name": "www", "value": "x.up.railway.app"}]}}
+
+    async def register(domain, contact, records):
+        if seen.get("fail"):
+            raise RuntimeError("registry said no")
+        seen.update(domain=domain, contact=contact, records=records)
+        return {"owner_handle": "AB1-US", "op_id": 7}
+
+    monkeypatch.setenv("DOMAIN_AUTO_REGISTER", "1")
+    monkeypatch.setattr(cd, "attach_domain", attach)
+    monkeypatch.setattr(openprovider, "register", register)
+    order = {"id": f"o-{stamp}", "amount": 9.99, "user_id": "u", "metadata": {"business_id": biz["id"], "domain": f"t-{stamp}.com",
+             "contact": {"name": "Dana Levi"}, "quote": {"first_year": 9.99}}}
+
+    async def run():
+        out = []
+        for fail in (False, True):
+            seen["fail"] = fail
+            await cd.domain_paid(order)
+            out.append((await db.businesses.find_one({"_id": biz["id"]}, {"domain_request": 1}))["domain_request"])
+        return out
+
+    ok, failed = asyncio.run(run())
+    assert seen["attached"] == f"www.t-{stamp}.com" and seen["records"][0]["name"] == "www"
+    assert seen["contact"]["name"] == "Dana Levi" and ok["owner_handle"] == "AB1-US" and ok["registered_at"]
+    assert failed["paid"] and "registered_at" not in failed
