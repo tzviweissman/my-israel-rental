@@ -1456,7 +1456,7 @@ const en = {
         offersMore: 'We set up {{first}} first. After you publish, add {{rest}} in one tap.',
         findFirstTitle: 'Find your business',
         findReassure: 'We fill in what we can find, so there is less to type. Free to list, no commission.',
-        findSkip: 'Skip, I will fill it in myself',
+        noSite: 'No website? Fill it in yourself',
         nextTitle: 'Make your page stronger',
         nextCount: '{{done}} of {{all}} done',
         next_logo: 'Your logo',

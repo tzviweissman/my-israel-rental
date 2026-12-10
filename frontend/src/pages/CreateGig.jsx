@@ -63,7 +63,7 @@ import SizeFields, { sizeValue } from '../components/marketplace/SizeFields';
 import ProductExtras, { cleanExtras } from '../components/dashboard/ProductExtras';
 import PhoneInput from '../components/common/PhoneInput';
 import { apiErrorMessage } from '../utils/apiError';
-import { FILL_HANDOFF } from '../components/onboarding/FillForMe';
+import { FILL_HANDOFF, kindOf } from '../components/onboarding/FillForMe';
 import { useTranslation } from 'react-i18next';
 import { PriceKindPicker } from '../components/forms/PriceKind';
 import { countStep } from '../utils/tapKind';
@@ -807,12 +807,13 @@ const CreateGig = () => {
   const [socialsReading, setSocialsReading] = useState(false);
   const socials = form.socials || {};
   const setSocial = (k, v) => set({ socials: { ...socials, [k]: v } });
-  const readSocials = async () => {
+  // `links`: the first screen's one field passes the link just typed, before the form state has it.
+  const readSocials = async (links = socials) => {
     if (needAccount('readSocials')) return;
     setSocialsReading(true);
     try {
-      const { data } = await axios.post(`${API}/marketplace/socials/read`, { links: socials }, { headers: { Authorization: `Bearer ${token}` } });
-      set({ socials: { ...socials, ...data.links }, site_pictures: data.pictures || null,
+      const { data } = await axios.post(`${API}/marketplace/socials/read`, { links }, { headers: { Authorization: `Bearer ${token}` } });
+      set({ socials: { ...links, ...data.links }, site_pictures: data.pictures || null,
         // Their logo and main picture are picked to start with, the photos are theirs to tap.
         picked: [...(data.pictures?.logo && !bizLogo ? [data.pictures.logo] : []), ...(data.pictures?.cover ? [data.pictures.cover] : [])] });
       if (data.fields && Object.keys(data.fields).length > 1) {
@@ -826,7 +827,7 @@ const CreateGig = () => {
       }
     } catch (err) {
       toast.error(apiErrorMessage(err, t('wizard.socialsFailed', 'Could not read those. They are saved, so fill in the rest below.'), t), { duration: 8000 });
-    } finally { setSocialsReading(false); }
+    } finally { setSocialsReading(false); setFindFirst(false); }
   };
 
   // From the dashboard's "Fill it in for me" box (?fill=1): what it read, already checked there, fills the form.
@@ -878,7 +879,8 @@ const CreateGig = () => {
   const lang = (document.documentElement.lang || '').startsWith('he') ? 'he' : 'en';
   useEffect(() => {
     const q = findText.trim();
-    if (q.length < 3) { setFound([]); return undefined; }
+    // A link in the first screen's field is read, not looked up on Google.
+    if (q.length < 3 || kindOf(q) !== 'name') { setFound([]); return undefined; }
     const id = setTimeout(() => {
       axios.get(`${API}/marketplace/find-business`, { params: { q, lang } })
         .then(({ data }) => setFound(data.results || []))
@@ -1587,20 +1589,33 @@ const CreateGig = () => {
             <div className="flex items-start gap-2 mb-2">
               <Search size={18} className="text-[var(--gold)] mt-0.5 shrink-0" />
               <div>
-                <h2 className="text-base font-semibold">{t('wizard.findTitle', 'Find your business on Google')}</h2>
-                <p className="text-sm text-gray-600">{t('wizard.findBody', 'Type its name and pick it. We fill in your details, so you only check them.')}</p>
+                {/* First screen after signing up (10 Dec 2026): the dashboard's Fill box, one field for a link or a
+                    name. The four link fields wait until it is used or skipped. */}
+                <h2 className="text-base font-semibold">{findFirst ? t('fillForMe.title', 'Let us fill in your page for you') : t('wizard.findTitle', 'Find your business on Google')}</h2>
+                <p className="text-sm text-gray-600">{findFirst ? t('fillForMe.lead', 'Give us your website, Instagram or Facebook, or just your business name. We read what you already show customers, and you check it before anything is saved.') : t('wizard.findBody', 'Type its name and pick it. We fill in your details, so you only check them.')}</p>
               </div>
             </div>
             <input
               type="search"
               value={findText}
               onChange={(e) => setFindText(e.target.value)}
-              placeholder={t('wizard.findPlaceholder', 'e.g. Cohen Cleaning Jerusalem')}
+              placeholder={findFirst ? t('fillForMe.placeholder', 'Website, @instagram or business name') : t('wizard.findPlaceholder', 'e.g. Cohen Cleaning Jerusalem')}
               dir="auto"
               aria-label={t('wizard.findTitle', 'Find your business on Google')}
               className="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm focus:outline-none focus:border-[var(--brand-primary)]"
               data-testid="wizard-find-input"
             />
+            {findFirst && !['name', null].includes(kindOf(findText)) && (
+              <div className="flex justify-end mt-3">
+                <button type="button" disabled={socialsReading}
+                  onClick={() => { const links = { ...socials, [kindOf(findText)]: findText.trim() }; set({ socials: links }); readSocials(links); }}
+                  className="btn-primary px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold disabled:opacity-50 inline-flex items-center gap-1.5"
+                  data-testid="wizard-fill-go">
+                  {socialsReading ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
+                  {socialsReading ? t('fillForMe.reading', 'Reading, about a minute…') : t('fillForMe.go', 'Fill it in for me')}
+                </button>
+              </div>
+            )}
             {found.length > 0 && (
               <ul className="mt-2 divide-y divide-gray-100 rounded-lg border border-gray-200" data-testid="wizard-find-results">
                 {found.map((p) => (
@@ -1622,7 +1637,7 @@ const CreateGig = () => {
         )}
 
         {/* Their own accounts: kept for their site, and read to fill this in. */}
-        {step === 1 && (
+        {step === 1 && !findFirst && (
           <div className="mb-4 p-4 rounded-xl bg-white border border-[var(--brand-border)]" data-testid="wizard-socials">
             <h2 className="text-base font-semibold">{t('wizard.socialsTitle', 'Your Instagram, Facebook or website')}</h2>
             <p className="text-sm text-gray-600 mb-3">{t('wizard.socialsBody', 'Add any you have. We can read them to fill this in for you, and we keep them for your page.')}</p>
@@ -1651,7 +1666,7 @@ const CreateGig = () => {
             <div className="flex justify-end mt-3">
               <button
                 type="button"
-                onClick={readSocials}
+                onClick={() => readSocials()}
                 disabled={socialsReading || !Object.values(socials).some((v) => String(v || '').trim())}
                 className="btn-primary px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5"
                 data-testid="wizard-socials-read"
@@ -2092,7 +2107,7 @@ const CreateGig = () => {
             <button type="button" onClick={() => setFindFirst(false)}
               className="px-6 py-2.5 min-h-[44px] rounded-full text-sm font-semibold flex items-center gap-1 border-2"
               style={{ borderColor: 'var(--ink)', color: 'var(--ink)' }} data-testid="wizard-find-skip">
-              {t('wizard.findSkip', 'Skip, I will fill it in myself')} <ArrowRight size={14} className="rtl:rotate-180" />
+              {t('wizard.noSite', 'No website? Fill it in yourself')} <ArrowRight size={14} className="rtl:rotate-180" />
             </button>
           </div>
         ) : (
