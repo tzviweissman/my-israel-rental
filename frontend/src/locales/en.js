@@ -2059,6 +2059,11 @@ const en = {
         growthGuide: 'How this grows your business',
       },
       businesses: {
+        switch: 'Your businesses',
+        todo: 'To do',
+        groupPage: 'Your page',
+        groupOrders: 'Orders and delivery',
+        groupFound: 'Getting found',
         completePct: 'Your page is {{pct}}% complete',
         needName: 'Name your business',
         needCategory: 'Choose your categories',
@@ -2609,6 +2614,11 @@ const en = {
         testimonialFrom: "Sent to the business, shared with the customer's permission",
       },
       dashboard: {
+        webAddress: 'Web address',
+        webAddressFor: 'For',
+        barHome: 'Home',
+        barBusiness: 'My business',
+        close: 'Close',
         noOrdersTitle: 'Orders come in through your business page',
         noRentalsTitle: 'No rentals listed yet',
         noRentalsBody: 'Editing many listings at once works once you list a rental. Listing is free, with no commission.',

@@ -22,7 +22,7 @@ import { useTranslation } from 'react-i18next';
 import {
   LayoutDashboard, Building2, Layers, Store, CalendarCheck, CalendarClock, Inbox, Briefcase, ClipboardList, Bike, ShoppingBag,
   Home, MessageCircle, Bell, Heart, KeyRound, FileText, Network, Users, SlidersHorizontal, Contact, TicketPercent, BarChart3, UserCog, DoorOpen, CalendarDays,
-  Megaphone, Palette, MessageSquare} from 'lucide-react';
+  Megaphone, Palette, MessageSquare, Globe } from 'lucide-react';
 import { canPublishGigs } from '../../utils/providerTrial';
 
 export default function useDashboardNav({ role, user, unreadMessages = 0, hasPostedJobs = false, summary = {} }) {
@@ -97,6 +97,7 @@ export default function useDashboardNav({ role, user, unreadMessages = 0, hasPos
       tabs: [
         { id: 'my-businesses', label: t('dashboard.myBusinessesPage', 'My page and services'), Icon: Store, show: runsBusiness },
         { id: 'page-design', label: t('pageDesign.open', 'Design your page'), Icon: Palette, show: runsBusiness },
+        { id: 'web-address', label: t('dashboard.webAddress', 'Web address'), Icon: Globe, show: runsBusiness },
         { id: 'text-notifications', label: t('orderTexts.title', 'Text notifications'), Icon: MessageSquare, show: runsBusiness },
         { id: 'advertising', label: t('dashboard.advertising', 'Advertising'), Icon: Megaphone, show: runsBusiness || runsRentals },
         // The owner's sales summary is on Overview; the tab stays for staff
@@ -173,6 +174,7 @@ export const ALL_TAB_IDS = [
   'bulk-manager',
   'my-businesses',
   'page-design',
+  'web-address',
   'text-notifications',
   'my-gigs',
   'advertising',

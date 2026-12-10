@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Layers, KeyRound, Home, Sparkles, Bell, Heart, MessageCircle, Briefcase,
-  Inbox, MoreHorizontal, Store, Menu, ChevronDown,
+  Inbox, MoreHorizontal, Store, Menu,
 } from 'lucide-react';
 import useDashboardNav from './useDashboardNav';
 
@@ -26,7 +26,7 @@ import useDashboardNav from './useDashboardNav';
  * floating at the start of their strip.
  */
 const BASE =
-  'flex-shrink-0 py-2.5 px-3 md:px-4 rounded-lg text-xs md:text-sm font-medium transition-all whitespace-nowrap';
+  'w-[calc(50%-0.125rem)] min-h-[44px] py-2 px-3 rounded-lg text-sm font-medium transition-all text-start !justify-start';
 // D8 — the strip read as a grey admin panel bolted onto a limestone site.
 // These are the brand's own colours now. The ink/muted pair also fixes a
 // contrast problem nobody had measured: gray-500 on gray-100 is 4.0:1,
@@ -128,7 +128,42 @@ const DashboardTabs = ({
 
   const allTabs = GROUPS.flatMap((g) => g.tabs);
   const currentLabel = allTabs.find((tab) => tab.id === activeTab)?.label;
-  const badgeTotal = allTabs.reduce((n, tab) => n + (tab.id === activeTab ? 0 : (tab.badge || 0)), 0);
+
+  // Phones and tablets: a bar fixed to the bottom with the four most used
+  // places and More, as Squarespace, Deel and Rover do (Tzvi, 10 Dec 2026).
+  // More opens the full grouped list below as a sheet.
+  const byId = (id) => allTabs.find((tab) => tab.id === id);
+  const work = ['orders', 'appointments', 'bookings', 'members'].map(byId).find(Boolean);
+  const mine = byId('my-businesses') || byId('properties') || byId('my-requests');
+  const SHORT = { overview: t('dashboard.barHome', 'Home'), 'my-businesses': t('dashboard.barBusiness', 'My business'), 'my-requests': t('dashboard.myRequests', 'My Requests') };
+  const barTabs = [byId('overview'), work, byId('messages'), mine].filter(Boolean);
+  const moreBadge = allTabs.reduce((n, tab) => n + (barTabs.includes(tab) ? 0 : (tab.badge || 0)), 0);
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty('--bottom-nav-h', '64px');
+    document.body.style.paddingBottom = 'calc(64px + env(safe-area-inset-bottom, 0px))';
+    return () => { root.style.removeProperty('--bottom-nav-h'); document.body.style.paddingBottom = ''; };
+  }, []);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+  const barItem = (tab, onClick, active, label, badge, urgent, testid) => (
+    <button key={testid} type="button" onClick={onClick} aria-current={active ? 'page' : undefined}
+      className="relative flex flex-1 flex-col items-center justify-center gap-0.5 min-w-0 h-full text-[11px] font-semibold"
+      style={{ color: active ? 'var(--ink)' : 'var(--brand-muted)' }} data-testid={testid}>
+      {tab ? <tab.Icon size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+      <span className="max-w-full truncate px-1">{label}</span>
+      {badge > 0 && (
+        <span className={`absolute top-1.5 start-1/2 ms-1.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold leading-none ${urgent ? BADGE_URGENT : BADGE_NEUTRAL}`}>
+          {badge > 9 ? '9+' : badge}
+        </span>
+      )}
+      {active && <span className="absolute top-0 inset-x-4 h-0.5 rounded-full" style={{ background: 'var(--ink)' }} aria-hidden="true" />}
+    </button>
+  );
 
   const renderTab = (tab) => (
     <button
@@ -156,38 +191,25 @@ const DashboardTabs = ({
 
   return (
     <div className="relative">
-      {/* The fade masks used to sit here, hinting at content off the edge.
-          Nothing scrolls off the edge on a phone any more — the strip wraps
-          — so a fade would be pointing at nothing. */}
+      <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t bg-white" aria-label={t('dashboard.menu', 'Menu')}
+        style={{ height: 'calc(64px + env(safe-area-inset-bottom, 0px))', paddingBottom: 'env(safe-area-inset-bottom, 0px)', borderColor: 'var(--brand-border)' }}
+        data-testid="dashboard-bottom-bar">
+        {barTabs.map((tab) => barItem(tab, () => { setActiveTab(tab.id); setMenuOpen(false); }, !menuOpen && activeTab === tab.id, SHORT[tab.id] || tab.label, tab.badge, tab.urgent, `bar-${tab.id}`))}
+        {barItem(null, () => setMenuOpen((o) => !o), menuOpen || !barTabs.some((tab) => tab.id === activeTab), t('dashboard.more', 'More'), moreBadge, false, 'dashboard-menu-button')}
+      </nav>
 
-      {/* One button, not a wall (20 Sep 2026). An owner with a business has
-          18 tabs; wrapped, they filled the first screen of a phone before
-          any content. The button names the page you are on and carries the
-          total of the badges, so nothing waiting is hidden by folding. */}
-      <button
-        type="button"
-        onClick={() => setMenuOpen((o) => !o)}
-        aria-expanded={menuOpen}
-        aria-controls="dashboard-tabs-list"
-        className="flex w-full items-center gap-2 rounded-xl border px-4 py-3 mb-3 text-sm font-semibold"
-        style={{ background: 'var(--surface, #fff)', borderColor: 'var(--brand-border)', color: 'var(--ink)' }}
-        data-testid="dashboard-menu-button"
-      >
-        <Menu size={16} aria-hidden="true" />
-        <span className="flex-1 text-start truncate">{currentLabel || t('dashboard.menu', 'Menu')}</span>
-        {badgeTotal > 0 && (
-          <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold leading-none ${BADGE_NEUTRAL}`}>
-            {badgeTotal > 9 ? '9+' : badgeTotal}
-          </span>
-        )}
-        <ChevronDown size={16} aria-hidden="true" className={`transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
-      </button>
+      {/* More: every place, in its groups, as a sheet above the bar. The page
+          you are on is named at the top so a deep page is never a mystery. */}
+      {menuOpen && <button type="button" aria-label={t('dashboard.close', 'Close')} className="fixed inset-0 z-[55] bg-black/30" onClick={() => setMenuOpen(false)} />}
+      {!barTabs.some((tab) => tab.id === activeTab) && currentLabel && (
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--brand-muted)' }} data-testid="dashboard-current">{currentLabel}</p>
+      )}
 
       <div
         id="dashboard-tabs-list"
         // A class, not the `hidden` attribute: Tailwind's `.flex` outranks it.
-        className={`${menuOpen ? 'flex' : 'hidden'} flex-wrap lg:flex-nowrap gap-1 mb-6 rounded-xl p-1 lg:overflow-x-auto scrollbar-hide`}
-        style={{ background: 'rgb(var(--brand-primary-rgb) / 0.05)' }}
+        className={`${menuOpen ? 'flex' : 'hidden'} fixed inset-x-0 z-[60] flex-wrap content-start gap-1 rounded-t-2xl bg-white p-3 shadow-2xl overflow-y-auto`}
+        style={{ bottom: 'calc(64px + env(safe-area-inset-bottom, 0px))', maxHeight: '75vh' }}
         data-testid="dashboard-tabs"
       >
         {shownGroups.map((group, i) => (
@@ -205,7 +227,7 @@ const DashboardTabs = ({
             {/* On a phone the menu wraps, so each section gets its name
                 on a line of its own: "My business", "My rentals"... */}
             {group.label && (
-              <span className="lg:hidden basis-full px-2 pt-2 text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--brand-muted)' }}>
+              <span className="basis-full px-2 pt-2 text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--brand-muted)' }}>
                 {group.label}
               </span>
             )}

@@ -19,6 +19,7 @@ import BulkUploadModal from '../components/dashboard/BulkUploadModal';
 import BulkManagerTab from '../components/dashboard/BulkManagerTab';
 import MessagesTab from '../components/dashboard/MessagesTab';
 import MyBusinessesTab from '../components/dashboard/MyBusinessesTab';
+import WebAddressTab from '../components/dashboard/WebAddressTab';
 import BusinessSettingsPane from '../components/dashboard/BusinessSettingsPane';
 import { AdvertisingSection } from '../components/dashboard/AdvertisingTab';
 import GoogleReviewsCard from '../components/dashboard/GoogleReviewsCard';
@@ -303,7 +304,7 @@ const Dashboard = () => {
   const activeLabel = nav.groups.flatMap((g) => g.tabs).find((tab) => tab.id === activeTab)?.label;
   // Tabs that already open on their own heading (usually with their main
   // action beside it) get no second one from the shell.
-  const OWN_TITLE = ['properties', 'my-businesses', 'advertising', 'orders', 'members', 'tools', 'customers', 'discounts', 'summary', 'staff', 'checkin', 'classes', 'network', 'deliveries', 'my-orders', 'my-requests', 'liked', 'settings', 'alerts', 'bookings', 'contracts'];
+  const OWN_TITLE = ['properties', 'my-businesses', 'web-address', 'advertising', 'orders', 'members', 'tools', 'customers', 'discounts', 'summary', 'staff', 'checkin', 'classes', 'network', 'deliveries', 'my-orders', 'my-requests', 'liked', 'settings', 'alerts', 'bookings', 'contracts'];
   const pageTitle = OWN_TITLE.includes(activeTab) ? null : (onOverview || !activeLabel ? t('dashboard.title') : activeLabel);
   // "Add property" and "Bulk upload" on the rentals tabs, and on Overview
   // only for someone who runs rentals and no business: a bakery owner who
@@ -594,6 +595,7 @@ const Dashboard = () => {
             that rendered an empty panel. */}
         {activeTab === 'advertising' && <AdvertisingSection API={API} token={token} properties={properties} ownerId={user?.id} />}
         {activeTab === 'page-design' && <BusinessSettingsPane API={API} token={token} setting="design" />}
+        {activeTab === 'web-address' && showGigTabs && <WebAddressTab API={API} token={token} />}
         {activeTab === 'text-notifications' && <BusinessSettingsPane API={API} token={token} setting="texts" />}
         {activeTab === 'my-businesses' && showGigTabs && (
           <>

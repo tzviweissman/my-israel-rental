@@ -142,14 +142,14 @@ function NewDomain({ business, API, auth, auto }) {
   );
 }
 
-export default function OwnDomainField({ business, API, token }) {
+export default function OwnDomainField({ business, API, token, defaultOpen = false }) {
   const { t } = useTranslation();
   const auth = { headers: { Authorization: `Bearer ${token}` } };
   const url = `${API}/marketplace/businesses/${business.id}/custom-domain`;
   const [d, setD] = useState(null);
   // `?domain=1` (the offer after upgrading to Pro) opens this and searches at once.
   const [fromLink] = useState(() => new URLSearchParams(window.location.search).get('domain') === '1');
-  const [open, setOpen] = useState(fromLink);
+  const [open, setOpen] = useState(fromLink || defaultOpen);
   const [value, setValue] = useState('');
   const [busy, setBusy] = useState('');
   const ref = React.useRef(null);
@@ -184,7 +184,7 @@ export default function OwnDomainField({ business, API, token }) {
         <div className="px-3 pb-3 space-y-3 text-sm" style={{ color: 'var(--ink)' }}>
           {d === null ? <Loader2 size={15} className="animate-spin" /> : (
             <>
-              {!d.domain && <NewDomain business={business} API={API} auth={auth} auto={fromLink} />}
+              {!d.domain && <NewDomain business={business} API={API} auth={auth} auto={fromLink || defaultOpen} />}
               {!d.domain && <p className="font-semibold pt-1">{t('domain.ownOne', 'Already own an address?')}</p>}
               <p className="text-xs" style={{ color: 'var(--brand-muted)' }}>
                 {t('domain.body', 'If you own a web address, your page can open on it. Use the www form, like www.mybakery.co.il. You add two records where you bought the address; we do the rest.')}

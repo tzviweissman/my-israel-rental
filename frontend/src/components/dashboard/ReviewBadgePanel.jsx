@@ -60,9 +60,9 @@ export default function ReviewBadgePanel({ API, business, pageUrl }) {
 
   const opener = (
       <button type="button" onClick={() => setOpen(true)} data-testid={`rating-badge-open-${business.id}`} data-tour="rating-badge"
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border text-xs font-semibold"
-              style={{ borderColor: 'var(--brand-border)', color: 'var(--brand-primary)' }}>
-        <Star size={13} /> {t('ratingBadge.open', 'Rating badge for your website')}
+              className="flex items-center gap-2.5 w-full min-h-[48px] px-3 rounded-xl border bg-white text-sm font-semibold text-start hover:bg-[#F9FAFB]"
+              style={{ borderColor: 'var(--brand-border)', color: 'var(--ink)' }}>
+        <Star size={16} className="shrink-0" style={{ color: 'var(--brand-primary)' }} aria-hidden="true" /> {t('ratingBadge.open', 'Rating badge for your website')}
       </button>
   );
   if (!open) return opener;

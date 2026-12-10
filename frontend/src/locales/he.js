@@ -2056,6 +2056,11 @@ const he = {
         growthGuide: 'איך זה מגדיל את העסק שלכם',
       },
       businesses: {
+        switch: 'העסקים שלכם',
+        todo: 'לטיפול',
+        groupPage: 'הדף שלכם',
+        groupOrders: 'הזמנות ומשלוחים',
+        groupFound: 'להגיע ללקוחות',
         completePct: 'העמוד שלכם מושלם ב-{{pct}}%',
         needName: 'שם העסק',
         needCategory: 'בחירת קטגוריות',
@@ -2581,6 +2586,11 @@ const he = {
         testimonialFrom: 'נשלח לעסק ומפורסם ברשות הלקוח',
       },
       dashboard: {
+        webAddress: 'כתובת אתר',
+        webAddressFor: 'עבור',
+        barHome: 'בית',
+        barBusiness: 'העסק שלי',
+        close: 'סגירה',
         noOrdersTitle: 'הזמנות מגיעות דרך דף העסק שלכם',
         noRentalsTitle: 'עדיין אין נכסים להשכרה',
         noRentalsBody: 'עריכה של כמה נכסים יחד זמינה אחרי שמפרסמים נכס. הפרסום חינם וללא עמלה.',

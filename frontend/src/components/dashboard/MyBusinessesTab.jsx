@@ -17,7 +17,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { PageLoading, LoadFailed } from '../common/LoadState';
 import { apiErrorMessage } from '../../utils/apiError';
-import { Briefcase, Plus, Loader2, Eye, EyeOff, Check, X, Pencil, Palette, LayoutList, Timer, Megaphone, MessageSquare, Info, BellRing, PauseCircle } from 'lucide-react';
+import { Briefcase, Plus, Loader2, Eye, EyeOff, Check, X, Pencil, Palette, LayoutList, Timer, Megaphone, MessageSquare, Info, BellRing, PauseCircle, Globe } from 'lucide-react';
 import TextNotificationsPanel from './TextNotificationsPanel';
 import { askForNotice } from './NoticeEditor';
 import { toast } from 'sonner';
@@ -37,6 +37,30 @@ import { handBuiltList } from '../../utils/handBuiltPages';
 import WebsiteHelp from './WebsiteHelp';
 
 const MAX_ACTIVE = 5;
+
+/** The business the dashboard is showing, remembered across visits and shared with Web address. */
+export const BIZ_KEY = 'dashboard.biz';
+export const pickSaved = (items, wanted) => {
+  let saved = null;
+  try { saved = localStorage.getItem(BIZ_KEY); } catch { /* private mode */ }
+  return items.find((b) => b.id === wanted) || items.find((b) => b.id === saved) || items.find((b) => b.active) || items[0];
+};
+
+const ToolGroup = ({ title, children }) => (
+  <section>
+    <h3 className="text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: 'var(--brand-muted)' }}>{title}</h3>
+    <div className="flex flex-col gap-2 [&>button]:w-full">{children}</div>
+  </section>
+);
+
+const Tool = ({ Icon, onClick, testid, tour, expanded, children }) => (
+  <button type="button" onClick={onClick} aria-expanded={expanded}
+    className="flex items-center gap-2.5 w-full min-h-[48px] px-3 rounded-xl border bg-white text-sm font-semibold text-start hover:bg-[#F9FAFB]"
+    style={{ borderColor: 'var(--brand-border)', color: 'var(--ink)' }} data-testid={testid} data-tour={tour}>
+    <Icon size={16} className="shrink-0" style={{ color: 'var(--brand-primary)' }} aria-hidden="true" />
+    <span className="flex-1">{children}</span>
+  </button>
+);
 
 export default function MyBusinessesTab({ API, token }) {
   const { t } = useTranslation();
@@ -69,6 +93,13 @@ export default function MyBusinessesTab({ API, token }) {
   // show a page at the shape a customer reads it in.
   const [designBiz, setDesignBiz] = useState(null);
   const [editName, setEditName] = useState('');
+  const [selId, setSelId] = useState(null);
+  const pickBiz = (id) => {
+    setSelId(id);
+    setHoursBizId(null);
+    setTextsBizId(null);
+    try { localStorage.setItem(BIZ_KEY, id); } catch { /* private mode */ }
+  };
 
   const auth = { headers: { Authorization: `Bearer ${token}` } };
 
@@ -133,7 +164,7 @@ export default function MyBusinessesTab({ API, token }) {
       // opens NOTHING - the positional fallback would have opened, and let
       // the owner save over, whichever business sorts first.
       const target = wantDetails === '1' ? items[0] : items.find((b) => b.id === wantDetails);
-      if (target) setDetailsBiz(target);
+      if (target) { setDetailsBiz(target); setSelId(target.id); }
     }
     // `?services=<id>` opens the business's services (listings, photos,
     // add/edit) - the screen that was only reachable by clicking the
@@ -253,16 +284,10 @@ export default function MyBusinessesTab({ API, token }) {
 
   const activeCount = items.filter((b) => b.active).length;
   const atCap = activeCount >= MAX_ACTIVE;
+  const sel = items.length ? pickSaved(items, selId) : null;
 
   return (
     <div data-testid="my-businesses-tab">
-      {/* S3a — blocked time is per PERSON, not per business, so it sits
-          above the list rather than inside one of the cards. */}
-      <BlockTimePanel API={API} token={token} />
-      {/* Bookings into their own calendar, and its busy times back here. */}
-      <CalendarSyncPanel API={API} token={token} />
-      <LookingForYou API={API} token={token} className="mb-5" />
-
       <div className="flex items-center justify-between gap-3 mb-1">
         <h2 className="text-lg font-bold" style={{ color: 'var(--ink)' }}>
           {t('businesses.title', 'Your businesses')}
@@ -327,284 +352,150 @@ export default function MyBusinessesTab({ API, token }) {
         </div>
       ) : (
         <>
-        {/* Full width above the cards: inside a card it had a third of
-            the screen, and the day pickers squeezed to nothing. */}
-        {hoursBizId && items.some((b) => b.id === hoursBizId) && (
-          <div ref={hoursRef} className="mb-4" data-testid="business-hours-panel">
-            <p className="text-sm font-semibold mb-2" style={{ color: 'var(--ink)' }}>{items.find((b) => b.id === hoursBizId)?.name}</p>
-            <BusinessHoursPanel API={API} token={token} businessId={hoursBizId} onClose={() => setHoursBizId(null)} />
+        {/* One business at a time, its tools in three groups (Tzvi, 10 Dec 2026:
+            "disorganized"; five cards of twelve buttons each). The switcher
+            picks which; the sidebar and the phone bar reach everything else. */}
+        {items.length > 1 && (
+          <div className="flex gap-2 overflow-x-auto scrollbar-hide mb-4 -mx-1 px-1" role="tablist" aria-label={t('businesses.switch', 'Your businesses')} data-testid="business-switcher">
+            {items.map((x) => (
+              <button key={x.id} type="button" role="tab" aria-selected={x.id === sel.id} onClick={() => pickBiz(x.id)}
+                className="shrink-0 inline-flex items-center gap-2 ps-1.5 pe-3 min-h-[44px] rounded-full border text-sm font-semibold"
+                style={x.id === sel.id ? { background: 'var(--ink)', color: '#fff', borderColor: 'var(--ink)' } : { borderColor: 'var(--brand-border)', color: 'var(--ink)', opacity: x.active ? 1 : 0.6 }}
+                data-testid={`business-switch-${x.id}`}>
+                <span className="size-8 rounded-full overflow-hidden shrink-0 bg-white">
+                  {x.logo_url ? <img src={x.logo_url} alt="" className="w-full h-full object-cover" /> : <CoverPlaceholder name={x.name} category={(x.categories || [])[0]} className="w-full h-full" />}
+                </span>
+                <span className="max-w-[12rem] truncate" dir="auto">{x.name}</span>
+              </button>
+            ))}
           </div>
         )}
-        {textsBizId && items.some((b) => b.id === textsBizId) && (
-          <div className="mb-4" data-testid="business-texts-panel">
-            <p className="text-sm font-semibold mb-2" style={{ color: 'var(--ink)' }}>{items.find((b) => b.id === textsBizId)?.name}</p>
-            <TextNotificationsPanel API={API} token={token} businessId={textsBizId} onClose={() => setTextsBizId(null)} />
-          </div>
-        )}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {items.map((b) => (
-            <div
-              key={b.id}
-              className="rounded-2xl border bg-white"
-              style={{ borderColor: 'var(--brand-border)', opacity: b.active ? 1 : 0.6 }}
-              data-testid={`business-card-${b.id}`}
-            >
-              {/* The corners are clipped HERE, not on the card: the card
-                  used to be overflow-hidden, which cut the Share & QR
-                  popover off at the card's edge. */}
-              <div className="h-24 rounded-t-2xl overflow-hidden">
-                {b.logo_url ? (
-                  <img src={b.logo_url} alt="" className="w-full h-full object-cover" />
-                ) : (
-                  <CoverPlaceholder name={b.name} category={(b.categories || [])[0]} className="w-full h-full" />
-                )}
+        {[sel].map((b) => (
+          <div key={b.id} className="rounded-2xl border bg-white" style={{ borderColor: 'var(--brand-border)' }} data-testid={`business-card-${b.id}`}>
+            <div className="flex items-center gap-4 p-4 border-b" style={{ borderColor: 'var(--brand-border)' }}>
+              <div className="size-16 sm:size-20 rounded-xl overflow-hidden shrink-0" style={{ opacity: b.active ? 1 : 0.6 }}>
+                {b.logo_url ? <img src={b.logo_url} alt="" className="w-full h-full object-cover" />
+                  : <CoverPlaceholder name={b.name} category={(b.categories || [])[0]} className="w-full h-full" />}
               </div>
-              <div className="p-3 space-y-2">
+              <div className="min-w-0 flex-1">
                 {editingId === b.id ? (
                   <div className="space-y-1">
                     <div className="flex gap-1">
-                      <input
-                        value={editName}
-                        onChange={(e) => setEditName(e.target.value)}
-                        className="flex-1 min-w-0 px-2 py-1 rounded border text-sm"
-                        style={{ borderColor: 'var(--brand-border)' }}
-                        data-testid={`business-rename-input-${b.id}`}
-                      />
-                      <button type="button" onClick={() => rename(b.id)} disabled={busy}
-                        className="p-1.5 rounded" style={{ color: 'var(--brand-primary)' }}
-                        data-testid={`business-rename-save-${b.id}`}>
-                        <Check size={14} />
-                      </button>
-                      <button type="button" onClick={() => setEditingId(null)}
-                        className="p-1.5 rounded" style={{ color: 'var(--brand-muted)' }}>
-                        <X size={14} />
-                      </button>
+                      <input value={editName} onChange={(e) => setEditName(e.target.value)}
+                        className="flex-1 min-w-0 px-2 py-1 rounded border text-sm" style={{ borderColor: 'var(--brand-border)' }}
+                        data-testid={`business-rename-input-${b.id}`} />
+                      <button type="button" onClick={() => rename(b.id)} disabled={busy} className="p-1.5 rounded" style={{ color: 'var(--brand-primary)' }}
+                        aria-label={t('businesses.save', 'Save')} data-testid={`business-rename-save-${b.id}`}><Check size={14} /></button>
+                      <button type="button" onClick={() => setEditingId(null)} className="p-1.5 rounded" style={{ color: 'var(--brand-muted)' }}
+                        aria-label={t('businesses.cancel', 'Cancel')}><X size={14} /></button>
                     </div>
-                    {/* Said here because this is the control someone uses to
-                        take their own name off a public page, and until they
-                        know the address follows too they have no reason to
-                        believe it worked. The second half matters just as
-                        much: an owner will not rename at all if they think
-                        it breaks the QR code already on their van. */}
-                    <p className="text-[11px] leading-snug" style={{ color: 'var(--brand-muted)' }}
-                      data-testid={`business-rename-hint-${b.id}`}>
-                      {t('businesses.renameHint',
-                        'Your page address updates to match. Your old link keeps working, so anything already shared or printed still opens your page.')}
+                    {/* The address follows a rename, and old links keep working. */}
+                    <p className="text-[11px] leading-snug" style={{ color: 'var(--brand-muted)' }} data-testid={`business-rename-hint-${b.id}`}>
+                      {t('businesses.renameHint', 'Your page address updates to match. Your old link keeps working, so anything already shared or printed still opens your page.')}
                     </p>
                   </div>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => setOpenBiz(b)}
-                    className="block w-full text-start font-semibold text-sm truncate hover:underline"
-                    style={{ color: 'var(--ink)' }}
-                    title={t('businesses.open', 'Open')}
-                    data-testid={`business-name-${b.id}`}
-                  >
+                  <button type="button" onClick={() => setOpenBiz(b)} className="block max-w-full text-start text-lg font-bold truncate hover:underline"
+                    style={{ color: 'var(--ink)', fontFamily: 'var(--font-head)' }} title={t('businesses.open', 'Open')} dir="auto" data-testid={`business-name-${b.id}`}>
                     {b.name}
                   </button>
                 )}
-
-                {/* The services. This was a line of text - "1 listing(s)" -
-                    and the only way to the listings themselves was clicking
-                    the business NAME above, which nothing marks as a
-                    button. An owner sent a video of himself looking for
-                    where to edit his service, add another, or change its
-                    photos, and not finding it. Two buttons that say so. */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setOpenBiz(b)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-white"
-                    style={{ background: 'var(--brand-primary)' }}
-                    data-testid={`business-services-${b.id}`}
-                    data-tour={items[0]?.id === b.id ? 'business-services' : undefined}
-                  >
-                    <LayoutList size={13} />
-                    {t('businesses.manageServices', 'Services & photos')}
-                    <span className="opacity-80">({b.gig_count || 0})</span>
+                <div className="flex flex-wrap items-center gap-x-3 text-xs mt-0.5" style={{ color: 'var(--brand-muted)' }}>
+                  {!b.active && <span className="font-semibold">{t('businesses.hidden', 'hidden')}</span>}
+                  <button type="button" onClick={() => { setEditingId(b.id); setEditName(b.name); }} className="inline-flex items-center gap-1 min-h-[32px] font-semibold" data-testid={`business-rename-${b.id}`}>
+                    <Pencil size={12} /> {t('businesses.rename', 'Rename')}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/businesses/add?business=${encodeURIComponent(b.id)}`)}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border text-xs font-semibold"
-                    style={{ borderColor: 'var(--brand-border)', color: 'var(--brand-primary)' }}
-                    data-testid={`business-add-service-${b.id}`}
-                  >
-                    <Plus size={13} /> {t('businesses.addServiceCta', 'Add a service')}
+                  <button type="button" onClick={() => toggleActive(b)} disabled={busy} className="inline-flex items-center gap-1 min-h-[32px] font-semibold disabled:opacity-60"
+                    style={{ color: b.active ? undefined : 'var(--brand-primary)' }} data-testid={`business-toggle-${b.id}`}>
+                    {b.active ? <EyeOff size={12} /> : <Eye size={12} />} {b.active ? t('businesses.hide', 'Hide') : t('businesses.show', 'Show')}
                   </button>
-                  {/* The page's link and QR code. The subtitle above the
-                      cards has promised "their own page and QR code" since
-                      the tab was built; the backend minted business short
-                      links from the start; and nothing on the card offered
-                      either. A hidden business keeps its button: the link
-                      still resolves, and the owner may be about to print
-                      it for the day they switch the business back on. */}
-                  <button
-                    type="button"
-                    onClick={() => openAd(b)}
-                    className="inline-flex items-center gap-1.5 ps-2.5 pe-3 py-1.5 rounded-full text-xs font-semibold border"
-                    style={{ borderColor: 'var(--brand-border)', background: '#fafaf5', color: 'var(--brand-primary)' }}
-                    data-testid={`business-advertising-${b.id}`}
-                    data-tour={items[0]?.id === b.id ? 'business-share' : undefined}
-                  >
-                    <Megaphone size={13} aria-hidden="true" />
-                    {t('advertising.cardButton', 'Advertising: ads, link and QR code')}
-                  </button>
-                  <ReviewBadgePanel API={API} business={b} pageUrl={businessPublicUrl(b.slug, b.id, { origin: 'https://myisraelrental.com' })} />
-                  {!b.active && (
-                    <span className="text-xs" style={{ color: 'var(--brand-muted)' }}>
-                      {t('businesses.hidden', 'hidden')}
-                    </span>
-                  )}
                 </div>
-                {/* An ad already made for them (Shopify's and Wix's "your ad is
-                    ready"): for the coming holiday, else for a product that has
-                    none yet; and what their ads brought this week. */}
-                {adSummary[b.id] && (holiday || adSummary[b.id].unadvertised?.length > 0 || adSummary[b.id].week_visits > 0) && (
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs mt-2 rounded-lg px-3 py-2" style={{ background: '#F9FAFB', color: 'var(--ink)' }} data-testid={`business-ad-nudge-${b.id}`}>
-                    {holiday && (
-                      <button type="button" onClick={() => openAd(b, { look: holiday })} className="inline-flex items-center gap-1.5 font-semibold text-start" style={{ color: 'var(--brand-primary)' }} data-testid={`business-ad-holiday-${b.id}`}>
-                        <Megaphone size={13} aria-hidden="true" />
-                        {t('ads.nudgeHoliday', '{{holiday}} is coming: your {{holiday}} ad is ready', { holiday: t(`ads.look.${holiday}`) })}
-                      </button>
-                    )}
-                    {adSummary[b.id].unadvertised?.length > 0 && (
-                      <button type="button" onClick={() => openAd(b, { item: adSummary[b.id].unadvertised[0] })} className="inline-flex items-center gap-1.5 font-semibold text-start" style={{ color: 'var(--brand-primary)' }} data-testid={`business-ad-item-${b.id}`}>
-                        <Megaphone size={13} aria-hidden="true" />
-                        {t('ads.nudgeItem', 'Your ad for {{item}} is ready', { item: adSummary[b.id].unadvertised[0] })}
-                      </button>
-                    )}
-                    {adSummary[b.id].week_visits > 0 && (
-                      <span data-testid={`business-ad-visits-${b.id}`}>{t('ads.nudgeVisits', 'Visits from your ads this week: {{n}}', { n: adSummary[b.id].week_visits })}</span>
-                    )}
-                  </div>
-                )}
-
-                {/* Where everyone can see them without scrolling past the card
-                    (Tzvi, 6 Nov 2026), and on the sidebar as well. */}
-                <div className="grid grid-cols-2 gap-2 mt-3" data-testid={`business-settings-${b.id}`}>
-                {/* C6 — until this existed the only editable thing about
-                    a business was its name, so every fact the public page
-                    can show had no way in. */}
-                <button
-                  type="button"
-                  onClick={() => setDetailsBiz(b)}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-lg border bg-white text-xs font-semibold text-center"
-                  style={{ borderColor: 'var(--brand-border)', color: 'var(--brand-primary)' }}
-                  data-testid={`business-details-${b.id}`}
-                >
-                  <Info size={13} /> {t('businesses.editDetailsHours', 'Details and opening hours')}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => { setTextsBizId(null); setHoursBizId(hoursBizId === b.id ? null : b.id); }}
-                  aria-expanded={hoursBizId === b.id}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-lg border bg-white text-xs font-semibold text-center"
-                  style={{ borderColor: 'var(--brand-border)', color: 'var(--brand-primary)' }}
-                  data-testid={`business-hours-${b.id}`}
-                  data-tour={items[0]?.id === b.id ? 'business-hours' : undefined}
-                >
-                  <Timer size={13} /> {t('businesses.hoursFees', 'Hours, delivery & fees')}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => { setHoursBizId(null); setTextsBizId(textsBizId === b.id ? null : b.id); window.scrollTo({ top: 0 }); }}
-                  aria-expanded={textsBizId === b.id}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-lg border bg-white text-xs font-semibold text-center"
-                  style={{ borderColor: 'var(--brand-border)', color: 'var(--brand-primary)' }}
-                  data-testid={`business-texts-${b.id}`}
-                >
-                  <MessageSquare size={13} /> {t('orderTexts.title', 'Text notifications')}
-                </button>
-
-                {/* K3 — accent, cover and payment links, against a live
-                    preview of the page they change. */}
-                {handBuilt.includes(b.slug) ? (
-                <button
-                  type="button"
-                  onClick={() => navigate(`/dashboard/page-editor/${b.id}`)}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-lg border bg-white text-xs font-semibold text-center"
-                  style={{ borderColor: 'var(--brand-border)', color: 'var(--brand-primary)' }}
-                  data-testid={`business-edit-page-${b.id}`}
-                >
-                  <Palette size={13} /> {t('pageEditor.open', 'Edit your page')}
-                </button>
-                ) : null}
-                {handBuilt.includes(b.slug) && <WebsiteHelp business={b} onListings={() => setOpenBiz(b)} API={API} auth={auth} onSaved={load} />}
-                {handBuilt.includes(b.slug) ? null : (
-                <button
-                  type="button"
-                  onClick={() => setDesignBiz(b)}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-lg border bg-white text-xs font-semibold text-center"
-                  style={{ borderColor: 'var(--brand-border)', color: 'var(--brand-primary)' }}
-                  data-testid={`business-design-${b.id}`}
-                  // The FIRST card only: the tour needs one anchor,
-                  // and duplicating it on every business would give
-                  // `querySelector` an arbitrary winner.
-                  data-tour={items[0]?.id === b.id ? 'business-design' : undefined}
-                >
-                  <Palette size={13} /> {t('pageDesign.open', 'Design your page')}
-                </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => { setTextsBizId(null); setHoursBizId(b.id); }}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-lg border bg-white text-xs font-semibold"
-                  style={{ borderColor: 'var(--brand-border)', color: 'var(--brand-primary)' }}
-                  data-testid={`business-pause-${b.id}`}
-                >
-                  <PauseCircle size={13} /> {t('pauseOrders.cardButton', 'Pause orders for a holiday')}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => { askForNotice(); if (handBuilt.includes(b.slug)) navigate(`/dashboard/page-editor/${b.id}`); else setDesignBiz(b); }}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-lg border bg-white text-xs font-semibold text-center"
-                  style={{ borderColor: 'var(--brand-border)', color: 'var(--brand-primary)' }}
-                  data-testid={`business-notice-${b.id}`}
-                >
-                  <BellRing size={13} /> {t('notice.cardButton', 'Notice on my page')}
-                </button>
-                </div>
-
-                {/* B6 — what is still missing from the public page, with
-                    each gap wired to the thing that closes it. */}
-                <BusinessCompleteness
-                  business={b}
-                  onEditDetails={() => setDetailsBiz(b)}
-                  onOpenListings={() => setOpenBiz(b)}
-                />
-
-                <button
-                  type="button"
-                  onClick={() => { setEditingId(b.id); setEditName(b.name); }}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-semibold me-3"
-                  style={{ color: 'var(--brand-muted)' }}
-                  data-testid={`business-rename-${b.id}`}
-                >
-                  <Pencil size={12} /> {t('businesses.rename', 'Rename')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => toggleActive(b)}
-                  disabled={busy}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold disabled:opacity-60"
-                  style={{ color: b.active ? 'var(--brand-muted)' : 'var(--brand-primary)' }}
-                  data-testid={`business-toggle-${b.id}`}
-                >
-                  {b.active ? <EyeOff size={12} /> : <Eye size={12} />}
-                  {b.active ? t('businesses.hide', 'Hide') : t('businesses.show', 'Show')}
-                </button>
               </div>
             </div>
-          ))}
-        </div>
+
+            <div className="p-4 space-y-5">
+              {/* The services: the thing owners came for first. */}
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => setOpenBiz(b)} className="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-full text-sm font-semibold"
+                  style={{ background: 'var(--action, #000)', color: 'var(--action-ink, #fff)' }} data-testid={`business-services-${b.id}`} data-tour="business-services">
+                  <LayoutList size={15} /> {t('businesses.manageServices', 'Services & photos')} <span className="opacity-80">({b.gig_count || 0})</span>
+                </button>
+                <button type="button" onClick={() => navigate(`/businesses/add?business=${encodeURIComponent(b.id)}`)}
+                  className="inline-flex items-center gap-1 px-4 min-h-[44px] rounded-full border text-sm font-semibold" style={{ borderColor: 'var(--brand-border)', color: 'var(--ink)' }}
+                  data-testid={`business-add-service-${b.id}`}>
+                  <Plus size={15} /> {t('businesses.addServiceCta', 'Add a service')}
+                </button>
+              </div>
+
+              {/* To do: what is waiting for them, in one place. */}
+              {adSummary[b.id] && (holiday || adSummary[b.id].unadvertised?.length > 0 || adSummary[b.id].week_visits > 0) && (
+                <div className="rounded-xl px-4 py-3 space-y-1.5" style={{ background: '#F9FAFB' }} data-testid={`business-ad-nudge-${b.id}`}>
+                  <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--brand-muted)' }}>{t('businesses.todo', 'To do')}</p>
+                  {holiday && (
+                    <button type="button" onClick={() => openAd(b, { look: holiday })} className="flex items-center gap-2 min-h-[36px] text-sm font-semibold text-start" style={{ color: 'var(--brand-primary)' }} data-testid={`business-ad-holiday-${b.id}`}>
+                      <Megaphone size={14} aria-hidden="true" /> {t('ads.nudgeHoliday', '{{holiday}} is coming: your {{holiday}} ad is ready', { holiday: t(`ads.look.${holiday}`) })}
+                    </button>
+                  )}
+                  {adSummary[b.id].unadvertised?.length > 0 && (
+                    <button type="button" onClick={() => openAd(b, { item: adSummary[b.id].unadvertised[0] })} className="flex items-center gap-2 min-h-[36px] text-sm font-semibold text-start" style={{ color: 'var(--brand-primary)' }} data-testid={`business-ad-item-${b.id}`}>
+                      <Megaphone size={14} aria-hidden="true" /> {t('ads.nudgeItem', 'Your ad for {{item}} is ready', { item: adSummary[b.id].unadvertised[0] })}
+                    </button>
+                  )}
+                  {adSummary[b.id].week_visits > 0 && (
+                    <p className="text-sm" style={{ color: 'var(--ink)' }} data-testid={`business-ad-visits-${b.id}`}>{t('ads.nudgeVisits', 'Visits from your ads this week: {{n}}', { n: adSummary[b.id].week_visits })}</p>
+                  )}
+                </div>
+              )}
+
+              <div className="grid gap-5 lg:grid-cols-3" data-testid={`business-settings-${b.id}`}>
+                <ToolGroup title={t('businesses.groupPage', 'Your page')}>
+                  {handBuilt.includes(b.slug) ? (
+                    <Tool Icon={Palette} onClick={() => navigate(`/dashboard/page-editor/${b.id}`)} testid={`business-edit-page-${b.id}`}>{t('pageEditor.open', 'Edit your page')}</Tool>
+                  ) : (
+                    <Tool Icon={Palette} onClick={() => setDesignBiz(b)} testid={`business-design-${b.id}`} tour="business-design">{t('pageDesign.open', 'Design your page')}</Tool>
+                  )}
+                  <Tool Icon={Info} onClick={() => setDetailsBiz(b)} testid={`business-details-${b.id}`}>{t('businesses.editDetailsHours', 'Details and opening hours')}</Tool>
+                  <Tool Icon={Globe} onClick={() => navigate(`/dashboard?tab=web-address&biz=${encodeURIComponent(b.id)}`)} testid={`business-web-address-${b.id}`}>{t('dashboard.webAddress', 'Web address')}</Tool>
+                  <Tool Icon={BellRing} onClick={() => { askForNotice(); if (handBuilt.includes(b.slug)) navigate(`/dashboard/page-editor/${b.id}`); else setDesignBiz(b); }} testid={`business-notice-${b.id}`}>{t('notice.cardButton', 'Notice on my page')}</Tool>
+                  {handBuilt.includes(b.slug) && <WebsiteHelp business={b} onListings={() => setOpenBiz(b)} API={API} auth={auth} onSaved={load} />}
+                </ToolGroup>
+                <ToolGroup title={t('businesses.groupOrders', 'Orders and delivery')}>
+                  <Tool Icon={Timer} onClick={() => { setTextsBizId(null); setHoursBizId(hoursBizId === b.id ? null : b.id); }} expanded={hoursBizId === b.id} testid={`business-hours-${b.id}`} tour="business-hours">{t('businesses.hoursFees', 'Hours, delivery & fees')}</Tool>
+                  <Tool Icon={PauseCircle} onClick={() => { setTextsBizId(null); setHoursBizId(b.id); }} testid={`business-pause-${b.id}`}>{t('pauseOrders.cardButton', 'Pause orders for a holiday')}</Tool>
+                  <Tool Icon={MessageSquare} onClick={() => { setHoursBizId(null); setTextsBizId(textsBizId === b.id ? null : b.id); }} expanded={textsBizId === b.id} testid={`business-texts-${b.id}`}>{t('orderTexts.title', 'Text notifications')}</Tool>
+                </ToolGroup>
+                <ToolGroup title={t('businesses.groupFound', 'Getting found')}>
+                  <Tool Icon={Megaphone} onClick={() => openAd(b)} testid={`business-advertising-${b.id}`} tour="business-share">{t('advertising.cardButton', 'Advertising: ads, link and QR code')}</Tool>
+                  <ReviewBadgePanel API={API} business={b} pageUrl={businessPublicUrl(b.slug, b.id, { origin: 'https://myisraelrental.com' })} />
+                </ToolGroup>
+              </div>
+
+              {/* Full width under the tools, for the business shown. */}
+              {hoursBizId === b.id && (
+                <div ref={hoursRef} data-testid="business-hours-panel">
+                  <BusinessHoursPanel API={API} token={token} businessId={b.id} onClose={() => setHoursBizId(null)} />
+                </div>
+              )}
+              {textsBizId === b.id && (
+                <div data-testid="business-texts-panel">
+                  <TextNotificationsPanel API={API} token={token} businessId={b.id} onClose={() => setTextsBizId(null)} />
+                </div>
+              )}
+
+              {/* What is still missing from the public page, each gap wired to its fix. */}
+              <BusinessCompleteness business={b} onEditDetails={() => setDetailsBiz(b)} onOpenListings={() => setOpenBiz(b)} />
+            </div>
+          </div>
+        ))}
         </>
       )}
+
+      {/* About the person, not one business: their time off and calendar. */}
+      <div className="mt-6 space-y-3">
+        <LookingForYou API={API} token={token} />
+        <BlockTimePanel API={API} token={token} />
+        <CalendarSyncPanel API={API} token={token} />
+      </div>
 
       {detailsModal}
     </div>
