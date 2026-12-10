@@ -136,3 +136,69 @@ def test_domain_auto_register(monkeypatch):
     assert seen["attached"] == f"www.t-{stamp}.com" and seen["records"][0]["name"] == "www"
     assert seen["contact"]["name"] == "Dana Levi" and ok["owner_handle"] == "AB1-US" and ok["registered_at"]
     assert failed["paid"] and "registered_at" not in failed
+
+
+def test_domain_renewal(monkeypatch):
+    """Each year the owner pays again: renewing opens 60 days before expiry and closes 30 after,
+    a paid renewal moves the expiry on, and the owner is emailed once per reminder step.
+    Openprovider and email are stood in for."""
+    import asyncio
+    from datetime import timedelta
+
+    from fastapi import HTTPException
+
+    from routes.deps import db
+    from routes.marketplace import custom_domains as cd
+    from routes.marketplace import orders
+    from utils import openprovider
+    stamp = datetime.now(UTC).strftime("%H%M%S%f")
+    token = _owner("domain-renew")
+    me = requests.get(f"{BASE}/auth/me", headers=_auth(token), timeout=30).json()
+    biz = requests.post(f"{BASE}/marketplace/businesses", json={"name": f"TEST_domain renew {stamp}"}, headers=_auth(token), timeout=30).json()
+    user = {"user_id": me["id"], "role": "owner"}
+    mails, renewed = [], []
+
+    async def email(to, subject, html, **kw):
+        mails.append(subject)
+        return True
+
+    async def renew(op_id, domain):
+        renewed.append(domain)
+        return "2028-01-01"
+
+    async def price(domain):
+        return 14.99
+
+    monkeypatch.setattr(orders, "_email", email)
+    monkeypatch.setattr(openprovider, "renew", renew)
+    monkeypatch.setattr(openprovider, "renew_price", price)
+
+    async def no_expiry(op_id):
+        return None
+
+    monkeypatch.setattr(openprovider, "expiry", no_expiry)  # other test businesses with no date yet
+    day = lambda n: (datetime.now(cd.IL) + timedelta(days=n)).date().isoformat()  # noqa: E731
+
+    async def run():
+        out = {}
+        for left, key in ((90, "early"), (20, "open"), (-40, "late")):
+            await db.businesses.update_one({"_id": biz["id"]}, {"$set": {"domain_request": {
+                "domain": f"t-{stamp}.com", "op_id": 1, "expires": day(left), "yearly": 14.99, "reminded": []}}})
+            try:
+                out[key] = (await cd.renewal_quote(biz["id"], user))[1]
+            except HTTPException as e:
+                out[key] = e.status_code
+        # 20 days left: one email (the 30-day step), none on a second pass the same day.
+        await db.businesses.update_one({"_id": biz["id"]}, {"$set": {"domain_request.expires": day(20), "domain_request.reminded": []}})
+        out["mails"] = [await cd.renewal_reminders_once(), await cd.renewal_reminders_once()]
+        await cd.domain_renewed({"id": f"r-{stamp}", "amount": 14.99, "metadata": {"business_id": biz["id"]}})
+        out["req"] = (await db.businesses.find_one({"_id": biz["id"]}, {"domain_request": 1}))["domain_request"]
+        await db.businesses.update_one({"_id": biz["id"]}, {"$unset": {"domain_request": 1}})
+        return out
+
+    out = asyncio.run(run())
+    assert out["early"] == 409 and out["open"] == 14.99 and out["late"] == 409, out
+    mine = [m for m in mails if f"t-{stamp}.com" in m]  # earlier runs' test businesses may get theirs too
+    assert out["mails"][1] == 0 and len(mine) == 1 and "expires soon" in mine[0]
+    assert renewed == [f"t-{stamp}.com"] and out["req"]["expires"] == "2028-01-01" and out["req"]["reminded"] == []
+    assert out["req"]["renewals"][0]["amount"] == 14.99

@@ -116,7 +116,33 @@ async def register(domain: str, contact: dict[str, Any], records: list[dict[str,
             "tech_handle": ours, "billing_handle": ours, "ns_group": "dns-openprovider", "autorenew": "off"})
         await _call(c, "POST", "/dns/zones", json={"domain": {"name": name, "extension": ext}, "type": "master",
                                                    "records": [{"name": r["name"], "type": r["type"], "value": r["value"], "ttl": 900} for r in records]})
-    return {"owner_handle": owner, "op_id": d.get("id"), "op_status": d.get("status"), "expires": d.get("expiration_date")}
+    return {"owner_handle": owner, "op_id": d.get("id"), "op_status": d.get("status"), "expires": _day(d)}
+
+
+def _day(d: dict[str, Any]) -> str | None:
+    # "2027-12-10 14:00:00" (CET); renewal_date is what the control panel calls the expiry.
+    v = d.get("renewal_date") or d.get("expiration_date")
+    return v[:10] if v else None
+
+
+async def renew_price(domain: str) -> float | None:
+    """What the owner pays for one more year of `domain`, live."""
+    async with httpx.AsyncClient(timeout=20) as c:
+        cost = await _renew_price(c, domain.partition(".")[2])
+    return our_price(cost) if cost is not None else None
+
+
+async def expiry(op_id: int) -> str | None:
+    async with httpx.AsyncClient(timeout=20) as c:
+        return _day(await _call(c, "GET", f"/domains/{op_id}"))
+
+
+async def renew(op_id: int, domain: str) -> str | None:
+    """Spends the balance: one more year. Returns the new expiry day."""
+    name, _, ext = domain.partition(".")
+    async with httpx.AsyncClient(timeout=60) as c:
+        await _call(c, "POST", f"/domains/{op_id}/renew", json={"domain": {"name": name, "extension": ext}, "period": 1})
+        return _day(await _call(c, "GET", f"/domains/{op_id}"))
 
 
 if __name__ == "__main__":  # self-check of the price rule, no network

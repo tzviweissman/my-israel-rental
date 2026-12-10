@@ -119,7 +119,7 @@ export function AddressPreview({ business, domain }) {
 
 /** Search a free address, pay the first year on PayPal, and we register it (custom_domains.py, payments.py). */
 function NewDomain({ business, API, auth, auto }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const base = `${API}/marketplace/businesses/${business.id}`;
   const [q, setQ] = useState((business.slug || business.name || '').toLowerCase().replace(/[^a-z0-9-]/g, ''));
   const [res, setRes] = useState(null);
@@ -163,6 +163,36 @@ function NewDomain({ business, API, auth, auto }) {
   };
   const money = (n) => (Number.isInteger(n) ? n : n.toFixed(2));
 
+  // Each year the owner pays again (custom_domains.py renewals): the button opens 60 days before, closes 30 after.
+  const renew = async () => {
+    setBusy('renew');
+    try {
+      const { data } = await axios.post(`${API}/payments/orders`, { product_type: 'domain_renewal', metadata: { business_id: business.id } }, auth);
+      window.location.assign(data.approve_url);
+    } catch (err) { toast.error(apiErrorMessage(err, t('auto.failed', 'Could not save. Try again.'))); setBusy(''); }
+  };
+  if (req?.expires) {
+    const left = Math.round((new Date(`${req.expires}T12:00:00`) - new Date()) / 86400000);
+    const date = new Date(`${req.expires}T12:00:00`).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' });
+    return (
+      <div className="space-y-2" data-testid="new-domain-renewal">
+        <p className="flex items-start gap-2 font-semibold" style={{ color: left < 0 ? '#B42318' : 'var(--ink)' }}>
+          <CheckCircle2 size={16} className="shrink-0 mt-0.5" style={{ color: left < 0 ? '#B42318' : '#2E7D4F' }} />
+          <span>{left < 0
+            ? t('domain.expired', '{{d}} expired on {{date}}. Renew it within {{n}} days to keep it.', { d: req.domain, date, n: Math.max(0, 30 + left) })
+            : t('domain.renewsOn', '{{d}} is yours until {{date}}.', { d: req.domain, date })}</span>
+        </p>
+        {left <= 60 && left >= -30 && (
+          <button type="button" onClick={renew} disabled={!!busy} className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full text-sm font-semibold disabled:opacity-50"
+                  style={{ background: '#000', color: '#fff' }} data-testid="new-domain-renew">
+            {busy === 'renew' && <Loader2 size={14} className="animate-spin" />}
+            {req.yearly ? t('domain.renewFor', 'Renew for a year, ${{p}}', { p: money(req.yearly) }) : t('domain.renew', 'Renew for a year')}
+          </button>
+        )}
+        {left < -30 && <p className="text-xs" style={{ color: 'var(--brand-muted)' }}>{t('domain.restore', 'It expired too long ago to renew here. Write to us and we will restore it.')}</p>}
+      </div>
+    );
+  }
   if (req) {
     return (
       <p className="flex items-start gap-2 font-semibold" style={{ color: '#2E7D4F' }} data-testid="new-domain-requested">

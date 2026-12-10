@@ -344,6 +344,114 @@ async def domain_paid(order: dict[str, Any]) -> None:
     logger.info("[domains] business=%s paid for %s, left for an admin", bid, domain)
 
 
+# ---------------------------------------------------------------------------
+# renewals: registered for a year with auto-renew off, so the owner pays each year
+# ---------------------------------------------------------------------------
+
+RENEW_OPENS_DAYS = 60   # the Renew button appears this long before the expiry day
+RENEW_GRACE_DAYS = 30   # after expiry, still renewed at the normal price; later, a restore fee (an admin)
+REMIND_DAYS = (30, 7, 1, 0, -7, -25)  # emails to the owner, days before (negative: after) expiry
+
+
+def _days_left(req: dict[str, Any], today: datetime | None = None) -> int | None:
+    if not req.get("expires"):
+        return None
+    end = datetime.fromisoformat(req["expires"]).date()
+    return (end - (today or datetime.now(IL)).date()).days
+
+
+async def renewal_quote(business_id: str, user: dict[str, Any]) -> tuple[dict[str, Any], float]:
+    """The address on the way to renew and its price for one more year (payments.py)."""
+    from utils import openprovider
+    biz = await _owner_business(business_id, user)
+    req = biz.get("domain_request") or {}
+    left = _days_left(req)
+    if not req.get("op_id") or left is None:
+        raise HTTPException(status_code=409, detail="This address isn't ready to renew yet")
+    if left > RENEW_OPENS_DAYS:
+        raise HTTPException(status_code=409, detail=f"Renewing opens {RENEW_OPENS_DAYS} days before {req['expires']}")
+    if left < -RENEW_GRACE_DAYS:
+        raise HTTPException(status_code=409, detail="This address expired too long ago to renew here. Write to us and we'll restore it.")
+    price = await openprovider.renew_price(req["domain"])
+    if price is None:
+        raise HTTPException(status_code=502, detail="Could not read the price right now. Try again in a minute.")
+    return req, price
+
+
+async def domain_renewed(order: dict[str, Any]) -> None:
+    """After PayPal takes the year: renew at Openprovider; if that fails, the admins finish it."""
+    from utils import openprovider
+    from .orders import _email, _esc
+    bid = (order.get("metadata") or {}).get("business_id")
+    biz = await db.businesses.find_one({"_id": bid}) or {}
+    req = biz.get("domain_request") or {}
+    try:
+        new_end = await openprovider.renew(req["op_id"], req["domain"])
+        await db.businesses.update_one({"_id": bid}, {
+            "$set": {"domain_request.expires": new_end or req.get("expires"), "domain_request.reminded": []},
+            "$push": {"domain_request.renewals": {"order_id": order["id"], "amount": order["amount"], "at": _now()}}})
+        logger.info("[domains] business=%s renewed %s to %s", bid, req.get("domain"), new_end)
+        return
+    except Exception as e:  # the money is taken: a person finishes it
+        logger.exception("[domains] renew %s failed", req.get("domain"))
+        problem = _esc(str(e))[:300]
+    async for a in db.users.find({"role": "admin"}, {"email": 1}).limit(5):
+        await _email(a.get("email"), f"Paid: renew {req.get('domain')}",
+                     f"<p>{_esc(biz.get('name'))} paid <b>${order['amount']}</b> to renew <b>{_esc(req.get('domain'))}</b> "
+                     f"(order {order['id']}, expires {req.get('expires')}). Automatic renewal failed: {problem}.</p>"
+                     "<p>Renew it for one year in Openprovider and set the new expiry on the business's domain_request.</p>",
+                     tag="domain-renewal")
+
+
+async def renewal_reminders_once(today: datetime | None = None) -> int:
+    """Email each owner as their address nears expiry (REMIND_DAYS), once per step."""
+    from utils import openprovider
+    from .orders import _email, _esc, _frontend_url
+    sent = 0
+    async for biz in db.businesses.find({"domain_request.op_id": {"$exists": True}},
+                                        {"name": 1, "owner_user_id": 1, "domain_request": 1}):
+        req = biz["domain_request"]
+        if not req.get("expires"):  # registered while the registry was still busy
+            req["expires"] = None
+            try:
+                req["expires"] = await openprovider.expiry(req["op_id"])
+            except Exception as e:  # noqa: BLE001
+                logger.warning("[domains] expiry of %s: %s", req.get("domain"), e)
+            if not req["expires"]:
+                continue
+            await db.businesses.update_one({"_id": biz["_id"]}, {"$set": {"domain_request.expires": req["expires"]}})
+        left = _days_left(req, today)
+        due = [d for d in REMIND_DAYS if left <= d and d not in (req.get("reminded") or [])]
+        if not due:
+            continue
+        step = min(due)  # one email, the latest step reached; the earlier ones are skipped
+        owner = await db.users.find_one({"id": biz.get("owner_user_id")}, {"email": 1}) or {}
+        d, price = _esc(req["domain"]), req.get("yearly")
+        when = (f"expires in {left} day{'s' if left != 1 else ''}, on {req['expires']}" if left > 0
+                else "expires today" if left == 0 else f"expired on {req['expires']}. You can still renew it for {RENEW_GRACE_DAYS + left} more days")
+        ok = await _email(owner.get("email"), f"{req['domain']} {'expires soon' if left >= 0 else 'has expired'}",
+                          f"<p>Your address <b>{d}</b> {when}.</p>"
+                          f"<p>Renew it for another year{f' for ${price}' if price else ''} so your page keeps opening on it.</p>",
+                          tag="domain-renewal-reminder",
+                          button=("Renew now", f"{_frontend_url()}/dashboard?tab=web-address&biz={biz['_id']}"))
+        await db.businesses.update_one({"_id": biz["_id"]}, {"$set": {"domain_request.reminded": [*(req.get("reminded") or []), *due]}})
+        sent += bool(ok)
+    return sent
+
+
+async def renewal_reminders_loop() -> None:
+    import asyncio
+    await asyncio.sleep(300)
+    while True:
+        try:
+            n = await renewal_reminders_once()
+            if n:
+                logger.info("[domains] renewal reminders sent: %s", n)
+        except Exception as e:  # noqa: BLE001
+            logger.warning("[domains] renewal reminders failed: %s", e)
+        await asyncio.sleep(6 * 3600)
+
+
 @router.get("/businesses/{business_id}/domain-request")
 async def get_domain_request(business_id: str, user=Depends(verify_token)):
     biz = await _owner_business(business_id, user)

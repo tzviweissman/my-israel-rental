@@ -341,6 +341,9 @@ async def startup_tasks() -> None:
     # "Remind me next year" for an occasion (occasion_reminders.py).
     from routes.marketplace.occasion_reminders import occasion_reminders_loop
     asyncio.create_task(occasion_reminders_loop())
+    # "Your web address expires soon" to owners (custom_domains.py).
+    from routes.marketplace.custom_domains import renewal_reminders_loop
+    asyncio.create_task(renewal_reminders_loop())
     # Day-before reminders for tours and workshops (sessions.py).
     from routes.marketplace.sessions import session_reminders_loop
     asyncio.create_task(session_reminders_loop())

@@ -174,6 +174,11 @@ async def create_payment_order(
         hit = await domain_quote(str(metadata.get("business_id") or ""), str(metadata.get("domain") or ""), auth, contact)
         metadata = {"business_id": metadata["business_id"], "domain": hit["domain"], "quote": hit, "contact": contact}
         amount, currency, description = float(hit["first_year"]), "USD", f"Web address {hit['domain']}, first year"
+    elif product_type == "domain_renewal":
+        from routes.marketplace.custom_domains import renewal_quote
+        req, price = await renewal_quote(str(metadata.get("business_id") or ""), auth)
+        metadata = {"business_id": metadata["business_id"], "domain": req["domain"], "expires": req.get("expires")}
+        amount, currency, description = float(price), "USD", f"Web address {req['domain']}, one more year"
     else:
         amount, currency, description = _compute_amount(product_type, metadata)
 
@@ -235,6 +240,9 @@ async def _apply_business_side_effects(order: dict[str, Any]) -> None:
     if product_type == "domain":
         from routes.marketplace.custom_domains import domain_paid
         await domain_paid(order)
+    if product_type == "domain_renewal":
+        from routes.marketplace.custom_domains import domain_renewed
+        await domain_renewed(order)
 
     # Document filing services were discontinued. New orders are refused
     # above, so this branch can never be reached by anything created from
