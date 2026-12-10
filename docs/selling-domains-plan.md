@@ -24,7 +24,7 @@ included, then $0.10 a month each, up to 50,000; our DNS is already on Cloudflar
 
 **Rules.** The domain is registered in the business's name and they can transfer it out. No refunds on a
 registered domain. Renewals need reminders, a retry and a grace period. Keep a prepaid float at the reseller with a
-low-balance alert.
+low-balance alert. Built 10 Dec 2026: the hourly domains loop reads the balance (GET /resellers; /resellers/{id} answers 501) and emails the admins under DOMAIN_BALANCE_ALERT_USD (30).
 **Honest price** (applies to every ending we list, sale or offer): the yearly price shows beside the first-year price
 on every result, and an ending whose yearly price is more than double its first year (like .shop, $0.98 then $30.20)
 never gets a sale badge, a top spot or a place in any free offer.

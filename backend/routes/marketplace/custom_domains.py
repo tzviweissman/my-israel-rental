@@ -439,6 +439,33 @@ async def renewal_reminders_once(today: datetime | None = None) -> int:
     return sent
 
 
+async def balance_alert_once() -> bool:
+    """Email the admins when the Openprovider balance drops under DOMAIN_BALANCE_ALERT_USD (default 30), so a
+    paid registration or renewal never fails for want of money. Once per drop: again only if it falls further,
+    and afresh after it was topped up."""
+    from utils import openprovider
+    if not openprovider.configured():
+        return False
+    left = await openprovider.balance()
+    floor = float(os.environ.get("DOMAIN_BALANCE_ALERT_USD") or 30)
+    seen = await db.app_flags.find_one({"_id": "openprovider_balance"}) or {}
+    if left >= floor:
+        if seen.get("alerted") is not None:
+            await db.app_flags.update_one({"_id": "openprovider_balance"}, {"$set": {"alerted": None}})
+        return False
+    if seen.get("alerted") is not None and left >= seen["alerted"]:
+        return False
+    from .orders import _email
+    async for a in db.users.find({"role": "admin"}, {"email": 1}).limit(5):
+        await _email(a.get("email"), f"Openprovider balance low: ${left:.2f}",
+                     f"<p>The domain account has <b>${left:.2f}</b> left, under the ${floor:.0f} alert line. "
+                     "Paid web addresses are registered and renewed from it; add money before the next one.</p>",
+                     tag="domain-balance", button=("Add money in Openprovider", "https://cp.openprovider.eu/"))
+    await db.app_flags.update_one({"_id": "openprovider_balance"}, {"$set": {"alerted": left, "at": _now()}}, upsert=True)
+    logger.warning("[domains] Openprovider balance low: %.2f", left)
+    return True
+
+
 async def domains_live_once() -> int:
     """Mark an address "live" once it opens their page, and tell the owner. Before this, only
     the owner's own "check" button did, so an address we registered never showed as working."""
@@ -462,6 +489,10 @@ async def renewal_reminders_loop() -> None:
     import asyncio
     await asyncio.sleep(300)
     while True:
+        try:
+            await balance_alert_once()
+        except Exception as e:  # noqa: BLE001  (Openprovider down: the rest still runs)
+            logger.warning("[domains] balance check failed: %s", e)
         try:
             if await domains_live_once():
                 logger.info("[domains] an address went live")

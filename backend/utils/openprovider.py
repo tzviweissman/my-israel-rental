@@ -137,6 +137,15 @@ async def expiry(op_id: int) -> str | None:
         return _day(await _call(c, "GET", f"/domains/{op_id}"))
 
 
+async def balance() -> float:
+    """What the account can still spend (USD): balance less what pending orders hold.
+    GET /resellers/{id} answers 501; the list of our one reseller carries it (10 Dec 2026)."""
+    async with httpx.AsyncClient(timeout=20) as c:
+        d = await _call(c, "GET", "/resellers")
+    r = (d.get("results") or [d])[0]
+    return float(r.get("balance") or 0) - float(r.get("reserved_balance") or 0)
+
+
 async def renew(op_id: int, domain: str) -> str | None:
     """Spends the balance: one more year. Returns the new expiry day."""
     name, _, ext = domain.partition(".")

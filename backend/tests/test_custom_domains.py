@@ -244,3 +244,40 @@ def test_own_address_everywhere(monkeypatch):
     assert mid is None  # set but not opening their page yet: links stay on our site
     assert went >= 1 and any(host in m for m in mails)
     assert after == (host, f"https://{host}/?src=qr")
+
+
+def test_balance_alert(monkeypatch):
+    """Admins hear once when the Openprovider balance drops under the line, again only if it falls
+    further, and afresh after a top-up."""
+    import asyncio
+
+    from routes.deps import db
+    from routes.marketplace import custom_domains as cd
+    from routes.marketplace import orders
+    from utils import openprovider
+    mails, left = [], {"v": 50.0}
+
+    async def email(to, subject, html, **kw):
+        mails.append(subject)
+        return True
+
+    async def balance():
+        return left["v"]
+
+    monkeypatch.setattr(orders, "_email", email)
+    monkeypatch.setattr(openprovider, "balance", balance)
+    monkeypatch.setattr(openprovider, "configured", lambda: True)
+    monkeypatch.setenv("DOMAIN_BALANCE_ALERT_USD", "30")
+
+    async def run():
+        await db.app_flags.delete_one({"_id": "openprovider_balance"})
+        out = []
+        for v in (50, 20, 20, 25, 10, 60, 20):
+            left["v"] = v
+            out.append(await cd.balance_alert_once())
+        await db.app_flags.delete_one({"_id": "openprovider_balance"})
+        return out
+
+    # fine, low (alert), same, a little up (quiet), lower (alert), topped up, low again (alert)
+    assert asyncio.run(run()) == [False, True, False, False, True, False, True]
+    assert mails and all("balance low" in m for m in mails)
