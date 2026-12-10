@@ -66,8 +66,11 @@ function NewDomain({ business, API, auth, auto }) {
     setBusy('search');
     try {
       const results = (await axios.get(`${base}/domain-search`, { ...auth, params: { q } })).data.results;
-      setRes(results);
-      setPick(topPick(results, q)?.domain || null);
+      const top = topPick(results, q);
+      // Cheapest first: the pick, then free ones by yearly price, honest ones before the price jumps, taken last.
+      const rank = (r) => (r === top ? -1 : !r.available ? 3 : honest(r) ? 1 : 2);
+      setRes([...results].sort((a, b) => rank(a) - rank(b) || (a.yearly ?? a.first_year ?? 0) - (b.yearly ?? b.first_year ?? 0)));
+      setPick(top?.domain || null);
     }
     catch (err) { toast.error(apiErrorMessage(err, t('auto.failed', 'Could not save. Try again.'))); }
     finally { setBusy(''); }
