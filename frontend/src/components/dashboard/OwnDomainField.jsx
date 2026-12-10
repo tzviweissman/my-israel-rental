@@ -8,7 +8,77 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { Loader2, ChevronDown, ChevronUp, Globe, Copy, CheckCircle2, Lock } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { apiErrorMessage } from '../../utils/apiError';
+import { AuthContext } from '../../App';
+import { canSeeHidden } from '../../utils/hidden';
+import { FILL_HANDOFF } from '../onboarding/FillForMe';
+
+// Where to add the two records at the sellers owners use most. Words only: their screens change, and a picture of one
+// that moved misleads more than a sentence. Cloudflare's orange cloud breaks the check, so it says to turn it grey.
+const SELLERS = [
+  ['GoDaddy', 'domain.helpGodaddy', 'Sign in, open My Products, then DNS next to your address. Press Add New Record, choose the type, and paste the name and value.'],
+  ['Namecheap', 'domain.helpNamecheap', 'Sign in, open Domain List, press Manage next to your address, then Advanced DNS. Press Add New Record and paste each one.'],
+  ['Cloudflare', 'domain.helpCloudflare', 'Open your address, then DNS and Records. Press Add record and paste each one. Set the CNAME to DNS only (grey cloud), or it will not connect.'],
+  ['Wix', 'domain.helpWix', 'Open Domains, press the three dots next to your address, then Manage DNS Records. Add each record in its section.'],
+];
+
+/** Step-by-step help for where the records go, folded under one line. */
+function SellerHelp() {
+  const { t } = useTranslation();
+  return (
+    <details className="rounded-lg border" style={{ borderColor: 'var(--brand-border)' }} data-testid="own-domain-help">
+      <summary className="px-3 min-h-[44px] flex items-center text-sm font-semibold cursor-pointer">{t('domain.helpTitle', 'Where do I add these?')}</summary>
+      <ul className="px-3 pb-3 space-y-2 text-xs">
+        {SELLERS.map(([name, key, text]) => (
+          <li key={name}><b dir="ltr">{name}:</b> {t(key, text)}</li>
+        ))}
+        <li style={{ color: 'var(--brand-muted)' }}>{t('domain.helpOther', 'Anywhere else: look for DNS, DNS records or Zone settings next to your address. Your email keeps working, so do not delete the records already there.')}</li>
+      </ul>
+    </details>
+  );
+}
+
+/** Before the address moves here: its old site stops showing, so offer to copy it in, and (where offered) a new site. */
+function BeforeSwitch({ domain, API, auth }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { user } = React.useContext(AuthContext) || {};
+  const [busy, setBusy] = useState(false);
+  const site = `https://${domain}`;
+  const copyIn = async () => {
+    setBusy(true);
+    try {
+      // The same reader and handoff as "Fill it in for me": the add form opens filled from the old site.
+      const { data } = await axios.post(`${API}/marketplace/socials/read`, { links: { website: site } }, auth);
+      const f = data.fields || {};
+      if (!Object.keys(f).length) { toast(t('domain.copyNothing', 'We could not read that site. You can still add your details by hand.'), { duration: 8000 }); return; }
+      try { sessionStorage.setItem(FILL_HANDOFF, JSON.stringify({ ...f, socials: data.links })); } catch { /* private mode */ }
+      navigate('/businesses/add?fill=1');
+    } catch (err) { toast.error(apiErrorMessage(err, t('domain.copyFailed', 'Could not read that site. Try again.'))); }
+    finally { setBusy(false); }
+  };
+  return (
+    <div className="rounded-lg p-3 space-y-2" style={{ background: '#F9FAFB' }} data-testid="own-domain-before">
+      <p className="font-semibold">{t('domain.beforeTitle', 'Before you switch')}</p>
+      <p className="text-xs" style={{ color: 'var(--brand-muted)' }}>
+        {t('domain.beforeBody', 'Once the records are in, {{d}} opens your page here and your old site stops showing. Copy what is on it first.', { d: domain })}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={copyIn} disabled={busy} className="px-4 min-h-[44px] rounded-full border text-sm font-semibold disabled:opacity-50" style={boxStyle} data-testid="own-domain-copy">
+          {busy ? <Loader2 size={14} className="animate-spin" /> : t('domain.copyOld', 'Copy my old site here')}
+        </button>
+        {/* SiteRequestCard is still shown only to canSeeHidden users; offer it where it exists. */}
+        {canSeeHidden(user) && (
+          <button type="button" onClick={() => navigate(`/dashboard?site=1&from=${encodeURIComponent(site)}`)}
+                  className="px-4 min-h-[44px] rounded-full text-sm font-semibold" style={{ background: 'var(--action)', color: 'var(--action-ink)' }} data-testid="own-domain-build">
+            {t('domain.buildNew', 'Build me a better website')}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
 
 const box = 'px-3 py-2 rounded-lg border text-sm bg-white min-h-[44px]';
 const boxStyle = { borderColor: 'var(--brand-border)', color: 'var(--ink)' };
@@ -223,6 +293,8 @@ export default function OwnDomainField({ business, API, token, defaultOpen = fal
                   <p className="text-xs mt-2" style={{ color: 'var(--brand-muted)' }}>{t('domain.wait', 'Changes can take up to a few hours to reach everyone. Then press Check.')}</p>
                 </div>
               )}
+              {status !== 'live' && d.records && d.records.length > 0 && <SellerHelp />}
+              {d.domain && status !== 'live' && <BeforeSwitch domain={d.domain} API={API} auth={auth} />}
               {d.domain && (
                 <div className="flex flex-wrap gap-2">
                   {status !== 'live' && (

@@ -20,6 +20,9 @@ const BASE = (process.argv[2] || 'http://localhost:3210').replace(/\/$/, '');
 // data-testid of every feature gated by canSeeHidden(); the first is used for the "can the check see it" run.
 const HIDDEN = [
   { id: 'site-request', what: 'Get your own website card (website orders and card payment)' },
+  // Only inside Business details with an address being connected, so this page visit never meets it; listed so
+  // it is dropped with the card's gate (OwnDomainField.jsx BeforeSwitch).
+  { id: 'own-domain-build', what: '"Build me a better website" in the domain box' },
 ];
 
 const browser = await chromium.launch();

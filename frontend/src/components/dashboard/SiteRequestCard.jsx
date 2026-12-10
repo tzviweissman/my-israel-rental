@@ -48,7 +48,17 @@ export default function SiteRequestCard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
-  if (!biz || (!sent && ctx?.dismissed?.has(ID))) return null;
+  // `?site=1&from=<old site>` (the domain box's "Build me a better website"): open the questions, the old site as
+  // the first link, even if the card was put away.
+  const [asked] = useState(() => { const q = new URLSearchParams(window.location.search); return q.get('site') === '1' ? (q.get('from') || '') : null; });
+  const ref = React.useRef(null);
+  useEffect(() => {
+    if (asked === null || !biz) return;
+    if (!sent) { setForm((f) => ({ ...f, links: asked ? [asked] : f.links })); setOpen(true); }
+    ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [asked, biz, sent]);
+
+  if (!biz || (!sent && asked === null && ctx?.dismissed?.has(ID))) return null;
 
   const edit = () => {
     setForm({ wants: sent?.wants || [], links: sent?.links?.length ? sent.links : [''], pictures: sent?.pictures || [], note: sent?.note || '' });
@@ -85,7 +95,7 @@ export default function SiteRequestCard() {
   };
 
   return (
-    <section className={box} style={boxStyle} data-testid="site-request">
+    <section ref={ref} className={box} style={boxStyle} data-testid="site-request">
       {!sent && !open && ctx?.dismiss && (
         <button type="button" onClick={() => ctx.dismiss(ID)} aria-label={t('siteRequest.notNow', 'Not now')}
           className="absolute top-2 end-2 p-2 rounded-lg" style={{ color: 'var(--brand-muted)' }}>
