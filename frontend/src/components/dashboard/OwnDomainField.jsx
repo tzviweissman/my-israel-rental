@@ -40,7 +40,7 @@ function SellerHelp() {
 }
 
 /** Before the address moves here: its old site stops showing, so offer to copy it in, and (where offered) a new site. */
-function BeforeSwitch({ domain, API, auth }) {
+function BeforeSwitch({ business, domain, API, auth }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { user } = React.useContext(AuthContext) || {};
@@ -64,6 +64,8 @@ function BeforeSwitch({ domain, API, auth }) {
       <p className="text-xs" style={{ color: 'var(--brand-muted)' }}>
         {t('domain.beforeBody', 'Once the records are in, {{d}} opens your page here and your old site stops showing. Copy what is on it first.', { d: domain })}
       </p>
+      {/* The result first, not a promise: their own page under their own address, beside the offer to build it. */}
+      {canSeeHidden(user) && <AddressPreview business={business} domain={domain} />}
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={copyIn} disabled={busy} className="px-4 min-h-[44px] rounded-full border text-sm font-semibold disabled:opacity-50" style={boxStyle} data-testid="own-domain-copy">
           {busy ? <Loader2 size={14} className="animate-spin" /> : t('domain.copyOld', 'Copy my old site here')}
@@ -294,7 +296,7 @@ export default function OwnDomainField({ business, API, token, defaultOpen = fal
                 </div>
               )}
               {status !== 'live' && d.records && d.records.length > 0 && <SellerHelp />}
-              {d.domain && status !== 'live' && <BeforeSwitch domain={d.domain} API={API} auth={auth} />}
+              {d.domain && status !== 'live' && <BeforeSwitch business={business} domain={d.domain} API={API} auth={auth} />}
               {d.domain && (
                 <div className="flex flex-wrap gap-2">
                   {status !== 'live' && (

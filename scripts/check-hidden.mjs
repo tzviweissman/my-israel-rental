@@ -20,8 +20,7 @@ const BASE = (process.argv[2] || 'http://localhost:3210').replace(/\/$/, '');
 // data-testid of every feature gated by canSeeHidden(); the first is used for the "can the check see it" run.
 const HIDDEN = [
   { id: 'site-request', what: 'Get your own website card (website orders and card payment)' },
-  // Only inside Business details with an address being connected, so this page visit never meets it; listed so
-  // it is dropped with the card's gate (OwnDomainField.jsx BeforeSwitch).
+  // Inside Business details, with an address being connected (OwnDomainField.jsx BeforeSwitch).
   { id: 'own-domain-build', what: '"Build me a better website" in the domain box' },
 ];
 
@@ -35,6 +34,19 @@ const look = async (as, hiddenOff) => {
   await page.waitForTimeout(2500); // cards fetch after the page settles
   const seen = [];
   for (const h of HIDDEN) if (await page.locator(`[data-testid="${h.id}"]`).count()) seen.push(h);
+  // Inside Business details: the domain box's offer shows only while an address is being connected, so the
+  // address is played (only this read; nothing is saved).
+  await page.route(/\/custom-domain$/, (r) => (r.request().method() === 'GET'
+    ? r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ domain: 'www.check-hidden.test', status: 'pending', records: [] }) })
+    : r.continue()));
+  await page.goto(`${BASE}/dashboard?tab=my-businesses&as=${as}`, { waitUntil: 'networkidle', timeout: 180000 });
+  const details = page.locator('[data-testid^="business-details-"]').first();
+  if (await details.count()) {
+    await details.click();
+    await page.locator('[data-testid="own-domain-before"]').waitFor({ timeout: 15000 }).catch(() => {});
+    for (const h of HIDDEN) if (!seen.includes(h) && await page.locator(`[data-testid="${h.id}"]`).count()) seen.push(h);
+    seen.detailsOpened = true;
+  }
   await ctx.close();
   return seen;
 };
@@ -50,5 +62,10 @@ if (!control.some((h) => h.id === HIDDEN[0].id)) {
   failed = true;
   console.log(`FAIL  the check is blind: without the flag the provider should see [${HIDDEN[0].id}] and does not`);
 } else console.log(`ok    without the flag it shows, so the check can see it`);
+if (!control.detailsOpened) console.log(`note  the provider has no business, so Business details was not opened`);
+else if (!control.some((h) => h.id === 'own-domain-build')) {
+  failed = true;
+  console.log(`FAIL  the check is blind inside Business details: without the flag [own-domain-build] should show and does not`);
+} else console.log(`ok    inside Business details too`);
 await browser.close();
 process.exit(failed ? 1 : 0);
