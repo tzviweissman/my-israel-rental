@@ -237,3 +237,5 @@ Re-checked 2026-12-10: phone loop video gets its first frame as poster for phone
 Re-checked 2026-12-10: phone loop video fills the screen (no plain band) and has its first frame as poster
 
 Re-checked 2026-12-10: phone opening: video fills the screen with its first frame as poster; words lifted to meet the board
+
+Re-checked 2026-12-10: phone opening 88svh so the next section shows under the film
