@@ -19,6 +19,7 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ### Medium
 
+- [Medium] Bun Intended order page: with the shop closed, "Only to reach you about this order" shows alone under the closed message (`bun-intended/order.html:21,85`; fix: add `.build.is-closed .ph-why` to the hide list). The site cannot be republished until its RULES.md covers 17 newer rules. First seen 10 Dec 2026 (2026-12-10-ui-audit.md). Open.
 - [Medium] Listing page moving ad: loops forever with no pause or stop (WCAG 2.2.2); respects reduce-motion only (`GigDetail.jsx:911-921`). First seen 10 Dec 2026 (2026-12-10-ui-audit.md). Open; decision: pause button or play once.
 - [Medium] Website card payment (not live yet): a server restart while a payment waits on NMI leaves `paying: True` for good; every later Pay is 409 and nothing clears it (`site_requests.py:149-151`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open, payments.
 - [Medium] Orders and bookings: the website's API relay (`frontend/server.js` proxyApi, from 7d6c0865) now resends a POST when a reused connection drops before a reply, also when the API had already received it (an API copy stopping mid-request); website orders have no duplicate guard, so the order is saved twice. Proven with a fake API. First seen 8 Dec 2026 (2026-12-08-site-audit.md). Open, not fixed (orders).
@@ -137,7 +138,6 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ## Fixed
 
-- Fixed 10 Dec (branch claude/sweet-knuth-cv6quq): Bun Intended order page, the new phone reason line no longer shows under the closed-shop message (`bun-intended/order.html:21`).
 - Fixed 10 Dec (18817af1): Hebrew website card used singular (שלך, חויבת) in four lines added 8 to 9 Dec while the rest says שלכם; now plural.
 - Fixed 10 Dec (45a5cfc0): Advertising moving ad Share/Download button was 36px tall at 375; now 44px.
 - Fixed 9 Dec (29bed41ed, branch claude/exciting-bell-i1pdjy): `backend/.env.example` lists `FAL_KEY` and `MOVING_AD_MONTHLY_CAP`, read by the moving ad since acc71f85.
