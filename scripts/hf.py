@@ -17,7 +17,8 @@ From a gen script (run with backend/.venv/Scripts/python; HF_KEY from backend/.e
   A finished file is never paid for again; a request already sent (<out>.req) is picked up, not sent twice.
   Before paying (9 Dec 2026): a model fal also sells (FAL_SAME) stops when fal is cheaper, unless stay="<why>"; a
   video stops until its draft (hf.draft(args, out, why=...), MiniMax H3 Lite 480P) has verdict kept, unless
-  no_draft="<why>". A video under 1080P (screen sharpness, 9 Dec 2026: Boxed's 768P film was soft on a laptop)
+  no_draft="<why>". Before a film: python scripts/hf.py compare [seconds] prices every start-and-end-frame
+  model, cheapest first, with fal's price beside it. A video under 1080P (screen sharpness, 9 Dec 2026: Boxed's 768P film was soft on a laptop)
   stops unless small_ok="<why>".
 
 From the command line:
@@ -119,6 +120,32 @@ def _from_rate(desc: str, args: dict) -> dict | None:
         return None
     usd = rate * float(secs)
     return {"credits": round(usd * CREDITS_PER_USD, 2), "usd": round(usd, 3), "from_rate": True}
+
+
+# Every model that takes a start AND an end frame (a clip that must land on an exact picture), at its sharpest
+# resolution of 1080 lines or more. Tzvi, 10 Dec 2026: "why didnt you use happywan" - Boxed's film went MiniMax
+# without the others being priced. Add a model here when Higgsfield adds one with first and last frames.
+FRAMES = {"alibaba/happy-wan/image-to-video": "1080p", "minimax/h3/image-to-video": "2K",
+          "kling-video/v3.0/pro/image-to-video": "1080p"}
+
+
+def compare(seconds: int = 6) -> None:
+    """Before a film: the price of one clip of `seconds` from every start-and-end-frame model, cheapest first, with
+    fal's price beside it where fal sells the same model. Free; draft the cheapest two before choosing."""
+    rows = []
+    for m, res in FRAMES.items():
+        args = {"duration": seconds, "resolution": res, "prompt": "x", "image_url": "x", "end_image_url": "x"}
+        try:
+            c = price(m, args)
+        except (SystemExit, Exception) as e:  # noqa: BLE001 - one model not priced never hides the others
+            print(f"{m:42} {res:6} not priced: {e}")
+            continue
+        fal = fal_usd(m, args)
+        rows.append((c["usd"] if c else 9e9, m, res, c, fal))
+    for usd, m, res, c, fal in sorted(rows):
+        here = f"{c['credits']:g} credits (${c['usd']:.2f})" if c else "a rate only"
+        there = f"; fal ${fal[1]:.2f}" if fal and fal[1] is not None else ""
+        print(f"{m:42} {res:6} {here}{there}")
 
 
 def models() -> None:
@@ -491,6 +518,8 @@ if __name__ == "__main__":
         print(price(a[1], json.loads(a[2])) or "the API gives only a rate for this model")
     elif a[0] == "models":
         models()
+    elif a[0] == "compare":
+        compare(int(a[1]) if len(a) > 1 else 6)
     elif a[0] == "catalog":
         catalog(" ".join(a[1:]))
     elif a[0] == "spent":

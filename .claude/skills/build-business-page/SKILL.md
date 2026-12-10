@@ -300,7 +300,12 @@ Prices are read with `get_cost` at the time, never from memory.
    the film's last frame as one strip, one still per scene, beside the scroll sheet of a 4+ reference of the
    category (`scripts/watch-site.mjs`), given to one fresh Sonnet judge with `node scripts/judges.mjs --brief-flow`.
    Every cut needs an answer to "what carries from this scene into the next?" A cut with none is replanned before
-   any clip is paid for; the lines go in `gen/board/judged.md` under `## Flow`.
+   any clip is paid for; the lines go in `gen/board/judged.md` under `## Flow`. The story is planned short, with
+   words: one pinned stretch under 7 screens and one short line per scene in one fixed place (Tzvi, 10 Dec 2026:
+   "this is a lot to scroll"); `node scripts/check-story-length.mjs <url>` passes once it is built. Before a clip
+   is paid for, `python scripts/hf.py compare <seconds>` prices every start-and-end-frame model (fal beside
+   Higgsfield); draft the cheapest two and keep the better (10 Dec 2026: HappyWan on fal matched MiniMax H3 on
+   Boxed's box dive at a fifth of the price, $0.15 against $0.78).
    **Gate, yes 3:** `beats_seen` quotes his yes to every setup; `clipchain.py make` refuses a clip without it.
    A site with no film has no part D and no yes here: its gate is the product-match sheets.
 7. **Build the real site, with the stills where the film goes (free).** Plan the last stages first
