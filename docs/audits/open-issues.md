@@ -14,11 +14,13 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ### High
 
+- [High] Payments, web addresses: the capture endpoint and the PayPal webhook finishing one order together both run its registry work, so a paid renewal is renewed twice (40 of 40 trials) and a first-year registration can lose its `op_id` (`payments.py:268-281`, not atomic; fix: claim with `find_one_and_update` on status). First seen 10 Dec 2026 (2026-12-10-site-audit.md). Open, payments, needs Tzvi.
 - [High] Website card payment (not live yet): when NMI is slow to answer (any error from `nmi.sale`), the owner is told "You were not charged" and the lock is released, so Pay can charge again; proven with a stub, two sales sent (`site_requests.py:157-161`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open, payments, needs Tzvi.
 - [High] Prices: "choose up to N" products saved before 30 Nov with a price on their choices are now charged the product price plus every chosen choice's price (a 115 platter with three 115 choices totals 460). The website reader also fills choice prices with each variant's full price (`orders.py` choice_line, from adc83e21). First seen 30 Nov 2026 (2026-11-30-site-audit.md). Open. Tzvi: check live listings with `picks` and priced options, then clear those prices or mark the old ones. 8 Dec follow-up: the live Bawk Bawk extras (5, 10 or 15 on grilled choices) look deliberate and were kept; the owner's catalog photos are not saved, so not checked against them.
 
 ### Medium
 
+- [Medium] Web addresses: two first-year orders for one business can both be opened and paid; the second overwrites the first `domain_request` (`custom_domains.py:304,320`). First seen 10 Dec 2026 (2026-12-10-site-audit.md). Open, payments, needs Tzvi.
 - [Medium] Bun Intended order page: with the shop closed, "Only to reach you about this order" shows alone under the closed message (`bun-intended/order.html:21,85`; fix: add `.build.is-closed .ph-why` to the hide list). The site cannot be republished until its RULES.md covers 17 newer rules. First seen 10 Dec 2026 (2026-12-10-ui-audit.md). Open.
 - [Medium] Listing page moving ad: loops forever with no pause or stop (WCAG 2.2.2); respects reduce-motion only (`GigDetail.jsx:911-921`). First seen 10 Dec 2026 (2026-12-10-ui-audit.md). Open; decision: pause button or play once.
 - [Medium] Website card payment (not live yet): a server restart while a payment waits on NMI leaves `paying: True` for good; every later Pay is 409 and nothing clears it (`site_requests.py:149-151`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open, payments.
@@ -48,6 +50,7 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ### Low
 
+- [Low] Tests: `test_custom_domains.py::test_domain_payment` fails wherever Openprovider is not configured (422 from `custom_domains.py:299` before the 409 it expects). First seen 10 Dec 2026 (2026-12-10-site-audit.md). Open.
 - [Low] Ravit Hen shop: the phone reason line (`.ph-why`, .85rem) renders 17px, larger than the "Your phone" label above it. First seen 10 Dec 2026 (2026-12-10-ui-audit.md). Open.
 - [Low] Website card payment: the payment record saves `by_user_id: user.get("id")`, always empty; the session key is `user_id` (`site_requests.py:169`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open, payments.
 - [Low] Moving ad: the clip is copied to every listing of the business, so a listing whose product is not in it plays it too; listings added later get none (`moving_ad.py:101`, `GigDetail.jsx:911`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open.
