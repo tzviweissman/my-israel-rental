@@ -28,7 +28,7 @@
  * the count and the first unfinished row is directly beneath it, styled as
  * the one thing to do next.
  */
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Circle, ChevronRight } from 'lucide-react';
@@ -42,6 +42,7 @@ const DONE_GREEN = '#1F8A50';
 export default function SetupChecklist() {
   const { t } = useTranslation();
   const ctx = useOnboarding();
+  const [showAll, setShowAll] = useState(false);
   if (!ctx?.ready) return null;
 
   const lists = ctx.state?.checklists || [];
@@ -110,7 +111,9 @@ export default function SetupChecklist() {
             </div>
 
             <ul className="space-y-1.5">
-              {list.items.filter((i) => !i.done).map((item) => {
+              {/* Five rows at a time (10 Dec 2026): the card's own list moved in here, and twelve open rows read
+                  as homework. The rest are one tap away. */}
+              {list.items.filter((i) => !i.done).map((item, n) => n >= 5 && !showAll ? null : (() => {
                 const lk = localeKeyFor(item.id);
                 const label = t(`setup.item.${lk}`, item.id);
                 const isNext = next && next.id === item.id;
@@ -136,8 +139,14 @@ export default function SetupChecklist() {
                     ) : null}
                   </li>
                 );
-              })}
+              })())}
             </ul>
+            {!showAll && list.total - list.done > 5 && (
+              <button type="button" onClick={() => setShowAll(true)} className="mt-1 min-h-[44px] text-xs font-semibold"
+                style={{ color: 'var(--brand-muted)' }} data-testid="setup-show-more">
+                {t('setup.showMore', '+{{n}} more', { n: list.total - list.done - 5 })}
+              </button>
+            )}
             {list.done > 0 && (
               <details className="mt-2">
                 <summary className="text-xs cursor-pointer select-none" style={{ color: 'var(--brand-muted)' }}>

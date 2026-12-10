@@ -47,10 +47,19 @@ const SOCIAL_KINDS = [
   ['tiktok', 'TikTok', '@yourbusiness'],
 ];
 
-export default function BusinessDetailsForm({ business, API, token, onClose, onSaved }) {
+export default function BusinessDetailsForm({ business, API, token, onClose, onSaved, focusField }) {
   const { t } = useTranslation();
   const b = business || {};
   const [saving, setSaving] = useState(false);
+  // A setup-list row opens the form AT its field (`data-field`), not at the top of a long form.
+  const formRef = useRef(null);
+  useEffect(() => {
+    if (!focusField) return;
+    const el = formRef.current?.querySelector(`[data-field="${focusField}"]`);
+    if (!el) return;
+    el.scrollIntoView({ block: 'center' });
+    el.querySelector('input:not([type=file]):not([type=checkbox]), textarea, button')?.focus({ preventScroll: true });
+  }, [focusField]);
   // THE LOGO HAD NO HOME. The dashboard checklist's first item is "Add a
   // logo" and it opens THIS form — which, until now, had no logo field.
   // Nothing in the app could set `logo_url`: the API accepted it, the
@@ -320,6 +329,7 @@ export default function BusinessDetailsForm({ business, API, token, onClose, onS
       role="dialog"
       aria-modal="true"
       data-testid="business-details-form"
+      ref={formRef}
     >
       <div
         className="bg-white w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[90vh] overflow-y-auto"
@@ -362,7 +372,7 @@ export default function BusinessDetailsForm({ business, API, token, onClose, onS
 
           {/* Logo. First, because it is the first item on the checklist
               that sends people here, and the one they could not find. */}
-          <div data-testid="biz-details-logo-field">
+          <div data-testid="biz-details-logo-field" data-field="logo">
             <span className="text-xs font-semibold" style={{ color: 'var(--brand-muted)' }}>
               {t('businesses.logo', 'Logo')}
             </span>
@@ -455,7 +465,7 @@ export default function BusinessDetailsForm({ business, API, token, onClose, onS
             ) : null}
           </div>
 
-          <div data-testid="biz-details-links">
+          <div data-testid="biz-details-links" data-field="links">
             <span className="text-xs font-semibold" style={{ color: 'var(--brand-muted)' }}>
               {t('businesses.linksTitle', 'Website and social links')}
             </span>
@@ -483,14 +493,16 @@ export default function BusinessDetailsForm({ business, API, token, onClose, onS
             </p>
           </div>
 
-          {field('description', t('businesses.about', 'About your business'),
-            t('businesses.aboutPh', 'What you do, and what makes you worth choosing.'), { textarea: true })}
+          <div data-field="about">
+            {field('description', t('businesses.about', 'About your business'),
+              t('businesses.aboutPh', 'What you do, and what makes you worth choosing.'), { textarea: true })}
+          </div>
           {field('description_he', t('businesses.aboutHe', 'About your business, in Hebrew (optional)'),
-            t('businesses.aboutHePh', 'Hebrew readers see this instead. Leave it empty and they see the text above.'), { textarea: true, dir: 'rtl' })}
+            t('businesses.aboutHePh', 'Hebrew readers see this instead. Leave it empty and they see the text above.'), { textarea: true, dir: 'auto' })}
           {field('address', t('wizard.address', 'Address'), t('wizard.addressHint', 'Street, number, city'))}
           {/* "By appointment only" replaces opening hours on the page, in
               each visitor's language (Tzvi, 17 Oct 2026). */}
-          <div>
+          <div data-field="hours">
             {!form.by_appointment && field('hours', t('businessPage.hours', 'Hours'), 'Sun to Thu 9:00 to 18:00, Fri 9:00 to 13:00')}
             <label className={`flex items-center gap-2 text-sm min-h-[40px] ${form.by_appointment ? '' : 'mt-1'}`} style={{ color: 'var(--ink)' }}>
               <input type="checkbox" checked={!!form.by_appointment} onChange={(e) => set({ by_appointment: e.target.checked })} data-testid="biz-details-by-appointment" />
@@ -514,14 +526,16 @@ export default function BusinessDetailsForm({ business, API, token, onClose, onS
           {field('lead_time', t('businessPage.leadTime', 'Notice needed'), '48 hours for large orders')}
           {field('payment_note', t('businessPage.payment', 'Payment'), 'Cash, Bit, bank transfer')}
 
-          <ServiceAreaPicker
-            locations={locations}
-            areas={form.areas}
-            nationwide={form.serves_nationwide}
-            onChange={({ areas, nationwide }) =>
-              set({ areas, serves_nationwide: nationwide })}
-            disabled={saving}
-          />
+          <div data-field="areas">
+            <ServiceAreaPicker
+              locations={locations}
+              areas={form.areas}
+              nationwide={form.serves_nationwide}
+              onChange={({ areas, nationwide }) =>
+                set({ areas, serves_nationwide: nationwide })}
+              disabled={saving}
+            />
+          </div>
 
           {showDriving && (
             <div className="pt-2 border-t space-y-3" style={{ borderColor: 'var(--brand-border)' }}>

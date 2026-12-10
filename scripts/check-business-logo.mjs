@@ -60,10 +60,11 @@ const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 
-await page.goto(`${APP}/dashboard?tab=my-businesses&lng=en`, { waitUntil: 'networkidle' });
+// The one setup list on the overview (the card's own list was merged into it, 10 Dec 2026).
+await page.goto(`${APP}/dashboard?lng=en`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(2000);
 
-const item = page.locator(`[data-testid="business-completeness-${biz.id}"] [data-testid="completeness-logo"]`);
+const item = page.locator('[data-testid="setup-action-biz.logo"]');
 ok('"Add a logo" is on the checklist', await item.count() === 1);
 await page.screenshot({ path: `${OUT}/1-checklist-before.png` });
 
@@ -87,8 +88,11 @@ const saved = (after || []).find((b) => b.id === biz.id);
 ok('the API now returns the logo on the business', !!saved?.logo_url && saved.logo_url === previewSrc,
   saved?.logo_url || '(none)');
 
-await page.waitForTimeout(500);
-const stillListed = await page.locator(`[data-testid="business-completeness-${biz.id}"] [data-testid="completeness-logo"]`).count();
+await page.goto(`${APP}/dashboard?lng=en`, { waitUntil: 'networkidle' });
+await page.waitForTimeout(2000);
+const stillListed = await page.locator('[data-testid="setup-action-biz.logo"]').count();
+await page.goto(`${APP}/dashboard?tab=my-businesses&lng=en`, { waitUntil: 'networkidle' });
+await page.waitForTimeout(1500);
 ok('the checklist no longer asks for a logo', stillListed === 0);
 await page.screenshot({ path: `${OUT}/4-checklist-after.png` });
 

@@ -2000,6 +2000,7 @@ const he = {
       },
       setup: {
         businessTitle: '\u05dc\u05e1\u05d9\u05d5\u05dd \u05d4\u05d4\u05d2\u05d3\u05e8\u05d4 \u05e9\u05dc \u05d4\u05e2\u05e1\u05e7',
+        showMore: '+{{n}} \u05e0\u05d5\u05e1\u05e4\u05d9\u05dd',
         propertyTitle: '\u05dc\u05e1\u05d9\u05d5\u05dd \u05d4\u05d4\u05d2\u05d3\u05e8\u05d4 \u05e9\u05dc \u05d4\u05e0\u05db\u05e1',
         count: '{{done}} \u05de\u05ea\u05d5\u05da {{total}}',
         showDone_one: 'אחד הושלם',
@@ -2021,6 +2022,9 @@ const he = {
           prop_contact: '\u05d0\u05d9\u05da \u05d9\u05e6\u05e8\u05d5 \u05d0\u05d9\u05ea\u05db\u05dd \u05e7\u05e9\u05e8',
           prop_share: '\u05e9\u05d9\u05ea\u05d5\u05e3 \u05d4\u05e7\u05d9\u05e9\u05d5\u05e8 \u05dc\u05de\u05d5\u05d3\u05e2\u05d4',
           biz_automation: 'להגדיר את האוטומציה הראשונה',
+          biz_photo: 'הוסיפו תמונה לשירות',
+          biz_website: 'הוסיפו את האתר או הרשתות החברתיות',
+          biz_whatsapp: 'הוסיפו מספר וואטסאפ',
         },
         why: {
           biz_faq: 'עונה מראש על מה שאנשים היו שואלים אתכם בהודעה.',
@@ -2035,6 +2039,9 @@ const he = {
           prop_contact: '\u05e9\u05d5\u05db\u05e8\u05d9\u05dd \u05de\u05d5\u05d5\u05ea\u05e8\u05d9\u05dd \u05de\u05d4\u05e8 \u05db\u05e9\u05d0\u05d9\u05df \u05d3\u05e8\u05da \u05d1\u05e8\u05d5\u05e8\u05d4 \u05dc\u05e9\u05d0\u05d5\u05dc.',
           prop_share: '\u05d4\u05e7\u05d9\u05e9\u05d5\u05e8 \u05e9\u05dc\u05db\u05dd \u05e2\u05d5\u05d1\u05d3 \u05d1\u05db\u05dc \u05de\u05e7\u05d5\u05dd \u2014 \u05d4\u05d5\u05d3\u05e2\u05d4, \u05e4\u05dc\u05d0\u05d9\u05e8 \u05d0\u05d5 \u05e9\u05dc\u05d8.',
           biz_automation: 'תנו לאתר לעשות את העבודה החוזרת: להודיע לכם כשלקוח לוחץ לכתוב, להודות למי שקובע, להזמין מהספק כל שבוע.',
+          biz_photo: 'אנשים רוצים לראות את מה שהם מזמינים.',
+          biz_website: 'נשתמש בהם כדי למלא את הדף שלכם, ולקוחות ימצאו אתכם גם שם.',
+          biz_whatsapp: 'כך נודיע לכם על הזמנות והודעות חדשות.',
         },
       },
       tips: {

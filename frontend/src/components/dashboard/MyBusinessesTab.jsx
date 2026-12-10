@@ -24,7 +24,6 @@ import { toast } from 'sonner';
 import CoverPlaceholder from '../common/CoverPlaceholder';
 import BusinessDetailsForm from './BusinessDetailsForm';
 import BusinessPageEditor from './BusinessPageEditor';
-import BusinessCompleteness from './BusinessCompleteness';
 import BlockTimePanel from './BlockTimePanel';
 import CalendarSyncPanel from './CalendarSyncPanel';
 import MyGigsTab from './MyGigsTab';
@@ -88,6 +87,8 @@ export default function MyBusinessesTab({ API, token }) {
   };
   // Which business is having its Good-to-know facts edited (spec C6).
   const [detailsBiz, setDetailsBiz] = useState(null);
+  // `&field=` from a checklist row: the details form opens at that field.
+  const [detailsField, setDetailsField] = useState(null);
   // K3 — which business's PAGE is being designed. A separate full-screen
   // view rather than a third modal: the preview needs the whole width to
   // show a page at the shape a customer reads it in.
@@ -164,7 +165,7 @@ export default function MyBusinessesTab({ API, token }) {
       // opens NOTHING - the positional fallback would have opened, and let
       // the owner save over, whichever business sorts first.
       const target = wantDetails === '1' ? items[0] : items.find((b) => b.id === wantDetails);
-      if (target) { setDetailsBiz(target); setSelId(target.id); }
+      if (target) { setDetailsBiz(target); setSelId(target.id); setDetailsField(searchParams.get('field')); }
     }
     // `?services=<id>` opens the business's services (listings, photos,
     // add/edit) - the screen that was only reachable by clicking the
@@ -176,6 +177,7 @@ export default function MyBusinessesTab({ API, token }) {
     const next = new URLSearchParams(searchParams);
     next.delete('details');
     next.delete('services');
+    next.delete('field');
     setSearchParams(next, { replace: true });
     // `searchParams` too, not only `items`: the walk's "Do it now" adds
     // `details=1` to the page the owner is already on, which does not
@@ -251,7 +253,8 @@ export default function MyBusinessesTab({ API, token }) {
       business={detailsBiz}
       API={API}
       token={token}
-      onClose={() => setDetailsBiz(null)}
+      focusField={detailsField}
+      onClose={() => { setDetailsBiz(null); setDetailsField(null); }}
       onSaved={load}
     />
   ) : null;
@@ -481,9 +484,6 @@ export default function MyBusinessesTab({ API, token }) {
                   <TextNotificationsPanel API={API} token={token} businessId={b.id} onClose={() => setTextsBizId(null)} />
                 </div>
               )}
-
-              {/* What is still missing from the public page, each gap wired to its fix. */}
-              <BusinessCompleteness business={b} onEditDetails={() => setDetailsBiz(b)} onOpenListings={() => setOpenBiz(b)} />
             </div>
           </div>
         ))}

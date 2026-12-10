@@ -2004,6 +2004,7 @@ const en = {
       },
       setup: {
         businessTitle: 'Finish setting up your business',
+        showMore: '+{{n}} more',
         propertyTitle: 'Finish setting up your listing',
         count: '{{done}} of {{total}}',
         showDone_one: '1 done',
@@ -2024,6 +2025,9 @@ const en = {
           prop_contact: 'Choose how people reach you',
           prop_share: 'Share your listing link',
           biz_automation: 'Set up your first automation',
+          biz_photo: 'Add a photo to a service',
+          biz_website: 'Add your website or social links',
+          biz_whatsapp: 'Add your WhatsApp number',
         },
         why: {
           biz_faq: 'Answers the questions people would otherwise message you about.',
@@ -2038,6 +2042,9 @@ const en = {
           prop_contact: 'Renters give up quickly when there is no obvious way to ask.',
           prop_share: 'Your own link works anywhere \u2014 a message, a flyer, a sign.',
           biz_automation: 'Let the site do the repeat jobs: tell you when a customer taps to message, thank people who book, reorder from your supplier every week.',
+          biz_photo: 'People want to see what they are ordering.',
+          biz_website: 'We use them to fill in your page, and customers find you there too.',
+          biz_whatsapp: 'So we can tell you about new orders and messages.',
         },
       },
       tips: {

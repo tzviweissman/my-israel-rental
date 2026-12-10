@@ -117,7 +117,7 @@ async def _business_items(uid: str) -> list[dict[str, Any]]:
         b async for b in db.businesses.find(
             {"owner_user_id": uid},
             {"_id": 1, "name": 1, "description": 1, "logo_url": 1, "cover_url": 1,
-             "areas": 1, "serves_nationwide": 1, "hours": 1, "by_appointment": 1},
+             "areas": 1, "serves_nationwide": 1, "hours": 1, "by_appointment": 1, "socials": 1},
         )
     ]
     any_of = lambda f: any(f(b) for b in businesses)  # noqa: E731
@@ -141,6 +141,13 @@ async def _business_items(uid: str) -> list[dict[str, Any]]:
         },
         {"_id": 1},
     )
+    # Merged in from the business card's own "Your page is N% complete" list (10 Dec 2026), so the owner has one
+    # list: a service with a photo, and the two ways customers reach them outside the site.
+    from routes.marketplace.shared import HAS_ANY_PHOTO
+    photo_service = await db.marketplace_gigs.find_one({"provider_user_id": uid, "$or": HAS_ANY_PHOTO}, {"_id": 1})
+    from utils.user_contact import user_whatsapp
+    whatsapp = bool(user_whatsapp(await db.users.find_one({"id": uid}, {"phone": 1, "whatsapp_number": 1}) or {})) or bool(
+        await db.marketplace_gigs.find_one({"provider_user_id": uid, "whatsapp": {"$nin": [None, ""]}}, {"_id": 1}))
 
     return [
         {
@@ -160,13 +167,15 @@ async def _business_items(uid: str) -> list[dict[str, Any]]:
             "id": "biz.logo",
             "endowed": False,
             "done": any_of(lambda b: bool(b.get("logo_url") or b.get("cover_url"))),
-            "href": "/dashboard?tab=my-businesses&details=1",
+            # `&field=` opens the details form AT that field (10 Dec 2026): the form is long, and a row that
+            # opens its top leaves the owner hunting for the one thing it asked for.
+            "href": "/dashboard?tab=my-businesses&details=1&field=logo",
         },
         {
             "id": "biz.about",
             "endowed": False,
             "done": any_of(lambda b: bool((b.get("description") or "").strip())),
-            "href": "/dashboard?tab=my-businesses&details=1",
+            "href": "/dashboard?tab=my-businesses&details=1&field=about",
         },
         {
             "id": "biz.service",
@@ -175,16 +184,35 @@ async def _business_items(uid: str) -> list[dict[str, Any]]:
             "href": "/businesses/add",
         },
         {
+            "id": "biz.photo",
+            "endowed": False,
+            "done": bool(photo_service),
+            "href": "/dashboard?tab=my-businesses&services=1",
+        },
+        {
+            "id": "biz.website",
+            "endowed": False,
+            "done": any_of(lambda b: bool(b.get("socials"))),
+            "href": "/dashboard?tab=my-businesses&details=1&field=links",
+        },
+        {
+            "id": "biz.whatsapp",
+            "endowed": False,
+            "done": whatsapp,
+            # SettingsTab already opens at the number with `section=whatsapp`.
+            "href": "/dashboard?tab=settings&section=whatsapp",
+        },
+        {
             "id": "biz.areas",
             "endowed": False,
             "done": any_of(lambda b: bool(b.get("areas") or b.get("serves_nationwide"))),
-            "href": "/dashboard?tab=my-businesses&details=1",
+            "href": "/dashboard?tab=my-businesses&details=1&field=areas",
         },
         {
             "id": "biz.hours",
             "endowed": False,
             "done": any_of(lambda b: bool((b.get("hours") or "").strip()) or bool(b.get("by_appointment"))),
-            "href": "/dashboard?tab=my-businesses&details=1",
+            "href": "/dashboard?tab=my-businesses&details=1&field=hours",
         },
         {
             # Tzvi, 22 Sep 2026: a business signing up should be recommended

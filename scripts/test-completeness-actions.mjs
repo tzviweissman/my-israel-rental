@@ -1,18 +1,12 @@
 #!/usr/bin/env node
 /**
- * Every item on the business checklist opens a form that can actually
- * close it.
+ * Every row on the business setup list opens a form that can actually close it.
  *
- * WHY. `BusinessCompleteness` lists what a business page is missing and
- * wires each item to "the thing that fixes it". "Add a logo" was wired to
- * the details form — which had no logo field. Nothing else in the app
- * had one either. So the API accepted `logo_url`, the checklist demanded
- * it, the public page rendered it, and no owner could set it: every
- * business stalled at 75% with an item that could not be done, and two
- * owners sent videos of themselves re-saving the form looking for it.
- *
- * A promise the UI makes ("click here to add X") has to land on a
- * control for X. This reads both sides and fails when they disagree.
+ * WHY. The card's old "Your page is N% complete" list sent "Add a logo" to the details form, which had no logo
+ * field: every business stalled at 75% with a row that could not be done, and two owners sent videos of
+ * themselves re-saving the form looking for it. Since 10 Dec 2026 there is one list (backend/routes/onboarding.py),
+ * and each row's link names the field it opens (`&field=`). This reads both sides and fails when a row names a
+ * field the form does not mark, or a page that does not read `field=`.
  *
  *   node scripts/test-completeness-actions.mjs
  */
@@ -21,59 +15,30 @@ import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const src = (p) => readFileSync(join(ROOT, 'frontend', 'src', p), 'utf8');
+const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+const rows = read('backend/routes/onboarding.py');
+// Where a `field=` lands: the details form marks each field with data-field.
+const pages = { 'my-businesses': read('frontend/src/components/dashboard/BusinessDetailsForm.jsx') };
+const reads = { 'my-businesses': /searchParams\.get\('field'\)/.test(read('frontend/src/components/dashboard/MyBusinessesTab.jsx')) };
+// Settings opens at the WhatsApp number with `section=whatsapp` (SettingsTab.jsx).
+const settings = read('frontend/src/components/dashboard/SettingsTab.jsx');
 
-const checklist = src('components/dashboard/BusinessCompleteness.jsx');
-const details = src('components/dashboard/BusinessDetailsForm.jsx');
-const tab = src('components/dashboard/MyBusinessesTab.jsx');
-
-// Which prop each checklist item calls when clicked.
-// Receipts (`action: null`) are facts shown struck-through, never buttons;
-// only items wired to a handler are checked for a destination.
-const items = [...checklist.matchAll(/key:\s*'([a-z]+)'[\s\S]*?action:\s*(\w+)/g)]
-  .map((m) => ({ key: m[1], action: m[2] }))
-  .filter((i) => i.action !== 'null');
-
-// Where each action prop is wired to, in the tab that renders the list.
-const wiring = {};
-for (const m of tab.matchAll(/(onEditDetails|onOpenListings)=\{\(\)\s*=>\s*(\w+)\(/g)) wiring[m[1]] = m[2];
-
-// What each destination can actually set. A field counts only if a
-// control for it exists in the form's MARKUP — a state key alone means
-// nothing to the person clicking.
-const canSet = {
-  setDetailsBiz: {
-    logo: /data-testid="biz-details-logo-input"/.test(details),
-    description: /data-testid=\{`biz-details-\$\{key\}`\}[\s\S]*?field\('description'/.test(details)
-      || /field\('description'/.test(details),
-    areas: /<ServiceAreaPicker/.test(details),
-  },
-  setOpenBiz: {
-    // The listings tab is where photos are added to a service; the
-    // checklist points there for the photo item.
-    photo: true,
-    // the category is chosen per service (EditListingModal's CategoryPicker,
-    // and the add-service wizard), so "Add a service to set your category"
-    // rightly opens the services list (23 Oct audit follow-up)
-    category: true,
-  },
-};
-
+const links = [...rows.matchAll(/"id":\s*"(biz\.[a-z_]+)"[\s\S]*?"href":\s*"([^"]+)"/g)].map((m) => ({ id: m[1], href: m[2] }));
 let failed = 0;
-console.log('\nbusiness checklist → each item opens a form that can close it\n');
-if (items.length < 4) {
-  console.log(`  FAIL  expected at least 4 checklist items, parsed ${items.length} — the regex no longer matches BusinessCompleteness.jsx`);
-  failed += 1;
-}
-for (const { key, action } of items) {
-  const target = wiring[action];
-  const ok = !!canSet[target]?.[key];
-  console.log(`  ${ok ? 'ok  ' : 'FAIL'} "${key}" → ${action} → ${target || '(unwired)'}${ok ? '' : ' — that form has no control for this item'}`);
-  if (!ok) failed += 1;
+console.log('\nbusiness setup list → each row opens the field that closes it\n');
+if (links.length < 8) { console.log(`  FAIL  parsed only ${links.length} rows from onboarding.py; the pattern no longer matches`); failed++; }
+for (const { id, href } of links) {
+  const q = new URLSearchParams(href.split('?')[1] || '');
+  const field = q.get('field');
+  if (q.get('section') === 'whatsapp' && !settings.includes("get('section') !== 'whatsapp'")) {
+    console.log(`  FAIL  ${id} → ${href} (SettingsTab no longer opens at section=whatsapp)`); failed++; continue;
+  }
+  if (!field) { console.log(`  ok    ${id} → ${href}`); continue; }
+  const page = pages[q.get('tab')];
+  const ok = !!page && reads[q.get('tab')] && page.includes(`data-field="${field}"`);
+  console.log(`  ${ok ? 'ok  ' : 'FAIL'}  ${id} → ${href}${ok ? '' : ' (no data-field for it, or the page does not read field=)'}`);
+  if (!ok) failed++;
 }
 console.log();
-if (failed) {
-  console.log(`${failed} dead end(s)`);
-  process.exit(1);
-}
-console.log('all checklist items are reachable');
+if (failed) { console.log(`${failed} dead end(s)`); process.exit(1); }
+console.log('every row reaches its field');
