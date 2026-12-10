@@ -190,7 +190,7 @@ ${lp.stdout}${lp.stderr}`);
   const sitePages = allPages.map((f) => base + f);
   // one look across the site is judged on every page with the home page first (rules 3aq.1), whenever any page changed
   const homeFirst = [base + 'index.html', ...sitePages.filter((u) => !u.endsWith('/index.html'))];
-  const run = (script) => new Promise((r) => { let out = ''; const c = spawn(process.execPath, [path.join(ROOT, 'scripts', script), ...(script === 'check-order-data.mjs' ? sitePages : script === 'check-one-look.mjs' ? homeFirst : script === 'check-joins.mjs' ? pages.filter((u) => u.endsWith('/index.html')) : pages), ...(script === 'check-photos.mjs' ? ['--record', path.join(SRC, 'src', 'record.json')] : script === 'check-travel.mjs' ? ['--concept', path.join(SRC, 'CONCEPT.md')] : [])], { cwd: ROOT });
+  const run = (script) => new Promise((r) => { let out = ''; const c = spawn(process.execPath, [path.join(ROOT, 'scripts', script), ...(script === 'check-video-fallback.mjs' ? [SRC] : script === 'check-order-data.mjs' ? sitePages : script === 'check-one-look.mjs' ? homeFirst : script === 'check-joins.mjs' ? pages.filter((u) => u.endsWith('/index.html')) : pages), ...(script === 'check-photos.mjs' ? ['--record', path.join(SRC, 'src', 'record.json')] : script === 'check-travel.mjs' ? ['--concept', path.join(SRC, 'CONCEPT.md')] : [])], { cwd: ROOT });
     c.stdout.on('data', (d) => { out += d; }); c.stderr.on('data', (d) => { out += d; }); c.on('exit', (code) => r({ code, out })); });
   // one after another (check-motion times frames, so it must not share the machine), never stopping early
   const results = [];
@@ -269,6 +269,9 @@ ${lp.stdout}${lp.stderr}`);
     // section (Tzvi, 30 Nov 2026, Boxed Israel: "the pages keep repeating the same item"; rules 3aj.36, 3aj.37)
     ['check-photos.mjs', 'repeats a photo or a product, crops a product photo or keeps styles of a removed section', 'R3aj.36'],
     ['check-film-plays.mjs', 'has a video that stands still or will not play on an iPhone'],
+    // a phone that blocks autoplay (Low Power Mode, data saver) still shows a picture, and every video is yuv420p
+    // (American Crust, 10 Dec 2026: an empty box on a phone). Run on the build folder, not the served pages.
+    ['check-video-fallback.mjs', 'has a video with no picture to show when a phone will not play it, or in a colour format some phones refuse'],
     ['check-order-data.mjs', 'sends orders the dashboard would refuse or save differently from what the customer saw']]) {
     if (rule && newer.has(rule)) { console.log(`${script}: not run, rule ${rule} was added after this site was made`); continue; }
     if (!pages.length && script !== 'check-order-data.mjs') continue;

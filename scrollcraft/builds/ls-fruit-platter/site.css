@@ -327,7 +327,8 @@ section.sec { padding-block: clamp(2.4rem, 7svh, 4.5rem); }
 .film.js.loop { height: 100svh; min-height: 520px; }
 .film.loop .film-stage { position: relative; }
 .film.loop canvas { display: none; }
-.film-loopv { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; }
+.film-loopv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; } /* fills the phone screen, no plain band under it (10 Dec 2026) */
+.film.loop .film-copy { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); } /* the words sit up against the board, not under a band of plain wall (10 Dec 2026) */
 /* the logo's name keeps her own hand lettering; headings are the serif */
 .mark { font-family: var(--font-mark); font-size: 1.5rem; }
 h2 { font-size: clamp(2.4rem, 4.4vw, 4rem); }
