@@ -42,6 +42,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const handler = require('serve-handler');
 const { slugFromHost } = require('./businessHost');
+const seoPrerender = require('./seoPrerender');
 
 const BUILD = path.join(__dirname, 'build');
 const PORT = Number(process.env.PORT) || 3000;
@@ -156,6 +157,14 @@ async function sitemapXml() {
   // A hand-built page is one language (its own <html lang>), so it has no
   // Hebrew twin; ?lng=he would only be a duplicate of the same page.
   const entries = [...HAND_BUILT].map((slug) => ({ url: `${origin}/business/${slug}`, single: true }));
+  // The site's own pages that public/sitemap.xml leaves out (the 10 Dec
+  // 2026 audit found /restaurants, /businesses' page, /contact and others
+  // missing), and each city's restaurant page.
+  const cityPaths = await seoPrerender.restaurantCityPaths(fetchApi).catch(() => null);
+  for (const p of [...seoPrerender.staticPaths(), ...(cityPaths || [])]) {
+    const url = `${origin}${p === '/' ? '/' : p}`;
+    if (!base.includes(`<loc>${url}</loc>`)) entries.push({ url, single: true });
+  }
   const text = await fetchApi('/api/seo/sitemap-entries', null, 'application/json');
   try {
     for (const e of (text && JSON.parse(text).entries) || []) {
@@ -933,6 +942,39 @@ const server = http.createServer(async (req, res) => {
       res.end(html);
       return;
     } catch { /* fall through to the normal file */ }
+  }
+  // The site's own pages with their real title, description and canonical
+  // in the HTML, and for search engines and AI assistants their content
+  // too (seoPrerender.js; Tzvi, 10 Dec 2026). Never on a business host,
+  // whose "/" is the business, and never for anything but a page view.
+  if (!hostSlug && (req.method === 'GET' || req.method === 'HEAD')) {
+    try {
+      let search = '';
+      try { search = new URL(req.url, 'http://localhost').search; } catch { /* none */ }
+      const html = await seoPrerender.prerender(pathname, {
+        buildDir: BUILD,
+        bot: isSearchBot(req),
+        api: fetchApi,
+        handBuilt: HAND_BUILT,
+        search,
+        preview: process.env.REACT_APP_PREVIEW === '1',
+      });
+      if (html) {
+        res.writeHead(200, {
+          'Content-Type': 'text/html; charset=utf-8',
+          // Same as index.html (serve.json): a deploy must reach people at once.
+          'Cache-Control': 'no-cache',
+          // The HTML differs for crawlers, so no shared cache may hand a
+          // crawler's copy to a person or the other way round.
+          Vary: 'User-Agent',
+        });
+        res.end(req.method === 'HEAD' ? undefined : html);
+        return;
+      }
+    } catch (err) {
+      console.warn(`[server] prerender ${pathname}: ${err.message}`);
+      // Fall through: the plain index.html, as before.
+    }
   }
   return handler(req, res, CONFIG);
 });
