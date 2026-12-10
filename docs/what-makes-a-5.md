@@ -55,6 +55,10 @@ Every score below comes from our own two-judge method (`docs/judge-notes.jsonl`,
    (Sweet Tape). The section headings are verbs, not labels.
 6. **The end is a payoff.** It shows the giant name with the object: Sweet Tape's rolls piled under "STICK BY YOU",
    Odyssée's pearl.
+   **When the payoff is the object landing**, something real keeps moving after it lands, so the last screen
+   never freezes (CRAV's end screens): mir-meat's steak lands on BY THE KILO and a generated clip of real salt and
+   pepper keeps falling behind the words. Both judges asked for it unprompted (10 Dec 2026); code-drawn grains read
+   fake, so it is footage.
 
 ## Why ours stop at 3.5 to 3.98
 

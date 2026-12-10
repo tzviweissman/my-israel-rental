@@ -97,6 +97,12 @@ The worked page is `examples/la-cholent/` (its BRIEF.md says what every asset is
 7. Phones: size the media to the space actually left over by the text
    (measure the text's height in script), crop toward the subject, never put
    media behind words it can collide with.
+8. **When a clip sits on the page's own colour** (falling seasoning, smoke, a
+   backdrop with no frame), grade its start picture to that exact colour in
+   code before the image-to-video call, and fade out any lens flare; the clip
+   keeps the ground, so no box edge shows (mir-meat pepper.py, 10 Dec 2026:
+   ground 41,11,14 against the page's 42,13,16). Sample a frame of the result
+   before placing it.
 
 ## Checking and showing
 
