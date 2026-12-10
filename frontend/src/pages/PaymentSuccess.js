@@ -244,7 +244,7 @@ const PaymentSuccess = () => {
             </dl>
 
             <button
-              onClick={() => navigate('/dashboard')}
+              onClick={() => navigate(order.product_type === 'domain' ? '/dashboard?tab=web-address' : '/dashboard')}
               className="w-full mt-8 primary-btn flex items-center justify-center gap-2"
               data-testid="payment-success-dashboard-btn"
             >

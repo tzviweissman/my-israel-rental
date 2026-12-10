@@ -117,7 +117,7 @@ export function AddressPreview({ business, domain }) {
   );
 }
 
-/** Search a free address and ask us to register it (custom_domains.py domain-search / domain-request). */
+/** Search a free address, pay the first year on PayPal, and we register it (custom_domains.py, payments.py). */
 function NewDomain({ business, API, auth, auto }) {
   const { t } = useTranslation();
   const base = `${API}/marketplace/businesses/${business.id}`;
@@ -149,9 +149,11 @@ function NewDomain({ business, API, auth, auto }) {
   }
   const choose = async (domain) => {
     setBusy(domain);
-    try { setReq((await axios.post(`${base}/domain-request`, { domain }, auth)).data.domain_request); }
-    catch (err) { toast.error(apiErrorMessage(err, t('auto.failed', 'Could not save. Try again.'))); }
-    finally { setBusy(''); }
+    // Pay the first year on PayPal; once it is taken the request is saved (payments.py, product "domain").
+    try {
+      const { data } = await axios.post(`${API}/payments/orders`, { product_type: 'domain', metadata: { business_id: business.id, domain } }, auth);
+      window.location.assign(data.approve_url);
+    } catch (err) { toast.error(apiErrorMessage(err, t('auto.failed', 'Could not save. Try again.'))); setBusy(''); }
   };
   const money = (n) => (Number.isInteger(n) ? n : n.toFixed(2));
 
@@ -203,13 +205,14 @@ function NewDomain({ business, API, auth, auto }) {
               {r.available ? (
                 <button type="button" onClick={() => choose(r.domain)} disabled={!!busy}
                         className="px-4 min-h-[44px] rounded-full border text-sm font-semibold shrink-0 disabled:opacity-50" style={boxStyle} data-testid="new-domain-choose">
-                  {busy === r.domain ? <Loader2 size={14} className="animate-spin" /> : t('domain.choose', 'Choose')}
+                  {busy === r.domain ? <Loader2 size={14} className="animate-spin" /> : t('domain.buy', 'Buy')}
                 </button>
               ) : <span className="text-xs shrink-0" style={{ color: 'var(--brand-muted)' }}>{t('domain.taken', 'Taken')}</span>}
             </li>
           ))}
         </ul>
       )}
+      {res && <p className="text-xs" style={{ color: 'var(--brand-muted)' }} data-testid="new-domain-pay-note">{t('domain.payNote', 'You pay the first year now with PayPal or a card. No refunds once an address is registered.')}</p>}
     </div>
   );
 }

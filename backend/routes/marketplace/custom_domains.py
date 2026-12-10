@@ -276,34 +276,38 @@ async def search_domains(business_id: str, q: str, request: Request, user=Depend
         raise HTTPException(status_code=502, detail="Could not check addresses right now. Try again in a minute.") from e
 
 
-class RequestIn(BaseModel):
-    domain: str = Field(..., min_length=4, max_length=80)
-
-
-@router.post("/businesses/{business_id}/domain-request")
-async def request_domain(business_id: str, body: RequestIn, request: Request, user=Depends(verify_token)):
-    """The owner picks a free address. Until card payment is built (plan phase 2),
-    the request is saved and the admins are emailed to register and connect it."""
+async def domain_quote(business_id: str, domain: str, user: dict[str, Any]) -> dict[str, Any]:
+    """The price of one free address, checked live, for the owner about to pay (payments.py)."""
     from utils import openprovider
-    from .orders import _email, _esc
-    check_rate(request, bucket="domain_request", limit=10, window_seconds=3600)
     biz = await _owner_business(business_id, user)
-    name, endings = _split(body.domain)
+    name, endings = _split(domain)
     if len(name) < 2 or not openprovider.configured():
         raise HTTPException(status_code=422, detail="Choose an address from the search")
     hit = (await openprovider.check(name, endings[:1]))[0]
     if not hit["available"]:
         raise HTTPException(status_code=409, detail=f"{hit['domain']} was just taken. Pick another.")
-    doc = {**hit, "requested_at": _now(), "by": user.get("email") or user.get("id")}
-    await db.businesses.update_one({"_id": business_id}, {"$set": {"domain_request": doc}})
+    if biz.get("domain_request"):
+        raise HTTPException(status_code=409, detail="You already have an address on the way")
+    return hit
+
+
+async def domain_paid(order: dict[str, Any]) -> None:
+    """After PayPal takes the first year: save the request and email the admins to
+    register it. ponytail: registering by hand; automatic once Openprovider's
+    contact handles are set up (docs/selling-domains-plan.md)."""
+    from .orders import _email, _esc
+    m = order.get("metadata") or {}
+    biz = await db.businesses.find_one({"_id": m.get("business_id")}, {"name": 1})
+    doc = {**(m.get("quote") or {}), "domain": m.get("domain"), "requested_at": _now(), "paid": True,
+           "order_id": order["id"], "amount": order["amount"], "by": order.get("user_id")}
+    await db.businesses.update_one({"_id": m.get("business_id")}, {"$set": {"domain_request": doc}})
     async for a in db.users.find({"role": "admin"}, {"email": 1}).limit(5):
-        await _email(a.get("email"), f"Register a domain: {hit['domain']}",
-                     f"<p>{_esc(biz.get('name'))} wants <b>{_esc(hit['domain'])}</b> "
-                     f"(${hit['first_year']} first year, ${hit['yearly']} a year after).</p>"
+        await _email(a.get("email"), f"Paid: register {m.get('domain')}",
+                     f"<p>{_esc((biz or {}).get('name'))} paid <b>${order['amount']}</b> for <b>{_esc(m.get('domain'))}</b> "
+                     f"(order {order['id']}).</p>"
                      "<p>Register it in Openprovider in the business's name, then connect it from the owner's dashboard.</p>",
                      tag="domain-request")
-    logger.info("[domains] business=%s requested %s", business_id, hit["domain"])
-    return {"domain_request": doc}
+    logger.info("[domains] business=%s paid for %s", m.get("business_id"), m.get("domain"))
 
 
 @router.get("/businesses/{business_id}/domain-request")

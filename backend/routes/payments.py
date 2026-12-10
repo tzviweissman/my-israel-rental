@@ -166,7 +166,14 @@ async def create_payment_order(
     product_type = payload.get("product_type")
     metadata = payload.get("metadata") or {}
 
-    amount, currency, description = _compute_amount(product_type, metadata)
+    if product_type == "domain":
+        # A web address for one of their businesses: first year, priced live (custom_domains.py).
+        from routes.marketplace.custom_domains import domain_quote
+        hit = await domain_quote(str(metadata.get("business_id") or ""), str(metadata.get("domain") or ""), auth)
+        metadata = {"business_id": metadata["business_id"], "domain": hit["domain"], "quote": hit}
+        amount, currency, description = float(hit["first_year"]), "USD", f"Web address {hit['domain']}, first year"
+    else:
+        amount, currency, description = _compute_amount(product_type, metadata)
 
     return_url = f"{FRONTEND_URL}/payment/success"
     cancel_url = f"{FRONTEND_URL}/payment/cancel"
@@ -223,6 +230,9 @@ async def _apply_business_side_effects(order: dict[str, Any]) -> None:
     """After capture, carry out the domain work tied to the order."""
     product_type = order["product_type"]
     metadata = order.get("metadata") or {}
+    if product_type == "domain":
+        from routes.marketplace.custom_domains import domain_paid
+        await domain_paid(order)
 
     # Document filing services were discontinued. New orders are refused
     # above, so this branch can never be reached by anything created from
@@ -230,6 +240,8 @@ async def _apply_business_side_effects(order: dict[str, Any]) -> None:
     # record real payments, and clearing them would be data loss dressed
     # up as tidying.
 
+
+async def _finalize_captured_order(order_id: str, capture_payload: dict[str, Any]) -> dict[str, Any] | None:
     """Idempotent finalizer invoked both by the user-facing capture endpoint
     and the PayPal webhook.
 

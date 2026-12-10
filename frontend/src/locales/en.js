@@ -6841,6 +6841,8 @@ const en = {
         price: "${{f}} the first year, then ${{p}} a year",
         priceSame: "${{p}} a year",
         choose: "Choose",
+        buy: "Buy",
+        payNote: "You pay the first year now with PayPal or a card. No refunds once an address is registered.",
         requested: "We're registering {{d}} for you and will connect it to your page, usually within a day.",
         ownOne: "Already own an address?",
         offerTitle: "Now you can get {{d}}",

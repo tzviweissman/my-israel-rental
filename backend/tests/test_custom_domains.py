@@ -56,3 +56,33 @@ def test_own_domain_lifecycle():
 
     assert requests.delete(url, headers=_auth(owner), timeout=30).status_code == 200
     assert requests.get(f"{BASE}/marketplace/domains/{domain}", timeout=30).status_code == 404
+
+
+def test_domain_payment():
+    """Buying an address: only the owner can start a payment, and once PayPal
+    takes it the request is saved as paid (payments.py product "domain")."""
+    import asyncio
+    stamp = datetime.now(UTC).strftime("%H%M%S%f")
+    owner = _owner("domain-pay")
+    biz = requests.post(f"{BASE}/marketplace/businesses", json={"name": f"TEST_domain pay {stamp}"}, headers=_auth(owner), timeout=30).json()
+    order = {"product_type": "domain", "metadata": {"business_id": biz["id"], "domain": f"test-{stamp}.com"}}
+    stranger = _owner("domain-pay-stranger")
+    assert requests.post(f"{BASE}/payments/orders", json=order, headers=_auth(stranger), timeout=30).status_code == 403
+
+    from routes.deps import db
+    from routes.payments import _finalize_captured_order
+
+    async def paid():
+        oid = f"test-domain-{stamp}"
+        await db.orders.insert_one({"id": oid, "paypal_order_id": "x", "user_id": "u", "product_type": "domain",
+                                    "metadata": {**order["metadata"], "quote": {"first_year": 9.99}}, "amount": 9.99,
+                                    "currency": "USD", "description": "test", "status": "created"})
+        await _finalize_captured_order(oid, {})
+        b = await db.businesses.find_one({"_id": biz["id"]}, {"domain_request": 1})
+        await db.orders.delete_one({"id": oid})
+        return b["domain_request"]
+
+    req = asyncio.run(paid())
+    assert req["paid"] and req["domain"] == f"test-{stamp}.com" and req["amount"] == 9.99
+    # A second address can't be bought while one is on the way.
+    assert requests.post(f"{BASE}/payments/orders", json=order, headers=_auth(owner), timeout=30).status_code == 409
