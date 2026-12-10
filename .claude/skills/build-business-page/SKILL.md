@@ -422,6 +422,22 @@ picture labelled NOW and IDEA (`gen/board/<idea>/side-by-side.jpg`) and send it.
 shows that the build cannot keep as it is: soft photos, a font beyond BRAND.md, a fact still to confirm. It is
 free and takes minutes; Tzvi decided the Bawk Bawk tray counter from one such picture (29 Nov 2026).
 
+## A preview or a new round, before Tzvi sees it
+
+When: any page put in front of Tzvi outside the twelve phases (an idea preview, a test page, a round of changes to
+one), and every change he asks for on one. Why: the mir-meat preview (9 to 10 Dec 2026) grew round by round, each
+round fixing only his last words (salt looks fake, so out; the colours, so a film; buy quicker, so a list), and no
+round went through the five questions or a judge, so it ended as three unrelated parts and he said "this doesnt look
+award winning". Two steps, every time:
+1. **Plan the whole page again before editing.** Write the five answers of `docs/what-makes-a-5.md` for the whole page
+   (the object and what it does on each screen, type as picture, the size on each screen, grounds and edges, voice
+   and end) in `gen/board/<preview>/PLAN.md`, with his request folded in and one line saying which earlier answers it
+   changes. A change to one section that breaks an answer elsewhere changes that section too.
+2. **Judge it beside its inspo before sending.** A fresh Sonnet judge gets `node scripts/judges.mjs --brief`, our
+   page's laptop and phone sheets beside the inspo it borrows from, and nothing of our reasoning; write its lines to
+   `gen/board/<preview>/judged.md` and run `node scripts/judges.mjs gen/board/<preview>/judged.md`. Under 4, fix
+   what it names and judge again; it goes to Tzvi at 4 or more, with the rating in the message.
+
 ## Fixing a fault on a site already live
 
 After the edit and the publish, run the check that found the fault again on the
