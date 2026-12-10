@@ -114,6 +114,12 @@ if (staged.some((f) => /^frontend\/src\/locales\/(en|he)\.js$/.test(f))) {
   const c = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'check-locale-dupes.mjs')], { cwd: ROOT, encoding: 'utf8' });
   if (c.status !== 0) { console.error(`Commit refused: ${c.stderr || c.stdout}`); process.exit(1); }
 }
+// every setup-list row opens the field that closes it (10 Dec 2026): a row sending owners to a form without its
+// field stalled every business at 75% once (scripts/test-completeness-actions.mjs)
+if (staged.some((f) => /^(backend\/routes\/onboarding\.py|frontend\/src\/components\/(dashboard\/(BusinessDetailsForm|MyBusinessesTab|SettingsTab)|onboarding\/SetupChecklist)\.jsx|scripts\/test-completeness-actions\.mjs)$/.test(f))) {
+  const c = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'test-completeness-actions.mjs')], { cwd: ROOT, encoding: 'utf8' });
+  if (c.status !== 0) { console.error(`Commit refused: a setup-list row opens a place without its field:\n${c.stdout}`); process.exit(1); }
+}
 // every kit piece is in the kit list with its part, demo and needs (9 Dec 2026), so a piece added without check-kit
 // still cannot reach main unlisted
 if (staged.some((f) => /^(scrollcraft\/starter\/kit\/(pieces\/|pieces\.json|test\.html)|docs\/parts\/parts\.tsv|scripts\/kit-list\.mjs)/.test(f))) {

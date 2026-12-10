@@ -106,6 +106,9 @@ def _account_age_days(user_doc: dict[str, Any]) -> int | None:
 async def _business_items(uid: str) -> list[dict[str, Any]]:
     """The business owner's list, from their businesses and their services.
 
+    `fill: True` marks a row the "Fill in from your website or Google" box fills (FillForMe.jsx reads it), so the
+    list of those rows lives here only.
+
     Read across ALL of this person's businesses rather than one: the
     dashboard-level list answers "is my presence on this site finished",
     and a second business with no hours does not make the first one
@@ -166,6 +169,7 @@ async def _business_items(uid: str) -> list[dict[str, Any]]:
 # had set them from this very list a week earlier.
             "id": "biz.logo",
             "endowed": False,
+            "fill": True,
             "done": any_of(lambda b: bool(b.get("logo_url") or b.get("cover_url"))),
             # `&field=` opens the details form AT that field (10 Dec 2026): the form is long, and a row that
             # opens its top leaves the owner hunting for the one thing it asked for.
@@ -174,12 +178,14 @@ async def _business_items(uid: str) -> list[dict[str, Any]]:
         {
             "id": "biz.about",
             "endowed": False,
+            "fill": True,
             "done": any_of(lambda b: bool((b.get("description") or "").strip())),
             "href": "/dashboard?tab=my-businesses&details=1&field=about",
         },
         {
             "id": "biz.service",
             "endowed": False,
+            "fill": True,
             "done": bool(priced_service),
             "href": "/businesses/add",
         },
@@ -205,12 +211,14 @@ async def _business_items(uid: str) -> list[dict[str, Any]]:
         {
             "id": "biz.areas",
             "endowed": False,
+            "fill": True,
             "done": any_of(lambda b: bool(b.get("areas") or b.get("serves_nationwide"))),
             "href": "/dashboard?tab=my-businesses&details=1&field=areas",
         },
         {
             "id": "biz.hours",
             "endowed": False,
+            "fill": True,
             "done": any_of(lambda b: bool((b.get("hours") or "").strip()) or bool(b.get("by_appointment"))),
             "href": "/dashboard?tab=my-businesses&details=1&field=hours",
         },

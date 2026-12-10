@@ -17,8 +17,6 @@ import { apiErrorMessage } from '../../utils/apiError';
 import { compressImage } from '../../utils/fastUpload';
 
 const ID = 'box.fillForMe';
-// The rows an empty business page has not done. Three or more open: the page is close to empty.
-const EMPTY_ROWS = ['biz.logo', 'biz.about', 'biz.service', 'biz.areas', 'biz.hours'];
 export const FILL_HANDOFF = 'mir-fill';
 
 /** What was typed: a link of one kind (for the site reader), or a name to look up on Google. */
@@ -71,7 +69,8 @@ export default function FillForMe() {
   if (!ctx?.ready || biz === undefined || ctx.dismissed.has(ID)) return null;
   const list = (ctx.state?.checklists || []).find((l) => l.role === 'business');
   if (!list) return null;
-  const open = list.items.filter((i) => EMPTY_ROWS.includes(i.id) && !i.done).length;
+  // Rows this box fills (`fill` from /onboarding/state). Three or more open: the page is close to empty.
+  const open = list.items.filter((i) => i.fill && !i.done).length;
   if (open < 3 && !found) return null;
 
   const dayName = (d) => t(`fillForMe.day.${d}`, d);

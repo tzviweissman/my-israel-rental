@@ -80,66 +80,82 @@ export default function SetupChecklist() {
             style={listIndex > 0 ? { borderColor: 'var(--brand-border)' } : undefined}
             data-testid={`setup-checklist-${list.role}`}
           >
-            <h2
-              className="text-base font-bold"
-              // Never the literal face: Playfair has no Hebrew glyphs and an
-              // inline literal beats the RTL variable swap.
-              style={{ fontFamily: 'var(--font-head)', color: 'var(--ink)' }}
-            >
-              {list.role === 'business'
-                ? t('setup.businessTitle', 'Finish setting up your business')
-                : t('setup.propertyTitle', 'Finish setting up your listing')}
-            </h2>
-
-            <div className="flex items-center gap-3 mt-2 mb-3">
+            {/* Heading with a progress ring beside it, and the one next step as a large card under it; the
+                rest stay small (10 Dec 2026, after the Stripe and Linear setup lists). */}
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <h2
+                className="text-base font-bold"
+                // Never the literal face: Playfair has no Hebrew glyphs and an
+                // inline literal beats the RTL variable swap.
+                style={{ fontFamily: 'var(--font-head)', color: 'var(--ink)' }}
+              >
+                {list.role === 'business'
+                  ? t('setup.businessTitle', 'Finish setting up your business')
+                  : t('setup.propertyTitle', 'Finish setting up your listing')}
+              </h2>
               <div
-                className="h-1.5 rounded-full flex-1 overflow-hidden"
-                style={{ background: 'var(--brand-border)' }}
+                className="relative shrink-0 w-11 h-11"
                 role="progressbar"
                 aria-valuenow={list.done}
                 aria-valuemin={0}
                 aria-valuemax={list.total}
+                aria-label={t('setup.count', '{{done}} of {{total}}', { done: list.done, total: list.total })}
+                data-testid="setup-ring"
               >
-                <div
-                  className="h-full rounded-full transition-all"
-                  style={{ width: `${pct}%`, background: 'var(--brand-primary)' }}
-                />
+                <svg viewBox="0 0 36 36" className="w-11 h-11 -rotate-90" aria-hidden="true">
+                  <circle cx="18" cy="18" r="15.5" fill="none" strokeWidth="3" style={{ stroke: 'var(--brand-border)' }} />
+                  <circle cx="18" cy="18" r="15.5" fill="none" strokeWidth="3" strokeLinecap="round"
+                    pathLength="100" strokeDasharray={`${pct} 100`} className="transition-all"
+                    style={{ stroke: 'var(--brand-primary)' }} />
+                </svg>
+                <span className="absolute inset-0 grid place-items-center text-[11px] font-bold" style={{ color: 'var(--ink)' }} dir="ltr">
+                  {list.done}/{list.total}
+                </span>
               </div>
-              <span className="text-xs font-semibold shrink-0" style={{ color: 'var(--brand-muted)' }}>
-                {t('setup.count', '{{done}} of {{total}}', { done: list.done, total: list.total })}
-              </span>
             </div>
 
-            <ul className="space-y-1.5">
-              {/* Five rows at a time (10 Dec 2026): the card's own list moved in here, and twelve open rows read
-                  as homework. The rest are one tap away. */}
-              {list.items.filter((i) => !i.done).map((item, n) => n >= 5 && !showAll ? null : (() => {
-                const lk = localeKeyFor(item.id);
-                const label = t(`setup.item.${lk}`, item.id);
-                const isNext = next && next.id === item.id;
-                return (
-                  <li key={item.id} data-testid={`setup-item-${item.id}`} data-done="false">
-                    <Link
-                      to={item.href}
-                      className="inline-flex items-center gap-2 text-sm font-semibold hover:underline"
-                      style={{ color: 'var(--brand-primary)' }}
-                      data-testid={`setup-action-${item.id}`}
-                    >
-                      <Circle size={15} aria-hidden="true" />
-                      {label}
-                      <ChevronRight size={14} aria-hidden="true" className="rtl:rotate-180" />
-                    </Link>
-                    {/* The reason, only on the item being asked for next —
-                        on every row it would be a wall of text. Honest
-                        motivation, never a statistic we have not measured. */}
-                    {isNext && t(`setup.why.${lk}`, '') ? (
-                      <p className="text-xs mt-0.5 ms-6" style={{ color: 'var(--brand-muted)' }}>
-                        {t(`setup.why.${lk}`, '')}
-                      </p>
-                    ) : null}
-                  </li>
-                );
-              })())}
+            {next && (() => {
+              const lk = localeKeyFor(next.id);
+              const why = t(`setup.why.${lk}`, '');
+              return (
+                <div data-testid={`setup-item-${next.id}`} data-done="false" data-next="true">
+                  <Link
+                    to={next.href}
+                    className="flex items-center gap-3 rounded-xl border p-3 min-h-[56px] transition-shadow hover:shadow-md"
+                    style={{ background: '#FFFFFF', borderColor: 'var(--brand-border)' }}
+                    data-testid={`setup-action-${next.id}`}
+                  >
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-[15px] font-bold" style={{ color: 'var(--ink)' }}>
+                        {t(`setup.item.${lk}`, next.id)}
+                      </span>
+                      {/* The reason, only on the step asked for next; honest, never an unmeasured statistic. */}
+                      {why ? <span className="block text-xs mt-0.5" style={{ color: 'var(--brand-muted)' }}>{why}</span> : null}
+                    </span>
+                    <span className="shrink-0 grid place-items-center w-9 h-9 rounded-full" style={{ background: '#000000', color: '#FFFFFF' }}>
+                      <ChevronRight size={18} aria-hidden="true" className="rtl:rotate-180" />
+                    </span>
+                  </Link>
+                </div>
+              );
+            })()}
+
+            <ul className="space-y-0.5 mt-2">
+              {/* Four more under the next step (five in all), the rest one tap away: twelve open rows read as
+                  homework (10 Dec 2026). */}
+              {list.items.filter((i) => !i.done && i !== next).map((item, n) => n >= 4 && !showAll ? null : (
+                <li key={item.id} data-testid={`setup-item-${item.id}`} data-done="false">
+                  <Link
+                    to={item.href}
+                    className="inline-flex items-center gap-2 min-h-[36px] text-sm font-medium hover:underline"
+                    style={{ color: 'var(--ink)' }}
+                    data-testid={`setup-action-${item.id}`}
+                  >
+                    <Circle size={14} aria-hidden="true" style={{ color: 'var(--brand-muted)' }} />
+                    {t(`setup.item.${localeKeyFor(item.id)}`, item.id)}
+                  </Link>
+                </li>
+              ))}
             </ul>
             {!showAll && list.total - list.done > 5 && (
               <button type="button" onClick={() => setShowAll(true)} className="mt-1 min-h-[44px] text-xs font-semibold"
