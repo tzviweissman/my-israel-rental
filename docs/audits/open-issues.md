@@ -14,10 +14,14 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ### High
 
+- [High] Website card payment (not live yet): when NMI is slow to answer (any error from `nmi.sale`), the owner is told "You were not charged" and the lock is released, so Pay can charge again; proven with a stub, two sales sent (`site_requests.py:157-161`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open, payments, needs Tzvi.
 - [High] Prices: "choose up to N" products saved before 30 Nov with a price on their choices are now charged the product price plus every chosen choice's price (a 115 platter with three 115 choices totals 460). The website reader also fills choice prices with each variant's full price (`orders.py` choice_line, from adc83e21). First seen 30 Nov 2026 (2026-11-30-site-audit.md). Open. Tzvi: check live listings with `picks` and priced options, then clear those prices or mark the old ones. 8 Dec follow-up: the live Bawk Bawk extras (5, 10 or 15 on grilled choices) look deliberate and were kept; the owner's catalog photos are not saved, so not checked against them.
 
 ### Medium
 
+- [Medium] Bun Intended order page: with the shop closed, "Only to reach you about this order" shows alone under the closed message (`bun-intended/order.html:21,85`; fix: add `.build.is-closed .ph-why` to the hide list). The site cannot be republished until its RULES.md covers 17 newer rules. First seen 10 Dec 2026 (2026-12-10-ui-audit.md). Open.
+- [Medium] Listing page moving ad: loops forever with no pause or stop (WCAG 2.2.2); respects reduce-motion only (`GigDetail.jsx:911-921`). First seen 10 Dec 2026 (2026-12-10-ui-audit.md). Open; decision: pause button or play once.
+- [Medium] Website card payment (not live yet): a server restart while a payment waits on NMI leaves `paying: True` for good; every later Pay is 409 and nothing clears it (`site_requests.py:149-151`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open, payments.
 - [Medium] Orders and bookings: the website's API relay (`frontend/server.js` proxyApi, from 7d6c0865) now resends a POST when a reused connection drops before a reply, also when the API had already received it (an API copy stopping mid-request); website orders have no duplicate guard, so the order is saved twice. Proven with a fake API. First seen 8 Dec 2026 (2026-12-08-site-audit.md). Open, not fixed (orders).
 - [Medium] Orders, starter shop: a delivery order is sent without the delivery area, so for a business that does not serve the whole country the server refuses it, the shop still says "Thanks", opens WhatsApp and the order never reaches the dashboard; the total also leaves out the delivery fee. Fixed per site on 13 Nov (Brown Box, Gift Boutique, Gifted Israel, LS Fruit Platter) but not in `scrollcraft/starter/shop.js`, and live on Gremier Coffee (`shop.js:109`, no `city`). First seen 13 Nov 2026 (2026-11-13-site-audit.md). Still open 17 Nov.
 - [Medium] Starter shop: a product the owner adds in the dashboard is sold with no sizes or choices, but the server refuses a line for a product with options and no choice, and `page_edits.py` does not send options, so a product with sizes can be put in the basket and never ordered. Only starter shops built from now on (Gremier Coffee keeps its own copy). First seen 17 Nov 2026 (2026-11-17-site-audit.md). Open.
@@ -44,6 +48,10 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ### Low
 
+- [Low] Ravit Hen shop: the phone reason line (`.ph-why`, .85rem) renders 17px, larger than the "Your phone" label above it. First seen 10 Dec 2026 (2026-12-10-ui-audit.md). Open.
+- [Low] Website card payment: the payment record saves `by_user_id: user.get("id")`, always empty; the session key is `user_id` (`site_requests.py:169`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open, payments.
+- [Low] Moving ad: the clip is copied to every listing of the business, so a listing whose product is not in it plays it too; listings added later get none (`moving_ad.py:101`, `GigDetail.jsx:911`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open.
+- [Low] Moving ad: a restart during the up to 15 minute make leaves `status: "making"` for good, the fal clip already paid, never fetched or retried (`moving_ad.py:85`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open.
 - [Low] Dashboard, renter: the Leads and Visitors tiles say "Add a listing to start counting" with no control to add one (`OverviewTab.jsx:221,229`). First seen 2 Oct 2026 (2026-10-02-dead-ends.md). Open.
 - [Low] Admin dashboard: "Preview public page" and the share link go to `/manager/<admin id>`, which the API refuses for admins (`browse.py:782`); now "Page not found". First seen 15 Nov 2026 (2026-11-15-dead-ends.md). Fixed in part; whether admins get a public page is Tzvi's decision.
 - [Low] Sales summary: the hints "Worth keeping?" and "Worth a higher price?" have no link to the item to change or remove it (`ItemSales.jsx:38-42`). First seen 15 Nov 2026 (2026-11-15-dead-ends.md). Open.
@@ -130,6 +138,9 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ## Fixed
 
+- Fixed 10 Dec (9f71d419, UI audit 10 Dec): Hebrew website card used singular (שלך, חויבת) in four lines added 8 to 9 Dec while the rest says שלכם; now plural.
+- Fixed 10 Dec (2fc316d9, UI audit 10 Dec): Advertising moving ad Share/Download button was 36px tall at 375; now 44px.
+- Fixed 9 Dec (1729194a, code review 9 Dec): `backend/.env.example` lists `FAL_KEY` and `MOVING_AD_MONTHLY_CAP`, read by the moving ad since acc71f85.
 - Fixed 30 Nov (adc83e214, confirmed 8 Dec): the starter shop's "Choose up to N flavours" sheet leaves out flavours marked out of stock (`shop.js` filters `f.out`, `catalog.js` sets it from the live listing).
 - Fixed 8 Dec (6846c5c6, confirmed 8 Dec site audit, passes under 6 hash seeds): `test_page_edits.py::test_most_ordered_counts_orders_not_quantities` no longer flaky; tied products keep the order they were first seen.
 Items fixed before 24 Nov 2026 are grouped by area; the archive file has each line with its commit.
