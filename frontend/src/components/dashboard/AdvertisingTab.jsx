@@ -80,7 +80,8 @@ export default function AdvertisingTab({ API, token, targets }) {
   useEffect(() => { setLink(null); load(); }, [load]);
 
   if (!target) return null;
-  const url = link && link !== 'error' ? `${window.location.origin}${link.path}` : '';
+  // On their own address once it works (short_links.py `host`); visits are still counted.
+  const url = link && link !== 'error' ? `${link.host ? `https://${link.host}` : window.location.origin}${link.path}` : '';
   const card = 'rounded-xl border bg-white p-4 sm:p-5';
   const border = { borderColor: 'var(--brand-border)' };
   const heading = { fontFamily: 'var(--font-head)', color: 'var(--ink)' };

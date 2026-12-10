@@ -469,7 +469,7 @@ export default function MyBusinessesTab({ API, token }) {
                 </ToolGroup>
                 <ToolGroup title={t('businesses.groupFound', 'Getting found')}>
                   <Tool Icon={Megaphone} onClick={() => openAd(b)} testid={`business-advertising-${b.id}`} tour="business-share">{t('advertising.cardButton', 'Advertising: ads, link and QR code')}</Tool>
-                  <ReviewBadgePanel API={API} business={b} pageUrl={businessPublicUrl(b.slug, b.id, { origin: 'https://myisraelrental.com' })} />
+                  <ReviewBadgePanel API={API} business={b} pageUrl={b.own_host ? `https://${b.own_host}` : businessPublicUrl(b.slug, b.id, { origin: 'https://myisraelrental.com' })} />
                 </ToolGroup>
               </div>
 

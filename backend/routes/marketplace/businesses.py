@@ -385,6 +385,11 @@ def _public(
         "name": doc.get("name") or "",
         "name_he": doc.get("name_he"),
         "slug": doc.get("slug"),
+        # Their own address (custom_domains.py): set, and whether it opens their page yet. Links,
+        # ads and QR codes show it once it does; the Pro screen offers one only to those without.
+        "custom_domain_host": doc.get("custom_domain_host"),
+        "own_host": doc.get("custom_domain_host") if (doc.get("custom_domain") or {}).get("status") == "live" else None,
+        "domain_request": bool(doc.get("domain_request")),
         # Whether the owner picked the address. The editor uses it to say so,
         # and a rename leaves a chosen address alone (see update_business).
         "slug_chosen": bool(doc.get("slug_chosen_at")),

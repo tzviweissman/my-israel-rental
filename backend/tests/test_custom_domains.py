@@ -202,3 +202,45 @@ def test_domain_renewal(monkeypatch):
     assert out["mails"][1] == 0 and len(mine) == 1 and "expires soon" in mine[0]
     assert renewed == [f"t-{stamp}.com"] and out["req"]["expires"] == "2028-01-01" and out["req"]["reminded"] == []
     assert out["req"]["renewals"][0]["amount"] == 14.99
+
+
+def test_own_address_everywhere(monkeypatch):
+    """Once a business's own address works, its short link opens there (visits still counted),
+    the dashboard is told the host, and an address is marked live by the hourly check."""
+    import asyncio
+
+    from routes import short_links as sl
+    from routes.deps import db
+    from routes.marketplace import custom_domains as cd
+    from routes.marketplace import orders
+    stamp = datetime.now(UTC).strftime("%H%M%S%f")
+    token = _owner("domain-own")
+    biz = requests.post(f"{BASE}/marketplace/businesses", json={"name": f"TEST_domain own {stamp}"}, headers=_auth(token), timeout=30).json()
+    host = f"www.own-{stamp}.co.il"
+    mails = []
+
+    async def email(to, subject, html, **kw):
+        mails.append(subject)
+        return True
+
+    async def reaches(domain):
+        return domain == host
+
+    monkeypatch.setattr(orders, "_email", email)
+    monkeypatch.setattr(cd, "reaches_us", reaches)
+
+    async def run():
+        link = await sl.ensure_short_link("business", biz["id"], "u")
+        before = (await sl._pub(link))["host"], await sl._destination(link)
+        await db.businesses.update_one({"_id": biz["id"]}, {"$set": {"custom_domain": {"domain": host, "status": "waiting_dns"}, "custom_domain_host": host}})
+        mid = (await sl._pub(link))["host"]
+        went = await cd.domains_live_once()
+        after = (await sl._pub(link))["host"], await sl._destination(link)
+        await db.businesses.update_one({"_id": biz["id"]}, {"$unset": {"custom_domain": 1, "custom_domain_host": 1}})
+        return before, mid, went, after
+
+    before, mid, went, after = asyncio.run(run())
+    assert before[0] is None and before[1].endswith(f"/business/{biz['id']}?src=qr")
+    assert mid is None  # set but not opening their page yet: links stay on our site
+    assert went >= 1 and any(host in m for m in mails)
+    assert after == (host, f"https://{host}/?src=qr")

@@ -4010,7 +4010,9 @@ export default function AdMaker({ API, token, targetType, target, onClose, start
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const shortUrl = ad ? `${SITE}${ad.link.path}` : SITE;
+  // Once their own address works (link.host), the picture shows it and the links open there.
+  const base = ad?.link?.host ? `https://${ad.link.host}` : SITE;
+  const shortUrl = ad ? (ad.link.host ? base : `${SITE}${ad.link.path}`) : SITE;
   const money = (amount, currency) => `${priceSymbol(currency)}${Math.round(amount).toLocaleString()}`;
   const withPrice = (it) => it && ({ ...it, priceText: it.price ? money(it.price, it.currency) : '',
     cheapest: !!ad?.from_price && it.price > 0 && it.price <= ad.from_price.amount });
@@ -4343,9 +4345,9 @@ export default function AdMaker({ API, token, targetType, target, onClose, start
   // tools that score designs, but counted from real visits). The short
   // link printed on the picture stays short.
   const adName = themed && layout !== 'custom' ? `${layout}-${lookNow}` : layout;
-  const adUrl = ad ? `${shortUrl}/${adName}` : shortUrl;
+  const adUrl = ad ? `${base}${ad.link.path}/${adName}` : shortUrl;
   // The QR uses the short random slug: fewer squares scan better. People read the name.
-  const qrUrl = ad ? `${SITE}/p/${ad.link.slug}/${adName}` : shortUrl;
+  const qrUrl = ad ? `${base}/p/${ad.link.slug}/${adName}` : shortUrl;
   const postText = words ? `${words.caption}\n\n${adUrl}` : '';
   const copyText = async () => {
     try { await navigator.clipboard.writeText(postText); toast.success(t('ads.copied', 'Post text copied')); } catch { /* shown in the box */ }

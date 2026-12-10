@@ -252,6 +252,24 @@ async def ensure_short_link(target_type: str, target_id: str, owner_user_id: str
     return await _with_name(saved)
 
 
+async def _own_host(target_type: str, target_id: str) -> str | None:
+    """A business whose own address works (custom_domains.py): its links open there,
+    and the dashboard, ads and QR codes show it (Tzvi, 10 Dec 2026)."""
+    if target_type != "business":
+        return None
+    b = await db.businesses.find_one({"_id": target_id, "custom_domain.status": "live"}, {"custom_domain_host": 1})
+    return (b or {}).get("custom_domain_host")
+
+
+async def _pub(doc: dict[str, Any]) -> dict[str, Any]:
+    return {**_public(doc), "host": await _own_host(doc["target_type"], doc["target_id"])}
+
+
+async def _destination(doc: dict[str, Any]) -> str:
+    host = await _own_host(doc["target_type"], doc["target_id"])
+    return f"https://{host}/?src=qr" if host else f"{_SITE_ORIGIN}{_canonical_path(doc['target_type'], doc['target_id'])}?src=qr"
+
+
 def _public(doc: dict[str, Any]) -> dict[str, Any]:
     return {
         "slug": doc["slug"],
@@ -305,7 +323,7 @@ async def create_short_link(payload: ShortLinkIn, user=Depends(verify_token)):
         )
     await _assert_owns_target(payload.target_type, payload.target_id, user)
     doc = await ensure_short_link(payload.target_type, payload.target_id, user["user_id"])
-    return _public(doc)
+    return await _pub(doc)
 
 
 @router.get("/short-links/mine")
@@ -328,7 +346,7 @@ async def my_short_links(user=Depends(verify_token)):
     docs = await db.short_links.find(
         {"owner_user_id": user["user_id"]}
     ).sort("scan_count", -1).to_list(200)
-    links = [_public(d) for d in docs]
+    links = [await _pub(d) for d in docs]
     return {
         "links": links,
         "total_scans": sum(l["scan_count"] for l in links),
@@ -357,7 +375,7 @@ async def get_short_link(slug: str, user=Depends(verify_token)):
         raise HTTPException(status_code=404, detail="Unknown short link")
     if doc.get("owner_user_id") != user["user_id"] and user.get("role") != "admin":
         raise HTTPException(status_code=403, detail="Not your link")
-    return _public(doc)
+    return await _pub(doc)
 
 
 @router.get("/short-links/{slug}/resolve")
@@ -381,7 +399,8 @@ async def resolve_short_link(slug: str, request: Request):
         raise HTTPException(status_code=404, detail="Unknown short link")
     # `src=qr` so existing analytics can separate scan traffic from a link
     # someone pasted into a chat.
-    return {"target": f"{_canonical_path(doc['target_type'], doc['target_id'])}?src=qr"}
+    host = await _own_host(doc["target_type"], doc["target_id"])
+    return {"target": f"https://{host}/?src=qr" if host else f"{_canonical_path(doc['target_type'], doc['target_id'])}?src=qr"}
 
 
 # Scans are bucketed by ISRAEL's calendar day, not the server's. The owner
@@ -583,7 +602,7 @@ async def follow_short_link(slug: str, request: Request, ad: str | None = None):
     if not doc:
         # A guessed or mistyped slug still lands somewhere sensible.
         return RedirectResponse(url=_SITE_ORIGIN, status_code=302)
-    target = f"{_SITE_ORIGIN}{_canonical_path(doc['target_type'], doc['target_id'])}?src=qr"
+    target = await _destination(doc)
 
     # Crawlers get real OG tags instead of a redirect into a JS bundle
     # they will not execute. People still get the 302.
@@ -1253,7 +1272,7 @@ async def make_ad(body: AdIn, request: Request, user=Depends(verify_token)):
         raise HTTPException(status_code=400, detail="Ads are for a listing or a business.")
     await _assert_owns_target(body.target_type, body.target_id, user)
     facts, extra = await _ad_facts(body.target_type, body.target_id, body.lang)
-    link = _public(await ensure_short_link(body.target_type, body.target_id, user["user_id"]))
+    link = await _pub(await ensure_short_link(body.target_type, body.target_id, user["user_id"]))
     reviews = await _ad_reviews(body.target_type, body.target_id)
     if not body.words:
         check_rate(request, bucket=f"ad_facts:{user['user_id']}", limit=200, window_seconds=86400)

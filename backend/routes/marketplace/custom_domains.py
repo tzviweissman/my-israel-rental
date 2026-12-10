@@ -439,17 +439,38 @@ async def renewal_reminders_once(today: datetime | None = None) -> int:
     return sent
 
 
+async def domains_live_once() -> int:
+    """Mark an address "live" once it opens their page, and tell the owner. Before this, only
+    the owner's own "check" button did, so an address we registered never showed as working."""
+    from .orders import _email, _esc
+    n = 0
+    async for biz in db.businesses.find({"custom_domain.domain": {"$exists": True}, "custom_domain.status": {"$ne": "live"}},
+                                        {"name": 1, "owner_user_id": 1, "custom_domain": 1}):
+        cd = biz["custom_domain"]
+        if not await reaches_us(cd["domain"]):
+            continue
+        await db.businesses.update_one({"_id": biz["_id"]}, {"$set": {"custom_domain.status": "live", "custom_domain.checked_at": _now()}})
+        owner = await db.users.find_one({"id": biz.get("owner_user_id")}, {"email": 1}) or {}
+        await _email(owner.get("email"), f"{cd['domain']} now opens your page",
+                     f"<p>Your page is live at <b>{_esc(cd['domain'])}</b>. Your ads, QR code and share link now show it too.</p>",
+                     tag="domain-live", button=("Open your page", f"https://{cd['domain']}/"))
+        n += 1
+    return n
+
+
 async def renewal_reminders_loop() -> None:
     import asyncio
     await asyncio.sleep(300)
     while True:
         try:
+            if await domains_live_once():
+                logger.info("[domains] an address went live")
             n = await renewal_reminders_once()
             if n:
                 logger.info("[domains] renewal reminders sent: %s", n)
         except Exception as e:  # noqa: BLE001
             logger.warning("[domains] renewal reminders failed: %s", e)
-        await asyncio.sleep(6 * 3600)
+        await asyncio.sleep(3600)  # hourly: a new address shows as live soon after it works
 
 
 @router.get("/businesses/{business_id}/domain-request")
