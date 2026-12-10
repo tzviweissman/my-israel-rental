@@ -31,6 +31,12 @@ The worked page is `examples/la-cholent/` (its BRIEF.md says what every asset is
      2026). Asked to stand apart on a plain ground, they cut free one each with `scrollcraft/starter/split_row.py`.
   All 8 meat cards and the opening came out right the first time this way. Worked example:
   `mir-wholesale/scrollcraft/builds/mir-meat/gen/counter.py`.
+- **Small things landing on food are a generated clip, never code over a still** (Tzvi, 10 Dec 2026, mir-meat: drawn
+  salt, then real photographed grains with simulated bounce, both "still looks fake"). Salt, pepper, crumbs, sugar,
+  sauce drops and sparks hitting a product need the product to answer (grains sit in its surface, bounce off its real
+  edge, shadows and light on both), which code over a cut-out cannot do. Make one still of the product in its setting,
+  then one image-to-video clip of the fall with "real physics: fall fast, bounce, roll off the edge" and a locked camera,
+  scrubbed by the scroll. Worked example: `mir-wholesale/scrollcraft/builds/mir-meat/gen/grill.py`.
 - Check credits before a batch (Higgsfield `balance`; kie.ai `kie.mjs probe`).
   Submit generations one at a time if a batch reports a false "out of credits".
 
