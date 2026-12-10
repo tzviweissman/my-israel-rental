@@ -3852,6 +3852,13 @@ const he = {
         nearbyTotal: '{{count}} סה"כ'
       },
       paymentSuccess: {
+        proTitle: 'עכשיו אתם Pro!',
+        proPending: 'המנוי ממתין לאישור',
+        proActive: 'מנוי ה-Pro שלכם ב-MyIsraelRental פעיל.',
+        proProcessing: 'PayPal עדיין מעבדים את האישור.',
+        nextBilling: 'החיוב הבא',
+        proBenefits: 'יתרונות ה-Pro פעילים עכשיו: פרסום שירותים ללא הגבלה, הופעה בעיון לפי קטגוריה ותג Pro בפרופיל שלכם.',
+        goToGigs: 'לשירותים שלי',
         title: 'התשלום בוצע בהצלחה',
         contactUs: 'צור קשר',
         orderId: 'מספר הזמנה',
@@ -6642,6 +6649,10 @@ const he = {
         choose: "בחירה",
         requested: "אנחנו רושמים עבורכם את {{d}} ומחברים אותה לדף, בדרך כלל תוך יום.",
         ownOne: "כבר יש לכם כתובת?",
+        offerTitle: "עכשיו אפשר לקבל את {{d}}",
+        offerBody: "הדף שלכם בכתובת משלו. אנחנו רושמים ומחברים אותה עבורכם.",
+        getIt: "לקבל אותה",
+        connectOwn: "כבר יש לכם כתובת? חברו אותה",
       },
       // Design your page → Sections (components/dashboard/SectionsEditor.jsx).
       sections: {

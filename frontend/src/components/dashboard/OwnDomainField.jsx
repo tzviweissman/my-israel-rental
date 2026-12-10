@@ -7,33 +7,63 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { toast } from 'sonner';
-import { Loader2, ChevronDown, ChevronUp, Globe, Copy, CheckCircle2 } from 'lucide-react';
+import { Loader2, ChevronDown, ChevronUp, Globe, Copy, CheckCircle2, Lock } from 'lucide-react';
 import { apiErrorMessage } from '../../utils/apiError';
 
 const box = 'px-3 py-2 rounded-lg border text-sm bg-white min-h-[44px]';
 const boxStyle = { borderColor: 'var(--brand-border)', color: 'var(--ink)' };
 
+/** Honest price (docs/selling-domains-plan.md): an ending that more than doubles after year one is never the top pick. */
+export const honest = (r) => r.available && !(r.yearly > 2 * r.first_year);
+export const topPick = (results) => (results || []).find(honest) || (results || []).find((r) => r.available);
+
+/** Their own page in a browser frame with `domain` in the address bar. */
+export function AddressPreview({ business, domain }) {
+  const p0 = (business.photos || [])[0];
+  const pic = business.cover_url || (typeof p0 === 'string' ? p0 : p0?.url) || business.logo_url;
+  return (
+    <div className="rounded-xl border overflow-hidden shadow-sm" style={{ borderColor: 'var(--brand-border)' }} dir="ltr" aria-hidden="true" data-testid="domain-preview">
+      <div className="flex items-center gap-2 px-3 py-2" style={{ background: '#F9FAFB', borderBottom: '1px solid var(--brand-border)' }}>
+        <span className="flex gap-1 shrink-0">{[0, 1, 2].map((i) => <span key={i} className="w-2 h-2 rounded-full" style={{ background: '#D1D5DB' }} />)}</span>
+        <span className="flex-1 min-w-0 flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-xs" style={{ border: '1px solid var(--brand-border)', color: 'var(--ink)' }}>
+          <Lock size={11} className="shrink-0" /> <span className="truncate font-semibold">{domain}</span>
+        </span>
+      </div>
+      <div className="relative h-28" style={pic ? { backgroundImage: `url("${pic}")`, backgroundSize: 'cover', backgroundPosition: 'center' } : { background: 'var(--gold)' }}>
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,.6), transparent 65%)' }} />
+        <span className="absolute bottom-2 left-3 right-3 text-white text-lg font-semibold truncate" style={{ fontFamily: 'var(--font-head)' }}>{business.name}</span>
+      </div>
+    </div>
+  );
+}
+
 /** Search a free address and ask us to register it (custom_domains.py domain-search / domain-request). */
-function NewDomain({ business, API, auth }) {
+function NewDomain({ business, API, auth, auto }) {
   const { t } = useTranslation();
   const base = `${API}/marketplace/businesses/${business.id}`;
   const [q, setQ] = useState((business.slug || business.name || '').toLowerCase().replace(/[^a-z0-9-]/g, ''));
   const [res, setRes] = useState(null);
+  const [pick, setPick] = useState(null);
   const [req, setReq] = useState(null);
   const [busy, setBusy] = useState('');
 
   useEffect(() => {
     axios.get(`${base}/domain-request`, auth).then(({ data }) => setReq(data.domain_request)).catch(() => {});
+    if (auto && q.length >= 2) search();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [base]);
 
-  const search = async (e) => {
-    e.preventDefault();
+  async function search(e) {
+    e?.preventDefault();
     setBusy('search');
-    try { setRes((await axios.get(`${base}/domain-search`, { ...auth, params: { q } })).data.results); }
+    try {
+      const results = (await axios.get(`${base}/domain-search`, { ...auth, params: { q } })).data.results;
+      setRes(results);
+      setPick(topPick(results)?.domain || null);
+    }
     catch (err) { toast.error(apiErrorMessage(err, t('auto.failed', 'Could not save. Try again.'))); }
     finally { setBusy(''); }
-  };
+  }
   const choose = async (domain) => {
     setBusy(domain);
     try { setReq((await axios.post(`${base}/domain-request`, { domain }, auth)).data.domain_request); }
@@ -63,11 +93,14 @@ function NewDomain({ business, API, auth }) {
           {busy === 'search' ? <Loader2 size={14} className="animate-spin" /> : t('domain.search', 'Search')}
         </button>
       </form>
+      {pick && <AddressPreview business={business} domain={pick} />}
       {res && (
         <ul className="divide-y rounded-lg border" style={{ borderColor: 'var(--brand-border)' }} data-testid="new-domain-results">
           {res.map((r) => (
-            <li key={r.domain} className="flex items-center justify-between gap-2 px-3 py-2 min-h-[52px]">
-              <span className="min-w-0">
+            <li key={r.domain} className="flex items-center justify-between gap-2 px-3 py-2 min-h-[52px]"
+                style={r.domain === pick ? { background: '#F9FAFB' } : undefined}>
+              <button type="button" className="min-w-0 text-start flex-1" disabled={!r.available} onClick={() => setPick(r.domain)}
+                      aria-pressed={r.domain === pick} data-testid="new-domain-preview-pick">
                 <span className="block font-semibold truncate" dir="ltr" style={{ color: r.available ? 'var(--ink)' : 'var(--brand-muted)' }}>{r.domain}</span>
                 {r.available && r.first_year != null && (
                   <span className="block text-xs" style={{ color: 'var(--brand-muted)' }}>
@@ -76,7 +109,7 @@ function NewDomain({ business, API, auth }) {
                       : t('domain.price', '${{f}} the first year, then ${{p}} a year', { f: money(r.first_year), p: money(r.yearly) })}
                   </span>
                 )}
-              </span>
+              </button>
               {r.available ? (
                 <button type="button" onClick={() => choose(r.domain)} disabled={!!busy}
                         className="px-4 min-h-[44px] rounded-full border text-sm font-semibold shrink-0 disabled:opacity-50" style={boxStyle} data-testid="new-domain-choose">
@@ -96,14 +129,18 @@ export default function OwnDomainField({ business, API, token }) {
   const auth = { headers: { Authorization: `Bearer ${token}` } };
   const url = `${API}/marketplace/businesses/${business.id}/custom-domain`;
   const [d, setD] = useState(null);
-  const [open, setOpen] = useState(false);
+  // `?domain=1` (the offer after upgrading to Pro) opens this and searches at once.
+  const [fromLink] = useState(() => new URLSearchParams(window.location.search).get('domain') === '1');
+  const [open, setOpen] = useState(fromLink);
   const [value, setValue] = useState('');
   const [busy, setBusy] = useState('');
+  const ref = React.useRef(null);
 
   useEffect(() => {
     axios.get(url, auth).then(({ data }) => { setD(data); if (data.domain) { setOpen(true); setValue(data.domain); } }).catch(() => setD(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [url, token]);
+  useEffect(() => { if (fromLink && d) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [fromLink, d]);
   if (d === false) return null;
 
   const run = async (kind, fn) => {
@@ -117,7 +154,7 @@ export default function OwnDomainField({ business, API, token }) {
 
   const status = d && d.domain ? d.status : null;
   return (
-    <div className="rounded-xl border" style={{ borderColor: 'var(--brand-border)' }} data-testid="own-domain">
+    <div ref={ref} className="rounded-xl border" style={{ borderColor: 'var(--brand-border)' }} data-testid="own-domain">
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="w-full flex items-center justify-between gap-2 px-3 min-h-[44px] text-start">
         <span className="flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--ink)' }}>
           <Globe size={15} aria-hidden="true" /> {t('domain.title', 'Use your own domain')}
@@ -129,7 +166,7 @@ export default function OwnDomainField({ business, API, token }) {
         <div className="px-3 pb-3 space-y-3 text-sm" style={{ color: 'var(--ink)' }}>
           {d === null ? <Loader2 size={15} className="animate-spin" /> : (
             <>
-              {!d.domain && <NewDomain business={business} API={API} auth={auth} />}
+              {!d.domain && <NewDomain business={business} API={API} auth={auth} auto={fromLink} />}
               {!d.domain && <p className="font-semibold pt-1">{t('domain.ownOne', 'Already own an address?')}</p>}
               <p className="text-xs" style={{ color: 'var(--brand-muted)' }}>
                 {t('domain.body', 'If you own a web address, your page can open on it. Use the www form, like www.mybakery.co.il. You add two records where you bought the address; we do the rest.')}

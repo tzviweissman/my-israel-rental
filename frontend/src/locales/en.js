@@ -3934,6 +3934,13 @@ const en = {
         nearbyTotal: '{{count}} total'
       },
       paymentSuccess: {
+        proTitle: "You're now Pro!",
+        proPending: 'Subscription pending',
+        proActive: 'Your MyIsraelRental Pro subscription is active.',
+        proProcessing: 'PayPal is still processing your approval.',
+        nextBilling: 'Next billing',
+        proBenefits: 'Your Pro benefits are live now: publish unlimited gigs, appear in category browse, and get a Pro badge on your provider profile.',
+        goToGigs: 'Go to My Gigs',
         title: 'Payment successful',
         contactUs: 'Contact us',
         orderId: 'Order ID',
@@ -6814,6 +6821,10 @@ const en = {
         choose: "Choose",
         requested: "We're registering {{d}} for you and will connect it to your page, usually within a day.",
         ownOne: "Already own an address?",
+        offerTitle: "Now you can get {{d}}",
+        offerBody: "Your page at its own address. We register it and connect it for you.",
+        getIt: "Get it",
+        connectOwn: "Already have an address? Connect it",
       },
       // Design your page → Sections (components/dashboard/SectionsEditor.jsx).
       sections: {

@@ -4,7 +4,7 @@ The live, editable version is the doc "Selling domains plan": https://claude.ai/
 This copy is for code sessions; if they disagree, the doc wins.
 
 **Goal.** Businesses buy their own web address inside our dashboard, already connected to their page, through one
-reseller (Openprovider) for .com, .co.il and hundreds of other endings. Free for the first year with a paid custom site, renewed every year.
+reseller (Openprovider) for .com, .co.il and hundreds of other endings. Sold at our cost plus a markup, renewed every year.
 
 **Today.** `backend/routes/marketplace/custom_domains.py` connects an address a business already owns: Railway adds
 it and issues the certificate, the owner copies a CNAME and a TXT record, `frontend/server.js` serves the business
@@ -25,11 +25,19 @@ included, then $0.10 a month each, up to 50,000; our DNS is already on Cloudflar
 **Rules.** The domain is registered in the business's name and they can transfer it out. No refunds on a
 registered domain. Renewals need reminders, a retry and a grace period. Keep a prepaid float at the reseller with a
 low-balance alert.
+**Honest price** (applies to every ending we list, sale or offer): the yearly price shows beside the first-year price
+on every result, and an ending whose yearly price is more than double its first year (like .shop, $0.98 then $30.20)
+never gets a sale badge, a top spot or a place in any free offer.
 
 **Build order.** 1) search and buy, in Openprovider's test system first, if it has one, connected automatically; each choice is shown on a picture of their own site with that address in the browser bar (as Squarespace's sign-up does); 2) card payment and
-yearly renewal, free first year with a paid custom site; 3) Cloudflare for SaaS before ~15 business domains;
-4) email on their domain as a monthly add-on.
+yearly renewal, every address sold at our cost plus one markup (no free year; Tzvi, 10 Dec 2026), set by
+`DOMAIN_MARGIN_USD`, rounded up to .99; 3) Cloudflare for SaaS before ~15 business domains;
+4) email on their domain as a monthly add-on, through Openprovider's own white-label business email (from $0.70 a
+mailbox a month on its site, made from the control panel or the API; its API calls and our exact price not read yet).
 
-**Waiting on Tzvi.** Open a free Openprovider reseller account, add money to its balance, ask whether it has a test system; send the prices for .com, .co.il, .co, .app and .shop; set our selling
-prices; choose the payment company. Open: free year for every business or only paid sites; email at launch or
-later; who is the technical contact on each domain.
+**Account (10 Dec 2026).** Open: RID 331946, membership Basic S to 2027-12-08, balance $0, 2FA off (mandatory from 11 Jan).
+Our cost, first year / renewal, read from its control panel: .com $8.71 / $11.17; .co.il $56.00 / $56.00; .co $15.00 / $30.00;
+.app $9.00 / $14.20; .shop $0.98 / $30.20 (first-year prices marked "Hot Price" are promotions and can end).
+
+**Waiting on Tzvi.** Turn on 2FA, add money to the balance, ask whether it has a test system; choose the
+markup in dollars; choose the payment company. Open: email at launch or later; who is the technical contact on each domain.

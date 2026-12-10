@@ -4,6 +4,35 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { CheckCircle2, Loader2, ArrowRight, ArrowLeft, Receipt } from 'lucide-react';
 import { API, AuthContext } from '../App';
+import { AddressPreview, topPick } from '../components/dashboard/OwnDomainField';
+
+/** Right after upgrading: "Now you can get <free address>" on their own page (the Wix moment). Nothing if none is free. */
+function ProDomainOffer({ token }) {
+  const { t } = useTranslation();
+  const [offer, setOffer] = useState(null);
+  useEffect(() => {
+    const auth = { headers: { Authorization: `Bearer ${token}` } };
+    (async () => {
+      const { data } = await axios.get(`${API}/marketplace/businesses`, auth);
+      const biz = (Array.isArray(data) ? data : data.businesses || data.items || []).find((b) => !b.custom_domain_host && !b.domain_request);
+      if (!biz) return;
+      const r = await axios.get(`${API}/marketplace/businesses/${biz.id}/domain-search`, { ...auth, params: { q: biz.slug || biz.name } });
+      const pick = topPick(r.data.results);
+      if (pick) setOffer({ biz, domain: pick.domain });
+    })().catch(() => {});
+  }, [token]);
+  if (!offer) return null;
+  const to = `/dashboard?tab=my-businesses&details=${offer.biz.id}&domain=1`;
+  return (
+    <div className="space-y-3 border-t border-gray-100 pt-5" data-testid="pro-domain-offer">
+      <p className="text-base font-semibold text-gray-900">{t('domain.offerTitle', 'Now you can get {{d}}', { d: offer.domain })}</p>
+      <AddressPreview business={offer.biz} domain={offer.domain} />
+      <p className="text-gray-600">{t('domain.offerBody', 'Your page at its own address. We register it and connect it for you.')}</p>
+      <Link to={to} className="w-full primary-btn flex items-center justify-center gap-2" data-testid="pro-domain-get">{t('domain.getIt', 'Get it')}</Link>
+      <Link to={to} className="block text-center text-xs underline text-gray-500">{t('domain.connectOwn', 'Already have an address? Connect it')}</Link>
+    </div>
+  );
+}
 
 // Same number the global floating WhatsAppButton uses.
 /**
@@ -96,34 +125,35 @@ const PaymentSuccess = () => {
               <CheckCircle2 size={36} />
             </div>
             <h1 className="text-2xl font-bold mb-1" style={{ fontFamily: 'var(--font-head)' }}>
-              {subState?.ok ? 'You\u2019re now Pro!' : 'Subscription pending'}
+              {subState?.ok ? t('paymentSuccess.proTitle', "You're now Pro!") : t('paymentSuccess.proPending', 'Subscription pending')}
             </h1>
             <p className="text-white/80 text-sm">
               {subState?.ok
-                ? 'Your MyIsraelRental Pro subscription is active.'
-                : (subState?.message || 'PayPal is still processing your approval.')}
+                ? t('paymentSuccess.proActive', 'Your MyIsraelRental Pro subscription is active.')
+                : (subState?.message || t('paymentSuccess.proProcessing', 'PayPal is still processing your approval.'))}
             </p>
           </div>
           <div className="p-8 space-y-4 text-sm">
             {subState?.subscribed_until && (
               <div className="flex justify-between border-b border-gray-100 pb-2.5">
-                <dt className="text-gray-500">Next billing</dt>
+                <dt className="text-gray-500">{t('paymentSuccess.nextBilling', 'Next billing')}</dt>
                 <dd className="text-gray-900 font-medium" data-testid="subscription-next-billing">
                   {new Date(subState.subscribed_until).toLocaleDateString()}
                 </dd>
               </div>
             )}
             <p className="text-gray-600">
-              Your Pro benefits are live now — publish unlimited gigs, appear in category browse, and get a Pro badge on your provider profile.
+              {t('paymentSuccess.proBenefits', 'Your Pro benefits are live now: publish unlimited gigs, appear in category browse, and get a Pro badge on your provider profile.')}
             </p>
             <button
               onClick={() => navigate('/dashboard?tab=my-businesses')}
               className="w-full mt-4 primary-btn flex items-center justify-center gap-2"
               data-testid="subscription-goto-my-gigs"
             >
-              Go to My Gigs <ArrowRight size={16} />
+              {t('paymentSuccess.goToGigs', 'Go to My Gigs')} <ArrowRight size={16} className="rtl:rotate-180" />
             </button>
             {error && <p className="text-xs text-red-500 text-center">{error}</p>}
+            {subState?.ok && <ProDomainOffer token={token} />}
           </div>
         </div>
       </div>
