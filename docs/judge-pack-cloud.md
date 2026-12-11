@@ -9,9 +9,17 @@ The session takes the pictures with its own cloud browser tools, saves them unde
 That writes the same `<build>/judge/` files and `BRIEF.md` as `scripts/judge-pack.mjs`, so `judges.mjs` reads it
 unchanged. On a computer with Playwright, keep using `judge-pack.mjs`: it also measures feel, bursts and films.
 
+## Which address to open
+
+Every build in `scrollcraft/published.json` is already live at its business's own page:
+`https://myisraelrental.com/business/<slug>`, where `<slug>` is the key in that file and `folder` is its build under
+`scrollcraft/builds/`. Its other pages are `/business/<slug>/<page>` (for example `/shop`). Pick the build whose folder
+changed most recently in git. A build that is not in that file has no public address yet: skip it and say so in the
+report, because the cloud browser cannot open localhost or a file on Tzvi's computer.
+
 ## The pictures to take
 
-Open the build's public preview address in the cloud browser (it cannot open localhost). Resize the window to each size
+Open that address in the cloud browser. Resize the window to each size
 before its shots, and save each with a screenshot that keeps a file, copied into `judge/shots/` under the name below.
 
 | Picture | Size | How | Names |
