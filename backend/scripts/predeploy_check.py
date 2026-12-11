@@ -49,6 +49,8 @@ FAKE = {
 
 def clean_env(extra_path: str | None = None) -> dict[str, str]:
     env = {k: os.environ[k] for k in KEEP if k in os.environ}
+    # Where the build image keeps system libraries (Nixpacks puts libstdc++ for numpy here). Paths only.
+    env.update({k: v for k, v in os.environ.items() if k in ("LD_LIBRARY_PATH", "LIBRARY_PATH") or k.startswith("NIX")})
     env.update(FAKE)
     if extra_path:
         env["PYTHONPATH"] = extra_path
