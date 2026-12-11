@@ -171,3 +171,5 @@ which is a different report type). Flagged as documentation drift, same as the
 2026-12-03 - default effect (proposal) - designed order pages, phone country box
 2026-12-04 - position bias (primacy): what needs you first - morning "Today's orders" email to the business (`order_day_reminders.py:66-84`), proposed
 2026-12-08 - closure (an explicit all-clear instead of silence) - Super Admin overview, Needs attention box (AttentionQueue.jsx:96)
+2026-12-09 - tangibility (a real finished example makes an intangible service concrete) - Get your own website card on the owner dashboard (SiteRequestCard.jsx:101), proposed
+2026-12-10 - mere ownership / endowment effect (proposal) - website card priced state, still of the owner's own draft (SiteRequestCard.jsx)

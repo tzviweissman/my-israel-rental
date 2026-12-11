@@ -18,7 +18,7 @@ function Price({ r, token, onSaved }) {
   const [error, setError] = useState('');
   if (r.payment) {
     return (
-      <p className="mt-2 font-semibold" style={{ color: '#1F8A50' }} data-testid="admin-site-paid">
+      <p className="mt-2 font-semibold" style={{ color: 'var(--success)' }} data-testid="admin-site-paid">
         {t('siteRequest.admin.paid', 'Paid {{price}} on {{date}}', { price: money(r.payment, i18n.language), date: formatDate(r.payment.paid_at) })}
         <span className="font-normal text-gray-500" dir="ltr"> · #{r.payment.transaction_id}</span>
       </p>
@@ -55,7 +55,7 @@ function Price({ r, token, onSaved }) {
         style={{ background: 'var(--action)', color: 'var(--action-ink)' }}>
         {r.quote ? t('siteRequest.admin.updatePrice', 'Update price') : t('siteRequest.admin.sendPrice', 'Send price')}
       </button>
-      {error && <span role="alert" style={{ color: '#B42318' }}>{error}</span>}
+      {error && <span role="alert" style={{ color: 'var(--error-text)' }}>{error}</span>}
     </form>
   );
 }

@@ -14,10 +14,15 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ### High
 
+- [High] Website card payment (not live yet): when NMI is slow to answer (any error from `nmi.sale`), the owner is told "You were not charged" and the lock is released, so Pay can charge again; proven with a stub, two sales sent (`site_requests.py:157-161`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open, payments, needs Tzvi.
 - [High] Prices: "choose up to N" products saved before 30 Nov with a price on their choices are now charged the product price plus every chosen choice's price (a 115 platter with three 115 choices totals 460). The website reader also fills choice prices with each variant's full price (`orders.py` choice_line, from adc83e21). First seen 30 Nov 2026 (2026-11-30-site-audit.md). Open. Tzvi: check live listings with `picks` and priced options, then clear those prices or mark the old ones. 8 Dec follow-up: the live Bawk Bawk extras (5, 10 or 15 on grilled choices) look deliberate and were kept; the owner's catalog photos are not saved, so not checked against them.
 
 ### Medium
 
+- [Medium] Bun Intended order page: with the shop closed, "Only to reach you about this order" shows alone under the closed message (`bun-intended/order.html:21,85`; fix: add `.build.is-closed .ph-why` to the hide list). The site cannot be republished until its RULES.md covers 17 newer rules. First seen 10 Dec 2026 (2026-12-10-ui-audit.md). Open.
+- [Medium] Listing page moving ad: loops forever with no pause or stop (WCAG 2.2.2); respects reduce-motion only (`GigDetail.jsx:911-921`). First seen 10 Dec 2026 (2026-12-10-ui-audit.md). Open; decision: pause button or play once.
+- [Medium] Website card payment (not live yet): a server restart while a payment waits on NMI leaves `paying: True` for good; every later Pay is 409 and nothing clears it (`site_requests.py:149-151`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open, payments.
+- [Medium] Orders and bookings: the website's API relay (`frontend/server.js` proxyApi, from 7d6c0865) now resends a POST when a reused connection drops before a reply, also when the API had already received it (an API copy stopping mid-request); website orders have no duplicate guard, so the order is saved twice. Proven with a fake API. First seen 8 Dec 2026 (2026-12-08-site-audit.md). Open, not fixed (orders).
 - [Medium] Orders, starter shop: a delivery order is sent without the delivery area, so for a business that does not serve the whole country the server refuses it, the shop still says "Thanks", opens WhatsApp and the order never reaches the dashboard; the total also leaves out the delivery fee. Fixed per site on 13 Nov (Brown Box, Gift Boutique, Gifted Israel, LS Fruit Platter) but not in `scrollcraft/starter/shop.js`, and live on Gremier Coffee (`shop.js:109`, no `city`). First seen 13 Nov 2026 (2026-11-13-site-audit.md). Still open 17 Nov.
 - [Medium] Starter shop: a product the owner adds in the dashboard is sold with no sizes or choices, but the server refuses a line for a product with options and no choice, and `page_edits.py` does not send options, so a product with sizes can be put in the basket and never ordered. Only starter shops built from now on (Gremier Coffee keeps its own copy). First seen 17 Nov 2026 (2026-11-17-site-audit.md). Open.
 - [Medium] Order pages with texts on (The Brown Box, The Gift Boutique): on phones the fixed "Send" bar (`#send2`) skips the required email, so the order is saved with no `customer_email`; on a laptop the summary button refuses. Fix: add `#send2` to `SEND` (`mir-order.js:27`). First seen 14 Nov 2026 (2026-11-14-ui-audit.md). Open. Decision for Tzvi (changes what an order needs).
@@ -39,9 +44,14 @@ The full history, with every dated section as it was written, is in `open-issues
 - [Medium] M and N Jewelry home: opening film frozen on 48% of frames (`check-film-video`), RULES.md R3h.24 marks it passed; blocks any republish of the site. First seen 12 Nov 2026 (2026-11-12-ui-audit.md). Open.
 - [Medium] L.A. Cholent order form: with WhatsApp off, a second tap on "Order now" after the thank-you posts the same order again (button stays live, form kept; `la-cholent/order.html:288`). First seen 13 Nov 2026 (2026-11-13-ui-audit.md). Open.
 - [Medium] Audit tooling: sandboxes often cannot get MongoDB (download 403) or Playwright's browser (the repo wants chromium 1234, a link to 1243 works), so signed-in pages, Hebrew renders, order flows and the full backend suite were not checked on many runs; `audit-setup.sh` hung over 40 minutes at the dev-server step on 5 Nov; 4 Dec had no backend packages. Worked around on 15 Nov with `scripts/audit-memdb-api.py` (in-memory API); MongoDB and Playwright were OK on 29 Nov. First seen 15 Oct 2026 (several audits). Open: wiring the in-memory API into `audit-setup.sh`, saving the throwaway `JWT_SECRET` (27 Nov), and using the preinstalled /opt/pw-browsers/chromium.
+- [Medium] Get your own website card (hidden from owners until payment opens): once a price is set, the card says "pay below" but nothing shows below while card payments are off, and the price is shown nowhere (`SiteRequestCard.jsx:105`, `SitePay.jsx:86`). Also, payment errors from the server and the card form come back in English on a Hebrew page (`site_requests.py:147-167`, Collect.js `validationCallback`). First seen 9 Dec 2026 (2026-12-09-ui-audit.md). Open (payment screen, reported not fixed).
 
 ### Low
 
+- [Low] Ravit Hen shop: the phone reason line (`.ph-why`, .85rem) renders 17px, larger than the "Your phone" label above it. First seen 10 Dec 2026 (2026-12-10-ui-audit.md). Open.
+- [Low] Website card payment: the payment record saves `by_user_id: user.get("id")`, always empty; the session key is `user_id` (`site_requests.py:169`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open, payments.
+- [Low] Moving ad: the clip is copied to every listing of the business, so a listing whose product is not in it plays it too; listings added later get none (`moving_ad.py:101`, `GigDetail.jsx:911`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open.
+- [Low] Moving ad: a restart during the up to 15 minute make leaves `status: "making"` for good, the fal clip already paid, never fetched or retried (`moving_ad.py:85`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open.
 - [Low] Dashboard, renter: the Leads and Visitors tiles say "Add a listing to start counting" with no control to add one (`OverviewTab.jsx:221,229`). First seen 2 Oct 2026 (2026-10-02-dead-ends.md). Open.
 - [Low] Admin dashboard: "Preview public page" and the share link go to `/manager/<admin id>`, which the API refuses for admins (`browse.py:782`); now "Page not found". First seen 15 Nov 2026 (2026-11-15-dead-ends.md). Fixed in part; whether admins get a public page is Tzvi's decision.
 - [Low] Sales summary: the hints "Worth keeping?" and "Worth a higher price?" have no link to the item to change or remove it (`ItemSales.jsx:38-42`). First seen 15 Nov 2026 (2026-11-15-dead-ends.md). Open.
@@ -115,11 +125,11 @@ The full history, with every dated section as it was written, is in `open-issues
 - [Low] Own domains: a rejected change has already deleted the old domain in Railway. First seen 15 Oct 2026. Open.
 - [Low] Page editor link filter accepts "/%2F/evil.com"; it stays a path on this site, so probably harmless. First seen 12 Oct 2026. Open.
 - [Low] Tests: `tests/test_type_coverage.py` (mypy) fails on old untyped code across the backend, including `whatsapp.py`, `whatsapp_webhook.py` and the ad maker. First seen 30 Oct 2026. Open.
-- [Low] Tests: `test_page_edits.py::test_most_ordered_counts_orders_not_quantities` is flaky: Classic and House tie at 3 orders and their order depends on Python's set order (`rank_most_ordered`). First seen 29 Nov 2026. Open.
 - [Low] Tests: `mongomock_motor` and `pytest_asyncio` are installed by `audit-setup.sh` (11 Nov) but not in `requirements`, so four backend test files cannot collect on a fresh install. First seen 20 Oct 2026. Partly fixed.
 - [Low] Docs drift: CLAUDE.md says `remove-worktree --stale --yes` runs only after Tzvi has seen the list, but `disk-check.ps1` now runs it daily with `--idle 3` (e6d0d01a). First seen 2 Dec 2026. Open. Needs Tzvi to say which stands.
 - [Decision] Live price check: the 27 Nov check fetched myisraelrental.com, which the nightly prompt forbids while the site-audit skill asks for it. First seen 27 Nov 2026. Needs Tzvi to pick one rule.
 - [Data] Live price check: 8 rentals with no price and 7 nightly prices that read like a monthly rent (15 live rentals with missing or monthly-looking prices); links in 2026-11-27-price-check.md. First seen 27 Nov 2026. Worth a call to the owners.
+- [Low] L.A. Cholent order form: the new delivery note says only "Free local delivery on your first order. Outside Jerusalem, ask us for the price"; a returning Jerusalem customer is not told the 15 or 45 shekel fee that kosher.html lists (`la-cholent/order.html:83`, rule 3j.7). The note and "Only to confirm your order" are 13px on phones. First seen 9 Dec 2026 (2026-12-09-ui-audit.md). Open, needs a site change and republish.
 
 ### To check
 
@@ -128,7 +138,11 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ## Fixed
 
+- Fixed 10 Dec (9f71d419, UI audit 10 Dec): Hebrew website card used singular (שלך, חויבת) in four lines added 8 to 9 Dec while the rest says שלכם; now plural.
+- Fixed 10 Dec (2fc316d9, UI audit 10 Dec): Advertising moving ad Share/Download button was 36px tall at 375; now 44px.
+- Fixed 9 Dec (1729194a, code review 9 Dec): `backend/.env.example` lists `FAL_KEY` and `MOVING_AD_MONTHLY_CAP`, read by the moving ad since acc71f85.
 - Fixed 30 Nov (adc83e214, confirmed 8 Dec): the starter shop's "Choose up to N flavours" sheet leaves out flavours marked out of stock (`shop.js` filters `f.out`, `catalog.js` sets it from the live listing).
+- Fixed 8 Dec (6846c5c6, confirmed 8 Dec site audit, passes under 6 hash seeds): `test_page_edits.py::test_most_ordered_counts_orders_not_quantities` no longer flaky; tied products keep the order they were first seen.
 Items fixed before 24 Nov 2026 are grouped by area; the archive file has each line with its commit.
 
 ### Fixed before 24 Nov 2026 (summary by area)
@@ -158,3 +172,5 @@ Items fixed before 24 Nov 2026 are grouped by area; the archive file has each li
 - 5 to 6 Dec: taps per website section are now counted (`TapIn` takes `section`, `part`, `where`, ca6d4d74); `parts.mjs` keeps publish dates in a shallow clone (50a5e9ed); morning "Today's orders" email and text open that business's orders (36b18881, with 1c60d160 for the Orders tab).
 - 7 Dec: Site results tab en dashes, Hebrew arrow, sources and devices in words, `var(--success)` (bfa942b0, 35561503, 09e2be98, 1e095f77); Hebrew "שלכם" in the visit breakdown (90b4cfd2); services WhatsApp tap never errors (7259b51b); two tests tap as a phone (be9c796a).
 - 8 Dec: Super Admin links styled as buttons 40px on phones (928ff91e); Site tests hint says "tappers" (f6df8354); the new "Reached" column and Site tests verdict use a hyphen for empty and `var(--success)` (e60f84b1).
+- Fixed 9 Dec (2c4c34f9, UI audit 9 Dec): Get your own website card's Not now (34px) and Remove picture (28px) crosses now take a 44px tap on phones.
+- Fixed 9 Dec (94084356, UI audit 9 Dec): website request paid and error colours use --success and --error-text instead of typed hex.
