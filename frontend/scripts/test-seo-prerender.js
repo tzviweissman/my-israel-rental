@@ -8,7 +8,9 @@
  *   2. a person gets the head tags and an empty root, a crawler gets the
  *      content, and nothing else is touched (dashboard, unknown pages,
  *      filtered /services, free listings while SEO_FREE_LISTINGS is off);
- *   3. text from the API is escaped.
+ *   3. text from the API is escaped;
+ *   4. the sitemap lists only the business category and city pages that
+ *      have listings, never the old fixed list of empty filtered pages.
  *
  *   node frontend/scripts/test-seo-prerender.js      exit 1 when it fails
  */
@@ -47,7 +49,20 @@ const data = {
   '/api/properties?limit=1000': [
     { id: 'abc12345-1', title: 'Sunny 3BR <script>x</script>', area: 'Jerusalem', rental_type: 'vacation', bedrooms: 3, nightly_price: 950, currency: 'ILS' },
   ],
-  '/api/marketplace/gigs?limit=0': [{ id: 'gig00001', title: 'Chicken Munch', category: 'food', area: 'Jerusalem' }],
+  '/api/marketplace/gigs?limit=0': [
+    { id: 'gig00001', title: 'Chicken Munch', category: 'food', area: 'Jerusalem' },
+    { id: 'gig00002', title: 'Sparkle Clean', category: 'cleaning-services', area: 'Jerusalem, Old City' },
+    { id: 'gig00003', title: 'Ship anywhere', category: 'shops-products', area: '' },
+    { id: 'gig00004', title: 'Old slug', category: 'photography', area: "Ra'anana" },
+  ],
+  '/api/marketplace/categories': [
+    { slug: 'cleaning-services', label: 'Cleaning Services' },
+    { slug: 'shops-products', label: 'Shops & Products' },
+    { slug: 'pet-services', label: 'Pet Services' },
+  ],
+  '/api/marketplace/locations': [
+    { slug: 'jerusalem', label: 'Jerusalem' }, { slug: 'raanana', label: "Ra'anana" }, { slug: 'haifa', label: 'Haifa' },
+  ],
   '/api/restaurants/facets': { cities: [{ name: 'Jerusalem', slug: 'jerusalem', count: 12 }] },
 };
 const api = async (p) => (p in data ? JSON.stringify(data[p]) : null);
@@ -80,6 +95,19 @@ const root = (html) => /<div id="root">([\s\S]*?)<\/div>\s*<!--/.exec(html)?.[1]
 
   const offline = await pr.prerender('/stays', { ...ctx(true), api: async () => null });
   check(/<h1>Stays in Israel<\/h1>/.test(offline), 'backend down: heading and intro still served');
+
+  // 4. Sitemap: only the filtered pages that have something on them.
+  const facets = await pr.serviceFacetPaths(api);
+  check(JSON.stringify(facets) === JSON.stringify([
+    '/services?category=cleaning-services', '/services?category=shops-products',
+    '/services?location=jerusalem', '/services?location=raanana',
+    '/services?category=cleaning-services&location=jerusalem',
+  ]), `sitemap: business pages with listings only (${JSON.stringify(facets)})`);
+  delete require.cache[require.resolve(path.join(FRONTEND, 'seoPrerender.js'))];
+  const fresh = require(path.join(FRONTEND, 'seoPrerender.js'));   // its own empty cache
+  check(await fresh.serviceFacetPaths(async () => null) === null, 'sitemap: backend down gives null, not an empty list');
+  const staticMap = fs.readFileSync(path.join(FRONTEND, 'public/sitemap.xml'), 'utf8');
+  check(!/<loc>[^<]*\/services\?/.test(staticMap), 'public/sitemap.xml: no fixed filtered /services pages');
 
   fs.rmSync(build, { recursive: true, force: true });
   if (failed) { console.error(`\n${failed} failed`); process.exit(1); }

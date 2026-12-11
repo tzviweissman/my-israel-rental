@@ -449,6 +449,47 @@ function staticPaths() {
     '/restaurants', ...FEATURES.map((f) => `/features/${f.slug}`)];
 }
 
+/* The filtered business pages worth a crawl: each category, each city and
+   each category in a city that has at least one listing today, in the
+   address Services.jsx gives as its canonical (category first). A page
+   with nothing on it is left out. A city counts a listing only when the
+   listing's own area names it: a business that serves the whole country
+   shows on every city's page, but it does not make that page about the
+   city. Null when the listings cannot be read, so the caller can tell
+   "none" from "unknown". */
+async function serviceFacetPaths(api) {
+  const [gigs, cats, locs] = await Promise.all([
+    getJson(api, '/api/marketplace/gigs?limit=0').then((g) => g || getJson(api, '/api/marketplace/gigs?limit=200')),
+    getJson(api, '/api/marketplace/categories'),
+    getJson(api, '/api/marketplace/locations'),
+  ]);
+  if (!Array.isArray(gigs) || !Array.isArray(cats) || !Array.isArray(locs)) return null;
+  const catSlugs = new Set(cats.map((c) => c && c.slug).filter(Boolean));
+  const cities = locs.filter((l) => l && l.slug && l.label);
+  const seen = new Set();
+  for (const g of gigs) {
+    if (!g) continue;
+    const cat = catSlugs.has(g.category) ? g.category : null;
+    const area = String(g.area || '').toLowerCase();
+    if (cat) seen.add(`category=${cat}`);
+    for (const l of cities) {
+      if (!area.includes(l.label.toLowerCase())) continue;
+      seen.add(`location=${l.slug}`);
+      if (cat) seen.add(`category=${cat}&location=${l.slug}`);
+    }
+  }
+  // Category order, then city order, as the site's own lists have them.
+  const out = [];
+  for (const c of cats) if (seen.has(`category=${c.slug}`)) out.push(`/services?category=${c.slug}`);
+  for (const l of cities) if (seen.has(`location=${l.slug}`)) out.push(`/services?location=${l.slug}`);
+  for (const c of cats) {
+    for (const l of cities) {
+      if (seen.has(`category=${c.slug}&location=${l.slug}`)) out.push(`/services?category=${c.slug}&location=${l.slug}`);
+    }
+  }
+  return out;
+}
+
 /** Each city's restaurant page, from the facets (null when unreachable). */
 async function restaurantCityPaths(api) {
   const facets = await getJson(api, '/api/restaurants/facets');
@@ -456,4 +497,4 @@ async function restaurantCityPaths(api) {
   return (facets.cities || []).filter((c) => c.count > 0 && c.slug).map((c) => `/restaurants/${c.slug}`);
 }
 
-module.exports = { prerender, routeFor, staticPaths, restaurantCityPaths, t, _test: { ROUTES, PROPERTY_TYPES, FEATURES, EN } };
+module.exports = { prerender, routeFor, staticPaths, restaurantCityPaths, serviceFacetPaths, t, _test: { ROUTES, PROPERTY_TYPES, FEATURES, EN } };
