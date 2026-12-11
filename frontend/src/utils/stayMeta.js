@@ -20,7 +20,7 @@
  * passes it to PageMeta) and the server (frontend/seoPrerender.js reads this
  * file, with areaNames.js, propertyTitle.js and constants/locations.js, as
  * text and evaluates it, so the HTML title is the title the page sets).
- * So import nothing beyond those three self-contained files, and keep it
+ * So import nothing beyond those four self-contained files (listingPrice.js too), and keep it
  * English only: the canonical page is the English one.
  *
  * Content of a free listing stays out of the HTML (the paid page upgrade,
@@ -29,6 +29,7 @@
 import { canonicalArea, storedArea } from './areaNames';
 import { isAreaOnlyTitle } from './propertyTitle';
 import { LOCATION_OPTIONS } from '../constants/locations';
+import { regularShown } from './listingPrice';
 
 const BRAND = 'MyIsraelRental';
 
@@ -86,13 +87,15 @@ export const stayPlace = (property) => {
 
 const placeText = ({ neighbourhood, city }) => [neighbourhood, city].filter(Boolean).join(', ') || 'Israel';
 
+// The everyday price the listing page shows (listingPrice.js, the one
+// definition): a vacation stay's nightly price only, else monthly, else
+// nightly. Not worked out here a second time (audit 11 Dec 2026: a vacation
+// stay with only a monthly figure was described "a month").
 const priceText = (p) => {
-  const sign = (cur) => CURRENCY_SIGN[String(cur || 'ILS').toUpperCase()] || `${tidy(cur)} `;
-  const fmt = (n) => Math.round(Number(n)).toLocaleString('en-US');
-  if (p?.rental_type !== 'vacation' && Number(p?.monthly_price) > 0) return `${sign(p.currency)}${fmt(p.monthly_price)} a month`;
-  if (Number(p?.nightly_price) > 0) return `${sign(p.currency)}${fmt(p.nightly_price)} a night`;
-  if (Number(p?.monthly_price) > 0) return `${sign(p.currency)}${fmt(p.monthly_price)} a month`;
-  return '';
+  const shown = regularShown(p);
+  if (!shown) return '';
+  const sign = CURRENCY_SIGN[String(shown.currency).toUpperCase()] || `${tidy(shown.currency)} `;
+  return `${sign}${Math.round(shown.amount).toLocaleString('en-US')} a ${shown.per}`;
 };
 
 const count = (n, one, many) => {

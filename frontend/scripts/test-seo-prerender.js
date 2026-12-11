@@ -103,6 +103,9 @@ const root = (html) => /<div id="root">([\s\S]*?)<\/div>\s*<!--/.exec(html)?.[1]
   const quoted = await pr.prerender('/property/stay0012-quote', ctx(true));
   check(quoted && !quoted.includes('<b>') && quoted.includes('&quot;loft&quot;'), 'stay: title escaped');
   const dollar = await pr.prerender('/property/stay0013-dollar', ctx(true));
+  const crawlStays = await pr.prerender('/stays', ctx(true));
+  check(/Sea view[^<]*<\/a> <span>[^<]*₪5,000 a month<\/span>/.test(crawlStays || ''), 'crawler /stays: a long-term stay with both prices shows its monthly rent, as the site does');
+  check(!pr._test.STAY.stayMeta({ title: 'Garden flat', area: 'Gush 80', rental_type: 'vacation', monthly_price: 9000 }).description.includes('a month'), 'vacation stay with only a monthly figure: no "a month" price (the site shows none)');
   check(dollar && (dollar.match(/<html/g) || []).length === 1 && dollar.includes('Sea view $` and $&amp; flat'), 'stay: "$`" and "$&" in a title kept as typed');
   const titles = {};
   for (const x of data['/api/properties?limit=1000']) {

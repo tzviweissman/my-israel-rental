@@ -82,8 +82,8 @@ const EN = loadEsm('locales/en.js') || {};
 /* A stay page's title and description (src/utils/stayMeta.js, 11 Dec 2026),
    the same function PropertyDetail gives PageMeta. */
 const STAY = loadEsmChain(
-  ['constants/locations.js', 'utils/areaNames.js', 'utils/propertyTitle.js', 'utils/stayMeta.js'],
-  'return { stayMeta };',
+  ['constants/locations.js', 'utils/areaNames.js', 'utils/propertyTitle.js', 'utils/listingPrice.js', 'utils/stayMeta.js'],
+  'return { stayMeta, regularShown };',
 );
 const FEATURES = (loadEsm('data/featureLibrary.js', 'return FEATURES;') || []);
 
@@ -128,8 +128,10 @@ const RENTAL_LABEL = { 'long-term': 'Long-term rental', 'short-term': 'Short-ter
 function stayLine(p) {
   const bits = [RENTAL_LABEL[p.rental_type] || '', p.area || ''];
   if (Number(p.bedrooms) > 0) bits.push(`${p.bedrooms} bedroom${Number(p.bedrooms) === 1 ? '' : 's'}`);
-  if (Number(p.nightly_price) > 0) bits.push(`${money(p.nightly_price, p.currency)} a night`);
-  else if (Number(p.monthly_price) > 0) bits.push(`${money(p.monthly_price, p.currency)} a month`);
+  // The price the site shows (listingPrice.js regularShown): a long-term flat
+  // with both boxes filled is its monthly rent, not its nightly one.
+  const shown = STAY && STAY.regularShown ? STAY.regularShown(p) : null;
+  if (shown) bits.push(`${money(shown.amount, shown.currency)} a ${shown.per}`);
   return `<li><a href="/property/${encodeURIComponent(p.id)}">${esc(p.title)}</a>`
     + ` <span>${esc(bits.filter(Boolean).join(' · '))}</span></li>`;
 }
