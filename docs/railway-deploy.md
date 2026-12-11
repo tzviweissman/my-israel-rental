@@ -164,9 +164,10 @@ how pages look, and problems that only show with real users and real data. The s
 Known gaps on 11 Dec 2026: `frontend/src/components/admin/InviteBusinessesTab.test.js` cannot load under
 jest 27 and is left out (see the comment in `predeploy-check.js`); `backend/tests/test_type_coverage.py`
 already fails on main and is left out until those annotations are fixed.
-Railway copies only `frontend/` or `backend/` into each build, so the two price-parity tests that read
-`shared/listing_price_cases.json` (`src/utils/listingPrice.test.js`, `tests/test_listing_price_parity.py`)
-are left out there and run only when the whole repository is present, as on your own machine.
+Railway copies only `frontend/` or `backend/` into each build, so tests that compare the two sides by
+reading files from the other folder or `shared/` (`src/utils/listingPrice.test.js`, and the 10 files in
+`CROSS_FOLDER` in `backend/scripts/predeploy_check.py`) are left out there. They still run when the whole
+repository is present, as on your own machine, so run the scripts there before pushing.
 
 ## Notes
 

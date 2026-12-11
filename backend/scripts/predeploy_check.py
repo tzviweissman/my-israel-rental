@@ -33,6 +33,20 @@ from pathlib import Path
 BACKEND = Path(__file__).resolve().parent.parent
 SKIP_FILE = BACKEND / "tests" / "predeploy_skip.txt"
 TEST_REQS = BACKEND / "requirements-predeploy.txt"
+# Tests that read files outside backend/ (they check the server and the website agree). Found 11 Dec 2026 by
+# running this script on a copy of backend/ alone; add a new one here if it fails only on Railway.
+CROSS_FOLDER = [
+    "tests/test_booking_actions_contract.py",
+    "tests/test_cancel_body_fields_contract.py",
+    "tests/test_design_tokens_synced.py",
+    "tests/test_holiday_fallback_not_stale.py",
+    "tests/test_holiday_tables_agree.py",
+    "tests/test_instant_booking_lockstep.py",
+    "tests/test_listing_price_parity.py",
+    "tests/test_page_effects.py",
+    "tests/test_property_form_order.py",
+    "tests/test_whatsapp_link.py",
+]
 
 KEEP = ("PATH", "HOME", "TMPDIR", "LANG", "LC_ALL", "VIRTUAL_ENV", "PIP_CACHE_DIR", "PIP_INDEX_URL",
         "PIP_EXTRA_INDEX_URL", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy",
@@ -84,11 +98,12 @@ def skipped_files() -> list[str]:
             print(f"   note: {line} is listed in {SKIP_FILE.name} but no longer exists", flush=True)
             continue
         out.append(line)
-    # Railway builds this service from the backend/ folder alone, so the price-parity test, which reads
-    # ../shared/listing_price_cases.json, cannot run there. It still runs wherever the whole repository is.
-    if not (BACKEND.parent / "shared" / "listing_price_cases.json").exists():
-        print("   note: tests/test_listing_price_parity.py left out: ../shared is not in this build", flush=True)
-        out.append("tests/test_listing_price_parity.py")
+    # Railway builds this service from the backend/ folder alone, so tests that compare the server with files
+    # in ../frontend or ../shared cannot run there. They still run wherever the whole repository is present.
+    if not ((BACKEND.parent / "frontend").is_dir() and (BACKEND.parent / "shared").is_dir()):
+        print(f"   note: {len(CROSS_FOLDER)} tests that read ../frontend or ../shared left out: not in this build",
+              flush=True)
+        out.extend(f for f in CROSS_FOLDER if (BACKEND / f).exists() and f not in out)
     return out
 
 
