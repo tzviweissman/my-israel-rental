@@ -49,6 +49,8 @@ The full history, with every dated section as it was written, is in `open-issues
 - [Medium] Get your own website card (hidden from owners until payment opens): once a price is set, the card says "pay below" but nothing shows below while card payments are off, and the price is shown nowhere (`SiteRequestCard.jsx:105`, `SitePay.jsx:86`). Also, payment errors from the server and the card form come back in English on a Hebrew page (`site_requests.py:147-167`, Collect.js `validationCallback`). First seen 9 Dec 2026 (2026-12-09-ui-audit.md). Open (payment screen, reported not fixed).
 - [Medium] Sign-up first screen: typing a business name that Google does not know (or when Google finding is off) shows nothing at all: no matches, no message, no button, and Enter does nothing; the dashboard's Fill box says "Google does not know that name. Try your website or Instagram instead." (`CreateGig.jsx:885-891` swallows empty and failed results; `:1635` shows results only when there are some). First seen 11 Dec 2026 (2026-12-11-ui-audit.md). Open.
 
+- [Medium] L.S. Fruit Platter home, short phones (360x640): since the 88svh phone opening (90c9a742) the eyebrow and headline sit on the photo, 2.02:1 and 2.86:1 (`readable.mjs`); needs a band or taller opening and a republish. First seen 11 Dec 2026 (2026-12-11-ui-audit.md). Open.
+
 ### Low
 
 - [Low] Web address page in Hebrew: when address search is off, the server's English sentence "Address search is not switched on yet" shows as the toast (`custom_domains.py:277`, shown by `OwnDomainField.jsx:329`). Only reachable if search is off on the live site. First seen 11 Dec 2026 (2026-12-11-ui-audit.md). Open.
