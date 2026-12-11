@@ -147,7 +147,8 @@ async function handBuiltJsonLd(slug) {
 }
 
 /* /sitemap.xml: the fixed pages in public/sitemap.xml, every hand-built
-   page, and every upgraded business and rental from the backend, each with
+   page, the business category and city pages that have listings, and every
+   upgraded business and rental from the backend, each with
    its Hebrew address beside it. Falls back to the static file. */
 let sitemapCache = null;
 async function sitemapXml() {
@@ -161,7 +162,10 @@ async function sitemapXml() {
   // 2026 audit found /restaurants, /businesses' page, /contact and others
   // missing), and each city's restaurant page.
   const cityPaths = await seoPrerender.restaurantCityPaths(fetchApi).catch(() => null);
-  for (const p of [...seoPrerender.staticPaths(), ...(cityPaths || [])]) {
+  // The business category and city pages that have listings today (empty
+  // ones are left out: Google would crawl a page with nothing on it).
+  const facetPaths = await seoPrerender.serviceFacetPaths(fetchApi).catch(() => null);
+  for (const p of [...seoPrerender.staticPaths(), ...(cityPaths || []), ...(facetPaths || [])]) {
     const url = `${origin}${p === '/' ? '/' : p}`;
     if (!base.includes(`<loc>${url}</loc>`)) entries.push({ url, single: true });
   }
