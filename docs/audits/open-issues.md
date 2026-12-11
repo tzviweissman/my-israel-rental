@@ -47,9 +47,12 @@ The full history, with every dated section as it was written, is in `open-issues
 - [Medium] L.A. Cholent order form: with WhatsApp off, a second tap on "Order now" after the thank-you posts the same order again (button stays live, form kept; `la-cholent/order.html:288`). First seen 13 Nov 2026 (2026-11-13-ui-audit.md). Open.
 - [Medium] Audit tooling: sandboxes often cannot get MongoDB (download 403) or Playwright's browser (the repo wants chromium 1234, a link to 1243 works), so signed-in pages, Hebrew renders, order flows and the full backend suite were not checked on many runs; `audit-setup.sh` hung over 40 minutes at the dev-server step on 5 Nov; 4 Dec had no backend packages. Worked around on 15 Nov with `scripts/audit-memdb-api.py` (in-memory API); MongoDB and Playwright were OK on 29 Nov. First seen 15 Oct 2026 (several audits). Open: wiring the in-memory API into `audit-setup.sh`, saving the throwaway `JWT_SECRET` (27 Nov), and using the preinstalled /opt/pw-browsers/chromium.
 - [Medium] Get your own website card (hidden from owners until payment opens): once a price is set, the card says "pay below" but nothing shows below while card payments are off, and the price is shown nowhere (`SiteRequestCard.jsx:105`, `SitePay.jsx:86`). Also, payment errors from the server and the card form come back in English on a Hebrew page (`site_requests.py:147-167`, Collect.js `validationCallback`). First seen 9 Dec 2026 (2026-12-09-ui-audit.md). Open (payment screen, reported not fixed).
+- [Medium] Sign-up first screen: typing a business name that Google does not know (or when Google finding is off) shows nothing at all: no matches, no message, no button, and Enter does nothing; the dashboard's Fill box says "Google does not know that name. Try your website or Instagram instead." (`CreateGig.jsx:885-891` swallows empty and failed results; `:1635` shows results only when there are some). First seen 11 Dec 2026 (2026-12-11-ui-audit.md). Open.
 
 ### Low
 
+- [Low] Web address page in Hebrew: when address search is off, the server's English sentence "Address search is not switched on yet" shows as the toast (`custom_domains.py:277`, shown by `OwnDomainField.jsx:329`). Only reachable if search is off on the live site. First seen 11 Dec 2026 (2026-12-11-ui-audit.md). Open.
+- [Low] American Crust home on tablets and short laptops (768x1024, 1000x700): the pinned opening picture slides 68px under the header, cutting the top of the bagel (`clipped.mjs`; layout unchanged in the 10 Dec republish). First seen 11 Dec 2026 (2026-12-11-ui-audit.md). Open, needs a builder session.
 - [Low] Tests: `test_custom_domains.py::test_domain_payment` fails wherever Openprovider is not configured (422 from `custom_domains.py:299` before the 409 it expects). First seen 10 Dec 2026 (2026-12-10-site-audit.md). Open.
 - [Low] Ravit Hen shop: the phone reason line (`.ph-why`, .85rem) renders 17px, larger than the "Your phone" label above it. First seen 10 Dec 2026 (2026-12-10-ui-audit.md). Open.
 - [Low] Website card payment: the payment record saves `by_user_id: user.get("id")`, always empty; the session key is `user_id` (`site_requests.py:169`). First seen 9 Dec 2026 (2026-12-09-site-audit.md). Open, payments.
@@ -59,7 +62,7 @@ The full history, with every dated section as it was written, is in `open-issues
 - [Low] Admin dashboard: "Preview public page" and the share link go to `/manager/<admin id>`, which the API refuses for admins (`browse.py:782`); now "Page not found". First seen 15 Nov 2026 (2026-11-15-dead-ends.md). Fixed in part; whether admins get a public page is Tzvi's decision.
 - [Low] Sales summary: the hints "Worth keeping?" and "Worth a higher price?" have no link to the item to change or remove it (`ItemSales.jsx:38-42`). First seen 15 Nov 2026 (2026-11-15-dead-ends.md). Open.
 - [Low] Sales summary: an item rung up at the counter without a shop cannot be given a cost (gig_id empty, `insights.py:368,377`). First seen 14 Nov 2026 (2026-11-14-site-audit.md). Open.
-- [Low] Copy: 61 long dashes in `en.js` and 47 in `he.js`, including checklist hints on the dashboard's first screen (`setup.why.biz_logo`, `prop_photos`, `prop_share`, `tips.tip_share`, `tip_chat`). First seen 15 Nov 2026 (2026-11-15-dead-ends.md). Open.
+- [Low] Copy: 61 long dashes in `en.js` and 47 in `he.js`, including checklist hints on the dashboard's first screen (`tips.tip_share`, `tip_chat`; `setup.why.biz_logo`, `prop_photos`, `prop_share` fixed 11 Dec in f0e12ccf). First seen 15 Nov 2026 (2026-11-15-dead-ends.md). Open.
 - [Low] `POST /notifications/preferences` saves a document nothing reads and no screen writes. First seen 1 Nov 2026 (2026-11-01-dead-ends.md). Open; orphaned, no site promise depends on it.
 - [Low] `GET /marketplace/gigs?limit=0` (public) reads every published listing on each request before cutting; fine at 62, worth paging past a few hundred. First seen 1 Nov 2026 (2026-11-01-site-audit.md). Open.
 - [Low] Ad cut-outs: the cut-out step downloads each item photo URL from the server (`utils/cutout.py`); whether the URL is checked against the allowed-media list was not confirmed. First seen 2 Nov 2026 (2026-11-02-site-audit.md). Open, unconfirmed.
@@ -141,6 +144,8 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ## Fixed
 
+- Fixed 11 Dec (f0e12ccf, UI audit 11 Dec): setup list hints `biz_logo`, `prop_photos`, `prop_share` had a long dash, en and he; now a comma or colon.
+- Fixed 11 Dec (bf415e4f, UI audit 11 Dec): after-upgrade screen said "You're now Pro!"; the exclamation mark is gone, en, he and the fallback.
 - Fixed 10 Dec (9f71d419, UI audit 10 Dec): Hebrew website card used singular (שלך, חויבת) in four lines added 8 to 9 Dec while the rest says שלכם; now plural.
 - Fixed 10 Dec (2fc316d9, UI audit 10 Dec): Advertising moving ad Share/Download button was 36px tall at 375; now 44px.
 - Fixed 9 Dec (1729194a, code review 9 Dec): `backend/.env.example` lists `FAL_KEY` and `MOVING_AD_MONTHLY_CAP`, read by the moving ad since acc71f85.
