@@ -3871,7 +3871,7 @@ const he = {
         nearbyTotal: '{{count}} סה"כ'
       },
       paymentSuccess: {
-        proTitle: 'עכשיו אתם Pro!',
+        proTitle: 'עכשיו אתם Pro.',
         proPending: 'המנוי ממתין לאישור',
         proActive: 'מנוי ה-Pro שלכם ב-MyIsraelRental פעיל.',
         proProcessing: 'PayPal עדיין מעבדים את האישור.',

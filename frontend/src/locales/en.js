@@ -3953,7 +3953,7 @@ const en = {
         nearbyTotal: '{{count}} total'
       },
       paymentSuccess: {
-        proTitle: "You're now Pro!",
+        proTitle: "You're now Pro.",
         proPending: 'Subscription pending',
         proActive: 'Your MyIsraelRental Pro subscription is active.',
         proProcessing: 'PayPal is still processing your approval.',
