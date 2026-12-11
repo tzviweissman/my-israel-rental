@@ -25,6 +25,8 @@ import ScanChart from '../components/common/ScanChart';
 import ShareLinkButtons from '../components/common/ShareLinkButtons';
 import { areaLabel } from '../utils/areaNames';
 import { visitorHeaders } from '../utils/visitorId';
+import PageMeta from '../components/PageMeta';
+import { stayMeta } from '../utils/stayMeta';
 
 // Parse 'YYYY-MM-DD' as a LOCAL date (avoids the UTC-shift bug where
 // selecting June 2 displays as June 1 in timezones east of UTC).
@@ -362,8 +364,18 @@ const PropertyDetail = () => {
     );
   }
 
+  // Its own title and description in search results (utils/stayMeta.js;
+  // the server puts the same two in the HTML, seoPrerender.js).
+  const meta = stayMeta(property);
+
   return (
     <div className="min-h-screen" data-testid="property-detail-page">
+      <PageMeta
+        title={meta.title}
+        description={meta.description}
+        path={`/property/${property.id || id}`}
+        image={(property.images || [])[0] || undefined}
+      />
       {/* Spacer below the fixed nav, sized to the nav as it is TODAY.
           The old values (sm 160, md 220) were set against a nav whose logo
           block was ~200px tall. That nav is now a 55-60px pill bar, so on

@@ -59,7 +59,32 @@ function loadEsm(file, exportsExpr) {
   }
 }
 
+/* Several ES modules read as one script: their imports of each other are
+   dropped (each file listed before the one that imports it) and `export`
+   removed. For the small self-contained chains the page and this file
+   share, so a crawler reads the same words the page sets. */
+function loadEsmChain(files, exportsExpr) {
+  try {
+    const code = files.map((file) => fs.readFileSync(path.join(SRC, file), 'utf8')
+      .replace(/^import\s+[^;]*?\sfrom\s+['"][^'"]+['"];?\s*$/gm, '')
+      .replace(/^export default\s+[^;]+;?\s*$/gm, '')
+      .replace(/^export\s+(const|function|let)\s/gm, '$1 ')).join('\n;\n');
+    if (/^import\s/m.test(code)) return null;   // an import we did not supply
+    // eslint-disable-next-line no-new-func
+    return new Function(`${code}\n${exportsExpr}`)();
+  } catch (err) {
+    console.warn(`[prerender] could not read ${files.join(', ')}: ${err.message}`);
+    return null;
+  }
+}
+
 const EN = loadEsm('locales/en.js') || {};
+/* A stay page's title and description (src/utils/stayMeta.js, 11 Dec 2026),
+   the same function PropertyDetail gives PageMeta. */
+const STAY = loadEsmChain(
+  ['constants/locations.js', 'utils/areaNames.js', 'utils/propertyTitle.js', 'utils/stayMeta.js'],
+  'return { stayMeta };',
+);
 const FEATURES = (loadEsm('data/featureLibrary.js', 'return FEATURES;') || []);
 
 /** i18next's t() for the English copy, {{name}} interpolation included. */
@@ -344,6 +369,12 @@ function routeFor(pathname, search = '') {
   if (FREE_LISTINGS) {
     m = /^\/property\/([A-Za-z0-9-]{8,64})$/.exec(p);
     if (m) return { listing: 'property', id: m[1], canonical: p };
+  }
+  // Every stay page: its own title and description in the head, for
+  // everyone. No content in the body: that stays the paid upgrade's.
+  m = /^\/property\/([A-Za-z0-9-]{8,64})$/.exec(p);
+  if (m) return { stay: m[1], canonical: p };
+  if (FREE_LISTINGS) {
     m = /^\/(?:businesses|services)\/(?!jobs$|add$|post-job$|provider$)([A-Za-z0-9-]{8,64})$/.exec(p);
     if (m) return { listing: 'gig', id: m[1], canonical: `/businesses/${m[1]}` };
   }
@@ -378,6 +409,31 @@ async function listingRoute(api, r) {
     h1: name,
     body: `${desc ? `<p>${esc(desc)}</p>` : ''}<p><a href="/businesses">More local businesses</a></p>`,
   };
+}
+
+/* A stay page's head: its title and description from the public stay list
+   (the endpoint /stays already reads, one fetch per ten minutes for the
+   whole site). Never the detail endpoint: that counts a view. A person
+   never waits on it: a cold or stale list is refreshed in the background
+   and this request gets the plain page. A crawler waits, with the usual
+   short budget. Hidden or unknown stays get the plain page too. */
+const STAYS_API = '/api/properties?limit=1000';
+let staysRefresh = null;
+async function stayRoute(api, r, bot) {
+  if (!STAY || typeof STAY.stayMeta !== 'function') return null;
+  let list = cached(STAYS_API);
+  const hit = cache.get(STAYS_API);
+  const fresh = hit && Date.now() - hit.at < (hit.value ? CACHE_MS : 60 * 1000);
+  if (!fresh) {
+    if (bot) list = await getJson(api, STAYS_API);
+    else if (!staysRefresh) staysRefresh = getJson(api, STAYS_API).finally(() => { staysRefresh = null; });
+  }
+  if (!Array.isArray(list)) return null;
+  const p = list.find((x) => x && x.id === r.stay);
+  if (!p || p.is_hidden) return null;
+  const { title, description } = STAY.stayMeta(p);
+  if (!title) return null;
+  return { ...r, title, description, headOnly: true };
 }
 
 /* ----------------------------------------------------------------- HTML */
@@ -416,6 +472,9 @@ async function prerender(pathname, ctx) {
     if (!ctx.bot) return null;
     r = await listingRoute(ctx.api, r);
     if (!r) return null;
+  } else if (r.stay) {
+    r = await stayRoute(ctx.api, r, ctx.bot);
+    if (!r) return null;
   }
   const base = indexHtml(ctx.buildDir);
   if (!base || !base.includes('<div id="root"></div>')) return null;
@@ -426,7 +485,7 @@ async function prerender(pathname, ctx) {
   let html = base.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
   html = html.replace('</head>', `${headTags(title, description, r.canonical)}${ctx.preview ? '<meta name="robots" content="noindex,nofollow" data-prerender>' : ''}</head>`);
 
-  if (ctx.bot) {
+  if (ctx.bot && !r.headOnly) {
     let body = r.body || '';
     if (!body && r.extra) {
       try { body = await r.extra(ctx.api, ctx); } catch { body = ''; }
@@ -456,4 +515,4 @@ async function restaurantCityPaths(api) {
   return (facets.cities || []).filter((c) => c.count > 0 && c.slug).map((c) => `/restaurants/${c.slug}`);
 }
 
-module.exports = { prerender, routeFor, staticPaths, restaurantCityPaths, t, _test: { ROUTES, PROPERTY_TYPES, FEATURES, EN } };
+module.exports = { prerender, routeFor, staticPaths, restaurantCityPaths, t, _test: { ROUTES, PROPERTY_TYPES, FEATURES, EN, STAY, cache } };

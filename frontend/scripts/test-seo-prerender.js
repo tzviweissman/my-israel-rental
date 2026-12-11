@@ -8,7 +8,9 @@
  *   2. a person gets the head tags and an empty root, a crawler gets the
  *      content, and nothing else is touched (dashboard, unknown pages,
  *      filtered /services, free listings while SEO_FREE_LISTINGS is off);
- *   3. text from the API is escaped.
+ *   3. text from the API is escaped;
+ *   4. each stay page gets its own title and description (utils/stayMeta.js)
+ *      and nothing else, and a person never waits for it.
  *
  *   node frontend/scripts/test-seo-prerender.js      exit 1 when it fails
  */
@@ -46,6 +48,19 @@ fs.copyFileSync(path.join(FRONTEND, 'public/index.html'), path.join(build, 'inde
 const data = {
   '/api/properties?limit=1000': [
     { id: 'abc12345-1', title: 'Sunny 3BR <script>x</script>', area: 'Jerusalem', rental_type: 'vacation', bedrooms: 3, nightly_price: 950, currency: 'ILS' },
+    // Shapes copied from the live stay list (11 Dec 2026).
+    { id: 'stay0001-area-only', title: 'Ramat Eshkol', area: 'Ramat Eshkol', rental_type: 'long-term', property_type: 'apartment', bedrooms: 4, bathrooms: 2, square_meters: 0, monthly_price: 14000, nightly_price: 0, currency: 'ILS', address: '' },
+    { id: 'stay0002-machal', title: 'Machal', area: 'Machal', rental_type: 'long-term', property_type: 'apartment', bedrooms: 2, bathrooms: 1, monthly_price: 9500, currency: 'ILS' },
+    { id: 'stay0003-geula-vac', title: 'Geula', area: 'Geula', rental_type: 'vacation', property_type: 'apartment', bedrooms: 2, bathrooms: 2, monthly_price: 0, nightly_price: 1238, currency: 'ILS', address: 'Malchai Yisreal 32' },
+    { id: 'stay0004-own-title', title: 'Brand new Penthouse with 50m porch in Ramat Eshkol', area: 'Ramat Eshkol', rental_type: 'vacation', property_type: 'apartment', bedrooms: 5, bathrooms: 3, nightly_price: 630, currency: 'USD' },
+    { id: 'stay0005-wrapped', title: 'Fully Furnished 1 BR Ground Floor with Mamad in Givat Hamivtar', area: 'Givat Hamivtar, Jerusalem', rental_type: 'long-term', bedrooms: 1, bathrooms: 1, monthly_price: 6500, currency: 'ILS' },
+    { id: 'stay0006-old-city', title: 'Old City', area: 'Old City', rental_type: 'vacation', property_type: 'apartment', bedrooms: 2, bathrooms: 2, nightly_price: 1400, currency: 'ILS', address: 'Raul Wallenberg Street 3, 9435703 Jerusalem, Israel' },
+    { id: 'stay0007-no-area', title: 'MD/Ramat Eshkol 3BR Triple Ensuite, Sleeps 9+Crib', area: '', rental_type: 'vacation', bedrooms: 9, bathrooms: 3, nightly_price: 0, monthly_price: 0 },
+    { id: 'stay0008-short', title: 'Romema', area: 'Romema', rental_type: 'short-term', property_type: 'apartment', bedrooms: 1, bathrooms: 1, square_meters: 65, nightly_price: 7500, currency: 'ILS' },
+    { id: 'stay0009-villa', title: 'Huge 7-bedroom villa with backyard in Givat Hamivtar', area: 'Givat Hamivtar / Ramat Eshkol', rental_type: 'vacation', property_type: 'villa', bedrooms: 8, bathrooms: 5, nightly_price: 1000, currency: 'USD' },
+    { id: 'stay0010-dash', title: 'Summer rental Jaffa street ', area: 'Jerusalem - Mekor Baruch', rental_type: 'vacation', bedrooms: 1, bathrooms: 1, square_meters: 65, nightly_price: 200, currency: 'USD' },
+    { id: 'stay0011-city-center', title: 'City Center', area: 'City Center', rental_type: 'long-term', bedrooms: 1, bathrooms: 1, monthly_price: 4200, currency: 'ILS', address: '' },
+    { id: 'stay0012-quote', title: 'Cosy "loft" <b>', area: 'Gush 80', rental_type: 'long-term', bedrooms: 0, monthly_price: 0 },
   ],
   '/api/marketplace/gigs?limit=0': [{ id: 'gig00001', title: 'Chicken Munch', category: 'food', area: 'Jerusalem' }],
   '/api/restaurants/facets': { cities: [{ name: 'Jerusalem', slug: 'jerusalem', count: 12 }] },
@@ -55,6 +70,37 @@ const ctx = (bot, search = '') => ({ buildDir: build, bot, api, handBuilt: new S
 const root = (html) => /<div id="root">([\s\S]*?)<\/div>\s*<!--/.exec(html)?.[1] ?? /<div id="root">(.*?)<\/div>/.exec(html)?.[1];
 
 (async () => {
+  // Stay pages (11 Dec 2026). First, before anything fills the cache: a
+  // person never waits on the stay list.
+  check(await pr.prerender('/property/stay0001-area-only', ctx(false)) === null, 'stay, person, cold cache: plain page at once');
+  await new Promise((r) => setTimeout(r, 20));   // the background refresh lands
+  const stayPerson = await pr.prerender('/property/stay0001-area-only', ctx(false));
+  check(/<title>4-bedroom apartment for rent in Ramat Eshkol, Jerusalem \| MyIsraelRental<\/title>/.test(stayPerson || ''), 'stay, person: own title once the list is in');
+  check((stayPerson || '').includes('<meta name="description" content="Long-term rental in Ramat Eshkol, Jerusalem: 4 bedrooms, 2 bathrooms, ₪14,000 a month.'), 'stay, person: own description');
+  check((stayPerson || '').includes('<link rel="canonical" href="https://myisraelrental.com/property/stay0001-area-only" data-prerender>'), 'stay: canonical');
+  check(root(stayPerson || '') === '', 'stay, person: root empty');
+  const stayBot = await pr.prerender('/property/stay0004-own-title', ctx(true));
+  check(/<title>Brand new Penthouse with 50m porch in Ramat Eshkol · Vacation rental in Jerusalem \| MyIsraelRental<\/title>/.test(stayBot || ''), 'stay, crawler: own title');
+  check(root(stayBot || '') === '', 'stay, crawler: no content in the body (the paid upgrade keeps that)');
+  check(await pr.prerender('/property/not-a-stay-0000', ctx(true)) === null, 'unknown or hidden stay: plain page');
+  const quoted = await pr.prerender('/property/stay0012-quote', ctx(true));
+  check(quoted && !quoted.includes('<b>') && quoted.includes('&quot;loft&quot;'), 'stay: title escaped');
+  const titles = {};
+  for (const x of data['/api/properties?limit=1000']) {
+    const m = pr._test.STAY.stayMeta(x);
+    titles[x.id] = m;
+    console.log(`      ${m.title}\n        ${m.description}`);
+  }
+  check(titles['stay0002-machal'].title.startsWith('2-bedroom apartment for rent in Ramat Eshkol, Jerusalem'), 'Machal folds into Ramat Eshkol, Jerusalem');
+  check(titles['stay0003-geula-vac'].title.startsWith('2-bedroom vacation apartment in Geula, Jerusalem'), 'vacation wording, city from the catalogue');
+  check(titles['stay0006-old-city'].title.includes('in Old City, Jerusalem'), 'shared name placed by its own address');
+  check(titles['stay0011-city-center'].title.includes('in City Center |'), 'shared name with no address: no city guessed');
+  check(!/9-bedroom/.test(titles['stay0007-no-area'].title), "owner's title preferred over a stored bedroom count");
+  check(titles['stay0010-dash'].title.startsWith('Summer rental Jaffa street · Vacation rental in Mekor Baruch, Jerusalem'), 'trailing space trimmed, "City - X" area');
+  check(titles['stay0008-short'].description.includes('65 m²'), 'size in the description');
+  const detail = fs.readFileSync(path.join(FRONTEND, 'src/pages/PropertyDetail.js'), 'utf8');
+  check(/stayMeta\(property\)/.test(detail) && /<PageMeta/.test(detail), 'PropertyDetail sets the same title with PageMeta');
+
   const person = await pr.prerender('/stays', ctx(false));
   check(/<title>Stays in Israel/.test(person), 'person: /stays has its own title');
   check(person.includes('<link rel="canonical" href="https://myisraelrental.com/stays" data-prerender>'), 'person: canonical');
@@ -72,7 +118,7 @@ const root = (html) => /<div id="root">([\s\S]*?)<\/div>\s*<!--/.exec(html)?.[1]
   const rest = await pr.prerender('/restaurants', ctx(true));
   check(rest.includes('href="/restaurants/jerusalem"'), '/restaurants: city pages linked');
 
-  for (const p of ['/dashboard', '/features/no-such-feature', '/property/abc12345-1', '/businesses/gig00001', '/business/chicken-munch']) {
+  for (const p of ['/dashboard', '/features/no-such-feature', '/businesses/gig00001', '/business/chicken-munch']) {
     check(await pr.prerender(p, ctx(true)) === null, `${p} left to the normal handler`);
   }
   check(await pr.prerender('/services', ctx(true, '?category=cleaning')) === null, 'filtered /services left to the page');
