@@ -482,8 +482,11 @@ async function prerender(pathname, ctx) {
   const title = val(r.title);
   const description = val(r.description);
   if (!title) return null;
-  let html = base.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
-  html = html.replace('</head>', `${headTags(title, description, r.canonical)}${ctx.preview ? '<meta name="robots" content="noindex,nofollow" data-prerender>' : ''}</head>`);
+  // Replacements are functions, never strings: in a replacement string "$&",
+  // "$`" and "$'" are patterns, so an owner's title with "$&" pasted pieces of
+  // the page into it (audit 11 Dec 2026).
+  let html = base.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`);
+  html = html.replace('</head>', () => `${headTags(title, description, r.canonical)}${ctx.preview ? '<meta name="robots" content="noindex,nofollow" data-prerender>' : ''}</head>`);
 
   if (ctx.bot && !r.headOnly) {
     let body = r.body || '';
@@ -493,7 +496,7 @@ async function prerender(pathname, ctx) {
     const h1 = val(r.h1) || title.split(' | ')[0];
     const intro = val(r.intro) || description;
     const main = `<main><h1>${esc(h1)}</h1>${intro ? `<p>${esc(intro)}</p>` : ''}${body}</main>`;
-    html = html.replace('<div id="root"></div>', `<div id="root">${main}</div>`)
+    html = html.replace('<div id="root"></div>', () => `<div id="root">${main}</div>`)
       .replace(/<noscript>[^<]*<\/noscript>/, '');
   }
   return html;

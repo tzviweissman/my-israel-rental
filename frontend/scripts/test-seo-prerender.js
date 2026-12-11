@@ -63,6 +63,8 @@ const data = {
     { id: 'stay0010-dash', title: 'Summer rental Jaffa street ', area: 'Jerusalem - Mekor Baruch', rental_type: 'vacation', bedrooms: 1, bathrooms: 1, square_meters: 65, nightly_price: 200, currency: 'USD' },
     { id: 'stay0011-city-center', title: 'City Center', area: 'City Center', rental_type: 'long-term', bedrooms: 1, bathrooms: 1, monthly_price: 4200, currency: 'ILS', address: '' },
     { id: 'stay0012-quote', title: 'Cosy "loft" <b>', area: 'Gush 80', rental_type: 'long-term', bedrooms: 0, monthly_price: 0 },
+    // "$`" and "$&" are replacement patterns if the HTML is built with a string replace (audit 11 Dec 2026).
+    { id: 'stay0013-dollar', title: 'Sea view $` and $& flat', area: 'Gush 80', rental_type: 'long-term', bedrooms: 2, monthly_price: 5000, nightly_price: 250, currency: 'ILS' },
   ],
   '/api/marketplace/gigs?limit=0': [
     { id: 'gig00001', title: 'Chicken Munch', category: 'food', area: 'Jerusalem' },
@@ -100,6 +102,8 @@ const root = (html) => /<div id="root">([\s\S]*?)<\/div>\s*<!--/.exec(html)?.[1]
   check(await pr.prerender('/property/not-a-stay-0000', ctx(true)) === null, 'unknown or hidden stay: plain page');
   const quoted = await pr.prerender('/property/stay0012-quote', ctx(true));
   check(quoted && !quoted.includes('<b>') && quoted.includes('&quot;loft&quot;'), 'stay: title escaped');
+  const dollar = await pr.prerender('/property/stay0013-dollar', ctx(true));
+  check(dollar && (dollar.match(/<html/g) || []).length === 1 && dollar.includes('Sea view $` and $&amp; flat'), 'stay: "$`" and "$&" in a title kept as typed');
   const titles = {};
   for (const x of data['/api/properties?limit=1000']) {
     const m = pr._test.STAY.stayMeta(x);
