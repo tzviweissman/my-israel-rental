@@ -53,6 +53,7 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ### Low
 
+- [Low] Website server, crawler pages: any visitor claiming to be a search engine can request made-up `/restaurants/<slug>` addresses; each adds 3 cache entries kept until the next deploy and 3 API calls (5,000 slugs: 15,000 of each) (`frontend/seoPrerender.js:105-116,169-171`; fix: only known city slugs once facets are cached, and cap the cache). First seen 11 Dec 2026 (2026-12-11-site-audit.md). Open.
 - [Low] Web address page in Hebrew: when address search is off, the server's English sentence "Address search is not switched on yet" shows as the toast (`custom_domains.py:277`, shown by `OwnDomainField.jsx:329`). Only reachable if search is off on the live site. First seen 11 Dec 2026 (2026-12-11-ui-audit.md). Open.
 - [Low] American Crust home on tablets and short laptops (768x1024, 1000x700): the pinned opening picture slides 68px under the header, cutting the top of the bagel (`clipped.mjs`; layout unchanged in the 10 Dec republish). First seen 11 Dec 2026 (2026-12-11-ui-audit.md). Open, needs a builder session.
 - [Low] Tests: `test_custom_domains.py::test_domain_payment` fails wherever Openprovider is not configured (422 from `custom_domains.py:299` before the 409 it expects). First seen 10 Dec 2026 (2026-12-10-site-audit.md). Open.
@@ -184,3 +185,5 @@ Items fixed before 24 Nov 2026 are grouped by area; the archive file has each li
 - 8 Dec: Super Admin links styled as buttons 40px on phones (928ff91e); Site tests hint says "tappers" (f6df8354); the new "Reached" column and Site tests verdict use a hyphen for empty and `var(--success)` (e60f84b1).
 - Fixed 9 Dec (2c4c34f9, UI audit 9 Dec): Get your own website card's Not now (34px) and Remove picture (28px) crosses now take a 44px tap on phones.
 - Fixed 9 Dec (94084356, UI audit 9 Dec): website request paid and error colours use --success and --error-text instead of typed hex.
+- Fixed 11 Dec (7cf00557c, site audit 11 Dec): a stay title with `$&` or `` $` `` no longer pastes pieces of the page into its HTML (`seoPrerender.js` function replacements).
+- Fixed 11 Dec (6f6458655, site audit 11 Dec): stay prices told to search engines and AI assistants (crawler /stays list, stay page descriptions) now use `listingPrice.js` `regularShown`, so a long-term flat with both boxes filled is listed at its monthly rent, not its nightly one.
