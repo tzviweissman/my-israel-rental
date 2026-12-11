@@ -31,6 +31,13 @@ const SKIP_JEST = {
   'src/components/admin/InviteBusinessesTab.test.js': 'loads the whole app; jest 27 cannot (11 Dec 2026)',
 };
 
+// Railway builds this service from the frontend/ folder alone, so a test that reads a file from outside it
+// (the shared price cases) cannot run there. It still runs wherever the whole repository is present.
+const fs = require('node:fs');
+if (!fs.existsSync(path.join(FRONTEND, '..', 'shared', 'listing_price_cases.json'))) {
+  SKIP_JEST['src/utils/listingPrice.test.js'] = 'needs ../shared, which this build does not have';
+}
+
 const KEEP = ['PATH', 'HOME', 'TMPDIR', 'TMP', 'TEMP', 'LANG', 'LC_ALL', 'TERM', 'SYSTEMROOT', 'COMSPEC', 'PATHEXT',
   'APPDATA', 'LOCALAPPDATA', 'USERPROFILE', 'NODE_OPTIONS', 'YARN_CACHE_FOLDER', 'npm_config_cache'];
 const cleanEnv = {};

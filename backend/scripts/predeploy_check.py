@@ -82,6 +82,11 @@ def skipped_files() -> list[str]:
             print(f"   note: {line} is listed in {SKIP_FILE.name} but no longer exists", flush=True)
             continue
         out.append(line)
+    # Railway builds this service from the backend/ folder alone, so the price-parity test, which reads
+    # ../shared/listing_price_cases.json, cannot run there. It still runs wherever the whole repository is.
+    if not (BACKEND.parent / "shared" / "listing_price_cases.json").exists():
+        print("   note: tests/test_listing_price_parity.py left out: ../shared is not in this build", flush=True)
+        out.append("tests/test_listing_price_parity.py")
     return out
 
 
