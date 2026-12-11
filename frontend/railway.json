@@ -1,5 +1,8 @@
 {
   "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "buildCommand": "node scripts/predeploy-check.js && yarn run build"
+  },
   "deploy": {
     "startCommand": "node server.js",
     "healthcheckPath": "/",

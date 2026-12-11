@@ -1,7 +1,8 @@
 {
   "$schema": "https://railway.app/railway.schema.json",
   "build": {
-    "builder": "NIXPACKS"
+    "builder": "NIXPACKS",
+    "buildCommand": "PATH=/opt/venv/bin:$PATH python scripts/predeploy_check.py"
   },
   "deploy": {
     "startCommand": "uvicorn server:app --host 0.0.0.0 --port $PORT",

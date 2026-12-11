@@ -2,7 +2,11 @@
 /**
  * The API proxy in server.js sends a GET once more when the connection drops before any reply (8 Nov 2026,
  * "Failed to load marketplace" after clearing a search). A fake API drops the first connection of every
- * request path; a GET must still come back 200 (second try), a POST must come back 502 (never resent).
+ * request path; a GET must still come back 200 (second try).
+ * Since 1 Dec 2026 a write is resent too, but ONLY when the dropped connection was a reused one (the API
+ * never saw it): a POST on a fresh connection must come back 502 (never resent), and a POST on a connection
+ * kept open from an earlier request must come back 200 (second try). Until 11 Dec 2026 this test still
+ * expected 502 for every POST and so failed against the 1 Dec rule.
  *
  *   node frontend/scripts/test-proxy-retry.js      exit 1 when it fails
  */
@@ -33,12 +37,17 @@ api.listen(0, async () => {
     env: { ...process.env, PORT: String(port), API_PROXY_TARGET: `http://127.0.0.1:${apiPort}` }, stdio: 'ignore',
   });
   await new Promise((r) => setTimeout(r, 1500));
+  // First request of the run: the proxy has no open connection to the API, so the POST goes on a fresh one.
+  const fresh = await get(port, 'POST');
   const g = await get(port, 'GET');
   seen.clear();
-  const p = await get(port, 'POST');
+  // The GET's second try left a connection open, so this POST goes on a reused one.
+  const reused = await get(port, 'POST');
   srv.kill(); api.close();
-  const ok = g.status === 200 && /"try":2/.test(g.body) && p.status === 502;
-  console.log(`GET ${g.status} ${g.body} | POST ${p.status}`);
+  const ok = fresh.status === 502
+    && g.status === 200 && /"try":2/.test(g.body)
+    && reused.status === 200 && /"try":2/.test(reused.body);
+  console.log(`POST fresh ${fresh.status} | GET ${g.status} ${g.body} | POST reused ${reused.status} ${reused.body}`);
   console.log(ok ? 'proxy retry: ok' : 'proxy retry: FAILED');
   process.exit(ok ? 0 : 1);
 });

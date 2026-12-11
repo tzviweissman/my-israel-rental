@@ -1,0 +1,7 @@
+# Test-only packages the pre-publish check (scripts/predeploy_check.py) installs into a temporary folder.
+# They are not part of the running server, so they are kept out of requirements.txt.
+pytest-asyncio==1.5.0
+mongomock==4.3.0
+mongomock-motor==0.0.36
+sentinels==1.1.1
+pytz==2026.6

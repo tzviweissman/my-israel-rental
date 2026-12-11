@@ -140,6 +140,31 @@ dialogs) lives in a numbered chunk listed in `/asset-manifest.json`.
 Finally, run `normalize_contract_urls.py --apply` (optional, cosmetic — the
 backend resolves both URL formats).
 
+## Pre-publish checks (since 11 Dec 2026)
+
+Both live services build from `main`, and Railway does not wait for anything before building. So each
+`railway.json` sets a build command that runs the checks first; if one fails, the build fails, nothing is
+published and the running service is untouched.
+
+| Service | Build command | What it runs |
+|---|---|---|
+| my-israel-rental Backend | `PATH=/opt/venv/bin:$PATH python scripts/predeploy_check.py` | every `.py` compiles; `import server` with the production variables removed; `pytest tests` minus `tests/predeploy_skip.txt` (about 25 s) |
+| My Israel Rental Frontend | `node scripts/predeploy-check.js && yarn run build` | `node --check` on `server.js`, `seoPrerender.js`, `businessHost.js`; `scripts/test-seo-prerender.js`; `scripts/test-proxy-retry.js`; jest via craco (about 6 s) |
+
+Both scripts drop the production variables before running anything, point the database at an address that
+fails in 0.3 s and point `TEST_API_BASE` at nothing, so no check can touch the live database or API.
+Tests that need the live API skip themselves; tests that need MongoDB are listed in
+`backend/tests/predeploy_skip.txt` and still have to be run by hand against a local or preview database.
+The backend's test-only packages (`backend/requirements-predeploy.txt`) go into a temporary folder.
+
+What the checks cannot catch: anything only the left-out database tests or the live-API tests would find,
+how pages look, and problems that only show with real users and real data. The start-up healthchecks
+(`/api/health`, `/`) still run after the build, as before.
+
+Known gaps on 11 Dec 2026: `frontend/src/components/admin/InviteBusinessesTab.test.js` cannot load under
+jest 27 and is left out (see the comment in `predeploy-check.js`); `backend/tests/test_type_coverage.py`
+already fails on main and is left out until those annotations are fixed.
+
 ## Notes
 
 - The app runs background asyncio loops (iCal sync, mention emails) inside the
