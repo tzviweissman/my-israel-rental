@@ -64,7 +64,7 @@ The full history, with every dated section as it was written, is in `open-issues
 - [Low] Admin dashboard: "Preview public page" and the share link go to `/manager/<admin id>`, which the API refuses for admins (`browse.py:782`); now "Page not found". First seen 15 Nov 2026 (2026-11-15-dead-ends.md). Fixed in part; whether admins get a public page is Tzvi's decision.
 - [Low] Sales summary: the hints "Worth keeping?" and "Worth a higher price?" have no link to the item to change or remove it (`ItemSales.jsx:38-42`). First seen 15 Nov 2026 (2026-11-15-dead-ends.md). Open.
 - [Low] Sales summary: an item rung up at the counter without a shop cannot be given a cost (gig_id empty, `insights.py:368,377`). First seen 14 Nov 2026 (2026-11-14-site-audit.md). Open.
-- [Low] Copy: 61 long dashes in `en.js` and 47 in `he.js`, including checklist hints on the dashboard's first screen (`tips.tip_share`, `tip_chat`; `setup.why.biz_logo`, `prop_photos`, `prop_share` fixed 11 Dec in f0e12ccf). First seen 15 Nov 2026 (2026-11-15-dead-ends.md). Open.
+- [Low] Copy: 61 long dashes in `en.js` and 47 in `he.js`, including checklist hints on the dashboard's first screen (`tips.tip_share`, `tip_chat`; `setup.why.biz_logo`, `prop_photos`, `prop_share` fixed 11 Dec in 3e3f16d6). First seen 15 Nov 2026 (2026-11-15-dead-ends.md). Open.
 - [Low] `POST /notifications/preferences` saves a document nothing reads and no screen writes. First seen 1 Nov 2026 (2026-11-01-dead-ends.md). Open; orphaned, no site promise depends on it.
 - [Low] `GET /marketplace/gigs?limit=0` (public) reads every published listing on each request before cutting; fine at 62, worth paging past a few hundred. First seen 1 Nov 2026 (2026-11-01-site-audit.md). Open.
 - [Low] Ad cut-outs: the cut-out step downloads each item photo URL from the server (`utils/cutout.py`); whether the URL is checked against the allowed-media list was not confirmed. First seen 2 Nov 2026 (2026-11-02-site-audit.md). Open, unconfirmed.
@@ -146,8 +146,8 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ## Fixed
 
-- Fixed 11 Dec (f0e12ccf, UI audit 11 Dec): setup list hints `biz_logo`, `prop_photos`, `prop_share` had a long dash, en and he; now a comma or colon.
-- Fixed 11 Dec (bf415e4f, UI audit 11 Dec): after-upgrade screen said "You're now Pro!"; the exclamation mark is gone, en, he and the fallback.
+- Fixed 11 Dec (3e3f16d6, UI audit 11 Dec): setup list hints `biz_logo`, `prop_photos`, `prop_share` had a long dash, en and he; now a comma or colon.
+- Fixed 11 Dec (711be9f5, UI audit 11 Dec): after-upgrade screen said "You're now Pro!"; the exclamation mark is gone, en, he and the fallback.
 - Fixed 10 Dec (9f71d419, UI audit 10 Dec): Hebrew website card used singular (שלך, חויבת) in four lines added 8 to 9 Dec while the rest says שלכם; now plural.
 - Fixed 10 Dec (2fc316d9, UI audit 10 Dec): Advertising moving ad Share/Download button was 36px tall at 375; now 44px.
 - Fixed 9 Dec (1729194a, code review 9 Dec): `backend/.env.example` lists `FAL_KEY` and `MOVING_AD_MONTHLY_CAP`, read by the moving ad since acc71f85.
