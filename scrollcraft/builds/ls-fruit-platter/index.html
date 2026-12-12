@@ -39,31 +39,52 @@
   </section>
   <div class="kosher"><div class="wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Kosher, hechsher: <span lang="he" dir="rtl">בד"ץ העדה החרדית או שארית</span></span></div></div>
   <section class="sec rest sizes-red" id="sizes" aria-labelledby="h-sizes">
-    <div class="wrap">
-      <div class="rest-head"><h2 id="h-sizes" class="rev">Four <span class="hl">sizes<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C 38 2, 72 12, 112 6 S 178 4, 197 8"/></svg></span></h2>
-      <p class="rest-note rev">For your home and events. Pick one, add it, and your order opens in WhatsApp.</p></div>
-      <div class="pcs grow">
-        <article class="pc pc-small">
-          <div class="pc-ph"><img src="assets/size-card-small.webp" width="800" height="1000" alt="The Small platter: a round platter of red grapes, watermelon, dates and pineapple" loading="lazy"></div>
-          <div class="pc-b"><h3>Small</h3><p class="pc-sz">30 × 30 cm</p><p class="pc-pr"><span class="sym">₪</span>300</p>
-          <a class="btn btn-light" href="shop.html?size=small&amp;add=1#order" aria-label="Add a Small platter, ₪300"><span>Add a Small</span></a></div>
-        </article>
-        <article class="pc pc-medium">
-          <div class="pc-ph"><img src="assets/size-card-medium.webp" width="1000" height="1000" alt="The Medium platter: a wooden board with a pineapple crown, dark grapes, lychees, watermelon and melon" loading="lazy"></div>
-          <div class="pc-b"><h3>Medium</h3><p class="pc-sz">40 × 28 cm</p><p class="pc-pr"><span class="sym">₪</span>400</p>
-          <a class="btn btn-light" href="shop.html?size=medium&amp;add=1#order" aria-label="Add a Medium platter, ₪400"><span>Add a Medium</span></a></div>
-        </article>
-        <article class="pc pc-large">
-          <div class="pc-ph"><img src="assets/size-card-large.webp" width="1200" height="960" alt="The Large platter: a long wooden board of grapes, pineapple, melon, lychees and pomegranate" loading="lazy"></div>
-          <div class="pc-b"><h3>Large</h3><p class="pc-sz">58 × 28 cm</p><p class="pc-pr"><span class="sym">₪</span>500</p>
-          <a class="btn btn-light" href="shop.html?size=large&amp;add=1#order" aria-label="Add a Large platter, ₪500"><span>Add a Large</span></a></div>
-        </article>
-        <article class="pc pc-xl">
-          <div class="pc-ph"><img src="assets/size-card-xl.webp" width="1350" height="900" alt="The Extra large platter: a very long board in rows of green grapes, watermelon, dates, dark grapes and kiwi" loading="lazy"></div>
-          <div class="pc-b"><h3>Extra large</h3><p class="pc-sz">115 × 25 cm</p><p class="pc-pr"><span class="sym">₪</span>850</p>
-          <a class="btn btn-light" href="shop.html?size=xl&amp;add=1#order" aria-label="Add an Extra large platter, ₪850"><span>Add an Extra large</span></a></div>
-        </article>
+    <!-- The signature moment (Tzvi, 12 Dec 2026: "when I scroll and the line on the side gets filled ... the sizes should go from
+         smallest to biggest"): one table, her four real photos taken from the same spot; as you scroll the line on the side
+         fills and the platter on the slab grows from Small to Extra large. Without scripts or with motion off, the row below. -->
+    <div class="grow" id="grow" data-s0="small|Small|30 × 30 cm|300|a Small" data-s1="medium|Medium|40 × 28 cm|400|a Medium" data-s2="large|Large|58 × 28 cm|500|a Large" data-s3="xl|Extra large|115 × 25 cm|850|an Extra large">
+      <div class="grow-stage">
+        <div class="grow-pics">
+          <img class="g-pic" data-i="0" src="assets/grow-small.webp" width="1600" height="1195" alt="Her Small platter: a round platter of red grapes, watermelon, dates and pineapple, on a stone slab">
+          <img class="g-pic" data-i="1" src="assets/grow-medium.webp" width="1600" height="1195" alt="Her Medium platter: a wooden board with a pineapple crown, dark grapes, lychees, watermelon and melon, on the same slab" loading="lazy">
+          <img class="g-pic" data-i="2" src="assets/grow-large.webp" width="1600" height="1195" alt="Her Large platter: a long wooden board of grapes, pineapple, melon, lychees and pomegranate, on the same slab" loading="lazy">
+          <img class="g-pic" data-i="3" src="assets/grow-xl.webp" width="1600" height="1195" alt="Her Extra large platter: a very long board in rows of green grapes, watermelon, dates, dark grapes and kiwi, on the same slab" loading="lazy">
+        </div>
+        <div class="grow-ui">
+          <h2 id="h-sizes" class="grow-h">Four <span class="hl">sizes<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C 38 2, 72 12, 112 6 S 178 4, 197 8"/></svg></span></h2>
+          <ol class="grow-rail" aria-label="Sizes">
+            <li><button type="button" data-i="0"><span class="dot"></span><b>Small</b><i>30 × 30 cm</i></button></li>
+            <li><button type="button" data-i="1"><span class="dot"></span><b>Medium</b><i>40 × 28 cm</i></button></li>
+            <li><button type="button" data-i="2"><span class="dot"></span><b>Large</b><i>58 × 28 cm</i></button></li>
+            <li><button type="button" data-i="3"><span class="dot"></span><b>Extra large</b><i>115 × 25 cm</i></button></li>
+          </ol>
+          <div class="grow-now" aria-live="polite">
+            <p class="g-name">Small</p><p class="g-meta"><span class="g-sz">30 × 30 cm</span><span class="g-pr"><span class="sym">₪</span><span class="g-num">300</span></span></p>
+            <a class="btn btn-light g-add" href="shop.html?size=small&amp;add=1#order"><span>Add a Small</span></a>
+          </div>
+        </div>
       </div>
+    </div>
+    <div class="wrap">
+      <p class="rest-note r4-note">For your home and events. Pick one, add it, and your order opens in WhatsApp.</p>
+      <nav class="row4" aria-label="Add a platter">
+        <a class="r4 r4-small" href="shop.html?size=small&amp;add=1#order" aria-label="Add a Small platter, ₪300">
+          <img src="assets/grow-t-small.webp" width="800" height="457" alt="" loading="lazy">
+          <span class="r4-t"><b>Small</b><i>30 × 30 cm</i><em><span class="sym">₪</span>300</em></span><span class="r4-add">Add</span>
+        </a>
+        <a class="r4 r4-medium" href="shop.html?size=medium&amp;add=1#order" aria-label="Add a Medium platter, ₪400">
+          <img src="assets/grow-t-medium.webp" width="800" height="457" alt="" loading="lazy">
+          <span class="r4-t"><b>Medium</b><i>40 × 28 cm</i><em><span class="sym">₪</span>400</em></span><span class="r4-add">Add</span>
+        </a>
+        <a class="r4 r4-large" href="shop.html?size=large&amp;add=1#order" aria-label="Add a Large platter, ₪500">
+          <img src="assets/grow-t-large.webp" width="800" height="457" alt="" loading="lazy">
+          <span class="r4-t"><b>Large</b><i>58 × 28 cm</i><em><span class="sym">₪</span>500</em></span><span class="r4-add">Add</span>
+        </a>
+        <a class="r4 r4-xl" href="shop.html?size=xl&amp;add=1#order" aria-label="Add an Extra large platter, ₪850">
+          <img src="assets/grow-t-xl.webp" width="800" height="457" alt="" loading="lazy">
+          <span class="r4-t"><b>Extra large</b><i>115 × 25 cm</i><em><span class="sym">₪</span>850</em></span><span class="r4-add">Add</span>
+        </a>
+      </nav>
     </div>
   </section>
   <section class="sec story" id="story" aria-labelledby="h-love">
@@ -125,6 +146,36 @@
   <a class="btn" href="shop.html#sizes" tabindex="-1">Order a platter</a>
 </div>
 <script src="site.js"></script>
+<script>
+(function () {
+  // the four sizes grow with the scroll: the line on the side fills, her photos blend from one size to the next
+  var g = document.getElementById('grow'); if (!g) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  g.classList.add('js');
+  var pics = g.querySelectorAll('.g-pic'), stops = g.querySelectorAll('.grow-rail button'), N = pics.length;
+  var nm = g.querySelector('.g-name'), sz = g.querySelector('.g-sz'), num = g.querySelector('.g-num'), add = g.querySelector('.g-add');
+  var S = [0, 1, 2, 3].map(function (i) { return g.dataset['s' + i].split('|'); }), cur = -1, raf = 0, shown = 300, goal = 300, craf = 0;
+  function count() { craf = 0; shown += (goal - shown) * .2; if (Math.abs(goal - shown) < 1) shown = goal; num.textContent = Math.round(shown);
+    if (shown !== goal) craf = requestAnimationFrame(count); }
+  function set(i) { if (i === cur) return; cur = i; var d = S[i];
+    nm.textContent = d[1]; sz.textContent = d[2]; goal = +d[3]; if (!craf) craf = requestAnimationFrame(count);
+    add.href = 'shop.html?size=' + d[0] + '&add=1#order'; add.firstChild.textContent = 'Add ' + d[4];
+    stops.forEach(function (b, k) { b.classList.toggle('on', k <= i); b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    g.dataset.cur = d[0]; }
+  function frame() { raf = 0;
+    var r = g.getBoundingClientRect(), span = Math.max(1, g.offsetHeight - innerHeight), p = Math.min(1, Math.max(0, -r.top / span));
+    var s = p * (N - 1), b = Math.min(N - 2, Math.floor(s)), f = s - b, t = f < .3 ? 0 : f > .7 ? 1 : (f - .3) / .4;
+    t = t * t * (3 - 2 * t);
+    pics.forEach(function (im, k) { im.style.opacity = k < b ? 0 : k === b ? 1 : k === b + 1 ? t : 0; });
+    g.style.setProperty('--gp', p.toFixed(4));
+    set(Math.round(s)); }
+  stops.forEach(function (b, k) { b.addEventListener('click', function () {
+    var top = g.getBoundingClientRect().top + scrollY, span = g.offsetHeight - innerHeight;
+    scrollTo({ top: top + span * k / (N - 1) + 1, behavior: 'smooth' }); }); });
+  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
+  addEventListener('resize', frame); frame();
+})();
+</script>
 <script>
 (function () {
   // the line under the three steps fills as you scroll through them (judges, 12 Dec 2026)
