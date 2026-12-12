@@ -523,3 +523,53 @@ body:not(.no-js) section#order.is-empty { padding-block: clamp(1.6rem, 4vw, 2.6r
 
 /* Why we ask for the phone (9 Dec 2026) */
 .ph-why { margin: .35rem 0 0; font-size: .85rem; line-height: 1.4; opacity: .75; }
+
+/* ---------- judges' three gaps (12 Dec 2026) ---------- */
+/* 1. laptop opening: the finished platter shows from the first paint, larger, with a soft warm glow behind the board;
+   the camera moves in a little as you scroll (--p, 0 to 1, from the page script). The phone loop is unchanged. */
+.film.js.still { height: 150svh; }
+.film.still canvas { display: none; }
+.film.js.still .film-end { display: block; opacity: 1; transition: none; object-position: 59% 60%;
+  transform-origin: 59% 60%; transform: scale(calc(1.16 + var(--p, 0) * .1)); will-change: transform; }
+.film.still .film-stage::before { content: ""; position: absolute; z-index: 1; pointer-events: none;
+  left: 59%; top: 60%; width: 78vmax; height: 62vmax; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255,214,170,.30), rgba(255,190,150,.12) 55%, rgba(255,190,150,0) 100%);
+  mix-blend-mode: soft-light; opacity: calc(.85 + var(--p, 0) * .15); }
+.film.still .film-stage::after { z-index: 1; }
+
+/* 2. four sizes: one red ground in her brand colour, cream words, and cards that grow with the platter */
+.sizes-red { background: #A8232F; color: #FFF8F2; }
+.sizes-red h2, .sizes-red .pc-b h3, .sizes-red .pc-pr { color: #FFF8F2; }
+.sizes-red .hl path { stroke: #FFF8F2; }
+.sizes-red .rest-note, .sizes-red .pc-sz { color: #FFE3D8; }
+.pcs.grow { grid-template-columns: 1fr 1.15fr 1.35fr 1.7fr; align-items: end; }
+.sizes-red .pc { background: rgba(255,248,242,.07); box-shadow: inset 0 0 0 1px rgba(255,248,242,.16); }
+.pcs.grow .pc-ph img { object-position: 50% 50%; }
+.pcs.grow .pc-small .pc-ph { aspect-ratio: 4 / 5; }
+.pcs.grow .pc-medium .pc-ph { aspect-ratio: 1; }
+.pcs.grow .pc-large .pc-ph { aspect-ratio: 5 / 4; }
+.pcs.grow .pc-xl .pc-ph { aspect-ratio: 3 / 2; }
+.sizes-red .pc-b .btn-light { background: #FFF8F2; color: #7E1424; }
+@media (max-width: 900px) { .pcs.grow { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .pcs.grow .pc .pc-ph { aspect-ratio: 1; } .pcs.grow .pc-xl { grid-column: 1 / -1; } .pcs.grow .pc-xl .pc-ph { aspect-ratio: 2 / 1; } }
+
+/* 3. three steps: big faint numbers behind each step, her photo for each, and a line across the top that fills as you scroll */
+.how.how-photo { position: relative; border-top: 0; padding-top: 2.2rem; }
+.how.how-photo::before, .how.how-photo::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--line); }
+.how.how-photo::after { background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--f, 0)); }
+.how-photo li { position: relative; }
+.how-photo li::before { content: ""; position: absolute; top: -2.2rem; left: 0; margin-top: -6px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--ground, #FFF8F2); box-shadow: inset 0 0 0 2px var(--accent); }
+.how-photo .n { position: absolute; z-index: 0; top: -.2rem; right: .2rem; font: 700 clamp(9rem, 16vw, 15rem)/.8 var(--font-head);
+  color: var(--accent); opacity: .1; pointer-events: none; }
+.how-ph { position: relative; z-index: 1; margin: 0 0 1rem; aspect-ratio: 4 / 3; overflow: hidden; border-radius: calc(var(--r) + 6px); }
+.how-ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms var(--out); }
+@media (hover: hover) { .how-photo li:hover .how-ph img { transform: scale(1.04); } }
+.how-photo h3, .how-photo p { position: relative; z-index: 1; }
+@media (max-width: 760px) {
+  .how.how-photo { padding: 0 0 0 1.8rem; gap: 2.2rem; }
+  .how.how-photo::before, .how.how-photo::after { left: 6px; right: auto; bottom: 0; width: 2px; height: auto; }
+  .how.how-photo::after { transform-origin: 50% 0; transform: scaleY(var(--f, 0)); }
+  .how-photo li::before { top: 0; left: -1.8rem; margin: 0; }
+  .how-photo .n { font-size: 9rem; }
+}
