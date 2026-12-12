@@ -530,7 +530,7 @@ body:not(.no-js) section#order.is-empty { padding-block: clamp(1.6rem, 4vw, 2.6r
 .film.js.still { height: 150svh; }
 .film.still canvas { display: none; }
 .film.js.still .film-end { display: block; opacity: 1; transition: none; object-position: 59% 60%;
-  transform-origin: 59% 60%; transform: scale(calc(1.16 + var(--p, 0) * .1)); will-change: transform; }
+  transform-origin: 40% 62%; transform: scale(calc(1.16 + var(--p, 0) * .1)); will-change: transform; }
 .film.still .film-stage::before { content: ""; position: absolute; z-index: 1; pointer-events: none;
   left: 59%; top: 60%; width: 78vmax; height: 62vmax; transform: translate(-50%, -50%);
   background: radial-gradient(closest-side, rgba(255,214,170,.30), rgba(255,190,150,.12) 55%, rgba(255,190,150,0) 100%);
