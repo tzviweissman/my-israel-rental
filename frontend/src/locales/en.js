@@ -2034,15 +2034,15 @@ const en = {
         why: {
           biz_faq: 'Answers the questions people would otherwise message you about.',
           biz_ad: 'Ready made from your page. Share it on WhatsApp, your status or Instagram.',
-          biz_logo: 'Visitors decide in about a second \u2014 give them something to look at.',
+          biz_logo: 'Visitors decide in about a second, so give them something to look at.',
           biz_about: 'The only part of the page in your own voice.',
           biz_service: 'A price is what turns a browser into a message.',
           biz_areas: 'So people searching your town actually find you.',
           biz_hours: 'Saves you answering \u201Care you open?\u201D all week.',
-          prop_photos: 'Visitors decide in about a second \u2014 give them something to look at.',
+          prop_photos: 'Visitors decide in about a second, so give them something to look at.',
           prop_availability: 'An out-of-date calendar costs you the enquiry and the trust.',
           prop_contact: 'Renters give up quickly when there is no obvious way to ask.',
-          prop_share: 'Your own link works anywhere \u2014 a message, a flyer, a sign.',
+          prop_share: 'Your own link works anywhere: a message, a flyer, a sign.',
           biz_automation: 'Let the site do the repeat jobs: tell you when a customer taps to message, thank people who book, reorder from your supplier every week.',
           biz_photo: 'People want to see what they are ordering.',
           biz_website: 'We use them to fill in your page, and customers find you there too.',
@@ -3953,7 +3953,7 @@ const en = {
         nearbyTotal: '{{count}} total'
       },
       paymentSuccess: {
-        proTitle: "You're now Pro!",
+        proTitle: "You're now Pro.",
         proPending: 'Subscription pending',
         proActive: 'Your MyIsraelRental Pro subscription is active.',
         proProcessing: 'PayPal is still processing your approval.',

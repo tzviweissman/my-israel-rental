@@ -98,7 +98,7 @@ export default function SiteRequestCard() {
     <section ref={ref} className={box} style={boxStyle} data-testid="site-request">
       {!sent && !open && ctx?.dismiss && (
         <button type="button" onClick={() => ctx.dismiss(ID)} aria-label={t('siteRequest.notNow', 'Not now')}
-          className="absolute top-2 end-2 p-2 rounded-lg" style={{ color: 'var(--brand-muted)' }}>
+          className="absolute top-1 end-1 w-11 h-11 grid place-items-center rounded-lg" style={{ color: 'var(--brand-muted)' }}>
           <X size={18} />
         </button>
       )}
@@ -184,7 +184,7 @@ export default function SiteRequestCard() {
                     <img src={u} alt="" className="w-20 h-20 object-cover rounded-lg border" style={{ borderColor: 'var(--brand-border)' }} />
                     <button type="button" onClick={() => setForm((f) => ({ ...f, pictures: f.pictures.filter((x) => x !== u) }))}
                       aria-label={t('siteRequest.removePicture', 'Remove picture')}
-                      className="absolute -top-2 -end-2 w-7 h-7 rounded-full grid place-items-center"
+                      className="absolute -top-2 -end-2 w-7 h-7 rounded-full grid place-items-center after:absolute after:-inset-2 after:content-['']"
                       style={{ background: 'var(--ink)', color: '#fff' }}>
                       <X size={14} />
                     </button>
