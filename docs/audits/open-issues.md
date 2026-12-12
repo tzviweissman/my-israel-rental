@@ -148,7 +148,9 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ## Fixed
 
-- Fixed 12 Dec (bdab618de, UI audit 12 Dec): crawler page lists (stays, businesses, restaurants) joined every fact with a middle dot, three per line; now commas (`seoPrerender.js`).
+- Fixed 12 Dec (07be65c15, UI audit 12 Dec): crawler page lists (stays, businesses, restaurants) joined every fact with a middle dot, three per line; now commas (`seoPrerender.js`).
+- Fixed 11 Dec (ec2cf3818, site audit 11 Dec): a stay title with `$&` or `` $` `` no longer pastes pieces of the page into its HTML (`seoPrerender.js` function replacements).
+- Fixed 11 Dec (e034f1abb, site audit 11 Dec): stay prices told to search engines and AI assistants (crawler /stays list, stay page descriptions) now use `listingPrice.js` `regularShown`, so a long-term flat with both boxes filled is listed at its monthly rent, not its nightly one.
 - Fixed 11 Dec (3e3f16d6, UI audit 11 Dec): setup list hints `biz_logo`, `prop_photos`, `prop_share` had a long dash, en and he; now a comma or colon.
 - Fixed 11 Dec (711be9f5, UI audit 11 Dec): after-upgrade screen said "You're now Pro!"; the exclamation mark is gone, en, he and the fallback.
 - Fixed 10 Dec (9f71d419, UI audit 10 Dec): Hebrew website card used singular (שלך, חויבת) in four lines added 8 to 9 Dec while the rest says שלכם; now plural.
@@ -187,5 +189,3 @@ Items fixed before 24 Nov 2026 are grouped by area; the archive file has each li
 - 8 Dec: Super Admin links styled as buttons 40px on phones (928ff91e); Site tests hint says "tappers" (f6df8354); the new "Reached" column and Site tests verdict use a hyphen for empty and `var(--success)` (e60f84b1).
 - Fixed 9 Dec (2c4c34f9, UI audit 9 Dec): Get your own website card's Not now (34px) and Remove picture (28px) crosses now take a 44px tap on phones.
 - Fixed 9 Dec (94084356, UI audit 9 Dec): website request paid and error colours use --success and --error-text instead of typed hex.
-- Fixed 11 Dec (7cf00557c, site audit 11 Dec): a stay title with `$&` or `` $` `` no longer pastes pieces of the page into its HTML (`seoPrerender.js` function replacements).
-- Fixed 11 Dec (6f6458655, site audit 11 Dec): stay prices told to search engines and AI assistants (crawler /stays list, stay page descriptions) now use `listingPrice.js` `regularShown`, so a long-term flat with both boxes filled is listed at its monthly rent, not its nightly one.
