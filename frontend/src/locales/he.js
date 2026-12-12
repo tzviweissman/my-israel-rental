@@ -13,10 +13,10 @@ const he = {
       // "Get your own website" on the dashboard overview (components/dashboard/SiteRequestCard.jsx).
       siteRequest: {
         admin: { title: 'בקשות לאתר', noWants: 'לא נבחר כלום', paid: 'שולם {{price}} ב-{{date}}', priceFailed: 'לא הצלחנו לשמור את המחיר.', priced: 'המחיר נשלח, עוד לא שולם:', setPrice: 'מחיר:', amount: 'סכום', currency: 'מטבע', updatePrice: 'עדכון מחיר', sendPrice: 'שליחת מחיר', draft: 'קישור לטיוטת האתר' },
-        quotedLead: 'טיוטת האתר שלך מוכנה. כדאי לעבור עליה, ואחרי התשלום כאן אנחנו מעלים את האתר לאוויר.',
+        quotedLead: 'טיוטת האתר שלכם מוכנה. כדאי לעבור עליה, ואחרי התשלום כאן אנחנו מעלים את האתר לאוויר.',
         seeDraft: 'לצפייה בטיוטת האתר',
-        paidLead: 'שולם {{price}}, תודה. אנחנו מעלים את האתר שלך לאוויר ונעדכן אותך כשהוא עולה.',
-        pay: { unavailable: 'תשלום בכרטיס לא זמין כרגע. אפשר לנסות שוב מאוחר יותר.', failed: 'התשלום לא עבר. לא חויבת.', timeout: 'בדיקת הכרטיס לקחה יותר מדי זמן. אפשר לנסות שוב.', title: 'האתר שלך: {{price}}', number: 'מספר כרטיס', exp: 'תוקף', cvv: 'CVV', button: 'לתשלום {{price}} ולעלייה לאוויר', safe: 'פרטי הכרטיס עוברים ישירות לספק התשלומים המאובטח שלנו. אנחנו לא רואים את המספר.' },
+        paidLead: 'שולם {{price}}, תודה. אנחנו מעלים את האתר שלכם לאוויר ונעדכן אתכם כשהוא עולה.',
+        pay: { unavailable: 'תשלום בכרטיס לא זמין כרגע. אפשר לנסות שוב מאוחר יותר.', failed: 'התשלום לא עבר. לא חויבתם.', timeout: 'בדיקת הכרטיס לקחה יותר מדי זמן. אפשר לנסות שוב.', title: 'האתר שלכם: {{price}}', number: 'מספר כרטיס', exp: 'תוקף', cvv: 'CVV', button: 'לתשלום {{price}} ולעלייה לאוויר', safe: 'פרטי הכרטיס עוברים ישירות לספק התשלומים המאובטח שלנו. אנחנו לא רואים את המספר.' },
         title: 'אתר משלכם',
         lead: 'אתר שמעוצב רק בשביל העסק שלכם, עם התמונות שלכם, המוצרים שלכם ומראה משלו. כבר יש לנו את מה שהוספתם כאן, אז יש רק שלוש שאלות.',
         sentLead: 'קיבלנו את הבקשה ונשלח לכם הודעה כדי לתכנן את האתר.',
@@ -2031,15 +2031,15 @@ const he = {
         why: {
           biz_faq: 'עונה מראש על מה שאנשים היו שואלים אתכם בהודעה.',
           biz_ad: 'מוכנה מתוך הדף שלכם. שתפו בוואטסאפ, בסטטוס או באינסטגרם.',
-          biz_logo: '\u05de\u05d1\u05e7\u05e8\u05d9\u05dd \u05de\u05d7\u05dc\u05d9\u05d8\u05d9\u05dd \u05ea\u05d5\u05da \u05db\u05e9\u05e0\u05d9\u05d9\u05d4 \u2014 \u05ea\u05e0\u05d5 \u05dc\u05d4\u05dd \u05de\u05e9\u05d4\u05d5 \u05dc\u05e8\u05d0\u05d5\u05ea.',
+          biz_logo: '\u05de\u05d1\u05e7\u05e8\u05d9\u05dd \u05de\u05d7\u05dc\u05d9\u05d8\u05d9\u05dd \u05ea\u05d5\u05da \u05db\u05e9\u05e0\u05d9\u05d9\u05d4, \u05d0\u05d6 \u05ea\u05e0\u05d5 \u05dc\u05d4\u05dd \u05de\u05e9\u05d4\u05d5 \u05dc\u05e8\u05d0\u05d5\u05ea.',
           biz_about: '\u05d6\u05d4 \u05d4\u05d7\u05dc\u05e7 \u05d4\u05d9\u05d7\u05d9\u05d3 \u05d1\u05d3\u05e3 \u05e9\u05e0\u05db\u05ea\u05d1 \u05d1\u05e7\u05d5\u05dc \u05e9\u05dc\u05db\u05dd.',
           biz_service: '\u05de\u05d7\u05d9\u05e8 \u05d4\u05d5\u05d0 \u05de\u05d4 \u05e9\u05d4\u05d5\u05e4\u05da \u05de\u05ea\u05e2\u05e0\u05d9\u05d9\u05df \u05dc\u05e4\u05d5\u05e0\u05d4.',
           biz_areas: '\u05db\u05da \u05d0\u05e0\u05e9\u05d9\u05dd \u05e9\u05de\u05d7\u05e4\u05e9\u05d9\u05dd \u05d1\u05e2\u05d9\u05e8 \u05e9\u05dc\u05db\u05dd \u05d9\u05de\u05e6\u05d0\u05d5 \u05d0\u05ea\u05db\u05dd.',
           biz_hours: '\u05d7\u05d5\u05e1\u05da \u05dc\u05db\u05dd \u05dc\u05e2\u05e0\u05d5\u05ea \u201c\u05d0\u05ea\u05dd \u05e4\u05ea\u05d5\u05d7\u05d9\u05dd?\u201d \u05db\u05dc \u05d4\u05e9\u05d1\u05d5\u05e2.',
-          prop_photos: '\u05de\u05d1\u05e7\u05e8\u05d9\u05dd \u05de\u05d7\u05dc\u05d9\u05d8\u05d9\u05dd \u05ea\u05d5\u05da \u05db\u05e9\u05e0\u05d9\u05d9\u05d4 \u2014 \u05ea\u05e0\u05d5 \u05dc\u05d4\u05dd \u05de\u05e9\u05d4\u05d5 \u05dc\u05e8\u05d0\u05d5\u05ea.',
+          prop_photos: '\u05de\u05d1\u05e7\u05e8\u05d9\u05dd \u05de\u05d7\u05dc\u05d9\u05d8\u05d9\u05dd \u05ea\u05d5\u05da \u05db\u05e9\u05e0\u05d9\u05d9\u05d4, \u05d0\u05d6 \u05ea\u05e0\u05d5 \u05dc\u05d4\u05dd \u05de\u05e9\u05d4\u05d5 \u05dc\u05e8\u05d0\u05d5\u05ea.',
           prop_availability: '\u05dc\u05d5\u05d7 \u05dc\u05d0 \u05de\u05e2\u05d5\u05d3\u05db\u05df \u05e2\u05d5\u05dc\u05d4 \u05dc\u05db\u05dd \u05d1\u05e4\u05e0\u05d9\u05d9\u05d4 \u05d5\u05d1\u05d0\u05de\u05d5\u05df.',
           prop_contact: '\u05e9\u05d5\u05db\u05e8\u05d9\u05dd \u05de\u05d5\u05d5\u05ea\u05e8\u05d9\u05dd \u05de\u05d4\u05e8 \u05db\u05e9\u05d0\u05d9\u05df \u05d3\u05e8\u05da \u05d1\u05e8\u05d5\u05e8\u05d4 \u05dc\u05e9\u05d0\u05d5\u05dc.',
-          prop_share: '\u05d4\u05e7\u05d9\u05e9\u05d5\u05e8 \u05e9\u05dc\u05db\u05dd \u05e2\u05d5\u05d1\u05d3 \u05d1\u05db\u05dc \u05de\u05e7\u05d5\u05dd \u2014 \u05d4\u05d5\u05d3\u05e2\u05d4, \u05e4\u05dc\u05d0\u05d9\u05e8 \u05d0\u05d5 \u05e9\u05dc\u05d8.',
+          prop_share: '\u05d4\u05e7\u05d9\u05e9\u05d5\u05e8 \u05e9\u05dc\u05db\u05dd \u05e2\u05d5\u05d1\u05d3 \u05d1\u05db\u05dc \u05de\u05e7\u05d5\u05dd: \u05d1\u05d4\u05d5\u05d3\u05e2\u05d4, \u05d1\u05e4\u05dc\u05d0\u05d9\u05d9\u05e8 \u05d0\u05d5 \u05d1\u05e9\u05dc\u05d8.',
           biz_automation: 'תנו לאתר לעשות את העבודה החוזרת: להודיע לכם כשלקוח לוחץ לכתוב, להודות למי שקובע, להזמין מהספק כל שבוע.',
           biz_photo: 'אנשים רוצים לראות את מה שהם מזמינים.',
           biz_website: 'נשתמש בהם כדי למלא את הדף שלכם, ולקוחות ימצאו אתכם גם שם.',
@@ -3871,7 +3871,7 @@ const he = {
         nearbyTotal: '{{count}} סה"כ'
       },
       paymentSuccess: {
-        proTitle: 'עכשיו אתם Pro!',
+        proTitle: 'עכשיו אתם Pro.',
         proPending: 'המנוי ממתין לאישור',
         proActive: 'מנוי ה-Pro שלכם ב-MyIsraelRental פעיל.',
         proProcessing: 'PayPal עדיין מעבדים את האישור.',

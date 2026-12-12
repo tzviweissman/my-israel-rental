@@ -132,7 +132,7 @@ const PaymentSuccess = () => {
               <CheckCircle2 size={36} />
             </div>
             <h1 className="text-2xl font-bold mb-1" style={{ fontFamily: 'var(--font-head)' }}>
-              {subState?.ok ? t('paymentSuccess.proTitle', "You're now Pro!") : t('paymentSuccess.proPending', 'Subscription pending')}
+              {subState?.ok ? t('paymentSuccess.proTitle', "You're now Pro.") : t('paymentSuccess.proPending', 'Subscription pending')}
             </h1>
             <p className="text-white/80 text-sm">
               {subState?.ok

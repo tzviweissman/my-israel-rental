@@ -112,7 +112,7 @@ export default function SitePay({ businessId, quote, onPaid }) {
           <div id="nmi-cvv" className={field} style={fieldStyle} />
         </label>
       </div>
-      {error && <p className="text-sm mt-2" role="alert" style={{ color: '#B42318' }}>{error}</p>}
+      {error && <p className="text-sm mt-2" role="alert" style={{ color: 'var(--error-text)' }}>{error}</p>}
       <button type="button" onClick={start} disabled={!ready || busy} data-testid="site-pay-button"
         className="mt-3 px-4 py-2 rounded-lg text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60 min-h-[44px]"
         style={{ background: 'var(--action)', color: 'var(--action-ink)' }}>
