@@ -53,6 +53,7 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ### Low
 
+- [Low] Stay page titles (`frontend/src/utils/stayMeta.js:124,128`): still name the discontinued storage rental ("Storage space for rent"); drop the storage words when storage is cleaned up. First seen 12 Dec 2026 (2026-12-12-ui-audit.md). Open.
 - [Low] Website server, crawler pages: any visitor claiming to be a search engine can request made-up `/restaurants/<slug>` addresses; each adds 3 cache entries kept until the next deploy and 3 API calls (5,000 slugs: 15,000 of each) (`frontend/seoPrerender.js:105-116,169-171`; fix: only known city slugs once facets are cached, and cap the cache). First seen 11 Dec 2026 (2026-12-11-site-audit.md). Open.
 - [Low] Web address page in Hebrew: when address search is off, the server's English sentence "Address search is not switched on yet" shows as the toast (`custom_domains.py:277`, shown by `OwnDomainField.jsx:329`). Only reachable if search is off on the live site. First seen 11 Dec 2026 (2026-12-11-ui-audit.md). Open.
 - [Low] American Crust home on tablets and short laptops (768x1024, 1000x700): the pinned opening picture slides 68px under the header, cutting the top of the bagel (`clipped.mjs`; layout unchanged in the 10 Dec republish). First seen 11 Dec 2026 (2026-12-11-ui-audit.md). Open, needs a builder session.
@@ -147,6 +148,7 @@ The full history, with every dated section as it was written, is in `open-issues
 
 ## Fixed
 
+- Fixed 12 Dec (bdab618de, UI audit 12 Dec): crawler page lists (stays, businesses, restaurants) joined every fact with a middle dot, three per line; now commas (`seoPrerender.js`).
 - Fixed 11 Dec (3e3f16d6, UI audit 11 Dec): setup list hints `biz_logo`, `prop_photos`, `prop_share` had a long dash, en and he; now a comma or colon.
 - Fixed 11 Dec (711be9f5, UI audit 11 Dec): after-upgrade screen said "You're now Pro!"; the exclamation mark is gone, en, he and the fallback.
 - Fixed 10 Dec (9f71d419, UI audit 10 Dec): Hebrew website card used singular (שלך, חויבת) in four lines added 8 to 9 Dec while the rest says שלכם; now plural.

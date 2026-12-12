@@ -174,3 +174,4 @@ which is a different report type). Flagged as documentation drift, same as the
 2026-12-09 - tangibility (a real finished example makes an intangible service concrete) - Get your own website card on the owner dashboard (SiteRequestCard.jsx:101), proposed
 2026-12-10 - mere ownership / endowment effect (proposal) - website card priced state, still of the owner's own draft (SiteRequestCard.jsx)
 2026-12-11 - small-area hypothesis (Koo and Fishbach: early on, count what is done; later, count what is left) (proposal) - dashboard setup list progress ring (SetupChecklist.jsx)
+2026-12-12 - language congruence (processing fluency) (proposal) - stay page title and description in Hebrew search results (stayMeta.js)
