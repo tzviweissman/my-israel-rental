@@ -82,8 +82,8 @@ const EN = loadEsm('locales/en.js') || {};
 /* A stay page's title and description (src/utils/stayMeta.js, 11 Dec 2026),
    the same function PropertyDetail gives PageMeta. */
 const STAY = loadEsmChain(
-  ['constants/locations.js', 'utils/areaNames.js', 'utils/propertyTitle.js', 'utils/stayMeta.js'],
-  'return { stayMeta };',
+  ['constants/locations.js', 'utils/areaNames.js', 'utils/propertyTitle.js', 'utils/listingPrice.js', 'utils/stayMeta.js'],
+  'return { stayMeta, regularShown };',
 );
 const FEATURES = (loadEsm('data/featureLibrary.js', 'return FEATURES;') || []);
 
@@ -128,10 +128,12 @@ const RENTAL_LABEL = { 'long-term': 'Long-term rental', 'short-term': 'Short-ter
 function stayLine(p) {
   const bits = [RENTAL_LABEL[p.rental_type] || '', p.area || ''];
   if (Number(p.bedrooms) > 0) bits.push(`${p.bedrooms} bedroom${Number(p.bedrooms) === 1 ? '' : 's'}`);
-  if (Number(p.nightly_price) > 0) bits.push(`${money(p.nightly_price, p.currency)} a night`);
-  else if (Number(p.monthly_price) > 0) bits.push(`${money(p.monthly_price, p.currency)} a month`);
+  // The price the site shows (listingPrice.js regularShown): a long-term flat
+  // with both boxes filled is its monthly rent, not its nightly one.
+  const shown = STAY && STAY.regularShown ? STAY.regularShown(p) : null;
+  if (shown) bits.push(`${money(shown.amount, shown.currency)} a ${shown.per}`);
   return `<li><a href="/property/${encodeURIComponent(p.id)}">${esc(p.title)}</a>`
-    + ` <span>${esc(bits.filter(Boolean).join(' · '))}</span></li>`;
+    + ` <span>${esc(bits.filter(Boolean).join(', '))}</span></li>`;
 }
 
 async function staysList(api, filter) {
@@ -152,7 +154,7 @@ async function businessesList(api) {
   const items = gigs.filter((g) => g && g.id && (g.title_en || g.title)).slice(0, 400).map((g) => {
     const bits = [label.get(g.category) || titleCase(g.category), g.area || g.location || ''].filter(Boolean);
     return `<li><a href="/businesses/${encodeURIComponent(g.id)}">${esc(g.title_en || g.title)}</a>`
-      + `${bits.length ? ` <span>${esc(bits.join(' · '))}</span>` : ''}</li>`;
+      + `${bits.length ? ` <span>${esc(bits.join(', '))}</span>` : ''}</li>`;
   });
   return `<section><h2>${items.length} ${items.length === 1 ? 'business' : 'businesses'}</h2><ul>${items.join('')}</ul></section>`;
 }
@@ -174,7 +176,7 @@ async function restaurantsList(api, citySlug) {
   const total = pages[0]?.total || items.length;
   const lines = items.map((r) => {
     const bits = [r.city, r.neighborhood, r.kashrut, r.certification].filter(Boolean);
-    return `<li>${esc(r.name_en || r.name_he)}${bits.length ? ` <span>${esc(bits.join(' · '))}</span>` : ''}</li>`;
+    return `<li>${esc(r.name_en || r.name_he)}${bits.length ? ` <span>${esc(bits.join(', '))}</span>` : ''}</li>`;
   });
   return `<section><h2>${total} kosher restaurants${items.length < total ? ` (first ${items.length})` : ''}</h2><ul>${lines.join('')}</ul></section>`;
 }
@@ -482,8 +484,11 @@ async function prerender(pathname, ctx) {
   const title = val(r.title);
   const description = val(r.description);
   if (!title) return null;
-  let html = base.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
-  html = html.replace('</head>', `${headTags(title, description, r.canonical)}${ctx.preview ? '<meta name="robots" content="noindex,nofollow" data-prerender>' : ''}</head>`);
+  // Replacements are functions, never strings: in a replacement string "$&",
+  // "$`" and "$'" are patterns, so an owner's title with "$&" pasted pieces of
+  // the page into it (audit 11 Dec 2026).
+  let html = base.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`);
+  html = html.replace('</head>', () => `${headTags(title, description, r.canonical)}${ctx.preview ? '<meta name="robots" content="noindex,nofollow" data-prerender>' : ''}</head>`);
 
   if (ctx.bot && !r.headOnly) {
     let body = r.body || '';
@@ -493,7 +498,7 @@ async function prerender(pathname, ctx) {
     const h1 = val(r.h1) || title.split(' | ')[0];
     const intro = val(r.intro) || description;
     const main = `<main><h1>${esc(h1)}</h1>${intro ? `<p>${esc(intro)}</p>` : ''}${body}</main>`;
-    html = html.replace('<div id="root"></div>', `<div id="root">${main}</div>`)
+    html = html.replace('<div id="root"></div>', () => `<div id="root">${main}</div>`)
       .replace(/<noscript>[^<]*<\/noscript>/, '');
   }
   return html;
