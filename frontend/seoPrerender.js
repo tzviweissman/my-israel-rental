@@ -131,7 +131,7 @@ function stayLine(p) {
   if (Number(p.nightly_price) > 0) bits.push(`${money(p.nightly_price, p.currency)} a night`);
   else if (Number(p.monthly_price) > 0) bits.push(`${money(p.monthly_price, p.currency)} a month`);
   return `<li><a href="/property/${encodeURIComponent(p.id)}">${esc(p.title)}</a>`
-    + ` <span>${esc(bits.filter(Boolean).join(' · '))}</span></li>`;
+    + ` <span>${esc(bits.filter(Boolean).join(', '))}</span></li>`;
 }
 
 async function staysList(api, filter) {
@@ -152,7 +152,7 @@ async function businessesList(api) {
   const items = gigs.filter((g) => g && g.id && (g.title_en || g.title)).slice(0, 400).map((g) => {
     const bits = [label.get(g.category) || titleCase(g.category), g.area || g.location || ''].filter(Boolean);
     return `<li><a href="/businesses/${encodeURIComponent(g.id)}">${esc(g.title_en || g.title)}</a>`
-      + `${bits.length ? ` <span>${esc(bits.join(' · '))}</span>` : ''}</li>`;
+      + `${bits.length ? ` <span>${esc(bits.join(', '))}</span>` : ''}</li>`;
   });
   return `<section><h2>${items.length} ${items.length === 1 ? 'business' : 'businesses'}</h2><ul>${items.join('')}</ul></section>`;
 }
@@ -174,7 +174,7 @@ async function restaurantsList(api, citySlug) {
   const total = pages[0]?.total || items.length;
   const lines = items.map((r) => {
     const bits = [r.city, r.neighborhood, r.kashrut, r.certification].filter(Boolean);
-    return `<li>${esc(r.name_en || r.name_he)}${bits.length ? ` <span>${esc(bits.join(' · '))}</span>` : ''}</li>`;
+    return `<li>${esc(r.name_en || r.name_he)}${bits.length ? ` <span>${esc(bits.join(', '))}</span>` : ''}</li>`;
   });
   return `<section><h2>${total} kosher restaurants${items.length < total ? ` (first ${items.length})` : ''}</h2><ul>${lines.join('')}</ul></section>`;
 }
